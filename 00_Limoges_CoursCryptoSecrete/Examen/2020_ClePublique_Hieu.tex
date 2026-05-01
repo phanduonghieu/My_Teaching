@@ -1,0 +1,176 @@
+
+%%******************************************************************
+%%
+%% Revision pour le cours Crypto Prouvable
+%%
+%%******************************************************************
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsfonts,newcent,epsfig}
+\usepackage[french]{babel}
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\newcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+
+\def\Sig{{\mathsf{Sign}}}
+\def\rsa{{\mathsf{rsa}}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+\def\G{\cal G}
+\def\E{\cal E}
+\def\D{\cal D}
+
+%%******************************************************************
+%%   Definitions de macros
+%%******************************************************************
+\makeatletter
+\topmargin 6pt
+\advance \topmargin by -\headheight
+\advance \topmargin by -\headsep
+\textheight 23cm
+\textwidth 15.5cm
+\oddsidemargin .21cm
+\evensidemargin .21cm
+\marginparwidth 83pt
+\marginparsep 10pt
+\footskip 30pt
+\marginparwidth 0.5in
+
+\def\squareforqed{\hbox{\rlap{$\sqcap$}$\sqcup$}}
+\def\qed{\ifmmode\squareforqed\else{\unskip\nobreak\hfil
+\penalty50\hskip1em\null\nobreak\hfil\squareforqed
+\parfillskip=0pt\finalhyphendemerits=0\endgraf}\fi}
+
+\reversemarginpar
+
+\newcommand{\article}[4][0]%
+{\bigskip
+  {\samepage
+  {\noindent\marginpar{\hfill%
+      {\Large$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}}
+    {\large\hspace*{-.7ex}\bf\emph{#2}}\par\smallskip\nopagebreak 
+    \noindent {\em #3}}}\par\bigskip\nopagebreak
+    \addcontentsline{loa}{subsection}{
+    \hspace*{-5em}\hbox to 5em{\hfill
+      {$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}\hspace*{1em}}{#2}}
+    \textsf{\textbf{Résumé~:} #4}\par\medskip\nopagebreak}
+\def\endarticle{\par\nopagebreak\centerline{\rule{5cm}{.1pt}}\par}
+
+\def\theme#1{
+    \newpage
+    \subsection{#1}
+    \addcontentsline{loa}{section}{#1}}
+
+\newcommand\listofarticles{
+  \@starttoc{loa}}
+%% Utilisation :
+%% -----------
+%% \begin{article}[note]{Titre}{Auteurs}{Résumé}
+%%   Barratin
+%% \end{article}
+\makeatother
+
+
+%%******************************************************************
+%%   Debut du Document
+%%******************************************************************
+
+\begin{document}
+
+\begin{center}
+{\Huge \sc Examen} \\ [1em]
+
+\end{center}
+
+
+
+\section*{Problème 3 }
+Soit $\cK_\rsa$ l'algorithme de génération des clés RSA associé avec une paramètre de sécurité $\lambda$ ($\lambda$ est la longeur du module RSA $N$) et $H:\bits^* \to \bits^{\lambda-1}$ est une fonction de hachage. Considérons l'algorithme de signature suivant :
+\begin{description}
+\item[Algorithme $\cK$ : ] $$\cK_\rsa(1^\lambda) \to (N,p,q,e,d).$$ Retourner $(N,e)$ comme la clé publique et $(N,d)$ comme la clé secrète.
+\item[Algorithme $\Sig((N,d),M)$ :]
+\ \\
+\begin{itemize}
+\item Reécrire $M$ ($M$ est supposé à longeur pair) en deux parties de la même longeur : $$M=M_0||M_1$$
+\item Calculer $$y = H(0||M_0)\times H(1||M_1)^2 \bmod N$$
+\item Retourner la signature $s=y^d \bmod N$. 
+\end{itemize}
+\end{description}
+\begin{enumerate}
+\item Décrire l'algorithme de vérification.
+\item Déterminer si ce schéma de signature est sûr face aux ataques à messages choisis. 
+\end{enumerate}
+
+\section*{Question 4 : Construction pratique d'un chiffrement asymétrique}
+Considérer une modification légère du schéma Cramer-Shoup :
+\begin{description}
+	\item[Paramètres :] Supposons qu'on dispose d'un group cyclique $G$ d'ordre $q$-un nombre premier grand et d'une fonction de hachage $H$ qui satisfait la propriété : il est difficile pour tout attaquant de retourner deux pré-images $x \neq y$ tels que $H(x) = H(y)$.
+	\item[Générateur des clés : ] $g_1,g_2$ sont aléatoirement choisis dans $G$. Puis, $x_1,x_2,y_1,y_2$ sont aussi aléatoirement choisis dans $\mZ_q$. Puis les éléments du groupe
+	$$c= g_1^{x_1}g_2^{x_2}, d= g_1^{y_1}g_2^{y_2}, h = g_1^{z} $$
+	sont calculés.
+	
+\begin{itemize}
+	\item la clé publique est $(g_1,g_2,c,d,h,H)$
+	\item la clé secrète est $x_1, x_2,y_1,y_2,z$
+\end{itemize}
+	\item[Chiffrement :] Pour chiffrer un message $m \in G$, un $r \in \mZ_q$ est aléatoirement choisi, puis :
+	$$u_1 = g_1^r, u_2 = g_2^r, e = h^rm, \alpha = H(u_1,u_2,e), v_1 = c^r, v_2 = d^{r \alpha} $$
+	sont calculés. Le chiffré est 
+	$$(u_1,u_2,e,v_1,v_2)$$
+	\item[Déchiffrement :] Etant donné un chiffré $(u_1,u_2,e,v_1,v_2)$, calculer d'abord $\alpha = H(u_1,u_2,e)$, puis tester si :
+	$$ v_1 = u_1^{x_1}u_2^{x_2}, v_2 = u_1^{\alpha x_1}u_2^{\alpha x_2}$$ 
+	Si ces conditions ne se vérifient pas, retourner ``chiffré invalide'', sinon retourner le message $m = e/u_1^z$
+\end{description} 
+Déterminer si ce schéma est IND-CCA2? IND-CCA1?.
+\end{document}

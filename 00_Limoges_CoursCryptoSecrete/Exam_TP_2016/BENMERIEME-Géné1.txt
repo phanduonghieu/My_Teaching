@@ -1,0 +1,40 @@
+// Le générateur de Blum-Blum-Shub défini comme suit:
+// On choisit deux grands nombres premiers p et q de mêmes tailles, et on calcule N=p*q
+// On choisit aléatoirement d avec 1<=d<=N-1 puis on pose s[0]=d et on définie la suite (s[k]) avec: s[k+1]=s[k]^2 mod N
+// Le générateur pseudo-aléatoire est donné par t[1], t[2],... avec t[k]=s_k mod 2
+// La fonction à sens unique ici est définie par f: x ----> x^2 mod N, parce que le problème de trouver les résidus quadratiques modulo N
+// est équivalent au problème de factoriser N (qui est un problème jusqu'à maintenant considéré comme difficile)
+// Le bit dificile de cette fonction est basé sur le problème de trouver la parité de x à partir de f(x)=x^2 mod N, si on trouve la parité de x à partir de x^2 mod N
+// alors il existe un algorithme qui permet de trouver x à partir de f(x) (contraduction avec le fait que f est à sens unique)
+
+p:=115792089210356248762697446949407573530086143415290314195533631308867097853951;
+q:=115792089210356248762697446949407573530086143415290314195533631308867097854329;
+
+// Pour vérifier que p et q sont premiers
+IsPrime(p);
+IsPrime(q);
+
+N:=p*q;
+d:=Random(1,N-1);
+s:= AssociativeArray();
+s[0]:=d;
+t:= AssociativeArray();
+
+for k in [0..1000] do
+  s[k+1]:=s[k]^2 mod N;
+  t[k]:=s[k] mod 2;
+end for;
+
+nbr_1:=0;
+nbr_0:=0;
+for k in [1..1000] do
+  if t[k] eq 1 then
+    nbr_1:=nbr_1+1;
+  else
+    nbr_0:=nbr_0+1;
+  end if;
+end for;
+
+"le taux de bits 1 parmi les 1000 bits générés est:", nbr_1/1000;
+"le taux de bits 0 parmi les 1000 bits générés est:", nbr_0/1000;
+

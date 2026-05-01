@@ -1,0 +1,63 @@
+/*Programme 1:*/
+
+b:=0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b;
+b:=IntegerRing()!b;
+p:= 115792089210356248762697446949407573530086143415290314195533631308867097853951;
+b;
+E := EllipticCurve([GF(p) | (-3),  b]);
+n:=#E;
+n;
+IsPrime(n);
+
+P:=Random(E);
+k:= Random(n);
+
+k:=IntegerRing()!k;
+Q:=k*P;
+P;
+Q;
+k;
+
+
+/*Programme 2:*/
+
+s0:= Random(n);
+s0:=IntegerRing()!s0;
+
+R:=AssociativeArray();
+S:=AssociativeArray();
+T:=AssociativeArray();
+G:=s0*P;
+G:=ElementToSequence(G);
+G:=G[1];
+G;
+
+for i in [1..100] do
+R[i]:=G;
+G:=IntegerRing()!G;
+G1:=G;
+G:=G*P;
+G1:=G1*Q;
+G:=ElementToSequence(G);
+G1:=ElementToSequence(G1);
+G:=G[1];
+G1:=G1[1];
+
+S[i]:=G;
+T[i]:=G1;
+G:=IntegerRing()!G;
+G:=G*P;
+G:=ElementToSequence(G);
+G:=G[1];
+end for;
+
+
+
+/*Programme 3:*/
+
+E;
+P;
+k;
+T[1];
+T[2];
+

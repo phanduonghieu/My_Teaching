@@ -1,0 +1,136 @@
+\documentclass[11pt]{Sciences}
+\UnivYear{2014-2015}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Complexit\'e et calculabilit\'e} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+
+\begin{itemize}
+\item Dur\'ee 2h.
+\item Manuscrits et documents distribu\'es durant le semestre autoris\'es. Les documents du voisin ne sont pas des documents autoris\'es. 
+\item La consultation d'un terminal  mobile (et notamment d'un t\'el\'ephone) est formellement interdite, pour quelque raison que ce soit. Les t\'el\'ephones doivent \^etre \'eteints et rang\'es dans votre sac. {\bf La simple consultation de l'heure sur un terminal mobile entrainera votre exclusion}. 
+\item Le bar\`eme est indicatif.
+\end{itemize}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{exo}[4 points]
+On considère l'alphabet $A=\{0,1\}$. Un palindrome de $A^{*}$ est un mot dont la suite des symboles lus de gauche à droite est la même que la suite des symboles lus de droite à gauche.
+Par exemple, les mots 1, 101, 010010 et 111010111 sont des palindromes, et 2015, qui s'écrit 11111011111 en base 2 est un palindrome (la prochaine année palindrome en base 2 est 2047). On considère que le mot vide est un palindrome. L'ensemble des palindromes est noté $\cal P$. Donner la table de transition d'une machine de Turing qui décide $\cal P$. On s'autorise à modifier le mot d'entrée.
+\end{exo}
+
+\begin{exo}[4 points] Indiquer si les assertions suivantes sont vraies ou fausses et justifier brièvement.
+\begin{enumerate}
+%\item L'ensemble des machines de Turing opérant sur un alphabet fini $A$ n'est pas dénombrable.
+\item Il existe des langages décidables dont le complémentaire n'est pas décidable.
+\item Si un langage est récursivement énumérable, son complémentaire est aussi récursivement énumérable.
+%\item Il existe une machine de Turing qui reconnaît le langage ${\cal L}_{stop}=\{ <M,w> \mid M\;\mbox{s'arrête sur}\;w\}$.
+\item S'il existe une machine de Turing à trois bandes qui effectue un traitement sur une entrée de taille $n$ en $O(n^{3})$ transitions, alors il existe une machine de Turing à une bande qui effectue le même traitement en $O(n^{6})$ transitions.
+%\item Soit $f$ une fonction partielle de $\N$ dans $\N$ calculable dans le modèle Turing et ${\cal L}=\{(n,f(n)) \mid n \in \N \;\mbox{et}\; f(n)\!\!\downarrow \}.$ Le langage $\cal L$ est récursivement énumérable.
+%\item Il existe un énumérateur pour le langage ${\cal L}_{acc}=\{ <M,w> \mid M\;\mbox{accepte}\;w\}$.
+\item Il existe un énumérateur pour le langage $\{a^{n}\cdot b^{n} \mid n \in \N\} \subset \{a,b\}^{*} $.
+\end{enumerate}
+\end{exo}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{exo}[12 points]
+Pour $n$ entier strictement positif, on note $S_{n}$ l'ensemble des entiers compris entre 1 et $n$ et ${\cal P}(S_{n})$ l'ensemble
+des parties de $S_{n}$. Soit $\mathcal{C}= \left\{ C_1, \ldots, C_m \right\}$ un sous-ensemble de ${\cal P}(S_{n})$ (les $C_{i}$ sont donc des sous-ensembles de $S_{n}$).
+\\
+
+ {\bf Définition.} {\em 
+      On dit que ${\cal K} \subset {\cal C}$ est une couverture par ensembles (<<set cover>> en anglais) de $(S_{n},{\cal C})$ si l'union des éléments de $\cal K$ est égale à $S_{n}$.} \\
+    
+Une couverture  par ensembles de $\left( S_{n}, \mathcal{C} \right)$ contenant $k$ ensembles de $\cal C$ sera appelé une $k$-CE.\\
+
+{\bf Exemple~:} si ${\cal C}= \left\{ \{2,3,4,5\}, \{3,4,5,6\}, \{2,3,4\},\{1,2,6\} \right\}$, alors ${\cal K}= \left\{ \{3,4,5,6\},\{1,2,6\} \right\}$ est une 2-CE pour $(S_{6},{\cal C})$.\\
+
+On s'intéresse au problème suivant~:\\
+
+{\bf COUVERTURE par ENSEMBLES}. \'Etant donné $n$, $\cal C$ et un entier $k$, avec $1 \leq k \leq m=|{\cal C}|$, existe-t-il une $k$-CE pour $(S_{n}, {\cal C})$~? \\
+
+Dans cet exercice, on cherche à montrer que ce problème est NP-complet.
+
+%Dans la suite, on suppose que chaque entier de $S_{n}$ apparaît au moins une fois dans $\cal C$. En d'autres termes, on suppose que~:
+%\begin{equation}
+%S_{n} = \bigcup_{i=1}^{m} C_{i} \label{cond}.
+%\end{equation}
+
+
+\begin{enumerate}
+\item Soit  ${\cal C}= \left\{ \{1,2,8\}, \{1,7\}, \{4,5\},\{2,3\},\{3,4,6,7\},\{5,6,8\} \right\}$.
+Déterminer une 3-CE pour $(S_{8},{\cal C})$. Montrer qu'il n'existe pas de 2-CE (on pourra raisonner sur les cardinaux).
+\item On note $T(X)$ la taille binaire d'un objet $X$. On suppose que~:
+    \begin{itemize}
+    \item la taille d'un ensemble est la somme des tailles de ses éléments,
+    \item un entier de $S_{n}$ est représenté par $|n|= \lfloor \log_{2}(n) \rfloor +1$ bits,
+    \item on dispose d'une structure de données pour les ensembles telle que  l'accès au $i$-ième élément $E_{i}$ d'un ensemble $E$ se fait en temps $\mbox{Poly}(T(E))$ et
+    que le cardinal $|E|$ de $E$ peut être déterminé en temps $\mbox{Poly}(T(E))$.
+    \item on suppose que l'union de deux sous-ensembles de $S_{n}$ peut-être construite en temps $\mbox{Poly}(n)$,
+    \item on suppose que l'égalité de deux sous-ensembles de $S_{n}$ peut-être déterminée en temps $\mbox{Poly}(n)$.
+    \end{itemize} 
+   \begin{enumerate}
+   \item Donner un algorithme {\sc Inclus} qui prend en entrée deux sous-ensembles $\cal K$ et $\cal C$ de ${\cal P}(S_{n})$ et qui détermine si $\cal K$ est inclus dans $\cal C$ en
+   utilisant $|{\cal K}|\times |{\cal C}|$ tests d'égalité d'ensembles.
+   \item Donner un algorithme {\sc Vérifieur} qui, étant donné $S_{n}$, ${\cal C} \subset {\cal P}(S_{n})$, ${\cal K} \subset {\cal P}(S_{n})$ et $k$, représentés comme ci-dessus, détermine si $\cal K$ est un $k$-CE pour $(S_{n},{\cal C})$.
+   \item On note  $T_{e}$ la taille de l'entrée de l'algorithme {\sc Vérifieur}. %En utilisant l'hypothèse (\ref{cond}) ci-dessus, montrer que $n \leq T_{e}$.
+  % \item 
+   Montrer que l'algorithme {\sc Vérifieur} s'exécute en temps $\mbox{Poly}(T_{e})$.  
+%   \item Que pouvez-vous en conclure~?
+   \end{enumerate}
+   \item On rappelle que le problème ci-dessous est NP-complet~:\\
+   
+  {\bf VERTEX COVER (Couverture par sommets).}  {\em Soit $G = (S_{n}, A)$ un graphe non
+  orient{\'e} d'ensemble de sommets $S_{n}$ et d'ensemble d'ar{\^e}tes $A$. Soit $t$
+  un entier plus petit que $n$. Existe-t-il $T \subset S_{n}$ de cardinal $t$
+  tel que chaque ar{\^e}te de $G$ admette au moins une extr{\'e}mit{\'e} dans $T$~?}\\
+  
+  On appellera $t$-VC une couverture par sommets de cardinal $t$.\\
+  
+  \'Etant donné un graphe $(S_{n}, A)$, on numérote les arêtes $A=\{a_{1},a_{2},\dots,a_{r}\}$ et pour $1\leq j \leq n$, on pose~:
+  $$C_{j}= \{i \mid \mbox{l'arête}\; a_{i}\; \mbox{admet le sommet}\; j\; \mbox{pour extrémité}\} \;\: \mbox{et}\;\: {\cal C}=\{C_{1},C_{2},\dots, C_{n}\}.$$
+  \begin{enumerate}
+  \item  Soit $G=(S_{6},A)$ le graphe à 6 sommets et 8 arêtes tel que 
+  $$a_{1}=\{1,2\}, a_{2}=\{1,4\}, a_{3}=\{4,5\}, a_{4}=\{3,5\},$$
+  $$ a_{5}=\{3,6\}, a_{6}=\{5,6\}, a_{7}=\{2,5\}, a_{8}=\{1,6\}.$$
+  Dessiner ce graphe et construire les ensembles $C_{j}$. Vérifier que la 3-CE de la question 1 pour $(S_8,{\cal C})$ correspond à une 3-VC de $G$.
+  \item On revient au cas général. Montrer que le graphe $G=(S_{n},A)$ admet une $t$-VC si et seulement si $(S_{r}, {\cal C})$ admet une $t$-CE.
+  \item Donner un algorithme {\sc Réduction} permettant de transformer une instance $G=(S_{n}, A)$ du problème {\bf VERTEX COVER} en une instance $(S_{r}, {\cal C})$ de {\bf COUVERTURE par ENSEMBLES}. On pourra supposer que $A$ est représenté par un ensemble d'arêtes, chaque arête étant représentée par une paire de sommets.
+  \item Montrer que cet algorithme peut s'exécuter en temps polynomial.
+  
+  \end{enumerate}
+  
+
+   \item Conclure en expliquant brièvement.
+\end{enumerate}
+\end{exo}
+
+\end{document}

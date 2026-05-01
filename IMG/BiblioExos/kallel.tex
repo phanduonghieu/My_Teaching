@@ -1,0 +1,812 @@
+%---------------------------------------------------------
+% Bibliotheque d'exercices
+%
+% octobre 2003 - version 4
+%
+%
+% Compilation  Arnaud Bodin
+%
+% Contribution
+%      Pierre-Yves Legall      Jean-Marc Hecart
+%      Jean-Francois Barraud   Jean-Marie Lescure
+%      Cecile Drouet           Vincent Guirardel
+%      Vincent Guirardel       Nicolas Marco
+%      Pascal Ortiz            Franz Ridde
+%      Sandrine Roussel        Marie-Helene Vignal
+%      Bertrand Monthubert     Francois Gourio
+%      Sylvain Maillot         Olivier Gineste
+%      Eliane Cousquer         Isabelle Liousse
+%      Cornelia Drutu          Arnaud Hilion
+%
+%---------------------------------------------------------
+
+%---------------------------------------------------------
+% Utilisation :
+%   * enregistrer ce fichier sous un autre nom,
+%   * ajouter les exercice desires,
+%   * modifier la presentation du document (module, numero
+%   de la feuille, annee,...)
+%   * compiler la feuille avec latex
+%
+%---------------------------------------------------------
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsfonts,amsmath,amssymb,graphicx}
+\usepackage[francais]{babel}
+\usepackage[latin1]{inputenc}
+\usepackage{answers}
+
+
+%---- Dimensions des marges ---
+\setlength{\paperwidth}{21cm} 
+\setlength{\paperheight}{29.7cm}
+\setlength{\evensidemargin}{0cm}
+\setlength{\oddsidemargin}{0cm} 
+\setlength{\topmargin}{-2.5cm}
+\setlength{\headsep}{0.7cm} 
+\setlength{\headheight}{1cm}
+\setlength{\textheight}{25cm} 
+\setlength{\textwidth}{17cm}
+
+%---- Ensemles : entiers, reels, complexes... ----
+\newcommand{\Nn}{\mathbb{N}}
+\newcommand{\Zz}{\mathbb{Z}}
+\newcommand{\Qq}{\mathbb{Q}}
+\newcommand{\Rr}{\mathbb{R}}
+\newcommand{\Cc}{\mathbb{C}}
+\newcommand{\Kk}{\mathbb{K}}
+\newcommand{\Hh}{\mathbb{H}}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\K}{\mathbb{K}}
+
+
+
+%---- Modifications de symboles -----
+\renewcommand {\epsilon}{\varepsilon}
+\renewcommand {\le}{\leqslant}
+\renewcommand {\ge}{\geqslant}
+\renewcommand {\leq}{\leqslant}
+\renewcommand {\geq}{\geqslant}
+
+\newcommand{\re}{\mathop{\mathrm{Re}}\nolimits}
+\newcommand{\im}{\mathop{\mathrm{Im}}\nolimits}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ssi}{\Leftrightarrow}
+\newcommand{\implique}{\Rightarrow}
+\newcommand{\vers}{\rightarrow}
+\newcommand{\donne}{\mapsto}
+\newcommand{\Card}{\text{Card\,}}
+\def \m {^{-1}}
+\def \Sup  {{\mathrm{Sup}}\: }
+\newcommand{\ens}[1]{\left\{ {#1} \right\}}
+
+\newcommand{\Par}[1]{\left({#1}\right)}
+\newcommand{\pgcd}{\text{pgcd}}
+\newcommand{\ppcm}{\text{ppcm}}
+\newcommand{\val}{\text{val}}
+\newcommand{\id}{\text{id}}
+\newcommand{\tr}{\text{tr}}
+
+\newcommand{\ch}{\mathop{\mathrm{ch}}\nolimits}
+\newcommand{\sh}{\mathop{\mathrm{sh}}\nolimits}
+\renewcommand{\tanh}{\mathop{\mathrm{th}}\nolimits}
+\newcommand{\Arcsin}{\mathop{\mathrm{Arcsin}}\nolimits}
+\newcommand{\Arccos}{\mathop{\mathrm{Arccos}}\nolimits}
+\newcommand{\Arctan}{\mathop{\mathrm{Arctan}}\nolimits}
+\newcommand{\Argsh}{\mathop{\mathrm{Argsh}}\nolimits}
+\newcommand{\Argch}{\mathop{\mathrm{Argch}}\nolimits}
+\newcommand{\Argth}{\mathop{\mathrm{Argth}}\nolimits}
+
+\newcommand{\Ker}{\mathop{\mathrm{Ker}}\nolimits}
+\newcommand{\rg}{\mathop{\mathrm{rg}}\nolimits}
+\newcommand{\Com}{\mathop{\mathrm{Com}}\nolimits}
+\newcommand{\Fr}{\mathop{\mathrm{Fr}}\nolimits}
+\newcommand{\diam}{\mathop{\mathrm{diam}}\nolimits}
+\newcommand{\absolue}[1]{\left| #1 \right|}
+\newcommand{\fonc}[5]{#1 : \begin{cases}#2 \rightarrow #3 \\ #4 \mapsto #5
+ \end{cases}}
+\newcommand{\transp}[1]{\sideset{^{t}}{}{\mathop{#1}}}
+
+%---- Structure Exercice -----
+\newtheorem{Exc}{Exercice}
+\Newassociation{correction}{Soln}{mycor}
+\Newassociation{indication}{Indi}{myind}
+%\newcommand{\precorrection}{~{\bf \footnotesize [Exercice corrig\'e]}}
+%\newcommand{\preindication}{~{\bf \footnotesize [Indication]}}
+\renewcommand{\Solnlabel}[1]{\bf \emph{Correction #1}}
+\renewcommand{\Indilabel}[1]{\bf \emph{Indication #1}}
+
+\def\exo#1{\futurelet\testchar\MaybeOptArgmyexoo}
+\def\MaybeOptArgmyexoo{\ifx[\testchar \let\next\OptArgmyexoo
+                        \else \let\next\NoOptArgmyexoo \fi \next}
+\def\OptArgmyexoo[#1]{\begin{Exc}[#1]\normalfont}
+\def\NoOptArgmyexoo{\begin{Exc}\normalfont}
+
+\newcommand{\finexo}{\end{Exc}}
+\newcommand{\flag}[1]{}
+
+\newtheorem{question}{Question}
+
+
+
+%---- Style de l'entete -----                     % -> à personnaliser <-
+\setlength{\parindent}{0cm}
+\newcommand{\entete}[1]
+{
+{\noindent
+  \textsf{Biblioth\`eque d'exercices}              % Université
+  \hfill \textbf{\textsf{#1}} \\                   % Vous pouvez remplacer #1 par l'année
+}{\noindent 
+   \textsf{L1}                                     % Module
+   \hfill \textsf{}\\       % Numero de la feuille
+}
+\hrule
+\begin{center} 
+\textbf{\textsf{\Large 
+    Divers     % TITRE
+}}
+\end{center}
+\hrule
+\vspace*{1cm}
+}
+
+
+\begin{document}
+
+%--- Gestion des corrections ---
+ \Opensolutionfile{mycor}[ficcorex]
+ \Opensolutionfile{myind}[ficind]
+ \entete{Bonus}
+
+%------------------------------------------------------
+%------------------------------------------------------
+%--- Mettre les exercices ici ---
+%--- Les corrections sont automatiquement ajoutees ---
+
+
+\tableofcontents
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Congruences}
+
+
+
+
+
+\exo{ 1 , kallel, 01/09/2005, 1-2, {}} Montrer que si la somme des chiffres d'un nombre est divisible
+par 3, alors le chiffre lui-m\^eme est aussi divisible par 3.  Donner
+un crit\`ere sur les chiffres d'un nombre pour qu'il soit divisible
+par 8.  \finexo
+
+
+\exo{ 2 , kallel, 01/09/2005, 1-2, {}} Trouver tous les entiers naturels $n$ tels que $7^n$ ait 3
+comme chiffre des unit\'es.  \finexo
+
+
+\exo{ 3 , kallel, 01/09/2005, 1-2, {}} Soit $n \in \Zz$. Montrer que si $n$ est impair, alors $8$
+divise $3^n +4n+1.$ Etudier le cas o\`u $n$ est pair.  \finexo
+
+
+\exo{ 4 , kallel, 01/09/2005, 1-2, {}} Soit $n, p\in {\Nn}$, montrer que $n(n^4-1)\equiv 0(5)$. En
+d\'eduire que $n^p$ et $n^{4+p}$ ont m\^eme chiffres des unit\'es (en
+base 10).  \finexo
+
+
+
+\exo{ 5 , kallel, 01/09/2005, 1-2, {}} Soit $a, b$ dans $\Nn$ tels que $a^3=b^2$, $a\geq 2$, $b\geq
+2$.  Montrer que $a$ est le carr\'e d'un entier et que $b$ est le cube
+du m\^eme entier.  \finexo
+
+
+\exo{ 6 , kallel, 01/09/2005, 1-2, {}} Un commercant effectue 3 remises successives sur un article qui
+coutait 300FF et qu'il vend alors \`a 222,87FF. Quels sont les
+pourcentages (nombres entiers) des 3 remises?  \finexo
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Th\'eor\`eme de Bezout, division euclidienne}
+
+
+
+\exo{ 7 , kallel, 01/09/2005, 1-2, {}} Soit $(a,b,n) \in \Nn^3$ tels que $a \geqslant 3$, $b
+\geqslant 2$ et $n \ne 0$. On note $t$ le quotient et $r$ le reste de
+la division euclidienne de $a-1$ par $b$. Calculer le quotient et le
+reste de la division euclidienne de $ab^n-1$ par $b^{n+1}$.  \finexo
+
+
+
+
+
+\exo{ 8 , kallel, 01/09/2005, 1-2, {}} Montrer que :
+\begin{enumerate}
+\item Pour tout $n \in \Nn$ on a pgcd$((21n+4),(14n+3))=1$.
+\item Pour tout $n \in \Nn \backslash \{0 \}$ on a
+  pgcd$((n^3+2n),(n^4+3n^2+1))=1$.
+\end{enumerate}
+\finexo
+
+
+
+
+\exo{ 9 , kallel, 01/09/2005, 1-2, {}} Soit $n\not\in\{0,1\}$. Montrer que $n$ et $kn+1$ sont
+premiers entre eux, $k\in\Zz$.  Que peut-on dire de $n^2$ et $n+1$?
+\finexo
+
+
+
+\exo{ 10 , kallel, 01/09/2005, 1-2, {}} Montrer que :
+\begin{enumerate}
+\item Pour tout $n \in \Nn$ on a pgcd$((21n+4),(14n+3))=1$.
+\item Pour tout $n \in \Nn \backslash \{0 \}$ on a
+  pgcd$((n^3+2n),(n^4+3n^2+1))=1$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 11 , kallel, 01/09/2005, 1-2, {}} D\'eterminer tous les entiers $n$ tels que pgcd$(2n+8, 3n+15) =
+6$.  \finexo
+
+
+\exo{ 12 , kallel, 01/09/2005, 1-2, {}} Soit $a,b,c$ des entiers non nuls. Montrer que si $a$ et $b$
+sont premiers entre eux, alors pgcd$(a,bc)=$pgcd$(a,c)$.  \finexo
+
+
+
+\exo{ 13 , kallel, 01/09/2005, 1-2, {}}
+R\'esoudre dans $\Zz\times\Zz$ l'\'equation diophantienne
+$62x+43y=3$ (trouver tout d'abord une solution particuli\`ere).
+\finexo
+
+
+      
+\exo{ 14 , kallel, 01/09/2005, 1-2, {}}
+R\'esoudre dans $\Zz\times\Zz$ l'\'equation
+      $$2735x + 502y = n,~~n\in\Nn^*$$
+      R\'esoudre la m\^eme
+      \'equation sur $\Nn\times\Nn$.  
+\finexo
+
+      
+
+
+\exo{ 15 , kallel, 01/09/2005, 1-2, {}} Montrer que $19$ divise $2^{2^{6k+2}} + 3$, $k\in\Nn$. (Vous
+pouvez tout d'abord montrer que $2^{6k+2}\equiv 4 (18)$.
+\finexo
+
+
+\exo{ 16 , kallel, 01/09/2005, 1-2, {}} D\'eterminer l'ensemble des entiers $n$ tels que 17 divise
+$n^2-5n - 11$.  D\'eterminer l'ensemble des entiers $n$ tels que $\cos
+\left((n^2-8n+2){\pi\over 7}\right)=1$.  
+\finexo
+
+
+
+\exo{ 17 , kallel, 01/09/2005, 1-2, {}}
+\label{exo45}
+On dit qu'un nombre $a\in\Zz$ admet un inverse modulo $p$ s'il existe
+$u\not\equiv 0 [p]$ tel que $au\equiv 1 [p]$. Construisez des exemples
+avec $p=5, 6, 7$.
+\begin{enumerate}
+\item Supposons $p$ premier.  Montrer que tout $a\in\Zz$ tel que
+  $a\not\equiv 0 [p]$ admet un inverse modulo $p$.
+\item L'affirmation du (1) est-elle vraie si $p$ n'est plus premier ?
+\end{enumerate}
+\finexo
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Syst\`emes lin\'eaires}
+
+
+
+\exo{ 18 , kallel, 01/09/2005, 1-2, {}} Soit $A$ une matrice $m\times n$ et supposons $m<n$. Montrer
+que pour tout ${ b}\in{\bf R}^m$, le syst\`eme $A{ x}={
+  b}$ a soit une infinit\'e de solutions soit aucune solution.
+\finexo
+
+
+\exo{ 19 , kallel, 01/09/2005, 1-2, {}} Soit $A$ une matrice $m\times n$ et supposons $m>n$. Montrer
+qu'il existe ${ b}\in{\bf R}^m$ tel que le syst\`eme $A{
+  x}={ b}$ n'a aucune solution. Produisez un ${ b}$ qui marche
+pour $A=\begin{pmatrix}1&2\cr 1&3\cr 1&4\cr\end{pmatrix}$.  \finexo
+
+
+\exo{ 20 , kallel, 01/09/2005, 1-2, {}} Soit $A$ une matrice $m\times n$. Que pouvez vous dire de $m$
+et $n$ si:
+\begin{enumerate}
+\item il existe ${ b}\in{\bf R}^m$ tel que $A{ x}={ b}$
+  admet une solution unique.
+\item pour tout ${ b}\in{\bf R}^m$, $A{ x}={ b}$ admet une
+  solution unique.
+\end{enumerate}
+\finexo
+
+
+
+\exo{ 21 , kallel, 01/09/2005, 1-2, {}} On consid\`ere le syst\`eme $A{ x}={ b}$, $A$ \'etant
+$4\times 3$.  On sait que le rang de $[A:{ b}]=4$. Combien de
+solutions le syst\`eme admet-il?  Un syst\`eme $4\times 3$ admet une
+solution unique. Decrire la forme echelonn\'ee de ce syst\`eme.
+\finexo
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Espaces vectoriels}
+
+
+
+\exo{ 22 , kallel, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Nous allons déterminer tous les sous-espaces vectoriels de
+  $\Rr^2$:
+ \begin{enumerate}
+ \item Montrer que $\{\begin{pmatrix}x\cr y\cr\end{pmatrix}~|~x=y+1\}$ n'est pas un
+   sous-espace vectoriel de $\Rr^2$.
+ \item Montrer que si ${ v}_1$ et ${ v}_2$ ne sont pas
+   collineaires, alors Vect$({ v}_1, { v}_2)=\Rr^2$.
+ \item Déterminer tous les espaces vectoriels de $\Rr^2$ (justifier
+   votre r\'eponse).
+  \end{enumerate}
+\item Decrivez tous les sous-espaces vectoriels de $\Rr^3$.
+
+\end{enumerate}
+\finexo
+
+
+\exo{ 23 , kallel, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Déterminer (sous forme cartesienne) l'ensemble de tous les
+  points $(a, b, c )$ de $\Rr^3$ tel que le syst\`eme suivant admette
+  une solution:\ $\begin{cases} x+2y+3z = a\cr 4x+5y+6z = b\cr 7x+8y+9z =
+    c\cr\end{cases}$
+\item Donner l'equation cartesienne dans $\Rr^3$ du plan
+  Vect$\left(\begin{pmatrix}1\cr 2\cr 3\cr\end{pmatrix}, \begin{pmatrix}3\cr 0\cr
+      -1\cr\end{pmatrix}\right)$.
+\end{enumerate}
+\finexo
+
+
+
+
+\exo{ 24 , kallel, 01/09/2005, 1-2, {}} On donne dans $\Rr^4$ les vecteurs
+$${ a}= \begin{pmatrix}0\cr 1\cr -2\cr 1\cr\end{pmatrix},\ { b}= \begin{pmatrix}1\cr
+  0\cr 2\cr -1\cr\end{pmatrix},\ { c}= \begin{pmatrix}3\cr 2\cr 2\cr -1\cr\end{pmatrix},\ {
+  d}= \begin{pmatrix}0\cr 0\cr 1\cr 0\cr\end{pmatrix},\ { e}= \begin{pmatrix}0\cr 0\cr
+  0\cr 1\cr\end{pmatrix}$$
+\begin{enumerate}
+\item Montrer que Vect$({ a}, { b}, { c})$ =
+  Vect$\left(\begin{pmatrix}1\cr 1\cr 0\cr 0\cr\end{pmatrix}, \begin{pmatrix}-1\cr 1\cr -4\cr
+      2\cr\end{pmatrix}\right)$,
+\item Montrer que Vect$({ a}, { b})$+ Vect$({ b}, {
+    c}, { d})=\Rr^4$,
+\item Montrer que Vect$({ d}, { e})$ est le compl\'ementaire
+  de Vect$({ a}, { b}, { c})$ dans $\Rr^4$.
+\end{enumerate}
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Applications lin\'eaires}
+
+\exo{ 25 , kallel, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Déterminer toutes les applications lin\'eaires de $\Rr$ dans
+  $\Rr$.
+\item Déterminer toutes les applications lin\'eaires de $\Rr$ dans
+  $\Rr^2$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 26 , kallel, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Soit $T:\Rr^2\longrightarrow\Rr^2$ une application lin\'eaire
+  telle que $T(\begin{pmatrix}1\cr 0\cr\end{pmatrix})={ v}_1$ et $T(\begin{pmatrix}0\cr
+    1\cr\end{pmatrix})={ v}_2$. Déterminer $T(\begin{pmatrix}1\cr 1\cr\end{pmatrix})$ et
+  $T(\begin{pmatrix}1\cr -2\cr\end{pmatrix})$.
+\item D\'ecrire g\'eom\'etriquement l'application
+  $T:\Rr^2\rightarrow\Rr^2$, $T(\begin{pmatrix}x\cr y\cr\end{pmatrix}) =
+  \begin{pmatrix}-y\cr x\cr\end{pmatrix}$. Cette application est-elle lin\'eaire?
+\item Montrer que toute application lin\'eaire de $\Rr^2$ dans
+  $\Rr^2$ est de la forme $T(\begin{pmatrix}x\cr y\cr\end{pmatrix})= \begin{pmatrix}ax +
+    by\cr cx + dy\cr\end{pmatrix} $.
+\item Soit $R_{\alpha}$ la rotation (dans le sens trigonom\'etrique)
+  d'angle $\alpha$. V\'erifier que $R_{\alpha}$ est lin\'eaire et
+  \'ecrire $R_{\alpha}(\begin{pmatrix}x\cr y\cr\end{pmatrix})$ en coordonn\'ees.
+\end{enumerate}
+\finexo
+
+
+\exo{ 27 , kallel, 01/09/2005, 1-2, {}} Le projet\'e orthogonal de ${ x}\in\Rr^n$ sur la droite
+vectorielle $L$ est ${\hbox{l'unique}}$ vecteur $P_L({
+  x})$ verifiant: \ \ \ $P_L({ x})\in L$\ \ et\ \ ${
+  x}-P_L({ x})\perp L$.
+\begin{enumerate}
+\item Soit $P_{L}$ la projection orthogonale de $\Rr^2$ sur une
+  droite $L$ de vecteur directeur $ v$. Ecrire en coordonn\'ees
+  $P_{L}(\begin{pmatrix}x\cr y\cr\end{pmatrix})$ ou ${ v}=\begin{pmatrix}1\cr 1\cr\end{pmatrix}$.
+\item Soit $ u$ un vecteur ${\hbox{unitaire}}$ de
+  $\Rr^n$. D\'ecrire g\'eom\'etriquement l'application (lin\'eaire?)
+  $T$ d\'efinie par: $T({ x})= ({ x}\cdot { u}){ u}$.
+  (${\hbox{Indication}}$: Que pouvez vous dire des vecteurs
+  $ u$ et ${ x}- ({ x}\cdot { u}){ u}$).
+\item Retrouver (1) \`a l'aide de (2).
+\end{enumerate}
+\finexo
+
+
+\exo{ 28 , kallel, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Soit $R_L$ la r\'eflexion dans $\Rr^n$ par rapport \`a la
+  droite $L$ de vecteur directeur $ v$. Exprimer $R_{L}( x)$
+  \`a l'aide du vecteur $ v$ et de $ x$.
+\item Ecrire en coordonn\'ees dans $\Rr^2$ l'image de $ x$ par la
+  r\'eflexion par rapport \`a la droite $y=2x$.
+\end{enumerate}
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Applications lin\'eaires : noyau et image }
+
+
+
+
+\exo{ 29 , kallel, 01/09/2005, 1-2, {}} D\'ecrire le noyau et l'image des transformations suivantes:
+\begin{enumerate}
+\item Projection orthogonale $P_L$ sur une droite $L\subset\Rr^n$.
+\item Reflexion par rapport \`a une droite vectorielle $L$ dans
+  $\Rr^n$.
+\item L'application $T:\Rr^3\longrightarrow\Rr$, ${ x}\mapsto
+  { v}\cdot { x}$, ou $ v$ est un vecteur donn\'e.
+\end{enumerate}
+\finexo
+
+
+\exo{ 30 , kallel, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Donner une base du noyau et de l'image de la transformation
+  lin\'eaire de matrice
+  $$\begin{pmatrix}1&0&2&4\cr 0&1&-3&-1\cr 3&4&-6&8\cr 0&-1&3&4\cr\end{pmatrix}$$
+\item Donner les equations de ker$(A)$ et Im$(A)$.
+\item Montrer que $\Rr^4 = $ker$(A)\oplus$ Im $(A)$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 31 , kallel, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Soit $T: V\longrightarrow W$ une application lin\'eaire entre
+  deux espaces vectoriels. Montrer que:
+\item $T$ injective $\Leftrightarrow$ ker$(T) = \{ 0\}$.
+\item Si $V=W$ alors $T$ injective $\Leftrightarrow$ $T$ surjective
+  $\Leftrightarrow$ $T$ bijective.
+\end{enumerate}
+\finexo
+
+
+\exo{ 32 , kallel, 01/09/2005, 1-2, {}} Soit $V=\Rr_3[x]$ l'espace vectoriel des polynomes de degr\'e
+au plus 3, et soit $T:V\longrightarrow V$, $P\mapsto x^2P''-
+(x+1)P-3P$.
+\begin{enumerate}
+\item Montrer que $T\in {\cal L}(E)$ (c.a.d $T$ est lin\'eaire).
+\item Déterminer ker$(T)$ et Im$(T)$.
+\item Montrer que $V=$ ker$(T)\oplus$ Im$(T)$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 33 , kallel, 01/09/2005, 1-2, {}} Soit $V=\{x_1-x_2+2x_3+4x_4 = 0\}\subset\Rr^4$.
+\begin{enumerate} 
+\item Trouver une application lin\'eaire $T:\Rr^3\longrightarrow\Rr^4$
+  tel que Im$(T)= V$. Que pouvez vous dire de ker$(T)$ dans ce cas?
+\item Pouvez vous trouver $T:\Rr^2\longrightarrow\Rr^4$ tel que
+  Im$(T)= V$?
+\end{enumerate}
+\finexo
+
+
+\exo{ 34 , kallel, 01/09/2005, 1-2, {}} Soit $A$ une matrice $4\times 5$. Quelles sont les dimensions
+possibles pour ker$(A)$? Pour chaque dimension possible $d$ trouver
+une matrice $A$ telle que $\dim$ ker$(A) = d$.  \finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Familles libres et familles g\'en\'eratrices, dimension}
+
+
+
+
+\exo{ 35 , kallel, 01/09/2005, 1-2, {}} Vrai ou Faux (justifier vos r\'eponses):
+\begin{enumerate}
+\item Si ${ v}_1, \ldots, { v}_k$ sont tel que aucun des
+  ${ v}_i$ n'est combinaison lin\'eaire des autres vecteurs, alors
+  la famille $({ v}_1,\ldots, { v}_k)$ est libre.
+\item Si ${ v}_1, { v}_2, { v}_3$ sont 2 \`a 2
+  non-collin\'eaires, alors $\{{ v}_1, { v}_2, { v}_3\}$
+  est libre.
+\item $\dim (V+W) = \dim (V)+\dim (W)$ ou $\dim$ est la dimension (qui
+  correspond au nombre des elements d'une base).
+\end{enumerate}
+\finexo
+
+
+\exo{ 36 , kallel, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item  Soit ${\cal F}= ({ v_1}, { v_2},\ldots, { v_n})$
+une famille de $n$ vecteurs de $\Rr^n$. Montrer que ${\cal F}$ est g\'en\'eratrice si et seulement si
+  ${\cal F}$ est libre.
+\item Une famille de $(n+1)$ vecteurs dans $\Rr^n$ peut-elle \^etre
+  libre?  g\'en\'eratrice ?
+\item La famille $\left(\begin{pmatrix}1\cr 2\cr 3\cr\end{pmatrix}, \begin{pmatrix}3\cr 0\cr
+      -1\cr\end{pmatrix}, \begin{pmatrix}1\cr 8\cr 13\cr\end{pmatrix}\right)$ est-elle une base de
+  $\Rr^3$ ?
+\end{enumerate}
+\finexo
+
+
+\exo{ 37 , kallel, 01/09/2005, 1-2, {}} Interpr\'eter et justifier les phrases suivantes:
+\begin{enumerate}
+\item La dimension est le maximum du nombre de vecteurs qui peuvent
+  \^etre libres entre eux.
+\item La dimension est le minimum du nombre de vecteurs qui peuvent
+  \^etre g\'en\'erateurs.
+\end{enumerate}
+\finexo
+
+
+\exo{ 38 , kallel, 01/09/2005, 1-2, {}} Soit $V=P_4[x]$ l'espace vectoriel de tous les polynomes de
+degree $\leq 4$. Soit $A=\{p\in V~|~p(1)=0\}$ et $B=\{p\in
+V~|~x^2+1~|~p(x)\}$. Verifier que $A$ et $B$ sont bien des
+sous-espaces vectoriels.  Donner des bases de $A$, $B$, $A\cap B$ et
+$A+B$.
+\finexo
+
+
+\exo{ 39 , kallel, 01/09/2005, 1-2, {}} Soit $F$ et $G$ les sous espaces de $\Rr^5$ d\'efinis par:
+$$F=\left\{\begin{pmatrix}x_1\cr \vdots\cr x_5\cr\end{pmatrix}~\mid~{x-3x_2+x_4=0\atop
+    x_2-x_5=0}\right\}\ \ \ , \ \ G=\hbox{Vect}\left\{ \begin{pmatrix}1\cr
+    1\cr 3\cr -1\cr 1\cr\end{pmatrix}, \begin{pmatrix}2\cr -1\cr -4\cr 4\cr -1\cr\end{pmatrix},
+  \begin{pmatrix}0\cr 1\cr 2\cr 0\cr 1\cr\end{pmatrix}, \begin{pmatrix}1\cr -2\cr -3\cr -1\cr
+    -2\cr\end{pmatrix}\right\}$$
+Donner des bases pour $F$, $G$ et $F\cap G$.
+\finexo
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Matrices Inversibles}
+
+
+\exo{ 40 , kallel, 01/09/2005, 1-2, {}} Soit $T: V\longrightarrow W$ lin\'eaire et supposons que $T$
+est bijective, c'est \`a dire $T^{-1}$ existe.
+\begin{enumerate}
+\item Montrer que $T^{-1}$ est lin\'eaire.
+\item Montrer que $\dim (V)=\dim (W)$.
+\item Si $A$ est la matrice de $T$, trouver des conditions
+  n\'ec\'essaires et suffisantes sur les vecteurs colonnes de $A$ pour
+  que $A$ soit inversible.
+\end{enumerate}
+\finexo
+
+
+\exo{ 41 , kallel, 01/09/2005, 1-2, {}} Soit $A=\begin{pmatrix}1&1&1\cr 2&3&2\cr 3&8&2\cr\end{pmatrix}$.
+\begin{enumerate}
+\item Trouver $A^{-1}$.
+\item R\'esoudre $A{ x}=\begin{pmatrix}1\cr 1\cr 1\cr\end{pmatrix}$.
+\item R\'esoudre pour $B$ (matrice $3\times 3$) tel que $AB + B - I =
+  C$ our $C=\begin{pmatrix}1&0&1\cr 0&2&-1\cr 1&1&0\cr\end{pmatrix}$
+\end{enumerate}
+\finexo
+
+
+\exo{ 42 , kallel, 01/09/2005, 1-2, {}} Pour quels choix de $k$ la matrice $\begin{pmatrix}1&1&1\cr 1&2&k\cr
+  1&4&k^2\cr\end{pmatrix}$ est-elle inversible?  (R\'epondre par deux mani\`eres
+differentes).
+\finexo
+
+
+\exo{ 43 , kallel, 01/09/2005, 1-2, {}} On consid\`ere le syst\`eme $\begin{cases}a_{11}x_1+\cdots +
+  a_{1n}x_n= b_1\cr \ \ \ \ \ \ \ \ \vdots\cr a_{m1}x_1+\cdots +
+  a_{nn}x_n= b_n\cr\end{cases}$, et soit $A$ la matrice des coefficients de ce
+syst\`eme.
+\begin{enumerate}
+\item Si $A$ est inversible, le syst\`eme admet combien de solutions?
+\item M\^eme question si $A$ est singuli\`ere.
+\end{enumerate}
+\finexo
+
+
+\exo{ 44 , kallel, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Montrer par 3 mani\`eres différentes que la compos\'ee de deux
+  applications lin\'eaires inversibles est aussi inversible.
+\item Si ker $(A^2 )$ est non nul, alors $A$ peut-elle \^etre
+  inversible?
+\end{enumerate}
+\finexo
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Injection et surjection}
+
+
+
+
+
+\exo{ 45 , kallel, 01/09/2005, 1-2, {}} Soit $E$ un sous-ensemble de $\Rr$ et $f : E \to \Rr$ une
+application.  Montrer que :
+\begin{enumerate}
+\item Si $f$ est strictement croissante, alors $f$ est injective.
+\item Si $f$ est croissante et injective, alors $f$ est strictement
+  croissante.
+\item Donner un exemple de fonction injective et non monotone.
+\end{enumerate}
+\finexo
+
+
+\exo{ 46 , kallel, 01/09/2005, 1-2, {}} Soit $E$ et $F$ des ensembles et $f : E \to F$ une application
+de $E$ dans $F$.  On note id$_F$ l'application de $F$ dans $F$ telle
+que pour tout $y$ de $F$ on a id$_F(y)=y$, on d\'efinit de m\^eme
+id$_E.$ Montrer que :
+\begin{enumerate}
+\item L'application $f$ est injective si et seulement s'il existe une
+  application $g:F \to E$ telle que $g \circ f=$id$_E$.
+\item L'application $f$ est surjective si et seulement s'il existe une
+  application $h:F \to E$ telle que $f \circ h=$id$_F$.
+ \end{enumerate}
+ \finexo
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Continuité, dérivabilité}
+
+
+\exo{ 47 , kallel, 01/09/2005, 1-2, {}} Vrai ou faux ? Justifier votre réponse.
+\begin{enumerate}
+\item $f$ est injective si pour tout $x$ il existe un unique $y$ tel
+  que $y=f(x)$.
+\item $f$ est surjective si pour tout $x$ il existe un unique $y$ tel
+  que $y=f(x)$.
+\item Si $f$ est strictement croissante alors $f$ est injective.
+\item Si $f$ est injective alors $f$ est strictement croissante.
+\item Soit $f(x)=x^n$. $f$ est strictement croissante.
+\item La fonction $\sin$ et bijective et admet une reciproque.
+\item Soit $f$ continue de $\R$ dans $\R$. Si $\displaystyle
+  \lim_{x\to \pm \infty} f(x)=\pm\infty$ alors $f$ est surjective.
+\item Si $f$ est croissante sur $\R$ , $f(x)/x$ d\'ecroissante sur
+  $\R^{+*}$ alors $f(x)/x$ est continue.
+\item Si $f$ est continue et v\'erifie $f(ax+b)=f(x)$ pour tout $x \in
+  \R$, alors $f(x)=ax+b$.
+\item La d\'eriv\'ee de $f(x)=x^2e^{x-1}\sin(2x)$ est
+  $f'(x)=2e^{x-1}((x+1)\cos(2x)+2x \sin(x))$.  La fonction
+  $f(x)=E(x)+\sqrt{x-E(x)}$ est continue sur $\R$.
+\item La fonction d\'efinie sur $\R$ par $f(x)=(x-1)e^{2/x}$ pour
+  $x<0$ et $f(x)=3e^x-2$ est continue sur $\R$.
+\item On consid\`ere la fonction $f$ d\'efinie sur $[0,\pi ]$ par
+  $f(x)=-x+\pi/2$. On la d\'efinit sur tout $\R$ en disant qu'elle est
+  paire et de p\'eriode $2\pi$. Alors $f$ est continue sur $\R$.
+\item On reprend la fonction $f$ de la question 13. Alors $f$ est
+  d\'erivable sur $\R$.
+\item Si $f$ est bijective, la fonction $f(cos(x))$ a pour p\'eriode
+  $2\pi$.
+\item Si $f$ est continue croissante major\'ee d\'efinie sur $]a,b[$,
+  alors on peut prolonger par continuit\'e $f$ sur $[a,b]$.
+\end{enumerate}
+\finexo
+
+
+
+\exo{ 48 , kallel, 01/09/2005, 1-2, {}}
+ Vrai ou faux ? Justifier votre réponse.
+\begin{enumerate}
+\item La fonction $e^{-\frac{1}{x^2}}$ admet une limite \`a droite en
+  $0$
+\item La fonction $e^{-\frac{1}{x^2}}$ peut \^etre prolong\'ee en $0$,
+  pour obtenir une fonction continue sur $\R$.
+\item $\cos(n\pi)=(-1)^n$ donc la fonction $\cos$ n'est pas continue
+  sur tout $\R$.
+\item Soit $f$ tel que $f(x)=0$ si $x \in \Q$ et $f(x)=1$ si $x\in
+  \R\setminus\Q$ est continue car $x_n =1/n\to 0$ alors $f(x_n)\to 0$.
+\item Soit $f(x)=x^2$. Soit $\varepsilon>0$, $\alpha=\varepsilon^2$
+  v\'erifie \,: si $|x|<\alpha$ alors $|f(x)|<\varepsilon$.
+\item La fonction $\sin(x)\sin(1/x)$ peut \^etre prolong\'ee par
+  continuit\'e en $0$.
+\item $\displaystyle \lim_{x\to a}f(x)=\lim_{x\to 0}f(a+x)$
+\item Il suffit de v\'erifier la continuit\'e en $0$ pour avoir la
+  continuit\'e partout.
+\item Soit $f(x)=x-E(x)$ la partie fractionnaire de $x$ (on rappelle
+  que $E(x)$ est la partie enti\`ere de $x$).  La fonction $f$ est
+  continue.
+\item La fonction $f(x)=x-E(x)$ tend vers $0$ en $0$.
+\item Si $\forall x \in \R^*, \ f(x)>x$ et $f(0)=0$, alors n'est pas
+  continue en $0$.
+\item Soit $f(x)=x^2\tan(x)$. Soit $\varepsilon>0$, pour
+  $\alpha=\sqrt\varepsilon$ on a \,: $|x|<\alpha \Rightarrow
+  |f(x)|<\varepsilon$.
+\item Toute fonction continue est d\'erivable.
+\item Le quotient de deux fonctions d\'erivables est d\'erivable.
+\item La fonction $f(x)=x \sin(1/x) $ est d\'erivable en $0$.
+\item La fonction $f(x)=x|x|$ est d\'erivable en $0$.
+\item Toute fonction d\'erivable est croissante ou d\'ecroissante.
+\item La fonction $f(x)=xE(x)$ est continue et d\'erivable.
+\item Le produit de deux fonctions non continues est non continu.
+\item La fonction $\sqrt{e^{x}}$ est d\'erivable sur $\R$.
+\end{enumerate}
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Intégration}
+
+
+
+\exo{ 49 , kallel, 01/09/2005, 1-2, {}} Pour $x>0$, on pose
+$$f(x)=\int_x^{2x}{\ln (1+t\sin^2t )\over t^2}dt$$
+calculer
+$\lim_{x\rightarrow 0}f(x)$.  (utiliser les inégalites : $\forall
+u\geq 0$, $\ln (1+u)\leq u$ et $\forall u\in\Rr, |\sin u|\leq |u|$).
+Calculer $\lim_{x\rightarrow \infty}f(x)$. (indication: $\forall u\geq
+0, \ln (1+u )\leq \sqrt{u}$).  \finexo
+
+
+\exo{ 50 , kallel, 01/09/2005, 1-2, {}} Pour $x\in\Rr$, on pose $f(x)=e^{-x^2}\int_0^xe^{t^2}dt$.
+\begin{enumerate}
+\item Montrer que $\lim_{x\rightarrow \infty}f(x)=0 $ (Utiliser le
+  fait que si $x\geq 1$, $x\geq\sqrt{x}$ puis décomposer l'intégrale
+  en deux parties. Montrer que $\int_{\sqrt{x}}^xe^{t^2}dt =
+  \int_x^{x^2}e^{t^2}dt$.)
+\item Montrer de manière plus précise que $\lim_{x\rightarrow
+    \infty}2xf(x)=1$ (on pourra intégrer par parties
+  $\int_x^{x^2}e^{t^2}dt$).
+\end{enumerate}
+\finexo
+
+
+\exo{ 51 , kallel, 01/09/2005, 1-2, {}} Soit $f:\Rr\longrightarrow\Rr$ continue, si $x\in\Rr$, on
+pose $g(x)=\int_0^1th(t^3f(x)+t^2+1)dt$.  Montrer que $g$ est continue
+sur $\Rr$ (on pourra démontrer tout d'abord que $|th (x)-th (y)|\leq
+|x-y|$, pour $x$ et $y$ dans $\Rr$).  \finexo
+
+
+\exo{ 52 , kallel, 01/09/2005, 1-2, {}} Soit $f:]0,\infty [\longrightarrow\Rr$ une fonction continue
+telle que $\lim_{x\rightarrow 0}f(x)=1$. On note $F:]0,\infty
+[\longrightarrow\Rr$ la fonction définie par
+$$F(x)=\int_x^{2x}{f(t)\over t}dt$$
+\begin{enumerate}
+\item On considère $\epsilon >0$. Montrer qu'il existe $\eta >0$ tel
+  que pour tout $t\in ]0,2\eta [$, $|f(t)-1|<{\epsilon\over \ln 2}$.
+  En déduire $\forall x\in ]0,\eta [$ une majoration de
+  $\int_x^{2x}{|f(t)-1|\over t}dt$. Qu'a t-on demontré?
+\item Calculer $\lim_{x\rightarrow 0}F(x)$.
+\end{enumerate}
+\finexo
+
+
+
+
+
+%--- Fin des exercices ---
+%------------------------------------------------------
+%------------------------------------------------------
+
+%--- Gestion des corrections ---
+
+ \Closesolutionfile{myind}
+ \Closesolutionfile{mycor}
+\end{document}
+\endinput
+
+
+

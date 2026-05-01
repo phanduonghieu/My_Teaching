@@ -1,0 +1,17 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{k}{def} \PYG{n+nf}{prefixeS}\PYG{p}{(}\PYG{n}{w}\PYG{p}{):}
+  \PYG{k}{if} \PYG{n}{w}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{o}{==}\PYG{l+s+s1}{\PYGZsq{}c\PYGZsq{}}\PYG{p}{:}
+    \PYG{k}{return}\PYG{p}{([}\PYG{l+s+s1}{\PYGZsq{}S\PYGZsq{}}\PYG{p}{,} \PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}c\PYGZsq{}}\PYG{p}{]],}\PYG{n}{w}\PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{:])}
+  \PYG{k}{else}\PYG{p}{:}
+    \PYG{n}{arb1}\PYG{p}{,} \PYG{n}{w1} \PYG{o}{=} \PYG{n}{prefixeT}\PYG{p}{(}\PYG{n}{w}\PYG{p}{)}
+    \PYG{n}{arb2}\PYG{p}{,} \PYG{n}{w2} \PYG{o}{=} \PYG{n}{prefixeS}\PYG{p}{(}\PYG{n}{w1}\PYG{p}{)}
+    \PYG{k}{return}\PYG{p}{([}\PYG{l+s+s1}{\PYGZsq{}S\PYGZsq{}}\PYG{p}{,[}\PYG{n}{arb1}\PYG{p}{,} \PYG{n}{arb2}\PYG{p}{]],} \PYG{n}{w2}\PYG{p}{)}
+
+\PYG{k}{def} \PYG{n+nf}{prefixeT}\PYG{p}{(}\PYG{n}{w}\PYG{p}{):}
+  \PYG{k}{if} \PYG{n}{w}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{o}{==}\PYG{l+s+s1}{\PYGZsq{}a\PYGZsq{}}\PYG{p}{:}
+    \PYG{n}{arb}\PYG{p}{,}\PYG{n}{w1} \PYG{o}{=} \PYG{n}{prefixeS}\PYG{p}{(}\PYG{n}{w}\PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{:])}
+    \PYG{k}{if} \PYG{n}{w1}\PYG{p}{[}\PYG{l+m+mi}{0}\PYG{p}{]}\PYG{o}{==}\PYG{l+s+s1}{\PYGZsq{}b\PYGZsq{}}\PYG{p}{:}
+      \PYG{k}{return} \PYG{p}{[}\PYG{l+s+s1}{\PYGZsq{}T\PYGZsq{}}\PYG{p}{,[}\PYG{l+s+s1}{\PYGZsq{}a\PYGZsq{}}\PYG{p}{,}\PYG{n}{arb}\PYG{p}{,}\PYG{l+s+s1}{\PYGZsq{}b\PYGZsq{}}\PYG{p}{]],}\PYG{n}{w1}\PYG{p}{[}\PYG{l+m+mi}{1}\PYG{p}{:]}
+
+\PYG{n}{prefixeS}\PYG{p}{(}\PYG{l+s+s2}{\PYGZdq{}acbc\PYGZdq{}}\PYG{p}{)}
+\end{Verbatim}

@@ -1,0 +1,63 @@
+\documentclass[preview]{standalone}
+\usepackage{tikz}
+\usepackage{circuitikz} 
+\usepackage{amsmath,mathtools}
+\usepackage{amsfonts}
+
+\usepackage[textwidth=16cm]{geometry}
+\setcounter{figure}{1} 
+\begin{document}
+\begin{figure}[b]
+	\begin{tabular}{ccccc}
+		\begin{tikzpicture}[baseline=-4ex,inner sep=0pt,font=\tiny,text height=3pt,text width=15pt]
+			\draw (0,0) node[rotate=90,and port] (andp) {};
+			
+			\draw (andp.in 1) --++(0,-0.5) node[pos=0.65,xshift=-25pt]{$
+		%		\hspace{-26pt
+				\prescript{\color{green}\bullet}{}w_0^0 /
+				\prescript{\color{red}\bullet}{}w_0^1
+				$};
+			\draw (andp.in 2) --++(0,-0.5) node[right,pos=0.65,xshift=1pt]{$
+				\prescript{\color{red}\bullet}{}w_1^0 /
+				\prescript{\color{green}\bullet}{}w_1^1
+				$};
+			\draw (andp.out) --++(0,0.5) node[right,pos=0.45,xshift=1pt]{$
+				\prescript{\color{red}\bullet}{}w^0 /
+				\prescript{\color{green}\bullet}{}w^1$};
+		\end{tikzpicture}
+		&
+		$\stackrel{\text{garbles}}{\longrightarrow}$
+		&
+		$\begin{array}{c|c||c}
+		W_0 & W_1 & \text{Garbled value} \\ \hline
+		\prescript{\color{green}\bullet}{}w_0^0 & \prescript{\color{red}\bullet}{}w_1^0 &  \mathbb{E}_{w_0^0,w_1^0}(\prescript{\color{red}\bullet}{}w^0) \\
+		\prescript{\color{green}\bullet}{}w_0^0 &
+		\prescript{\color{green}\bullet}{}w_1^1 & 
+		\mathbb{E}_{w_0^0,w_1^1}(\prescript{\color{red}\bullet}{}w^0) \\
+		\prescript{\color{red}\bullet}{}w_0^1 &
+		\prescript{\color{red}\bullet}{}w_1^0 &
+		\mathbb{E}_{w_0^1,w_1^0}(\prescript{\color{red}\bullet}{}w^0)\\
+		\prescript{\color{red}\bullet}{}w_0^1 &
+		\prescript{\color{green}\bullet}{}w_1^1 &
+		\mathbb{E}_{w_0^1,w_1^1}(\prescript{\color{green}\bullet}{}w^1)	\\
+		\end{array}$
+		& 
+		$\stackrel{\text{permutes}}{\longrightarrow}$
+		&
+		$\begin{array}{c||c}
+		\text{Order} & \text{Garbled value} \\ \hline
+		{\color{red}\bullet\color{red}\bullet} &
+		\mathbb{E}_{w_0^1,w_1^0}(\prescript{\color{red}\bullet}{}w^0)
+		\\        
+		{\color{red}\bullet\color{green}\bullet} &
+		\mathbb{E}_{w_0^1,w_1^1}(\prescript{\color{green}\bullet}{}w^1)	
+		\\
+		{\color{green}\bullet\color{red}\bullet} &  \mathbb{E}_{w_0^0,w_1^0}(\prescript{\color{red}\bullet}{}w^0) 
+		\\
+		{\color{green}\bullet\color{green}\bullet}& 
+		\mathbb{E}_{w_0^0,w_1^1}(\prescript{\color{red}\bullet}{}w^0) 
+		\\
+		\end{array}$
+	\end{tabular}
+\end{figure}
+\end{document}

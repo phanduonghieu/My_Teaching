@@ -1,0 +1,49 @@
+//SIGNATURE FDH-RSA  :
+
+
+//la fonction de hachage H:
+hash := function(m,N)
+    h:=m+1;
+    h:=h^2;
+    h:=h mod N;
+    return h;
+end function;
+
+//fonction générant la clé publique et la clé secrète
+keygen := function(p,q)
+    N:=p*q;
+    phi:=(p-1)*(q-1);
+    e:=Random(1,phi); 
+    //ici nous avons besoin d'un e random qui soit premier avec phi, mais je n'ai à trouver la commande testant la primalité entre deux nombres
+    d:=InverseMod(e,phi);
+    return [e,d,N];
+end function;
+
+//on test :
+A:=keygen(13,11);
+print A;
+
+//fonction signature :
+sign := function(m,N,d)
+    h:=hash(m,N);
+    s:=h^d;
+    signature:=s mod N;
+    return signature;
+end function;
+
+//on test : 
+
+B:=sign(12,A[3],A[2]);
+print B;
+
+//Attaque : 
+// l'attaquant choisit M :
+M:=Random(1,N);
+
+//l'attaquant va demander différentes signatures sur différents messages m' qu'il choisira
+//L'attaquant va décomposer M en produits de facteurs premiers, et va demander la signature pour chaque facteur
+//puis il multipliera ces signatures entre eux pour trouver la signature de M
+
+
+
+

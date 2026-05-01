@@ -1,0 +1,56 @@
+
+Pal:=function(m)	
+ 		p:= RandomPrime(256);
+  		q:= NextPrime(p);
+  		N:= p*q;
+		r:= Random(1,N-1);	
+		a:=Modexp(1+N, m, N^2);
+		b:=Modexp(r, N, N^2);
+		c:=a*b;
+		c:=c mod N^2;
+		return c;
+end function;
+	
+
+
+
+suitb:=function()
+
+       t := AssociativeArray();
+       for i := 1 to 1000 do
+       bit:=Random(0,1);
+       t[i]:= bit;
+       end for;
+	return t;
+end function;	
+
+
+
+affichersuit:=function(t)
+	for i := 1 to 5 do 
+        print t[i];
+        end for;
+        end function;	
+
+prochifr:=function(t)
+	p:= RandomPrime(256);
+  	q:= NextPrime(p);
+  	N:= p*q;
+	C := AssociativeArray();
+	for i := 1 to 1000 do
+	r:= Random(1,N-1);
+	a:=Modexp(1+N, t[i], N^2);
+	b:=Modexp(r, N, N^2);
+	C[i]:=a*b;
+	C[i]:=C[i] mod N^2;
+	end for;
+	R:=C[1];
+	for i := 2 to 1000 do
+	R:=R*C[i];
+	end for;
+	return R;
+	end function;
+
+		
+
+

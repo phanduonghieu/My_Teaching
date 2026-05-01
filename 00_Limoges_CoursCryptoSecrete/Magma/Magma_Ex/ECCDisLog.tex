@@ -1,0 +1,8 @@
+p:=RandomPrime(80);
+Fp:=GF(p);                                                            
+repeat
+	E:=EllipticCurve([Random(Fp),Random(Fp)]);
+until IsPrime(Order(E));
+P:=Random(E);
+Q:=Random(E);
+//time Log(P,Q);

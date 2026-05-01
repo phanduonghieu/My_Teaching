@@ -1,0 +1,47 @@
+m:=5;
+n:=15;
+k:=6;
+test:=10;
+q:=RandomPrime(2);
+Q:=q^m;
+Fq:=GF(q);
+p<w>:=RandomIrreduciblePolynomial(Fq, m);
+FQ<x>:=ExtensionField<Fq, w | p>;
+Code:=RandomLinearCode(FQ, n, k);
+G:=GeneratorMatrix(Code);
+word:= Random(Code);
+MatrixC := function(codeword)
+	M:=ZeroMatrix(Fq, n,m); 
+	for i in [1..n] do
+		for j in [1..m] do 	
+			M[i,j]:=ElementToSequence(ElementToSequence(codeword)[i])[j];
+		end for;
+	end for;
+	return M;
+end function;
+MatrixC(word);
+
+for i in [1..test] do
+	X:=Random(Code);
+	Y:=Random(Code);
+	Rank(MatrixC(X)-MatrixC(Y));
+end for;
+
+
+/*
+FQ<x>:=RandomExtension(Fq, m);
+p<x> := DefiningPolynomial(FQ);
+￼Code:=RandomLinearCode(FQ, n, k);
+G:=GeneratorMatrix(Code);
+word:= Random(Code);
+
+
+
+A:=RandomMatrix(Fq,n,n);
+test:=0;
+while (Rank(A) eq n) do 
+	test:=test+1;           
+	A:=RandomMatrix(Fq,n,n);
+end while;  
+
+*/ 

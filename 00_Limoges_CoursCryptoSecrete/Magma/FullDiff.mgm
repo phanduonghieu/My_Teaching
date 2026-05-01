@@ -1,0 +1,51 @@
+
+DA:=[F!1,1,1,1] cat IntToSeqN(0,12);
+
+/* DA = [ 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ] */
+
+DB:=IntToSeqN(0,16);
+DB[1]:=1;
+DB[5]:=1;
+
+/* DB = [ 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ] */
+
+
+Cle:=IntToSeqN(3436,20);
+
+/*   Valeur a changer */
+
+RandMess:=function()
+/* message aleatoire */
+return RandCle(16);
+end function;
+
+BoiteNoire:=function(X)
+/* chiffrement Present en 3 tours */
+return Present(X,Cle,3);
+end function;
+
+InvTour3:=function(X,K3)
+/* demande du chiffrement de X, puis inversion du 3eme tour avec la cle de tour K3 */
+Y:=BoiteNoire(X);
+return TourInv(Y,K3);
+end function;
+
+TestDiff:=function(X,K3)
+/* retourne true si la difference DA en entree donne DB en sortie 
+pour le message X, et l'inversion du tour 3 avec la cle K3 */
+DZ:=XOR(InvTour3(X,K3),InvTour3(XOR(X,DA),K3));
+return DZ eq DB;
+end function;
+
+
+TestCle:=function(K3,N,T)
+/* teste sur N  X random s'il y en a au moins T qui passe le test de difference pour K3 */
+Compt:=0;
+for i:=1 to N do
+   X:=RandMess();
+   if TestDiff(X,K3) then Compt +:=1;
+   end if;
+end for;
+return (Compt ge T),Compt;
+end function;
+

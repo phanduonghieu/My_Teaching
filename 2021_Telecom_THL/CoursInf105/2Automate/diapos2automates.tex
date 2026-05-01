@@ -1,0 +1,1684 @@
+% vim: set  =utf-8 ft=latex
+% !Mode:: "TeX:UTF-8"
+% !TEX encoding = UTF-8 Unicode 
+% -*- mode: latex -*-
+% -*- coding: UTF-8 -*-
+% kate: encoding utf-8;
+
+\documentclass[usenames,dvipsnames]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[francais]{babel}
+\usepackage{graphicx, verbatim, array, xspace, booktabs, tikz, url, etoolbox,multirow,tabularx,minibox,tikz-qtree, paralist}
+
+\usetikzlibrary{calc,backgrounds}
+\usetikzlibrary{shapes}
+\usetikzlibrary{arrows,shapes,snakes,automata,positioning}
+
+\usepackage{cancel}
+\usepackage{stmaryrd} 
+
+\usepackage{minted}
+
+%\usepackage[sfdefault,light,semibold]{FiraSans}
+\usetheme{metropolis}
+\definecolor{beamer@blendedblue}{rgb}{1,0,0}
+\colorlet{darkgreen}{green!50!black}
+\newcommand{\imgp}[2]{
+  \begin{figure}
+  \begin{center}
+  \includegraphics[scale=#2]{#1.pdf}
+  \end{center}
+  \end{figure}
+}
+\setbeamersize{text margin left=12pt,text margin right=12pt}
+\definecolor{mygreen}{HTML}{4F7C00}
+\makeatletter
+\renewcommand{\metropolis@colors@light}{
+  \setbeamercolor{normal text}{%
+    fg=mDarkTeal,
+    bg=red
+  }
+}
+\setbeamercolor{background canvas}{bg=white}
+\makeatother
+\setbeamercolor{alerted text}{%
+  fg=mygreen,
+}
+\setbeamerfont{alerted text}{series=\fontseries{m}}
+\newcommand{\redalert}[1]{\textcolor{red}{\fontseries{m}\selectfont #1}}
+\setbeamertemplate{navigation symbols}{}
+\makeatletter
+\newcommand{\myitemarrow}{$\rightarrow$}
+\setbeamertemplate{footline}
+{%
+  \hfill \insertframenumber/\inserttotalframenumber \hspace{0.2cm}
+  \vspace{0.2cm}
+}%
+\makeatother
+\newenvironment{changemargin}[2]{%
+  \begin{list}{}{%
+    \setlength{\topsep}{apt}%
+    \setlength{\leftmargin}{#1}%
+    \setlength{\rightmargin}{#2}%
+    \setlength{\listparindent}{\parindent}%
+    \setlength{\itemindent}{\parindent}%
+    \setlength{\parsep}{\parskip}%
+  }%
+  \item[]}{\end{list}} 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHRM %%
+%%%%%%%%%%%%%%%%%
+\def\ra{{\mathrm{a}}} \def\rB{{\mathrm{B}}} \def\rC{{\mathrm{C}}}
+\def\rD{{\mathrm{D}}} \def\rE{{\mathrm{E}}} \def\rF{{\mathrm{F}}}
+\def\rG{{\mathrm{G}}} \def\rH{{\mathrm{H}}} \def\rI{{\mathrm{I}}}
+\def\rJ{{\mathrm{J}}} \def\rK{{\mathrm{K}}} \def\rL{{\mathrm{L}}}
+\def\rM{{\mathrm{M}}} \def\rN{{\mathrm{N}}} \def\rO{{\mathrm{O}}}
+\def\rP{{\mathrm{P}}} \def\rQ{{\mathrm{Q}}} \def\rR{{\mathrm{R}}}
+\def\rS{{\mathrm{S}}} \def\rT{{\mathrm{T}}} \def\rU{{\mathrm{U}}}
+\def\rV{{\mathrm{V}}} \def\rW{{\mathrm{W}}} \def\rX{{\mathrm{X}}}
+\def\rY{{\mathrm{Y}}} \def\rZ{{\mathrm{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHBB %%
+%%%%%%%%%%%%%%%%%
+\def\aa{{\mathbb{a}}} \def\BB{{\mathbb{B}}} \def\CC{{\mathbb{C}}}
+\def\DD{{\mathbb{D}}} \def\EE{{\mathbb{E}}} \def\FF{{\mathbb{F}}}
+\def\GG{{\mathbb{G}}} \def\HH{{\mathbb{H}}} \def\II{{\mathbb{I}}}
+\def\JJ{{\mathbb{J}}} \def\KK{{\mathbb{K}}} \def\LL{{\mathbb{L}}}
+\def\MM{{\mathbb{M}}} \def\NN{{\mathbb{N}}} \def\OO{{\mathbb{O}}}
+\def\PP{{\mathbb{P}}} \def\QQ{{\mathbb{Q}}} \def\RR{{\mathbb{R}}}
+\def\SS{{\mathbb{S}}} \def\TT{{\mathbb{T}}} \def\UU{{\mathbb{U}}}
+\def\VV{{\mathbb{V}}} \def\WW{{\mathbb{W}}} \def\XX{{\mathbb{X}}}
+\def\YY{{\mathbb{Y}}} \def\ZZ{{\mathbb{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHBF %%
+%%%%%%%%%%%%%%%%%
+\def\ba{{\mathbf{a}}} \def\bB{{\mathbf{B}}} \def\bC{{\mathbf{C}}}
+\def\bD{{\mathbf{D}}} \def\bE{{\mathbf{E}}} \def\bF{{\mathbf{F}}}
+\def\bG{{\mathbf{G}}} \def\bH{{\mathbf{H}}} \def\bI{{\mathbf{I}}}
+\def\bJ{{\mathbf{J}}} \def\bK{{\mathbf{K}}} \def\bL{{\mathbf{L}}}
+\def\bM{{\mathbf{M}}} \def\bN{{\mathbf{N}}} \def\bO{{\mathbf{O}}}
+\def\bP{{\mathbf{P}}} \def\bQ{{\mathbf{Q}}} \def\bR{{\mathbf{R}}}
+\def\bS{{\mathbf{S}}} \def\bT{{\mathbf{T}}} \def\bU{{\mathbf{U}}}
+\def\bV{{\mathbf{V}}} \def\bW{{\mathbf{W}}} \def\bX{{\mathbf{X}}}
+\def\bY{{\mathbf{Y}}} \def\bZ{{\mathbf{Z}}}
+
+\def\ba{{\mathbf{a}}} \def\bb{{\mathbf{b}}} \def\bc{{\mathbf{c}}}
+\def\bd{{\mathbf{d}}} \def\be{{\mathbf{e}}} \def\bf{{\mathbf{f}}}
+\def\bg{{\mathbf{g}}} \def\bh{{\mathbf{h}}} \def\bi{{\mathbf{i}}}
+\def\bj{{\mathbf{j}}} \def\bk{{\mathbf{k}}} \def\bl{{\mathbf{l}}}
+\def\bm{{\mathbf{m}}} \def\bn{{\mathbf{n}}} \def\bo{{\mathbf{o}}}
+\def\bp{{\mathbf{p}}} \def\bq{{\mathbf{q}}} \def\br{{\mathbf{r}}}
+\def\bs{{\mathbf{s}}} \def\bt{{\mathbf{t}}} \def\bu{{\mathbf{u}}}
+\def\bv{{\mathbf{v}}} \def\bw{{\mathbf{w}}} \def\bx{{\mathbf{x}}}
+\def\by{{\mathbf{y}}} \def\bz{{\mathbf{z}}}
+
+\def\bDelta{{\mathbf{\Delta}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHCaL %%
+%%%%%%%%%%%%%%%%%%
+\def\cA{{\mathcal{A}}} \def\cB{{\mathcal{B}}} \def\cC{{\mathcal{C}}}
+\def\cD{{\mathcal{D}}} \def\cE{{\mathcal{E}}} \def\cF{{\mathcal{F}}}
+\def\cG{{\mathcal{G}}} \def\cH{{\mathcal{H}}} \def\cI{{\mathcal{I}}}
+\def\cJ{{\mathcal{J}}} \def\cK{{\mathcal{K}}} \def\cL{{\mathcal{L}}}
+\def\cM{{\mathcal{M}}} \def\cN{{\mathcal{N}}} \def\cO{{\mathcal{O}}}
+\def\cP{{\mathcal{P}}} \def\cQ{{\mathcal{Q}}} \def\cR{{\mathcal{R}}}
+\def\cS{{\mathcal{S}}} \def\cT{{\mathcal{T}}} \def\cU{{\mathcal{U}}}
+\def\cV{{\mathcal{V}}} \def\cW{{\mathcal{W}}} \def\cX{{\mathcal{X}}}
+\def\cY{{\mathcal{Y}}} \def\cZ{{\mathcal{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHGOTH %%
+%%%%%%%%%%%%%%%%%%%
+\def\ga{{\mathfrak{a}}} \def\gB{{\mathfrak{B}}} \def\gC{{\mathfrak{C}}}
+\def\gD{{\mathfrak{D}}} \def\gE{{\mathfrak{E}}} \def\gF{{\mathfrak{F}}}
+\def\gG{{\mathfrak{G}}} \def\gH{{\mathfrak{H}}} \def\gI{{\mathfrak{I}}}
+\def\gJ{{\mathfrak{J}}} \def\gK{{\mathfrak{K}}} \def\gL{{\mathfrak{L}}}
+\def\gM{{\mathfrak{M}}} \def\gN{{\mathfrak{N}}} \def\gO{{\mathfrak{O}}}
+\def\gP{{\mathfrak{P}}} \def\gQ{{\mathfrak{Q}}} \def\gR{{\mathfrak{R}}}
+\def\gS{{\mathfrak{S}}} \def\gT{{\mathfrak{T}}} \def\gU{{\mathfrak{U}}}
+\def\gV{{\mathfrak{V}}} \def\gW{{\mathfrak{W}}} \def\gX{{\mathfrak{X}}}
+\def\gY{{\mathfrak{Y}}} \def\gZ{{\mathfrak{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ga{{\mathfrak{a}}}
+\def\gb{{\mathfrak{b}}}
+\def\gm{{\mathfrak{m}}}
+\def\gn{{\mathfrak{n}}}
+\def\gp{{\mathfrak{p}}}
+\def\gq{{\mathfrak{q}}}
+
+
+
+
+\DeclareMathOperator{\ppcm}{ppcm}       %identity
+\DeclareMathOperator{\pgcd}{pgcd}       %identity
+\DeclareMathOperator{\id}{id}       %identity
+\DeclareMathOperator{\aut}{aut}     %automorphisms
+\DeclareMathOperator{\supp}{supp}   %support
+\DeclareMathOperator{\im}{im}       %image
+\DeclareMathOperator{\vol}{vol}     %Volume
+\DeclareMathOperator{\diam}{diam}   %diameter
+\DeclareMathOperator{\Div}{div}     %divergence
+\DeclareMathOperator{\grad}{grad}   %gradient
+\DeclareMathOperator{\rot}{rot}     %rotationel
+\DeclareMathOperator{\curl}{curl}   %
+\DeclareMathOperator{\dist}{dist}   %distance
+\DeclareMathOperator{\ord}{ord}     %order
+\DeclareMathOperator{\End}{End}     %endomorphisms
+\DeclareMathOperator{\Hom}{Hom}     %homomorphisms
+\DeclareMathOperator{\Span}{span}   %spanned matrix space
+\DeclareMathOperator{\diag}{diag}   %diagonal
+\DeclareMathOperator{\spec}{Spec}   %spectra
+\DeclareMathOperator{\trace}{trace} %trace
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\res}{res}     %restriction or residue
+\DeclareMathOperator{\coker}{coker} %cokernel
+\DeclareMathOperator{\Char}{Char}   %characteristic
+\DeclareMathOperator{\ind}{ind}     %indices
+\DeclareMathOperator{\sgn}{sgn}     %sign
+\DeclareMathOperator{\Ric}{Ric}     %Ricci curvature
+\DeclareMathOperator{\scal}{scal}   %scalar curvature
+\DeclareMathOperator{\meas}{meas}   %measure, in English
+\DeclareMathOperator{\mes}{mes}     %mesure, in French
+\DeclareMathOperator{\dirlim}{dirlim}
+\DeclareMathOperator{\invlim}{invlim}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\disc}{disc}
+
+\DeclareMathOperator{\td}{td}
+\DeclareMathOperator{\rem}{rem}
+\DeclareMathOperator{\mdeg}{mdeg}
+
+
+\newcommand{\leg}[2]{\left( \frac{#1}{#2} \right)} %symbole legendre
+\newcommand{\ps}[2]{ \left\langle #1, #2 \right\rangle } % produit scalaire
+
+\newcommand{\SVP}{\textsf {SVP} }
+\newcommand{\CVP}{\textsf {CVP} }
+\newcommand{\LLL}{\textsf {LLL} }
+\newcommand{\RSa}{\textsf {RSa} }
+\newcommand{\TFD}{\textsf {TFD} }
+\newcommand{\LWE}{\textsf {LWE} }
+
+\newcommand{\TInv}{\textsc{TInv}{} }
+\newcommand{\LUP}{\textsc{LUP}{} }
+\newcommand{\Inv}{\textsc{Inv}{} }
+
+
+\newenvironment{tikzpic}{\shorthandoff{!} \shorthandoff{:}  \begin{tikzpicture}}{\end{tikzpicture}  \shorthandon{!} \shorthandon{:} }
+
+\newenvironment{ctikzpic}{ \begin{center} \shorthandoff{!} \shorthandoff{:} \begin{tikzpicture}}{\end{tikzpicture}   \end{center} \shorthandon{!} \shorthandon{:} }
+
+\newenvironment{proposition}{\begin{block}{Proposition}}{\end{block}}
+\newenvironment{remarque}{\begin{block}{Remarque}}{\end{block}}
+\newenvironment{lemme}{\begin{block}{Lemme}}{\end{block}}
+\newenvironment{corollaire}{\begin{block}{Corollaire}}{\end{block}}
+
+
+
+
+\uselanguage{French}
+\languagepath{French}
+
+\title{INF 105 : Théorie des langages}
+\subtitle{Les automates finis}
+\author{Hieu Phan}
+
+\date{Printemps 2023}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Exercice de révision (I)}
+
+Comment s'appellent les objets suivants ?\\
+\only<2>{Réponse :  1b, 2e, 3a, 4f, 5d, 6c.}
+
+\begin{columns}
+\begin{column}{.48 \textwidth}
+\begin{enumerate}
+\item $\Sigma = \{ \texttt{a},  \texttt{b},  \texttt{c} \}$
+\item $x= \texttt{b}$
+\item $w = \texttt{abbacbbba}$
+\item $w'  = \varepsilon$
+\item $L = \{ \varepsilon, \texttt{a}, \texttt{ab}, \texttt{abb}, \texttt{abbb}, \dots \} $
+\item $r = \texttt{(}\underline{\varepsilon}\texttt{|ab*)}$ 
+\end{enumerate}
+\end{column}
+\begin{column}{.48 \textwidth}
+\begin{enumerate}
+\only<1>{
+\item[a.] un mot
+\item[b.] un alphabet
+\item[c.] une expression régulière
+\item[d.] un langage
+\item[e.] une lettre ou un symbole
+\item[f.] le mot vide
+}
+\only<2>{
+\item[b.] un alphabet
+\item[e.] une lettre ou un symbole
+\item[a.] un mot
+\item[f.] le mot vide
+\item[d.] un langage
+\item[c.] une expression régulière}
+\end{enumerate}
+\end{column}
+\end{columns}
+
+\end{frame}
+
+\begin{frame}{Exercice de révision (II)}
+
+Quelle expression désigne le langage  formé des mots sur l'alphabet $\Sigma = \{ \texttt{a},  \texttt{b},  \texttt{c} \}$ contenant le symbole \texttt{a} au moins une fois ? 
+\begin{enumerate}
+\item \textcolor<2>{Green}{$\Sigma^* \{\texttt{a} \} \Sigma^*$ }
+\item \textcolor<2>{Red}{$\Sigma^* \cap \{ \texttt{a} \}^*$}
+\item \textcolor<2>{Red}{$\{\texttt{b}, \texttt{c} \}^c$} (complémentaire).
+\item \textcolor<2>{Green}{$\left( \{\texttt{b}, \texttt{c} \}^* \right)^c$ }(complémentaire).
+\item \textcolor<2>{Red}{$\{ \texttt{a}, \texttt{b}, \texttt{c} \}^* \cup \{ \texttt{a} \} \cup \{ \texttt{a}, \texttt{b}, \texttt{c} \}^*$}
+\item \textcolor<2>{Green}{$L(r_1)$} où $r_1$ est l'expression régulière $r_1 = \texttt{ a(a|b|c)*}$ 
+\item \textcolor<2>{Green}{$L(r_2)$} où $r_2$ est l'expression régulière $r_2 = \texttt{(a|b|c)*a(a|b|c)*}$ 
+\item \textcolor<2>{Red}{$L(r_3)$} où $r_3$ est l'expression régulière $r_3 = \texttt{(b|c)*a*(b|c)*}$ 
+\item \textcolor<2>{Red}{$L(r_4)$} où $r_4$ vaut $r_4 = \texttt{(b|c)*(a*(b|c)*)*(b|c)*}$ 
+\item \textcolor<2>{Green}{$L(r_5)$} où $r_5$ vaut $r_5 = \texttt{(a|b|c)*a(b|c)*}$ 
+\end{enumerate}
+
+\end{frame}
+
+\begin{frame}{Présentation générale}
+
+Un \alert{automate} est un modèle de calcul simple qui ne dispose que d'une mémoire finie (\alert{état} dans lequel on se trouve).  
+\pause 
+
+Ce sont des machines abstraites qui savent reconnaître ou non l'\alert{appartenance à un langage}.
+\pause
+
+On présente \alert{4 variantes}, qui ont la même puissance de calcul. 
+ 
+\end{frame}
+
+\section{Automates finis déterministes complets DFA}
+
+\begin{frame}{Les DFA}
+
+\begin{definition} Un \alert{automate fini déterministe (complet)} est un quintuplet $(\Sigma, Q, q_0,  \delta, F )$ où \pause 
+\begin{itemize}
+\item $\Sigma$ est un \alert{alphabet} \pause 
+\item $Q$ est un ensemble fini, appelé ensemble d'\alert{états}  \pause
+\item $q_0 \in Q$ est un état particulier, appelé \alert{état initial} \pause
+\item $\delta : Q \times \Sigma \to Q$ est une fonction, dite \alert{fonction de 
+transition}.\pause
+\item $F \subseteq Q$ est un ensemble d'\alert{états} dits \alert{finaux} ou acceptants \end{itemize}
+\end{definition}
+
+\end{frame}
+
+\begin{frame}{Exemple de DFA}
+\uncover<2->{On fixe $\Sigma = \{\texttt{a},\texttt{b} \}$}%
+\uncover<3->{, $Q = \{z,u,d\}$}% 
+\uncover<4->{, $q_0 = z$.} 
+\uncover<5->{On définit $\delta : Q \times \Sigma \to Q$ par
+$$
+\begin{matrix}
+\delta(z,\texttt{a}) = z & \delta(u,\texttt{a}) = u & \delta(d,\texttt{a}) = d \\
+\delta(z,\texttt{b}) = u & \delta(u,\texttt{b}) = d & \delta(d,\texttt{b}) = z \\
+\end{matrix} 
+$$ }
+\uncover<6->{et on pose $F = \{ u, d \}$.}
+\begin{center}
+\begin{tikzpicture}
+
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzstyle{wider}=[bend angle=60]
+\tikzstyle{narrower}=[bend angle=20]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+
+\node[initial] (F1) at (4,0) {};
+\node[initial] (F2) at (6,0) {};
+
+
+
+
+\only<3>{
+\node[state, ForestGreen] (Z) at (1,0) {$z$};
+\node[state, ForestGreen] (U) at (3,0) {$u$};
+\node[state, ForestGreen] (D) at (5,0) {$d$};
+}
+\only<4,5>{
+\node[state] (Z) at (1,0) {$z$};
+\node[state] (U) at (3,0) {$u$};
+\node[state] (D) at (5,0) {$d$};
+}
+\only<6>{
+\node[state] (Z) at (1,0) {$z$};
+\node[state, final, ForestGreen] (U) at (3,0) {$u$};
+\node[state, final, ForestGreen] (D) at (5,0) {$d$};
+}
+\uncover<7>{
+\node[state] (Z) at (1,0) {$z$};
+\node[state, final] (U) at (3,0) {$u$};
+\node[state, final] (D) at (5,0) {$d$};
+}
+
+\only<4>{\path (I) edge[->, thick, ForestGreen]  (Z);}
+\uncover<5->{\path (I) edge[->, thick]  (Z);}
+
+\only<5>{
+\path[ForestGreen] (Z) edge[->, thick, bend left]  node{\texttt{b}} (U);
+\path[ForestGreen] (U) edge[->, thick, bend left]  node{\texttt{b}} (D);
+\path[ForestGreen] (D) edge[->, thick, bend left]   node{\texttt{b}} (Z);
+\path[ForestGreen] (Z) edge[->, thick, loop above] node {\texttt{a}} (Z);
+\path[ForestGreen] (U) edge[->, thick, loop above] node {\texttt{a}} (U);
+\path[ForestGreen] (D) edge[->, thick, loop above] node {\texttt{a}} (D);
+}
+\uncover<6->{
+\path (Z) edge[->, thick, bend left]  node{\texttt{b}} (U);
+\path (U) edge[->, thick, bend left]  node{\texttt{b}} (D);
+\path (D) edge[->, thick, bend left]   node{\texttt{b}} (Z);
+\path (Z) edge[->, thick, loop above] node {\texttt{a}} (Z);
+\path (U) edge[->, thick, loop above] node {\texttt{a}} (U);
+\path (D) edge[->, thick, loop above] node {\texttt{a}} (D);
+}
+
+\only<6>{\path (U) edge[->, thick, ForestGreen]  (F1);}
+\only<6>{\path (D) edge[->, thick, ForestGreen]  (F2);}
+\uncover<7->{\path (U) edge[->, thick]  (F1);}
+\uncover<7->{\path (D) edge[->, thick]  (F2);}
+
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+
+
+\begin{frame}{Fonctionnement}
+
+On étend $\delta$ en une \alert{fonction $\delta^* : Q \times \Sigma^* \to Q$} par
+$$ 
+\delta^* (q, x_1 x_2 \cdots x_n) =
+\left\{
+\begin{matrix}
+q & \text{si }  n = 0\\
+ \delta^*( \delta(q,x_1), x_2 \cdots x_n) & \text{sinon}
+\end{matrix}
+\right.
+$$
+On se déplace entre états en consommant des lettres.
+\end{frame}
+
+\begin{frame}{Exemple de calcul}
+
+Calculons $\delta^*(q_0,\texttt{abbabab})$. \bigskip
+\uncover<2->{
+\begin{columns}
+\begin{column}{.1 \textwidth}
+\end{column}
+\begin{column}{.6 \textwidth}
+On a \\ \smallskip
+$ \displaystyle
+\delta^*(q_0,\texttt{abbabab}) = 
+\only<2>{\delta^*(z,\texttt{abbabab})} 
+\only<3>{\delta^*( \delta(z,\texttt{a}) ,\texttt{bbabab})} 
+\only<4>{\delta^*(z,\texttt{bbabab})} 
+\only<5>{\delta^*( \delta(z,\texttt{b}) ,\texttt{babab})} 
+\only<6>{\delta^*(u,\texttt{babab})} 
+\only<7>{\delta^*( \delta(u,\texttt{b}) ,\texttt{abab})} 
+\only<8>{\delta^*(d,\texttt{abab})} 
+\only<9>{\delta^*( \delta(d,\texttt{a}) ,\texttt{bab})} 
+\only<10>{\delta^*(d,\texttt{bab})} 
+\only<11>{\delta^*( \delta(d,\texttt{b}) ,\texttt{ab})} 
+\only<12>{\delta^*(z,\texttt{ab})} 
+\only<13>{\delta^*( \delta(z,\texttt{a}) ,\texttt{b})} 
+\only<14>{\delta^*(z,\texttt{b})} 
+\only<15>{\delta^*( \delta(z,\texttt{b}) , \varepsilon)} 
+\only<16>{\delta^*(u,\varepsilon)} 
+\only<17>{u}$
+\end{column}
+\begin{column}{.3 \textwidth}
+\only<2>{\texttt{abbabab}}%
+\only<3>{\texttt{\textcolor{RubineRed}{a}bbabab}}%
+\only<4>{\texttt{\textcolor{normal text.fg!40}{a}bbabab}}%
+\only<5>{\texttt{\textcolor{normal text.fg!40}{a}\textcolor{RubineRed}{b}babab}}%
+\only<6>{\texttt{\textcolor{normal text.fg!40}{ab}babab}}%
+\only<7>{\texttt{\textcolor{normal text.fg!40}{ab}\textcolor{RubineRed}{b}abab}}%
+\only<8>{\texttt{\textcolor{normal text.fg!40}{abb}abab}}%
+\only<9>{\texttt{\textcolor{normal text.fg!40}{abb}\textcolor{RubineRed}{a}bab}}%
+\only<10>{\texttt{\textcolor{normal text.fg!40}{abba}bab}}%
+\only<11>{\texttt{\textcolor{normal text.fg!40}{abba}\textcolor{RubineRed}{b}ab}}%
+\only<12>{\texttt{\textcolor{normal text.fg!40}{abbab}ab}}%
+\only<13>{\texttt{\textcolor{normal text.fg!40}{abbab}\textcolor{RubineRed}{a}b}}%
+\only<14>{\texttt{\textcolor{normal text.fg!40}{abbaba}b}}%
+\only<15>{\texttt{\textcolor{normal text.fg!40}{abbaba}\textcolor{RubineRed}{b}}}%
+\only<16->{\texttt{\textcolor{normal text.fg!40}{abbabab}}}%
+\end{column}
+\end{columns}
+}
+\bigskip
+
+
+\begin{center}
+\begin{tikzpicture}
+
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzstyle{wider}=[bend angle=60]
+\tikzstyle{narrower}=[bend angle=20]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+
+\alt<2,4,12,14>{\node[state,RubineRed] (Z) at (1,0) {$z$};}{\node[state] (Z) at (1,0) {$z$};}
+\alt<6,16,17>{\node[state, final, RubineRed] (U) at (3,0) {$u$};}{\node[state, final] (U) at (3,0) {$u$};}
+\alt<8,10>{\node[state, final, RubineRed] (D) at (5,0) {$d$};}{\node[state, final] (D) at (5,0) {$d$};}
+
+\path (I) edge[->, thick]  (Z);
+\path (U) edge[->, thick]  (F1);
+\path (D) edge[->, thick]  (F2);
+
+\alt<5,15>{\path (Z) edge[->, thick, bend left, RubineRed]  node{\texttt{b}} (U);}{\path (Z) edge[->, thick, bend left]  node{\texttt{b}} (U);}
+\alt<7>{\path[RubineRed] (U) edge[->, thick, bend left]  node{\texttt{b}} (D);}{\path (U) edge[->, thick, bend left]  node{\texttt{b}} (D);}
+\alt<11>{\path[RubineRed] (D) edge[->, thick, bend left]   node{\texttt{b}} (Z);}{\path (D) edge[->, thick, bend left]   node{\texttt{b}} (Z);}
+
+\alt<3,13>{\path (Z) edge[->, thick, loop above, RubineRed] node {\texttt{a}} (Z);}{
+\path (Z) edge[->, thick, loop above] node {\texttt{a}} (Z);}
+\path (U) edge[->, thick, loop above] node {\texttt{a}} (U);
+\alt<9>{\path (D) edge[->, thick, loop above, RubineRed] node {\texttt{a}} (D);}{\path (D) edge[->, thick, loop above] node {\texttt{a}} (D);}
+
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+
+\begin{frame}{Mots acceptés (ou reconnus)}
+
+\begin{definition}
+On dit qu'un mot $w \in \Sigma^*$ est \alert{accepté} ou \alert{reconnu} par l'automate si le calcul conduit de l'état initial à un état final, autrement dit si
+$$\delta^*(q_0,w) \in F. $$ 
+\end{definition}
+
+\end{frame} 
+ 
+\begin{frame}{Exemple de mot accepté}
+
+\only<1>{Le mot $w= \texttt{abbabab}$  \alert{est accepté} par l'automate}
+\only<2>{Le mot $w= \texttt{baababaa}$  \alert{est / n'est pas} (?) accepté par l'automate }
+\only<3>{Le mot $w= \texttt{baababaa}$  \alert{n'est pas accepté} par l'automate}
+
+\begin{center}
+\begin{tikzpicture}
+
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzstyle{wider}=[bend angle=60]
+\tikzstyle{narrower}=[bend angle=20]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+
+\node[state] (Z) at (1,0) {$z$};
+\node[state, final] (U) at (3,0) {$u$};
+\node[state, final] (D) at (5,0) {$d$};
+
+\path (I) edge[->, thick]  (Z);
+\path (U) edge[->, thick]  (F1);
+\path (D) edge[->, thick]  (F2);
+
+\path (Z) edge[->, thick, bend left]  node{\texttt{b}} (U);
+\path (U) edge[->, thick, bend left]  node{\texttt{b}} (D);
+\path (D) edge[->, thick, bend left]   node{\texttt{b}} (Z);
+
+
+\path (Z) edge[->, thick, loop above] node {\texttt{a}} (Z);
+\path (U) edge[->, thick, loop above] node {\texttt{a}} (U);
+\path (D) edge[->, thick, loop above] node {\texttt{a}} (D);
+
+\end{tikzpicture}
+\end{center}
+
+En effet,
+\only<1>{$$ \delta^*(z,w) = u $$
+est un état final.}
+\only<2,3>{$$ \delta^*(z,w) = \alt<2>{ ??? }{z} $$
+\uncover<3>{n'est pas un état final.}}
+
+\end{frame}
+ 
+\begin{frame}{Langage reconnu par un automate}
+
+\begin{definition} L'ensemble $L(\cA)$ des mots reconnus par un automate $\cA$ s'appelle le \alert{langage accepté}, ou \alert{reconnu}, par l'automate $\cA$.
+\end{definition}
+\pause
+
+\begin{definition} Un langage $L$ est dit \alert{reconnaissable} s'il existe un automate $\cA$ tel que $L = L(\cA)$.
+\end{definition}
+\pause
+
+\begin{definition} On dit que deux automates finis déterministes complets (DFA) sont \alert{équivalents} s'ils reconnaissent le même langage.
+\end{definition}
+\end{frame} 
+
+\begin{frame}{Exemple de langage reconnu}
+
+Le langage accepté ou reconnu par l'automate
+\begin{center}
+\begin{tikzpicture}
+
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzstyle{wider}=[bend angle=60]
+\tikzstyle{narrower}=[bend angle=20]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+
+\node[state] (Z) at (1,0) {$z$};
+\node[state, final] (U) at (3,0) {$u$};
+\node[state, final] (D) at (5,0) {$d$};
+
+\path (I) edge[->, thick]  (Z);
+\path (U) edge[->, thick]  (F1);
+\path (D) edge[->, thick]  (F2);
+
+\path (Z) edge[->, thick, bend left]  node{\texttt{b}} (U);
+\path (U) edge[->, thick, bend left]  node{\texttt{b}} (D);
+\path (D) edge[->, thick, bend left]   node{\texttt{b}} (Z);
+
+
+\path (Z) edge[->, thick, loop above] node {\texttt{a}} (Z);
+\path (U) edge[->, thick, loop above] node {\texttt{a}} (U);
+\path (D) edge[->, thick, loop above] node {\texttt{a}} (D);
+
+\end{tikzpicture}
+\end{center}
+
+est l'ensemble des mots \alt<2>{\alert{contenant un nombre d'occurence du symbole \texttt{b} non divisible par 3}}{???}.
+
+\end{frame}
+ 
+\begin{frame}{Exemple 2}
+
+Soit l'alphabet $\Sigma = \{ \texttt{a},\texttt{b},\texttt{c} \}$ et $\cA$ l'automate 
+\begin{center}
+\begin{tikzpicture}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzstyle{wider}=[bend angle=60]
+\tikzstyle{narrower}=[bend angle=20]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+\node[state] (Q0) at (1,0) {$0$};
+\node[state] (Q1) at (3,0) {$1$};
+\node[state, final] (Q2) at (5,0) {$2$};
+
+
+\path (I) edge[->, thick]  (Q0);
+
+\node[initial] (F) at (6,0) {};
+\path (Q2) edge[->, thick]  (F);
+
+\path (Q0) edge[->, thick]  node{\texttt{a}} (Q1);
+\path (Q1) edge[->, thick]  node{\texttt{b}} (Q2);
+
+
+\path (Q0) edge[->, thick, loop above] node {\texttt{b},\texttt{c}} (Q0);
+\path (Q1) edge[->, thick, loop above] node {\texttt{a},\texttt{c}} (Q1);
+\path (Q2) edge[->, thick, loop above] node {\texttt{a},\texttt{b},\texttt{c}} (Q2);
+
+\end{tikzpicture}
+\end{center}
+
+Alors $ L (\cA) $ est 
+\only<2>{l'ensemble des mots dont \texttt{ab} est un sous-mot.}%
+\only<3>{l'ensemble des mots contenant un \texttt{a}  suivi, pas forcément immédiatement, d'un \texttt{b}.}%
+\only<4>{le langage dénoté par l'expression régulière
+$$(\texttt{b}|\texttt{c})*\texttt{a}(\texttt{a}|\texttt{c})*\texttt{b}(\texttt{a}|\texttt{b}|\texttt{c})*.$$}
+
+\end{frame} 
+
+\begin{frame}{\'Etats accessibles}
+
+\begin{definition} Un état $q$ est dit \alert{accessible} s'il existe un mot $w \in \Sigma^*$ tel que $q = \delta^*(q_0,w) $.
+\end{definition}
+\pause
+
+En supprimant les états inaccessibles, on conserve un automate équivalent.
+\pause
+
+\begin{example}
+\begin{columns}
+\begin{column}{.6\textwidth}
+\begin{center}
+\begin{tikzpicture}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzstyle{wider}=[bend angle=60]
+\tikzstyle{narrower}=[bend angle=20]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+\node[state] (Q0) at (1,0) {$0$};
+\node[state] (Q1) at (3,0) {$1$};
+\node[state, final] (Q2) at (5,0) {$2$};
+\only<1-3>{\node[state] (R) at (3,-2) {$i$};}
+\only<4>{\node[state, normal text.fg!40] (R) at (3,-2) {$i$};}
+
+\node[initial] (F) at (6,0) {};
+\path (Q2) edge[->, thick]  (F);
+
+\path (I) edge[->, thick]  (Q0);
+\path (Q0) edge[->, thick]  node{\texttt{a}} (Q1);
+\path (Q1) edge[->, thick]  node{\texttt{b}} (Q2);
+
+\path (Q0) edge[->, thick, loop above] node {\texttt{b},\texttt{c}} (Q0);
+\path (Q1) edge[->, thick, loop above] node {\texttt{a},\texttt{c}} (Q1);
+\path (Q2) edge[->, thick, loop above] node {\texttt{a},\texttt{b},\texttt{c}} (Q2);
+
+\only<1-3>{
+\path (R) edge[->, thick]  node{\texttt{a}} (Q0);
+\path (R) edge[->, thick]  node{\texttt{b}} (Q1);
+\path (R) edge[->, thick]  node{\texttt{c}} (Q2);
+}
+\only<4>{
+\path[normal text.fg!40] (R) edge[->, thick]  node{\texttt{a}} (Q0);
+\path[normal text.fg!40] (R) edge[->, thick]  node{\texttt{b}} (Q1);
+\path[normal text.fg!40] (R) edge[->, thick]  node{\texttt{c}} (Q2);
+}
+
+\end{tikzpicture}
+\end{center}
+\end{column}
+\begin{column}{.4 \textwidth}
+L'état $i$ est inaccessible. 
+\end{column}
+\end{columns}
+\end{example}
+\end{frame}
+
+\begin{frame}[fragile]{Est-ce compliqué à programmer en Python ?}
+
+\begin{columns}
+\begin{column}{.48 \textwidth}
+\begin{center}
+\begin{tikzpicture}
+
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzstyle{wider}=[bend angle=60]
+\tikzstyle{narrower}=[bend angle=20]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+
+\node[state] (Z) at (1,0) {$z$};
+\node[state, final] (U) at (3,0) {$u$};
+\node[state, final] (D) at (5,0) {$d$};
+
+\node[initial] (F1) at (4,0) {};
+\path (U) edge[->, thick]  (F1);
+\node[initial] (F2) at (6,0) {};
+\path (D) edge[->, thick]  (F2);
+
+\path (I) edge[->, thick]  (Z);
+
+\path (Z) edge[->, thick, bend left]  node{\texttt{b}} (U);
+\path (U) edge[->, thick, bend left]  node{\texttt{b}} (D);
+\path (D) edge[->, thick, bend left]   node{\texttt{b}} (Z);
+
+
+\path (Z) edge[->, thick, loop above] node {\texttt{a}} (Z);
+\path (U) edge[->, thick, loop above] node {\texttt{a}} (U);
+\path (D) edge[->, thick, loop above] node {\texttt{a}} (D);
+
+\end{tikzpicture}
+\end{center}
+\end{column}
+\begin{column}{.48 \textwidth}
+{\tiny
+\begin{minted}{python}
+initial = 'z'
+finals = {'u', 'd'}
+trans = { 'z':{'a':'z' , 'b':'u'},
+          'u':{'a':'u' , 'b':'d'},
+          'd':{'a':'d' , 'b':'z'} }
+
+def accepte(q0,w):
+  if w=="":
+    return (q0 in finals)
+  else:
+    return accepte(trans[q0][w[0]], w[1:])
+
+accepte(initial,"abbab")
+\end{minted}
+}
+\end{column}
+\end{columns}
+
+
+\end{frame} 
+ 
+\section{Automates finis déterministes incomplets DFAi}
+
+\begin{frame}{Les DFAi}
+
+\begin{definition} Un \alert{automate fini déterministe à spécification incomplète} est un quintuplet $(\Sigma, Q, q_0,  \delta, F )$ où \pause 
+\begin{itemize}
+\item $\Sigma$ est un \alert{alphabet} \pause 
+\item $Q$ est un ensemble fini, appelé ensemble d'\alert{états}  \pause
+\item $q_0 \in Q$ est un état particulier, appelé \alert{état initial} \pause
+\item $\delta : Q \times \Sigma \to Q$ est une fonction \textcolor{RubineRed}{partielle}, dite \alert{fonction de 
+transition}. \pause
+\item $F \subseteq Q$ est un ensemble d'\alert{états} dits \alert{finaux} ou acceptants \end{itemize}
+\end{definition}
+\pause
+On évite de stocker des transitions inutiles.
+\end{frame}
+
+ 
+\begin{frame}{Exemple (analyse lexicale)}
+
+\begin{center}
+\begin{tikzpicture}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzstyle{wider}=[bend angle=60]
+\tikzstyle{narrower}=[bend angle=20]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (-3,0) {};
+
+\node[state] (Q0) at (180:2) {0};
+\node[state] (Q1) at (120:2) {1};
+\node[state, final] (Q2) at (60:2) {2};
+\node[state] (Q3) at (0:2) {3};
+\node[state] (Q4) at (-60:2) {4};
+\node[state] (Q5) at (-120:2) {5};
+
+\node[state, final] (Q6) at ($(Q1)+(120:2)$) {6};
+
+\node[state] (Q7) at ($(Q0)+(-120:2)$) {7};
+\node[state] (Q8) at ($(Q7)+(-60:2)$) {8};
+\node[state] (Q9) at ($(Q8)+(0:2)$) {9};
+\node[state, final] (Q10) at ($(Q9)+(0:2)$) {10};
+
+\node[initial] (F1) at ($(Q6)+(1,0)$) {};
+\path (Q6) edge[->, thick]  (F1);
+\node[initial] (F2) at ($(Q2)+(1,0)$) {};
+\path (Q2) edge[->, thick]  (F2);
+\node[initial] (F3) at ($(Q10)+(1,0)$) {};
+\path (Q10) edge[->, thick]  (F3);
+
+\path (I) edge[->, thick] (Q0);
+
+\path (Q0) edge[->, thick]  node{\texttt{i}} (Q1);
+\path (Q0) edge[->, thick]  node{\texttt{e}} (Q5);
+\path (Q5) edge[->, thick]  node{\texttt{l}} (Q4);
+\path (Q4) edge[->, thick]  node{\texttt{s}} (Q3);
+\path (Q3) edge[->, thick]  node{\texttt{e}} (Q2);
+\path (Q2) edge[->, thick]  node{\texttt{i}} (Q1);
+
+\path (Q1) edge[->, thick]  node{\texttt{f}} (Q6);
+\path (Q0) edge[->, thick]  node{\texttt{t}} (Q7);
+\path (Q7) edge[->, thick]  node{\texttt{h}} (Q8);
+\path (Q8) edge[->, thick]  node{\texttt{e}} (Q9);
+\path (Q9) edge[->, thick]  node{\texttt{n}} (Q10);
+
+
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+
+\begin{frame}{Fonctionnement}
+
+On étend $\delta$ en une fonction partielle $\delta^* : Q \times \Sigma^* \to Q$ 
+par
+$$ 
+\delta^* (q, x_1 x_2 \cdots x_n) =
+\left\{
+\begin{matrix}
+q & \text{si }  n = 0\\
+\text{non défini} & \text{ si } \delta(q,x_1) \text{ est non défini}\\
+ \delta^*( \delta(q,x_1), x_2 \cdots x_n) & \text{sinon}
+\end{matrix}
+\right.
+$$
+\end{frame}
+
+ 
+\begin{frame}{Exemple (analyse lexicale)}
+
+\begin{columns}
+\begin{column}{.6\textwidth}
+
+\begin{center}
+\begin{tikzpicture}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzstyle{wider}=[bend angle=60]
+\tikzstyle{narrower}=[bend angle=20]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (-3,0) {};
+
+\node[state] (Q0) at (180:2) {0};
+\node[state] (Q1) at (120:2) {1};
+\node[state, final] (Q2) at (60:2) {2};
+\node[state] (Q3) at (0:2) {3};
+\node[state] (Q4) at (-60:2) {4};
+\node[state] (Q5) at (-120:2) {5};
+
+\node[state, final] (Q6) at ($(Q1)+(120:2)$) {6};
+
+\node[state] (Q7) at ($(Q0)+(-120:2)$) {7};
+\node[state] (Q8) at ($(Q7)+(-60:2)$) {8};
+\node[state] (Q9) at ($(Q8)+(0:2)$) {9};
+\node[state, final] (Q10) at ($(Q9)+(0:2)$) {10};
+
+\node[initial] (F1) at ($(Q6)+(1,0)$) {};
+\path (Q6) edge[->, thick]  (F1);
+\node[initial] (F2) at ($(Q2)+(1,0)$) {};
+\path (Q2) edge[->, thick]  (F2);
+\node[initial] (F3) at ($(Q10)+(1,0)$) {};
+\path (Q10) edge[->, thick]  (F3);
+
+
+\path (I) edge[->, thick] (Q0);
+
+\path (Q0) edge[->, thick]  node{\texttt{i}} (Q1);
+\path (Q0) edge[->, thick]  node{\texttt{e}} (Q5);
+\path (Q5) edge[->, thick]  node{\texttt{l}} (Q4);
+\path (Q4) edge[->, thick]  node{\texttt{s}} (Q3);
+\path (Q3) edge[->, thick]  node{\texttt{e}} (Q2);
+\path (Q2) edge[->, thick]  node{\texttt{i}} (Q1);
+
+\path (Q1) edge[->, thick]  node{\texttt{f}} (Q6);
+\path (Q0) edge[->, thick]  node{\texttt{t}} (Q7);
+\path (Q7) edge[->, thick]  node{\texttt{h}} (Q8);
+\path (Q8) edge[->, thick]  node{\texttt{e}} (Q9);
+\path (Q9) edge[->, thick]  node{\texttt{n}} (Q10);
+
+
+\end{tikzpicture}
+\end{center}
+\end{column}
+\begin{column}{.4\textwidth}
+
+Le langage reconnu par cet automate est
+\uncover<2>{formé des 4 mots $\{ \texttt{if},  \texttt{else},  \texttt{elseif},  \texttt{then}\} $.}
+\end{column}
+\end{columns}
+
+\end{frame}
+
+\begin{frame}{Mots et langage acceptés}
+
+\begin{definition}
+On dit qu'un mot $w \in \Sigma^*$ est \alert{accepté} ou \alert{reconnu} par l'automate si 
+$$\delta^*(q_0,w) \in F. $$ 
+\end{definition}
+\pause
+
+\begin{definition} L'ensemble $L(\cA)$ des mots reconnus par un automate $\cA$ s'appelle le \alert{langage accepté}, ou \alert{reconnu}, par l'automate $\cA$.
+\end{definition}
+\end{frame} 
+
+\begin{comment}
+
+\begin{frame}{Exemple}
+
+\only<1>{Que reconnait l'automate suivant ?}
+\only<2>{Automate des terminaisons des verbes du premier groupe.}
+
+\begin{center}
+{\tiny
+\begin{tikzpicture}[scale = .8]
+\clip (-2,-3) rectangle (11,6.3);
+
+\tikzset{node distance=1cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=5mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzstyle{wider}=[bend angle=60]
+\tikzstyle{narrower}=[bend angle=20]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (-1,0) {};
+
+\node[state] (Q0) at (0,0) {0};
+
+\node[state, final] (Q1) at (80:3) {1};
+\node[state, final] (Q2) at (45:2) {2};
+\node[state] (Q3) at (4,-1.5) {3};
+\node[state] (Q4) at (95:5) {4};
+\node[state,final] (Q5) at (3,-2.5) {5};
+
+\node[state, final] (Q6) at ($(Q1)+(45:3)$) {6};
+\node[state] (Q7) at ($(Q6)+(0:4.5)$) {7};
+\node[state] (Q8) at ($(Q7)+(-45:3)$) {8};
+\node[state, final] (Q9) at (10,0) {9};
+
+\node[state,final] (Q10) at ($(Q1)+(-25:1.5)$) {10};
+\node[state] (Q11) at ($(Q10)+(0:1.5)$) {11};
+\node[state,final] (Q12) at ($(Q11)+(45:3)$) {12};
+\node[state] (Q13) at ($(Q11)+(0:1.5)$) {13};
+\node[state] (Q14) at ($(Q13)+(0:1.5)$) {14};
+
+\node[state] (Q15) at ($(Q13)+(-60:1.3)$) {15};
+\node[state] (Q16) at ($(Q9)+(160:2.5)$) {16};
+
+\node[state, final] (Q17) at ($(Q2)+(-45:1.5)$) {17};
+\node[state,final] (Q18) at ($(Q17)+(0:1.5)$) {18};
+\node[state,final] (Q19) at ($(Q18)+(0:2)$) {19};
+\node[state] (Q20) at ($(Q17)+(-45:1.5)$) {20};
+\node[state] (Q21) at ($(Q20)+(0:1.5)$) {21};
+
+\node[state] (Q22) at ($(Q3)+(15:2)$) {22};
+\node[state, final] (Q23) at ($(Q3)+(-15:2)$) {23};
+
+\node[state] (Q24) at ($(Q7)+(170:5)$) {24};
+\node[state,final] (Q25) at ($(Q9)+(-3,-2.5)$) {25};
+
+
+\path (I) edge[->, thick] (Q0);
+
+\path (Q0) edge[->, thick]  node{\texttt{a}} (Q1);
+\path (Q0) edge[->, thick]  node{\texttt{e}} (Q2);
+\path (Q0) edge[->, thick]  node{\texttt{â}} (Q3);
+\path (Q0) edge[->, thick]  node{\texttt{è}} (Q4);
+\path (Q0) edge[->, thick]  node{\texttt{é}} (Q5);
+
+\path (Q1) edge[->, thick]  node{\texttt{i}} (Q6);
+\path (Q6) edge[->, thick]  node{\texttt{e}} (Q7);
+\path (Q7) edge[->, thick]  node{\texttt{n}} (Q8);
+\path (Q8) edge[->, thick]  node{\texttt{t}} (Q9);
+
+\path (Q1) edge[->, thick]  node[pos=.25] {\texttt{n}} (Q8);
+\path (Q6) edge[->, thick, bend left=90]  node{\texttt{s},\texttt{t}} (Q9);
+
+\path (Q1) edge[->, thick]  node{\texttt{s}} (Q10);
+\path (Q2) edge[->, thick, bend right=12]  node[pos=.3] {\texttt{n}} (Q8);
+\path (Q10) edge[->, thick]  node{\texttt{s}} (Q11);
+\path (Q11) edge[->, thick]  node{\texttt{e}} (Q12);
+\path (Q11) edge[->, thick]  node{\texttt{i}} (Q13);
+\path (Q12) edge[->, thick, bend left = 5]  node[pos=.7] {\texttt{s}} (Q9);
+\path (Q12) edge[->, thick]  node[pos =.1] {\texttt{n}} (Q8);
+\path (Q13) edge[->, thick]  node{\texttt{e}} (Q14);
+\path (Q14) edge[->, thick]  node{\texttt{z}} (Q9);
+
+\path (Q13) edge[->, thick]  node{\texttt{o}} (Q15);
+\path (Q15) edge[->, thick]  node{\texttt{n}} (Q16);
+\path (Q16) edge[->, thick]  node[pos=0]{\texttt{s}} (Q9);
+
+\path (Q2) edge[->, thick]  node{\texttt{r}} (Q17);
+\path (Q17) edge[->, thick]  node{\texttt{a}} (Q18);
+\path (Q18) edge[->, thick]  node{\texttt{i}} (Q19);
+\path (Q19) edge[->, thick]  node[pos=0] {\texttt{s},\texttt{t}} (Q9);
+\path (Q18) edge[->, thick, bend right = 10]  node[pos=0.1,below]{\texttt{s}} (Q9);
+\path (Q19) edge[->, thick, bend right = 25]  node[pos = .95] {\texttt{e}} (Q7);
+
+\path (Q17) edge[->, thick]  node{\texttt{o}} (Q20);
+\path (Q20) edge[->, thick]  node{\texttt{n}} (Q21);
+\path (Q21) edge[->, thick]  node[pos=0.1]{\texttt{s}, \texttt{t}} (Q9);
+
+\path (Q3) edge[->, thick]  node{\texttt{m}} (Q22);
+\path (Q22) edge[->, thick]  node[pos=0,right]{\texttt{e}} (Q16);
+\path (Q3) edge[->, thick]  node{\texttt{t}} (Q23);
+\path (Q23) edge[->, thick]  node[pos=.04,right] {\texttt{e}} (Q16);
+
+\path (Q4) edge[->, thick]  node{\texttt{r}} (Q24);
+\path (Q24) edge[->, thick]  node{\texttt{e}} (Q7);
+
+\path (Q5) edge[->, thick]  node{\texttt{e}} (Q25);
+\path (Q25) edge[->, thick]  node{\texttt{s}} (Q9);
+\path (Q5) edge[->, thick, bend right = 25]  node{\texttt{s}} (Q9);
+
+\end{tikzpicture}
+}
+\end{center}
+
+
+
+\end{frame}
+
+\end{comment}
+
+\begin{frame}{\'Equivalence DFAi et DFA}
+
+\begin{definition}
+On dit qu'un état $q_\bot$ est un \alert{puits} si 
+$\delta^*(q_\bot,x) = q_\bot $. 
+\end{definition}
+\pause
+
+\begin{proposition} Pour tout DFAi  à $q$ état, il existe un DFA équivalent à $q+1$ états.
+\end{proposition}
+\pause
+
+\begin{proof} Rajouter un état puits non-final. Compléter l'automate avec des transitions vers le puits.
+\end{proof}
+\end{frame}
+
+\begin{frame}{Preuve en image}
+\begin{example}
+On considère, sur l'alphabet $\Sigma = \{ \texttt{a}, \texttt{b}, \texttt{c}\}$, l'automate qui reconnait le langage dénoté par l'expression régulière \texttt{c*ac*bc*}
+\begin{center}
+\begin{tikzpicture}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzstyle{wider}=[bend angle=60]
+\tikzstyle{narrower}=[bend angle=20]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+\node[state] (Q0) at (1,0) {$0$};
+\node[state] (Q1) at (3,0) {$1$};
+\node[state, final] (Q2) at (5,0) {$2$};
+\uncover<2->{\node[state] (P) at (3,-2) {$\bot$};}
+
+\node[initial] (F1) at ($(Q2)+(1,0)$) {};
+\path (Q2) edge[->, thick]  (F1);
+
+
+\path (I) edge[->, thick]  (Q0);
+\path (Q0) edge[->, thick]  node{\texttt{a}} (Q1);
+\path (Q1) edge[->, thick]  node{\texttt{b}} (Q2);
+
+\path (Q0) edge[->, thick, loop above] node {\texttt{c}} (Q0);
+\path (Q1) edge[->, thick, loop above] node {\texttt{c}} (Q1);
+\path (Q2) edge[->, thick, loop above] node {\texttt{c}} (Q2);
+
+\path<4-> (Q0) edge[->, thick]  node{\texttt{b}} (P);
+\path<5-> (Q1) edge[->, thick]  node{\texttt{a}} (P);
+\path<6-> (Q2) edge[->, thick]  node{\texttt{a}, \texttt{b}} (P);
+
+\uncover<3->{
+\path (P) edge[->, thick, loop below] node {\texttt{a}, \texttt{b},\texttt{c}} (P);
+}
+
+\end{tikzpicture}
+\end{center}
+
+\end{example}
+
+\end{frame} 
+
+\begin{frame}{\'Etats co-accessibles}
+
+\begin{definition} Un état $q \in Q$ est dit \alert{co-accessible} s'il existe un mot $w \in \Sigma^*$ tel que $ \delta^*(q,w)  \in F$.
+\end{definition}
+\pause
+
+En supprimant les états non co-accessibles, on conserve un automate équivalent.
+\pause
+
+\begin{definition} En supprimant les états non accessibles ou non co-accessibles d'un automate, on obtient l'automate \alert{émondé}.
+\end{definition}
+ \end{frame}
+ 
+\section{Automates finis non-déterministes (NFA)}
+
+ \begin{frame}{Les NFA}
+
+\begin{definition} Un \alert{automate fini non-déterministe} est un quintuplet $(\Sigma, Q, I,  \delta, F )$ où \pause 
+\begin{itemize}
+\item $\Sigma$ est un \alert{alphabet} \pause 
+\item $Q$ est un ensemble fini, appelé ensemble d'\alert{états}  \pause
+\item $I \subseteq Q$ est un ensemble d'états, appelés \alert{états initiaux} \pause
+\item $\delta \subseteq Q \times \Sigma \times Q$ est une \textcolor{RubineRed}{relation}, dite \alert{relation de transition}.\pause
+\item $F \subseteq Q$ est un ensemble d'\alert{états} dits \alert{finaux} ou acceptants \end{itemize}
+\end{definition}
+\pause
+On autorise des transitions multiples.
+\end{frame}
+
+\begin{frame}{Exemple de NFA}
+
+\begin{center}
+\begin{tikzpicture}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzstyle{wider}=[bend angle=60]
+\tikzstyle{narrower}=[bend angle=20]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (-1,0) {};
+
+\node[state] (Q0) at (0,0) {0};
+
+\node[state] (Q1) at (2,3) {$q_1$};
+\node[state,final] (Q2) at (3.5,3) {$q_2$};
+
+\node[state] (R1) at (2,1) {$r_1$};
+\node[state] (R2) at (3.5,1) {$r_2$};
+\node[state] (R3) at (5,1) {$r_3$};
+\node[state,final] (R4) at (6.5,1) {$r_4$};
+
+\node[state] (S1) at (2,-1) {$s_1$};
+\node[state] (S2) at (3.5,-1) {$s_2$};
+\node[state] (S3) at (5,-1) {$s_3$};
+\node[state] (S4) at (6.5,-1) {$s_4$};
+\node[state] (S5) at (8,-1) {$s_5$};
+\node[state,final] (S6) at (9.5,-1) {$s_6$};
+
+\node[state] (T1) at (2,-3) {$t_1$};
+\node[state] (T2) at (3.5,-3) {$t_2$};
+\node[state] (T3) at (5,-3) {$t_3$};
+\node[state,final] (T4) at (6.5,-3) {$t_4$};
+
+\node[initial] (F1) at ($(Q2)+(1,0)$) {};
+\path (Q2) edge[->, thick]  (F1);
+\node[initial] (F2) at ($(R4)+(1,0)$) {};
+\path (R4) edge[->, thick]  (F2);
+\node[initial] (F3) at ($(S6)+(1,0)$) {};
+\path (S6) edge[->, thick]  (F3);
+\node[initial] (F4) at ($(T4)+(1,0)$) {};
+\path (T4) edge[->, thick]  (F4);
+
+\path (I) edge[->, thick] (Q0);
+
+\path (Q0) edge[->, thick]  node{\texttt{i}} (Q1);
+\path (Q1) edge[->, thick]  node{\texttt{f}} (Q2);
+
+\path (Q0) edge[->, thick]  node{\texttt{e}} (R1);
+\path (R1) edge[->, thick]  node{\texttt{l}} (R2);
+\path (R2) edge[->, thick]  node{\texttt{s}} (R3);
+\path (R3) edge[->, thick]  node{\texttt{e}} (R4);
+
+\path (Q0) edge[->, thick]  node{\texttt{e}} (S1);
+\path (S1) edge[->, thick]  node{\texttt{l}} (S2);
+\path (S2) edge[->, thick]  node{\texttt{s}} (S3);
+\path (S3) edge[->, thick]  node{\texttt{e}} (S4);
+\path (S4) edge[->, thick]  node{\texttt{i}} (S5);
+\path (S5) edge[->, thick]  node{\texttt{f}} (S6);
+
+\path (Q0) edge[->, thick]  node{\texttt{t}} (T1);
+\path (T1) edge[->, thick]  node{\texttt{h}} (T2);
+\path (T2) edge[->, thick]  node{\texttt{e}} (T3);
+\path (T3) edge[->, thick]  node{\texttt{n}} (T4);
+
+
+
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+
+\begin{frame}{Fonctionnement et langage accepté}
+
+\begin{definition}
+Un mot $w = x_1x_2\cdots x_n \in \Sigma^*$ est \alert{accepté} par l'automate s'il existe une suite d'états $(q_0, q_1, \dots, q_n) \subseteq Q$ telle que \pause
+\begin{enumerate}
+\item l'état $q_0$ est initial, \pause
+\item pour tout indice $1 \le i \le n$,
+le triplet $(q_{i-1},x_i,q_i) \in Q \times \Sigma \times Q$ appartient à la relation de transition $\delta$. \pause
+\item l'état $q_n$ est final.
+\end{enumerate}
+\end{definition}
+\pause
+\begin{definition} L'ensemble $L(\cA)$ des mots reconnus par un automate  NFA s'appelle le \alert{langage accepté}, ou \alert{reconnu}, par l'automate.
+\end{definition}
+
+\end{frame}
+
+\begin{frame}{Exemple}
+
+Sur l'alphabet $\Sigma=  \{ \texttt{a},\texttt{b},\texttt{c}\}$, l'automate 
+\begin{center}
+\begin{tikzpicture}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+
+\node[state] (Q0) at (1,0) {$0$};
+\node[state] (Q1) at (3,0) {$1$};
+\node[state, final] (Q2) at (5,0) {$2$};
+
+\node[initial] (F) at ($(Q2)+(1,0)$) {};
+\path (Q2) edge[->, thick]  (F);
+
+\path (I) edge[->, thick]  (Q0);
+\path (Q0) edge[->, thick]  node{\texttt{a}} (Q1);
+\path (Q1) edge[->, thick]  node{\texttt{a},\texttt{b}} (Q2);
+
+\path (Q0) edge[->, thick, loop above] node {\texttt{a},\texttt{b}} (Q0);
+
+\end{tikzpicture}
+\end{center}
+reconnaît le langage dénoté par l'expression rationnelle \texttt{(a|b)*a(a|b)}.
+\end{frame}
+
+
+\begin{frame}{Déterminisation}
+
+\begin{proposition} Pour tout NFA à $q$ état, il existe un \alert{DFA équivalent} à moins de $2^q$ états.
+\end{proposition}
+\pause
+
+\begin{proof} Soit $\cA = (\Sigma, Q, I, \Delta, F)$ un NFA. On construit un DFA $(\Sigma, 2^Q, I, \delta, F')$  (où $2^Q$ est l'ensemble des parties de $Q$). \\ \pause
+On pose pour tout ensemble d'états $\mathbf{q} \subseteq Q$ et tout symbole $x \in \Sigma$, 
+$$ \delta (\mathbf{q}, x) = \left \{ q_1 \in Q \, ; \; \exists q_0 \in \mathbf{q} \text{ t.q. } (q_0, x , q_1) \in \Delta \right\}.$$ \pause
+On note $F' = \{ \mathbf{q} \subseteq Q ; \mathbf{q} \cap F \neq \emptyset \}$.
+\pause
+
+On prouve par récurrence sur $|w|$ que $\delta^* (I,w) $ est l'ensemble des états auxquels on peut accéder par un chemin dans $\Delta$ démarrant dans $I$ et consommant les lettres de $w$.
+\end{proof}
+
+\end{frame}
+ 
+\begin{frame}{Exemple de déterminisation}
+
+\begin{columns}
+\begin{column}{.48 \textwidth}
+
+\begin{center}
+\begin{tikzpicture}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+
+\node[state] (Q0) at (1,0) {$0$};
+\node[state] (Q1) at (3,0) {$1$};
+\node[state, final] (Q2) at (5,0) {$2$};
+
+\node[initial] (F) at ($(Q2)+(1,0)$) {};
+\path (Q2) edge[->, thick]  (F);
+
+
+\path (I) edge[->, thick]  (Q0);
+\path (Q0) edge[->, thick]  node{\texttt{a}} (Q1);
+\path (Q1) edge[->, thick]  node{\texttt{a},\texttt{b}} (Q2);
+
+\path (Q0) edge[->, thick, loop above] node {\texttt{a},\texttt{b}} (Q0);
+
+\end{tikzpicture}
+\end{center}
+\uncover<2->{
+$$
+\begin{array}{|c|c|c|}
+\hline
+& a & b \\ \hline
+\{0\} & \alt<-2>{?}{ \{0,1\} } & \alt<-3>{?}{ \{0\} } \\ 
+\uncover<3->{\{0,1\}} & \uncover<3->{ \alt<-4>{?}{ \{0,1,2\} } }&  \uncover<3->{ \alt<-5>{?}{ \{0,2\} } }  \\
+\uncover<5->{\{0,1,2\}} & \uncover<5->{ \alt<-6>{?}{ \{0,1,2\} } }&  \uncover<5->{ \alt<-7>{?}{ \{0,2\} } }  \\
+\uncover<6-10>{\{0,2\}} & \uncover<6->{ \alt<-8>{?}{ \{0,1\} } }&  \uncover<6->{ \alt<-9>{?}{ \{0\} } }  \\
+& \phantom{ \{0,1,2\}} & \phantom{ \{0,1,2\}} \\
+\hline
+\end{array}
+$$
+}
+\end{column}
+\begin{column}{.48 \textwidth}
+
+\begin{center}
+\begin{tikzpicture}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (-1,0) {};
+
+\uncover<2->{\node[state] (Q0) at (0,0) {$\{0\}$};}
+\uncover<3->{\node[state, inner sep=0] (Q1) at (1.5,2) {$\{0,1\}$};}
+\uncover<6->{\node[state, final, inner sep=0] (Q2) at (3,0) {$\{0,2\}$};
+\node[initial] (F1) at ($(Q2)+(1.2,0)$) {};
+\path (Q2) edge[->, thick]  (F1);
+}
+\uncover<5->{\node[state, final, inner sep=0] (Q3) at (3,4) {$\{0,1,2\}$};
+\node[initial] (F2) at ($(Q3)+(1.2,0)$) {};
+\path (Q3) edge[->, thick]  (F2);
+}
+
+
+\uncover<2->{\path (I) edge[->, thick]  (Q0);}
+\uncover<3->{\path (Q0) edge[->, thick]  node{\texttt{a}} (Q1);}
+\uncover<5->{\path (Q1) edge[->, thick]  node{\texttt{a}} (Q3);}
+\uncover<6->{\path (Q1) edge[->, thick, bend left=15]  node{\texttt{b}} (Q2);}
+\uncover<9->{\path (Q2) edge[->, thick, bend left=15]  node{\texttt{a}} (Q1);}
+\uncover<10->{\path (Q2) edge[->, thick, bend left = 5]  node{\texttt{b}} (Q0);}
+\uncover<8->{\path (Q3) edge[->, thick]  node{\texttt{b}} (Q2);}
+
+\uncover<4->{\path (Q0) edge[->, thick, loop above, in = 100, out = 80] node {\texttt{b}} (Q0);}
+\uncover<7->{\path (Q3) edge[->, thick, loop above, in = 100, out = 80] node {\texttt{a}} (Q3);}
+
+\end{tikzpicture}
+\end{center}
+
+\end{column}
+\end{columns}
+
+\end{frame} 
+ 
+\section{Automates finis non-déterministes à transitions spontanées ($\varepsilon$NFA)}
+
+ \begin{frame}{Les $\varepsilon$NFA}
+
+\begin{definition} Un \alert{automate fini non-déterministe  à transition spontanées} est un quintuplet $(\Sigma, Q, I,  \delta, F )$ où \pause 
+\begin{itemize}
+\item $\Sigma$ est un \alert{alphabet} \pause 
+\item $Q$ est un ensemble fini, appelé ensemble d'\alert{états}  \pause
+\item $I \subseteq Q$ est un ensemble d'états, appelés \alert{états initiaux} \pause
+\item $\delta \subseteq Q \times \textcolor{RubineRed}{ ( \Sigma  \cup \{ \varepsilon \} ) }\times Q$ est une relation, dite \alert{relation de transition}.\pause
+\item $F \subseteq Q$ est un ensemble d'\alert{états} dits \alert{finaux} ou acceptants \end{itemize}
+\end{definition}
+\pause
+On autorise des \alert{transitions} dites \alert{spontanées}.
+\end{frame}
+
+\begin{frame}{Exemple avec des transitions spontanées}
+
+
+\begin{center}
+\begin{tikzpicture}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+
+\node[state] (Q0) at (1,0) {$0$};
+\node[state] (Q1) at (3,0) {$1$};
+\node[state, final] (Q2) at (5,0) {$2$};
+
+\node[initial] (F) at ($(Q2)+(1,0)$) {};
+\path (Q2) edge[->, thick]  (F);
+
+\path (I) edge[->, thick]  (Q0);
+\path (Q0) edge[->, thick]  node{$\varepsilon$} (Q1);
+\path (Q1) edge[->, thick]  node{$\varepsilon$} (Q2);
+
+\path (Q0) edge[->, thick, loop above] node {\texttt{a}} (Q0);
+\path (Q1) edge[->, thick, loop above] node {\texttt{b}} (Q1);
+\path (Q2) edge[->, thick, loop above] node {\texttt{c}} (Q2);
+
+\end{tikzpicture}
+\end{center}
+\end{frame}
+ 
+\begin{frame}{Fonctionnement et langage accepté}
+
+\begin{definition}
+Un mot $w  \in \Sigma^*$ est \alert{accepté} par l'automate s'il existe une suite d'états $(q_0, q_1, \dots, q_n) \in Q^{n+1}$ et une suite $( t_1, \dots, t_n) \in  (\Sigma \cup \{ \epsilon \} )^n  $ telle que \pause
+\begin{enumerate}
+\item l'état $q_0$ est initial, \pause
+\item pour tout indice $1 \le i \le n$,
+le triplet $(q_{i-1},t_i,q_i) \in Q \times \Sigma \cup \{ \epsilon \}  \times Q$ appartient à la relation de transition $\delta$,  \pause
+\item l'état $q_n$ est final, \pause
+\item la concatenation $t_1 t_2 \cdots t_n$ égale le mot $w$.
+\end{enumerate}
+\end{definition}
+\pause
+\begin{definition} L'ensemble $L(\cA)$ des mots reconnus par un automate  NFA s'appelle le \alert{langage accepté}, ou \alert{reconnu}, par l'automate.
+\end{definition}
+
+\end{frame}
+ 
+ 
+\begin{frame}{Exemple}
+
+Sur l'alphabet $\Sigma=  \{ \texttt{a},\texttt{b},\texttt{c}\}$, l'automate 
+\begin{center}
+\begin{tikzpicture}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+
+\node[state] (Q0) at (1,0) {$0$};
+\node[state] (Q1) at (3,0) {$1$};
+\node[state, final] (Q2) at (5,0) {$2$};
+
+\node[initial] (F) at ($(Q2)+(1,0)$) {};
+\path (Q2) edge[->, thick]  (F);
+
+
+\path (I) edge[->, thick]  (Q0);
+\path (Q0) edge[->, thick]  node{$\varepsilon$} (Q1);
+\path (Q1) edge[->, thick]  node{$\varepsilon$} (Q2);
+
+\path (Q0) edge[->, thick, loop above] node {\texttt{a}} (Q0);
+\path (Q1) edge[->, thick, loop above] node {\texttt{b}} (Q1);
+\path (Q2) edge[->, thick, loop above] node {\texttt{c}} (Q2);
+
+\end{tikzpicture}
+\end{center}
+reconnaît le langage dénoté par l'expression rationnelle \texttt{a*b*c*}.
+\end{frame}
+
+
+
+\begin{frame}{Vers l'élimination des $\varepsilon$-transitions}
+
+\begin{definition} On appelle \alert{$\varepsilon$-fermeture} d'un état $q \in Q$ l'ensemble
+$ C(q) \subseteq Q$ des états accessibles depuis $q$ par $\varepsilon$-transition.
+\end{definition}
+\pause
+
+\begin{example}
+Dans l'automate
+\begin{center}
+\begin{tikzpicture}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+
+\node[state] (Q0) at (1,0) {$0$};
+\node[state] (Q1) at (3,0) {$1$};
+\node[state, final] (Q2) at (5,0) {$2$};
+
+\node[initial] (F) at ($(Q2)+(1,0)$) {};
+\path (Q2) edge[->, thick]  (F);
+
+
+\path (I) edge[->, thick]  (Q0);
+\path (Q0) edge[->, thick]  node{$\varepsilon$} (Q1);
+\path (Q1) edge[->, thick]  node{$\varepsilon$} (Q2);
+
+\path (Q0) edge[->, thick, loop above] node {\texttt{a}} (Q0);
+\path (Q1) edge[->, thick, loop above] node {\texttt{b}} (Q1);
+\path (Q2) edge[->, thick, loop above] node {\texttt{c}} (Q2);
+
+\end{tikzpicture}
+\end{center}
+on a  $C(0) = \pause  \{0,1,2\}$,  $C(1) = \pause  \{1,2\}$  et $C(2) =  \pause  \{2\}$.
+\end{example}
+
+\end{frame}
+
+
+\begin{frame}{\'Elimination des $\varepsilon$-transitions}
+
+\begin{proposition} Pour tout $\varepsilon$NFA, il existe un \alert{NFA équivalent} avec le même ensemble d'états.
+\end{proposition}
+\pause
+
+\begin{proof} Soit $(Q,I,\Delta, F)$ un $\varepsilon$NFA. \pause On remplace $\Delta$ par
+$$ \Delta^\S =  \{  (q,x,q') \, ; \; \exists q'' \in C(q) \text{ et } (q'',x,q') \in \Delta \}.$$ \pause
+On remplace $F$ par 
+$$F^\S =  \{ q \in Q \, ; \;  C(q) \cap F \neq \emptyset \} .$$ \pause
+On prouve que $(Q,I,\Delta^\S, F^\S)$ est équivalent.
+\end{proof}
+
+\end{frame}
+
+
+\begin{frame}{Exemple d'élimination des transitions}
+\only<1>{Considérons l'automate suivant qui reconnaît le langage dénoté par l'expression régulière \texttt{a*b*c*}.}
+\only<2-5>{On complète les transition issues de $q=0$. \\ Notons que $C(0) = \{ 0, \textcolor<2>{RubineRed}{1}, \textcolor<4>{RubineRed}{2}\}$.}
+\only<6-7>{On complète les transition issues de $q=1$. \\ Notons que $C(1) = \{ 1, \textcolor<6>{RubineRed}{2} \}$.}
+\only<8>{On complète les transition issues de $q=2$. \\ Notons que $C(1) = \{ 2 \}$ : il n'y a pas d'ajouts à faire.}
+\only<9>{L'état $q=0$ devient final car $C(0) = \{ 0, 1, \textcolor{RubineRed}{2} \} $ contient un état final.}
+\only<10>{L'état $q=1$ devient final car $C(1) = \{ 1, \textcolor{RubineRed}{2} \} $ contient un état final.}
+
+
+\begin{center}
+\begin{tikzpicture}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+
+\node<-8>[state] (Q0) at (1,0) {$0$};
+\node<9>[state, final, NavyBlue] (Q0) at (1,0) {$0$};
+\node<10->[state, final] (Q0) at (1,0) {$0$};
+\node<-9>[state] (Q1) at (3,1) {$1$};
+\node<10>[state, final, NavyBlue] (Q1) at (3,1) {$1$};
+\node<11->[state, final] (Q1) at (3,1) {$1$};
+
+\node[state, final] (Q2) at (5,0) {$2$};
+\node[state] (Q3) at (1,-2) {$3$};
+
+\node[initial] (F) at ($(Q2)+(1,0)$) {};
+
+\alt<9,10>{\path[Dandelion] (Q2) edge[->, thick]  (F);}{\path (Q2) edge[->, thick]  (F);}
+
+\path (I) edge[->, thick]  (Q0);
+\path (Q0) edge[->, thick]  node[left] {\texttt{a}} (Q3);
+
+
+\path<1,3,5-8,10> (Q0) edge[->, thick]  node[below] {$\varepsilon$} (Q1);
+
+\path<2,4,9>[Dandelion] (Q0) edge[->, thick]  node[below]{$\varepsilon$} (Q1);
+\path<2>[NavyBlue] (Q0) edge[->, thick, bend left]  node{$\texttt{b}$} (Q1);
+
+\path<4>[NavyBlue] (Q0) edge[->, thick, bend right]  node{$\texttt{c}$} (Q2);
+\path<3-> (Q0) edge[->, thick, bend left]  node{$\texttt{b}$} (Q1);
+\path<5-> (Q0) edge[->, thick, bend right]  node{$\texttt{c}$} (Q2);
+
+\path<1-3,5,7-8> (Q1) edge[->, thick]  node[below]{$\varepsilon$} (Q2);
+\path<4,6,9,10>[Dandelion] (Q1) edge[->, thick]  node[below]{$\varepsilon$} (Q2);
+\path<6>[NavyBlue] (Q1) edge[->, thick, bend left]  node[pos=.3] {\texttt{c}} (Q2);
+\path<7-> (Q1) edge[->, thick, bend left]  node[pos=.3] {\texttt{c}} (Q2);
+
+\path (Q0) edge[->, thick, loop above] node {\texttt{a}} (Q0);
+\alt<2>{\path[Dandelion] (Q1) edge[->, thick, loop above] node {\texttt{b}} (Q1);}{\path (Q1) edge[->, thick, loop above] node {\texttt{b}} (Q1);}
+\alt<4,6>{\path[Dandelion] (Q2) edge[->, thick, loop above] node {\texttt{c}} (Q2);}{\path (Q2) edge[->, thick, loop above] node {\texttt{c}} (Q2);}
+
+\node[initial] (F1) at ($(Q0)+(1,0)$) {};
+\path<9>[NavyBlue] (Q0) edge[->, thick]  (F1);
+\path<10-> (Q0) edge[->, thick]  (F1);
+\node[initial] (F2) at ($(Q1)+(0,-1)$) {};
+\path<10>[NavyBlue] (Q1) edge[->, thick]  (F2);
+\path<11-> (Q1) edge[->, thick]  (F2);
+
+
+\end{tikzpicture}
+\end{center}
+
+
+\end{frame}
+
+
+
+\end{document}

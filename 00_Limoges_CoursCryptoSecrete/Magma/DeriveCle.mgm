@@ -1,0 +1,25 @@
+
+/* Algorithme de derivation de cle */
+
+
+Geffe:=function(Etat)
+/* filtre l'etat interne du LFSR sur les indices 1, 8 et 16 */
+return Etat[1]*Etat[8]+Etat[8]*Etat[16]+Etat[16];
+end function;
+
+/* polynome caracteristique du LFSR (reciproque du polynome de retroaction) */
+q:=x^20+x^10+x^9+x^7+x^6+x^5+x^4+x+1;
+
+DeriveCle:=function(cle,r)
+/* cle: cle maitre de 16 bits, r: nombre de tours,
+retourne une liste de r cles de tours de 16 bits chacune */
+CT:=[];
+Etat:=cle;
+t:=16*r;
+for i:=1 to t do
+   Append(~CT,Geffe(Etat));
+   Etat:=LFSRStep(q,Etat);
+end for;
+return Partition(CT,16);
+end function;
+

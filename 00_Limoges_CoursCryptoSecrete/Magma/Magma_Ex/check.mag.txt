@@ -1,0 +1,124 @@
+u := -2^107 + 2^105 + 2^93 + 2^5;        
+p := ((u-1)^2*(u^4 - u^2 + 1) div 3) + u;
+printf "p = ";
+p;                                       
+//1082159996029801447407061915918058655017421337462511263853382495313523741057008334847967336392717312405560092419564537672318099867365585979660877534008398116971703340756992\
+//868556828633685753867
+printf "check that p is prime: ";
+IsPrime(p);
+//true
+((u-1)^2*(u^4 - u^2 + 1) mod 3);         
+//0
+Ceiling(Log(2,p));
+//638
+r := u^4 - u^2 + 1;
+//IsPrime(r);
+//true
+Ceiling(Log(2,r));
+//427
+t := u + 1;   
+//(p+1-t) mod r;
+//0
+//p mod 3;
+//1
+
+lambda0 := u^5 - 2*u^4 + 2*u^2 - u + 3;
+lambda1 := u^4 - 2*u^3 + 2*u - 1;
+lambda2 := u^3 - 2*u^2 + u;
+lambda3 := u^2 - 2*u + 1;
+
+exp := Evaluate(CyclotomicPolynomial(12), p) div r;
+
+lambda0 + lambda1*p + lambda2*p^2 + lambda3*p^3 eq 3*exp;
+
+lambda_3 := u^2 - (u-1) - u;
+lambda_2 := lambda_3*u;
+lambda_1 := lambda_2 *u + (u-1);
+lambda_0 := lambda_1 * u + 3;
+
+
+Fp := FiniteField(p,1);
+Fp12<T> := GF(p^12);
+f := Random(Fp12);
+f := f^((p^6-1)*(p^2+1));
+
+t0 := f^2;
+t1 := t0 ^ (u div 2);
+t2 := t1 ^ u;
+t3 := f^(-1);
+t3 := t3*t1;
+printf "check t3 eq f^(u-1): "; t3 eq f^(u-1);
+
+t1 := t1*t3;
+t1 := t1^(-1);
+t1 := t1*t2;
+printf "check t1 eq f^(lambda3): "; t1 eq f^lambda3;
+
+t2 := t1^u;
+printf "check t2 eq f^(lambda2): "; t2 eq f^lambda2;
+
+t4 := t2^u;
+t4 := t4*t3;
+printf "check t4 eq f^(lambda1): "; t4 eq f^lambda1;
+printf "check t4 eq f^(lambda_1): "; t4 eq f^lambda_1;
+
+t3:= t4^u;
+t3 := t3*t0;
+t3 := t3*f;
+
+t4 := t4^p;
+t3 := t3*f;
+
+t4 := t4^p;
+t3 := t3*t4;
+
+t4 := t2^(p^2);
+t3 := t3*t4;
+
+t4 := t1^(p^3);
+t3 := t3*t4;
+
+printf "check final t3 eq f^(3*exp): "; t3 eq f^(3*exp);
+
+printf "\n CHECK BLS 24 CURVE.\n";
+
+QQ := Rationals();
+QQu<u> := PolynomialRing(QQ);
+
+l0 := u^9- 2*u^8 + u^7 - u^5 + 2*u^4 - u^3 + 3;
+l1 := u^8 - 2*u^7 + u^6 - u^4 + 2*u^3 - u^2;
+l2 := u^7 - 2*u^6 + u^5 - u^3 + 2*u^2 - u;
+l3 := u^6 - 2*u^5 + u^4 - u^2 + 2*u- 1;
+l4 := u^5 - 2*u^4 + u^3;
+l5 := u^4 - 2*u^3 + u^2;
+l6 := u^3 - 2*u^2 + u;
+l7 := u^2 - 2*u+ 1;
+
+r := u^8 - u^4 + 1;
+p := ((u-1)^2*r) / 3 + u; 
+pp := p^8 - p^4 + 1;
+pp mod r;
+
+Phi24p := Evaluate(CyclotomicPolynomial(24),p);
+l0 + l1*p + l2*p^2 + l3*p^3 + l4*p^4 + l5*p^5 + l6*p^6 + l7*p^7 eq 3*(Phi24p div r);  
+//true
+
+L7 := l7;
+L6 := u*L7;
+L5 := u*L6;
+L4 := u*L5;
+L3 := L4*u - L7;
+L2 := u*L3;
+L1 := u*L2;
+L0 := u*L1 + 3;
+
+L0 eq l0;
+L1 eq l1;
+L2 eq l2;
+L3 eq l3;
+L4 eq l4;
+L5 eq l5;
+L6 eq l6;
+
+//true everywhere
+

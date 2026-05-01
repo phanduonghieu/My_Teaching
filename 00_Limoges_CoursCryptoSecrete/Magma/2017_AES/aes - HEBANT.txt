@@ -1,0 +1,335 @@
+"-"^80;
+"HEBANT Chloe", " "^50, "25/01/17";
+" "^30, "AES";
+"";
+"";
+
+Z := IntegerRing();
+F2<a> := PolynomialRing(IntegerRing(2));
+f := a^8 + a^4 + a^3 + a + 1;
+R<x> := quo<F2|f>;
+R2<X> := PolynomialRing(R);
+
+// ------------------------------------
+
+convertOctetToPoly := function(F2, R, seq_coef) 	// [a0,a1,a2,a3,a4,a5,a6,a7] => a8*x^8 + a7*x^7 + ... + a1*x + 1
+	seq := [seq_coef[i] : i in [#seq_coef..1 by -1]];
+	A := Polynomial(R, seq);
+	//A := Polynomial(R, seq_coef);
+	return R!F2!A;
+end function;
+
+convertPolyToOctet := function(poly) 				// a8*x^8 + a7*x^7 + ... + a1*x + 1 => [a0,a1,a2,a3,a4,a5,a6,a7]
+	seq := [Coefficient(poly,7-i) : i in [0..7]];
+	return seq;
+end function;
+
+convertWordTo4Octets := function(s) 				// pour couper une entree de 128b en 4 sequences de 32b
+	seq1 := [s[i] : i in [1..32]];
+	seq2 := [s[i] : i in [33..64]];
+	seq3 := [s[i] : i in [65..96]];
+	seq4 := [s[i] : i in [97..128]];
+	return [seq1,seq2,seq3,seq4];
+end function;
+
+convert4OctetsToOctet := function(s) 				// pour couper une entree de 32b en 4 sequences de 8b
+	seq1 := [s[i] : i in [1..8]];
+	seq2 := [s[i] : i in [9..16]];
+	seq3 := [s[i] : i in [17..24]];
+	seq4 := [s[i] : i in [25..32]];
+	return [seq1,seq2,seq3,seq4];
+end function;
+
+convertOctetsToWord := function(s) 					// pour rassembler 4 sequences en une
+	return s[1] cat s[2] cat s[3] cat s[4];
+end function;
+
+afficherWord := function(m) 						// pour un affichage des 128b, affichage en ecriture decimale [[a1,a2,a3,a4],...,[a12,a13,a14,a15]] ou les ai sont des octets
+	s1 := convertWordTo4Octets(m);
+	s2 := [];
+	x := [];
+	for i in [4..1 by -1] do
+		s2[i] := convert4OctetsToOctet(s1[i]);
+		x[i] := [];
+		for j in [4..1 by -1] do
+			x[i][j] := Z!0;
+			for k in [0..7] do
+				x[i][j] := x[i][j] + Z!(s2[i][j][k+1])*2^(7-k);
+			end for;
+		end for;
+	end for;
+	for i in [1..4] do 
+		print x[i];
+	end for;
+	return "";
+end function;
+
+AddRoundKey := function(seq1,seq2) 					// pour faire le xor de 2 mots de 128b
+	return [IntegerRing(2)!(seq1[i] + seq2[i]) : i in [1..128]];
+end function;
+
+SubByte_aux := function(F2, R, A) 					// prend un polynome B en entree et renvoie le polynome C = P1*B^-1 + P2 mod x^8+1 
+	a := F2.1;
+	x := R.1;
+	T := R!0;
+	if not A eq 0 then
+		T := A^(-1);
+	end if;
+	//P1 := a^7 + a^6 + a^5 + a^4 + 1;
+	P1 := a^4 + a^3 + a^2 + a + 1;
+	//P2 := a^7 + a^6 + a^2 + a;
+	P2 := a^6 + a^5 + a + 1;
+	B := (F2!T * F2!P1) mod F2!(a^8+1); 
+	B := (B + F2!P2) mod F2!(a^8+1);
+	return R!B;
+end function;
+
+//utilise la fonction SubByte_aux pour faire l'operation sur des mots de 128b 
+//(on coupe la chaine en 16 morceaux qu'on transforme en polynome, 
+//on applique la fonction, 
+//puis on reconstruit)
+
+SubByte := function(F2, R, s)
+	s1 := convertWordTo4Octets(s);
+	s2 := [];
+	s5 := [];
+	for i in [1..4] do
+		s2[i] := convert4OctetsToOctet(s1[i]);
+		s3 := [];
+		s4 := [];
+		for j in [1..4] do
+			s3[j] := SubByte_aux(F2, R, convertOctetToPoly(F2, R, s2[i][j]));
+			s4[j] := convertPolyToOctet(s3[j]);
+		end for;
+		s5[i] := convertOctetsToWord(s4);
+	end for;
+	return convertOctetsToWord(s5);
+end function;
+
+ShiftRow := function(s) 				// on applique une rotation sur les lignes, dans notre affichage cela revient a faire une rotation sur les colonnes
+	s1 := convertWordTo4Octets(s);
+
+	s2 := [];
+	s3 := [];
+	for i in [1..4] do 
+		s2[i] := convert4OctetsToOctet(s1[i]);
+		s3[i] := [];
+	end for;
+
+	for i in [1..4] do 
+		s3[1][i] := s2[i][i]; // on ne bouge pas 
+	end for;	
+
+	for i in [1..4] do
+		s3[2][i] := s2[(i mod 4) +1][i]; // on decale de 1
+	end for;
+
+	for i in [1..4] do
+		s3[3][i] := s2[((i+1) mod 4)+1][i]; // on decale de 2
+	end for;
+
+	for i in [1..4] do 
+		s3[4][i] := s2[((i+2) mod 4) +1][i]; // on decale de 3
+	end for;
+
+	s4 := []; 							// on reconstruit
+	for i in [1..4] do 
+		s4[i] := convertOctetsToWord(s3[i]);
+	end for;
+
+	return convertOctetsToWord(s4);
+end function;
+
+MixColumn_aux := function(R2, b) 	//on se place dans F_2^8[X]
+	B := R2!Polynomial(R2, b); 		// B = b0 + b1 X + b2 X^2 + b3 X^3
+	c := [x,1,1,x+1];				// C = x + 1 X + 1 X^2 + (x+1) X^3
+	C := R2!Polynomial(R2, c); 		
+	B := B*C mod (X^4+1); 			// B*C mod X^4+1
+	return [Coefficient(B,i) : i in [0..3]]; //on renvoit les coefficients correspondant a des elements de F_2^8
+end function;
+
+// on utilise la fonction MixColumn_aux pour travailler sur des mots de 128b
+// on decoupe le mots de 128b en morceaux de 8b
+// on doit convertir les octets en polynomes puis utiliser la fonction precedente
+// reconvertir en octets
+// reconstruire le mot de 128b
+MixColumn := function(F2, R, R2, s) 
+	s1 := convertWordTo4Octets(s);
+	s2 := [];
+	s5 := [];
+	s6 := [];
+	for i in [1..4] do
+		s5[i] := [];
+		s2[i] := convert4OctetsToOctet(s1[i]);
+		s3 := [];
+		for j in [1..4] do
+			s3[j] := R!F2!convertOctetToPoly(F2, R, s2[i][j]);
+		end for;
+		s4 := MixColumn_aux(R2, s3);
+		for j in [1..4] do
+			s5[i][j] := convertPolyToOctet(s4[j]);
+		end for;
+		s6[i] := convertOctetsToWord(s5[i]);
+	end for;
+	return convertOctetsToWord(s6);
+end function;
+
+//KEY EXPANSION
+XOR := function(s1,s2)
+	return [IntegerRing(2)!(s1[i] + s2[i]): i in [1..8]];
+end function;
+
+Rcon := function(F2, R, nb_tour) // renvoie l'octet correspondant a x^(nb_tour-1) dans F_2^8
+	b := R!x;
+	return convertPolyToOctet(R!b^(nb_tour-1));
+end function;
+
+// on coupe le mot de 128b en morceaux de 8b
+// pour former les 4 premiers octets de la cle suivante :
+// on xor les 4 premiers octets de la cle, les 4 derniers de la cle (dont on a applique une rotation puis byteSub) et Rcon
+// pour former les octets 5 a 8 de la cle suivante :
+// on xor les octets 5 a 8 de la cle, les 4 premiers de la cle suivante
+// pour former les octets 9 a 12 de la cle suivante :
+// on xor les octets 9 a 12 de la cle, les octets 5 a 8 de la cle suivante
+// pour former les octets 13 a 16 de la cle suivante :
+// on xor les octets 13 a 16 de la cle, les octets 9 a 12 de la cle suivante
+
+KeyExpansion := function(F2, R, key, nb_tour)
+	s := convertWordTo4Octets(key);
+	s1 := [];
+	for i in [1..4] do
+		s1[i] := convert4OctetsToOctet(s[i]);
+	end for;
+	s2 := [];
+	for i in [1..4] do
+		s2[i] := s1[4][(i mod 4) +1];
+	end for;
+	s3 := [];
+	for i in [1..4] do
+		s3[i] := convertPolyToOctet(SubByte_aux(F2,R,convertOctetToPoly(F2,R,s2[i])));
+	end for;
+	t1 := [];
+	t1[1] := [];
+	t1[2] := [];
+	t1[3] := [];
+	t1[4] := [];
+	for i in [1..4] do
+		if i eq 1 then 
+			t1[1][i] := XOR(XOR(s1[1][i],s3[i]),Rcon(F2, R, nb_tour));
+		else
+			t1[1][i] := XOR(s1[1][i],s3[i]);
+		end if;
+		t1[2][i] := XOR(t1[1][i],s1[2][i]);
+		t1[3][i] := XOR(t1[2][i],s1[3][i]);
+		t1[4][i] := XOR(t1[3][i],s1[4][i]);
+	end for;
+	t2 := [];
+	for i in [1..4] do
+		t2[i] := convertOctetsToWord(t1[i]);
+	end for;
+	return convertOctetsToWord(t2);
+end function;
+
+//AES
+Round := function(F2, R, R2, m, k, nb_round)
+	print "Tour numero : ", nb_round;
+	c := SubByte(F2, R, m);
+	print "SubByte";
+	afficherWord(c);
+
+	c := ShiftRow(c);
+	print "ShiftRow";
+	afficherWord(c);
+
+	c := MixColumn(F2, R, R2, c);
+	print "MixColumn";
+	afficherWord(c);
+
+	k := KeyExpansion(F2, R, k, nb_round);
+	print "KeyExpansion";
+	afficherWord(k);
+
+	c := AddRoundKey(c,k);
+	print "AddRoundKey";
+	afficherWord(c);
+
+	return c,k;
+end function;
+
+// ------------------------------------
+
+//key := [Random(GF(2)) : i in [1..128]];
+//m := [Random(GF(2)) : i in [1..128]];
+
+/*
+m := [
+	1,0,0,0,0,0,1,0,1,0,0,1,0,1,1,0,
+	1,0,1,1,0,0,1,0,0,0,1,1,0,0,0,0,
+	0,0,0,1,0,1,0,1,1,0,0,0,1,1,0,0,
+	1,0,0,1,0,1,1,0,1,0,1,1,1,0,1,0,
+	1,1,0,1,1,1,1,1,0,1,0,0,1,0,0,0,
+	1,0,0,1,0,0,0,1,1,0,1,0,1,1,1,1,
+	1,0,1,1,0,0,0,1,0,1,1,0,0,1,0,1,
+	0,1,1,0,0,0,0,1,0,0,0,1,0,0,1,1
+	];
+
+key := [
+	1,0,1,1,0,1,0,1,0,0,0,1,0,0,0,1,
+	0,0,1,1,0,0,0,0,1,1,1,1,0,0,1,0,
+	0,1,1,1,1,1,1,0,0,0,0,1,1,0,0,0,
+	0,0,0,1,0,0,0,0,1,1,1,0,1,1,0,0,
+	1,1,0,1,0,0,1,0,0,1,1,1,1,1,1,0,
+	1,0,1,1,1,0,1,0,1,0,1,0,1,0,0,1,
+	1,0,0,1,0,1,0,0,1,0,0,0,0,1,1,0,
+	0,0,0,0,1,1,1,1,0,1,1,0,1,0,1,1
+	];*/
+
+m := [
+	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+	0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,
+	0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,
+	0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,1,
+	0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1,
+	0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,1,
+	0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,1,
+	0,0,0,0,1,1,1,0,0,0,0,0,1,1,1,1
+	];
+
+key := [
+	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,
+	0,0,0,0,0,0,1,0,0,0,0,0,0,0,1,1,
+	0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,1,
+	0,0,0,0,0,1,1,0,0,0,0,0,0,1,1,1,
+	0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,1,
+	0,0,0,0,1,0,1,0,0,0,0,0,1,0,1,1,
+	0,0,0,0,1,1,0,0,0,0,0,0,1,1,0,1,
+	0,0,0,0,1,1,1,0,0,0,0,0,1,1,1,1
+	];
+
+afficherWord(m);
+afficherWord(key);
+
+print "AddRoundKey";
+c := AddRoundKey(m,key);
+afficherWord(c);
+
+for i in [1..9] do
+	c,key := Round(F2, R, R2, c, key, i);
+end for;
+
+print "Tour numero : 10";
+c := SubByte(F2, R, c);
+print "SubByte";
+afficherWord(c);
+
+c := ShiftRow(c);
+print "ShiftRow";
+afficherWord(c);
+
+key := KeyExpansion(F2, R, key, 10);
+print "KeyExpansion";
+afficherWord(key);
+
+c := AddRoundKey(c,key);
+print "AddRoundKey";
+afficherWord(c);

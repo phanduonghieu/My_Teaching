@@ -1,0 +1,171 @@
+%%******************************************************************
+%%
+%% Revision pour le cours Crypto Prouvable
+%%
+%%******************************************************************
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsfonts,newcent,epsfig}
+\usepackage[french]{babel}
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\def\mN{{\mathbb N}}
+\def\mR{{\mathbb R}}
+\def\mQ{{\mathbb Q}}
+\def\mC{{\mathbb C}}
+
+\newcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+
+
+%%******************************************************************
+%%   Definitions de macros
+%%******************************************************************
+\makeatletter
+\topmargin 6pt
+\advance \topmargin by -\headheight
+\advance \topmargin by -\headsep
+\textheight 23cm
+\textwidth 15.5cm
+\oddsidemargin .21cm
+\evensidemargin .21cm
+\marginparwidth 83pt
+\marginparsep 10pt
+\footskip 30pt
+\marginparwidth 0.5in
+
+\def\squareforqed{\hbox{\rlap{$\sqcap$}$\sqcup$}}
+\def\qed{\ifmmode\squareforqed\else{\unskip\nobreak\hfil
+\penalty50\hskip1em\null\nobreak\hfil\squareforqed
+\parfillskip=0pt\finalhyphendemerits=0\endgraf}\fi}
+
+\reversemarginpar
+
+\newcommand{\article}[4][0]%
+{\bigskip
+  {\samepage
+  {\noindent\marginpar{\hfill%
+      {\Large$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}}
+    {\large\hspace*{-.7ex}\bf\emph{#2}}\par\smallskip\nopagebreak 
+    \noindent {\em #3}}}\par\bigskip\nopagebreak
+    \addcontentsline{loa}{subsection}{
+    \hspace*{-5em}\hbox to 5em{\hfill
+      {$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}\hspace*{1em}}{#2}}
+    \textsf{\textbf{Résumé~:} #4}\par\medskip\nopagebreak}
+\def\endarticle{\par\nopagebreak\centerline{\rule{5cm}{.1pt}}\par}
+
+\def\theme#1{
+    \newpage
+    \subsection{#1}
+    \addcontentsline{loa}{section}{#1}}
+
+\newcommand\listofarticles{
+  \@starttoc{loa}}
+%% Utilisation :
+%% -----------
+%% \begin{article}[note]{Titre}{Auteurs}{Résumé}
+%%   Barratin
+%% \end{article}
+\makeatother
+
+%%******************************************************************
+%%   Debut du Document
+%%******************************************************************
+
+\begin{document}
+\pagestyle{empty}
+\begin{center}
+{\Huge \sc Combinatoire : Examen Final} \\ [1em]
+{\Large Enseignant : Hieu Phan } \\[1em]
+{\large Email : hieu.phan@univ-paris8.fr}
+\end{center}
+
+%\bigskip dfd
+
+\section*{Question 1 : }
+\begin{enumerate}
+\item Avec les chiffres de 1 \`a 7, on veut constituer un nombre de 4 chiffres distincts. Combien de nombres distincts peut-on r\'ealiser ?
+\item Six personnes sont assises sur un banc. De combien de mani\`eres peuvent-elles permuter leurs places
+si l'on veut qu'aucun d'eux ne reste \`a la m\^eme place ?
+\item Comment peut-on calculer $(1,01)^8$ avec 4 d\'ecimales exactes sans calculatrice ?
+\item D\'eterminer le nombre de mani\`eres diff\'erentes de ranger 8 boules identiques dans 6 urnes. 
+\item Avec les 8 lettres du mot VACANCES, combien de mots de 8 lettres peut-on former (sans r\'ep\'etition) commen\c cant par une consonne, se terminant par une voyelle, la lettre A doit \^etre une des 4 premi\`eres lettres?
+\end{enumerate}
+
+
+\section*{Question 2 (Principe d'inclusion-exclusion) :}
+\begin{enumerate}
+\item Il y a combien de nombres qui sont inf\'erieurs à 10000 et qui ne sont pas divisibles par 5, 6 et 9? 
+\item  Consid\'erons des mots qui sont les permutations des 6 lettres $\{a,b,c,d,e,f\}$:
+\begin{enumerate}
+\item Il y a combien de mots o\`u la lettre $a$ est toujours suivi par la lettre $b$? (par exemple: les mots {\em abefcd}, {\em cfabde},...)
+\item Il y a combien de mots qui ne contiennent aucune dŽ trois séquences  $ab$, $cf$, $de$? (par exemple: le mot {\em dcabfe} ne doit pas \^etre compté car il contient la s\'equence $ab$).   
+\end{enumerate}
+\end{enumerate}
+
+
+\section*{Question 3 (Fonctions génératrices):}
+%On consid\`ere le probl\`eme suivant de d\'enombrement. 
+Sur un alphabet de trois lettres $\{a,b,c\}$, on appele un mot {\em acceptable} si ce mot ne contient pas deux lettres $a$ consecutives. A titre d'exemple: $ababc$ est un mot acceptable et $bcaab$ n'est pas un mot acceptable.
+Le probl\`eme consiste \`a compter pour $n \in \mN$ le nombre $c_n$ des mots acceptables de $n$ lettres.
+
+\begin{enumerate}
+\item  Enum\'erer les mots acceptables d'au plus 4 lettres, et d\'eterminer ainsi $c_0 , \dots , c_4$.
+\item  En consid\'erant les possibilit\'es pour la derni\`ere lettre d'un mot de $n$ lettres, trouver une relation de r\'ecurrence qui exprime $c_n$ en termes de $c_{n-1}$ et de $c_{n-2}$, valable pour $ n > 2$.
+\item Calculer $c_8$. 
+\item Donner une expression qui d\'ecrit la s\'erie g\'en\'eratrice $C = \sum_{n \in \mN} c_nX^n$ de la suite $(c_n)_{n\in \mN}$\item Trouver une expression explicite pour $c_n$ valable pour tout $n \in \mN$.
+\end{enumerate}
+
+\end{document}

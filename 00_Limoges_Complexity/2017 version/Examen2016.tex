@@ -1,0 +1,96 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2016-2017}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Examen : Complexit\'e et calculabilit\'e} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+
+\begin{itemize}
+\item Dur\'ee 2h.
+\item Manuscrits et documents autoris\'es. Les documents du voisin ne sont pas des documents autoris\'es. 
+\item La consultation d'un terminal  mobile (et notamment d'un t\'el\'ephone) est formellement interdite, pour quelque raison que ce soit. 
+\item Le bar\`eme est indicatif.
+\end{itemize}
+
+
+\begin{exo}{{\bf Machine de Turing} [6 points]} 
+
+Soit $A = \{ 0,1 \} $. Pour tout mot $w$ de $A^*$, on note $n_w$ le nombre dont la représentation binaire est $w$.
+
+Construire une machine de Turing qui reconnaît le langage :
+
+$$ L = \{ w \lfloor \rfloor w' | w, w' \in A^* \mbox{ et } n_w = n_{w'}+1\}, $$ où $\lfloor \rfloor$ dénote un blanc.
+
+Autrement dit, construire une machine de Turing qui, sur l'entrée de deux nombres $n_w, n_{w'}$ representés en forme binaire, décide si $n_w = n_{w'}+1$.
+
+Donner une estimation de la complexité en temps et en espace effectuées par cette machine si les entrées $w, w'$ sont respectivement de longeur $p, p'$.
+
+\end{exo}
+
+\begin{exo}{{\bf Langage} [5 points]}
+\begin{enumerate}
+\item Soient $L_1$ et $L_2$ deux langages appartenant à la même classe de complexité P ou NP. Quelle est la classe de complexité des langages $L_1 \cup L_2$ et $ L_1 \cap L_2$ ? 
+\item Soit $L$ un langage, on note $\bar{L}$ son complément. On définit co-NP comme la classe des langages $L$ tels que $\bar{L}$ est dans NP.
+\begin{enumerate}
+\item Montrer que P est contenu dans co-NP
+\item Montrer que s'il existe un langage NP-complet $L$ que $L$ soit dans co-NP, alors NP = co-NP
+\end{enumerate}
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{{\bf NP-complet} [9 points]} 
+Soit $G = (V, E)$ un graphe.
+\begin{enumerate}
+\item Une couverture de sommets $S$ du graphe $G$ est un sous-ensemble de sommets tel
+que toutes les arêtes de $G$ sont incidentes à au moins un sommet de $S$.
+\item Un ensemble dominant $C$ du graphe $G$ est un sous-ensemble de sommets tel que
+tout sommet est soit dans $C$ soit voisin d?un sommet de $C$.
+\end{enumerate}
+Soit $G = (V, E)$ un graphe connexe. Nous allons construire un graphe $G^\star =(V^\star, E^\star)$ à partir de $G$ tel que:
+\begin{itemize}
+\item $V^\star = V \cup E$ ;
+\item $E^\star = E \cup \{(v, a) | v \in V, a \in E$, $v$ est extremité de l?arête $a$ dans $G$\}
+\end{itemize}
+Montrer que:
+\begin{enumerate}
+\item Si $S$ est une couverture de sommets du graphe $G$, alors $S$ est un ensemble dominant de $G^\star$.
+\item Si $S^\star$ est un ensemble dominant de $G^\star$, alors il existe une couverture $S \in V$ du graphe $G$ et de cardinalité inférieure ou égale à $S^\star$.
+\item Montrer que le problème de décision suivant est NP-complet:
+\begin{itemize}
+\item Etant donnée un graph $G = (V, E)$ et un entier $k$
+\item Decider s'il y a un ensemble dominant de $G$ de cardinalité $k$. 
+\end{itemize}
+\end{enumerate}
+\end{exo}
+
+\end{document}

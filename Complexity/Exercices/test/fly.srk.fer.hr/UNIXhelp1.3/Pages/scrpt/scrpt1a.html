@@ -1,0 +1,60 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN//2.0">
+<HTML>
+<!-- Copyright University of Edinburgh -->
+<!-- Version 1.3 -->
+<!-- scrpt/scrpt1a.html -->
+
+<HEAD>
+<TITLE>Example of a simple shell script</TITLE>
+</HEAD>
+
+<BODY>
+<H1>Example of a simple shell script</H1>
+
+<P>These are the contents of a shell script called <STRONG>display</STRONG>:</P>
+
+<PRE WIDTH=80>   <STRONG>cat display</STRONG>
+   # This script displays the date, time, username and
+   # current directory.
+   echo "Date and time is:"
+   date
+   echo
+   echo "Your username is: `whoami` \\n"
+   echo "Your current directory is: \\c"
+   pwd
+</PRE>
+
+<P>The first two lines beginning with a hash (<SAMP>#</SAMP>) are comments
+and are not interpreted by the shell.  Use comments to
+document your shell script; you will be surprised how
+easy it is to forget what your own programs do!</P>
+
+<P>The backquotes (<SAMP>`</SAMP>) around the command 
+<STRONG><A HREF="../didyou/username.html">whoami</A></STRONG>
+illustrate the use of 
+<A HREF="../commanz/cmd_sub.html">command substitution</A>.</P>
+
+<P>The <SAMP>\\n</SAMP> is an option of the echo command that tells the
+shell to add an extra carriage return at the end of the
+line.  The <SAMP>\\c</SAMP> tells the shell to stay on the same line.
+See the 
+<A HREF="http://fly.cc.etf.hr/cgi-bin/man-cgi?echo">man page</A>
+for details of other options.</P>
+
+<P>The argument to the echo command is <A HREF="../commanz/cmd2.2.html">quoted</A>
+to prevent the shell interpreting these commands as though they had
+been escaped with the <SAMP>\\</SAMP> (backslash) character.</P>
+
+<!--Footer-->
+<HR>
+<ADDRESS>
+<A HREF="../index.html"><IMG SRC="../Images/weetop.gif" ALT="[Home]"></A>
+<A HREF="http://fly.cc.etf.hr/cgi-bin/unixhelp_search"><IMG SRC="../Images/weesearch.gif" ALT="[Search]"></A>
+<A HREF="../index/index.html"><IMG SRC="../Images/weeindex.gif" ALT="[Index]"></A>
+ This site maintained by
+<A HREF="mailto:ivac@fly.cc.etf.hr">ivac@fly.cc.etf.hr</A>
+
+</ADDRESS>
+
+</BODY>
+</HTML>

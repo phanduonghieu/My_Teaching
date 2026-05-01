@@ -1,0 +1,31 @@
+p:=115792089210356248762697446949407573530086143415290314195533631308867097853951;
+a:=-3;
+b:=0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b;
+
+/**/
+E:=EllipticCurve([GF(p) | a, b]);
+E;
+G:=E(GF(p));
+G;
+
+print "Calcul de n l'ordre de E";
+n:=Order(E);
+n;
+
+print "Verifions que n est premier";
+IsPrime(n);
+
+print "Choix aléatoire de P et k";
+P:=Random(E);
+k:=Random(1,n);
+print "k =";
+k:=IntegerRing()!k;
+Q:=ElementToSequence(k*P);
+P:=ElementToSequence(P);
+print "P =";
+P;
+print "Q =";
+Q;
+
+print "Verifions que Q est dans E";
+Q in E;

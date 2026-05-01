@@ -1,0 +1,152 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Preferences for Beamer Class
+%% Modified version of the apburg preferences 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\makeatletter
+
+% taken from Boadilla
+%\usetheme{Madrid}
+
+%\usecolortheme{dolphin}
+ \usecolortheme{rose}
+%\useoutertheme{tree}
+%\useinnertheme{rectangles}
+
+\setbeamersize{text margin left=0.5cm}
+\setbeamersize{text margin right=0.5cm}
+
+\setbeamerfont{frametitle}{series=\bfseries}
+
+\definecolor{beamer@titlelinecolor}{rgb}{0.055,0.066,0.428}
+\setbeamercolor{titlelinecolor}{fg=beamer@titlelinecolor,bg=beamer@titlelinecolor}
+\setbeamertemplate{frametitle}
+{
+\vspace*{0.10cm}
+  \usebeamerfont{frametitle}%
+	\parbox[b][2em][b]{\textwidth}{\raggedright\insertframetitle}
+
+	\vspace{-8pt}
+	\@tempdima=\textwidth%
+  \advance\@tempdima by\beamer@leftmargin%
+  \advance\@tempdima by\beamer@rightmargin
+	\advance\@tempdima by -16pt
+	\begin{beamercolorbox}[ht=2pt,wd=\@tempdima]{titlelinecolor}
+	\end{beamercolorbox}
+}
+
+\newcounter{slidenumber}
+\setbeamertemplate{headline}{}
+
+
+\setbeamertemplate{footline}{
+    \setcounter{slidenumber}{\insertpagenumber}%
+    \addtocounter{slidenumber}{-\insertframestartpage}%
+    \addtocounter{slidenumber}{1}%
+    \leavevmode%
+\begin{columns}[b,onlytextwidth]
+\begin{column}{0.45\textwidth}
+\hspace{10pt}%
+\end{column}
+\begin{column}{0.1\textwidth}
+\end{column}
+\begin{column}{0.44\textwidth}
+\begin{flushright}
+\raisebox{2pt}{\insertframenumber/\inserttotalframenumber}%
+\hspace{10pt}\null
+\end{flushright}
+\end{column}
+\end{columns}
+\vspace*{0.15cm}
+}
+
+
+
+%\setbeamertemplate{blocks}[square]
+
+\setbeamertemplate{title page}
+{
+%  \begin{beamercolorbox}[sep=0.5cm,ht=2pt,wd=\textwidth]{titlelinecolor}\end{beamercolorbox}
+  \vfill
+  \vspace*{1cm}
+  \begin{centering}
+    \begin{beamercolorbox}[sep=12pt,center]{title}
+      \usebeamerfont{title}{\bf \huge
+      \inserttitle}\par%
+    \end{beamercolorbox}%
+   \vskip1em\par
+ {\usebeamercolor[fg]{titlegraphic}\inserttitlegraphic\par}
+    \vskip1em\par
+    \begin{beamercolorbox}[sep=8pt,center]{author}
+      \usebeamerfont{author}{\bf \Large \insertauthor}
+    \end{beamercolorbox}
+% \vskip0.3em\par
+ 
+    \begin{beamercolorbox}[sep=4pt,center]{author}
+      \usebeamerfont{author}{\textit{}}%Thanks to Young-Han Kim}}
+    \end{beamercolorbox}
+ \vskip2em\par
+ % \begin{center}
+ %   \textit{Joint work with Prof. J.-C. Belfiore.}
+ %  \end{center}
+    \begin{beamercolorbox}[sep=10pt,center]{institute}
+      \usebeamerfont{institute}{\bf \insertinstitute}
+    \end{beamercolorbox}
+\vfill
+    % \begin{beamercolorbox}[sep=8pt,center]{date}
+    %   \usebeamerfont{date}\insertdate\\
+
+    % \end{beamercolorbox}\vskip0.5em
+  
+  \end{centering}
+\vfill 
+\begin{columns} 
+    \column{0.05\linewidth} 
+    \column{0.45\linewidth}
+% \includegraphics[width=\linewidth]{../PhD_report/fig/ethlogo_black}
+%\begin{center}
+%    \includegraphics[width=0.9\linewidth]{../PhD_report/fig/moto}
+%\end{center}
+ %\column{0.005\linewidth} 
+%    \column{0.32\linewidth} 
+%  \column{0.005\linewidth} 
+ \column{0.1\linewidth} 
+    \column{0.35\linewidth} 
+\begin{flushright} 
+%\includegraphics[width=0.22\linewidth]{../PhD_report/fig/enst}
+\end{flushright} 
+  \column{0.05\linewidth} 
+%    \column{0.02\linewidth} 
+  \end{columns} 
+%\vskip0.8cm
+
+  % \begin{beamercolorbox}[sep=0.3cm,ht=2pt,wd=\textwidth]{titlelinecolor}
+  % \end{beamercolorbox}
+}
+
+\makeatother
+
+\definecolor{MyTitleBlue}{rgb}{0.055,0.066,0.428}%{0.06,0.07,0.7}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% URL line break
+% according to http://www.kronto.org/thesis/tips/url-formatting.html
+
+%% Define a new 'leo' style for the package that will use a smaller font.
+%\makeatletter
+%\def\url@leostyle{%
+%  \@ifundefined{selectfont}{\def\UrlFont{\sf}}{\def\UrlFont{\scriptsize\ttfamily}}}
+%\makeatother
+%
+%\def\UrlBreaks{%
+%  \do\/}
+%\def\UrlBigBreaks{%
+%  \do\/}
+%\def\UrlBreakPenalty{100}
+%\def\UrlBigBreakPenalty{100}
+%
+%%% Now actually use the newly defined style.
+%\urlstyle{leo}
+
+

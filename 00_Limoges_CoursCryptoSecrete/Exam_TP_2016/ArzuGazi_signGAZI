@@ -1,0 +1,33 @@
+print "Signature FDH-RSA";
+N:=1024; // de l'ordre de 1024 bits
+phi := 3 ;
+F:=GF(N);
+P<x> := PolynomialRing(Integers());
+H:=(x+1)^2 mod N;
+H;
+print "H est la fonction de hachage";
+
+cle :=function(N,key_pub)
+	d := InverseMod(key_pub,phi);
+	return(d);
+end function;
+
+signature := function(message,key_pub)
+	d:=cle(N,key_pub);
+	x := H(message)^d mod N;
+	return(x);
+end function;
+
+verification := function(x,e)
+	a := x^e mod N; //si a = m c'est ok 
+	return (a);
+end function;
+
+print ".. attaque ..";
+//l'attaquant choisit un message aléatoire M
+M := Random(1,N-1);
+print "le message random choisi par l'attaquant :";
+M;
+// l'attaquant demande des signatures sur des messages de son choix 
+key_pub := 2;
+c := signature(M,key_pub);

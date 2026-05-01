@@ -1,0 +1,46 @@
+p:=115792089210356248762697446949407573530086143415290314195533631308867097853951;
+a:=-3;
+b:=0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b;
+
+/**/
+E:=EllipticCurve([GF(p) | a, b]);
+E;
+G:=E(GF(p));
+G;
+/*Calcul de n l'ordre de E*/
+n:=Order(E);
+n;
+
+/* Vérifions que n est premier */
+IsPrime(n);
+
+/*Choix aléatoire de P et k */
+P:=Random(E);
+k:=Random(1,n);
+IntegerRing()!k;
+Q:=k*P;
+
+P;
+Q;
+Points(E,P[1]);
+/* Début programme 2 */
+sg:=Random(1,n);
+sg:=IntegerRing()!sg;
+r:=AssociativeArray();
+s:=AssociativeArray();
+t:=AssociativeArray();
+s[0]:=sg;
+i:=1;
+/*J'obtiens des erreurs incompréhensibles, ainsi je ne peut pas exécuter les calculs et donc engendrer la suite des (t_i) */
+for i in [1..100] do
+ 	r2:=s[i-1]*P;
+ 	/*r2:=IntegerRing()!r2; si j'enlève les commentaires j'ai une erreur sur cette même ligne mais si je les laisse, j'ai une erreur en ligne 40..*/
+	r[i]:= r2[1];
+
+	s2:= r2*P;
+	s[i]:= s2[1];
+	
+	t2:= r2*Q;
+	s[i]:= t2[1];
+end for;
+t;

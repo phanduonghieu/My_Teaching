@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>
+			Algorithmique
+		</title>
+		<meta name="description" content="Processing">
+		<meta name="author" content="G.Gilet">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+		<link rel="stylesheet" href="css/reveal.min.css" type="text/css">
+		<link rel="stylesheet" href="css/theme/algorithmique.css" id="theme" type="text/css">
+		<!-- For syntax highlighting -->
+		<link rel="stylesheet" href="lib/css/zenburn.css" type="text/css">
+		<!-- If the query includes 'print-pdf', use the PDF print sheet -->
+		
+
+
+		<script type="text/javascript">
+	document.write( '<link rel="stylesheet" href="css/print/' + ( window.location.search.match( /print-pdf/gi ) ? 'pdf' : 'paper' ) + '.css" type="text/css" media="print">' );
+		</script>
+		<script src="./js/processing.js"></script>
+		<!--[if lt IE 9]>
+		<script src="lib/js/html5shiv.js"></script>
+		<![endif]-->
+	</head>
+	<body>
+		<div class="reveal">
+		
+		<img width=auto height="50" src="./lib/logo/fst_cmjn.png" alt="Logo FST">
+
+		<div class="slides">
+				<section data-background="#4d7e65">
+					<h1>
+						Introduction à Processing
+					</h1>
+					
+					<br><br>
+					<h5>
+						Faculté des sciences  
+					</h5>
+				</section>
+		
+
+				
+				<section class="future stack" style="top: 0px; display: block;" data-background="#4d7e65" hidden="">
+					<section style="top: -20px; display: none;" class="future" data-section="Processing" data-subsection="Introduction">
+						<h2>
+							Principe de Processing
+						</h2>
+
+
+						<ul>
+							<li>Une commande setup()
+							<ul>
+								<li>executée une seule fois au début du programme</li>
+							</ul></li>
+							<li>Une commande draw()
+						<ul>
+							<li>executée plusieurs fois très rapidement, en boucle</li>
+							<li>jusqu'a la fin du programme</li>
+						</ul></li>
+
+						<br>
+
+
+<div class="columnleft2">
+						
+						<img width="90%" src="./img/ProcessingScratch.png" >
+						
+						</div>
+
+						<div class="columnright2">
+						<pre><code data-trim="" class="java">
+void setup()
+{
+ 	// Code executé 
+ 	// UNE SEULE fois
+}
+void draw()
+{
+ 	// Code executé 
+ 	// PLUSIEURS FOIS
+ 	// en boucle
+}
+						</code></pre>
+						</div>			
+					</section>
+
+
+					<section style="top: -20px; display: none;" class="future" data-section="Processing" data-subsection="Introduction">
+						<h2>
+							Definir la taille de la fenetre
+						</h2>
+						<ul>
+							<li>La commande size
+								<ul>
+									deux valeurs largeur et hauteur
+								</ul>
+							</li>
+						</ul>
+						<br>
+
+<div class="columnleft2">
+						
+						<canvas data-processing-sources="./pde/Ex1-Size-50.pde"></canvas>
+						
+						</div>
+
+						<div class="columnright2">
+						<pre><code data-trim="" class="java">
+void setup()
+{
+ 	size(50,100);
+}
+
+						</code></pre>
+						</div>			
+					</section>
+<section style="top: -20px; display: none;" class="future" data-section="Processing" data-subsection="Introduction">
+						<h2>
+							Definir la taille de la fenetre
+						</h2>
+						<ul>
+							<li>La commande size
+								<ul>
+									deux valeurs largeur et hauteur
+								</ul>
+							</li>
+						</ul>
+						<br>
+
+<div class="columnleft2">
+						
+						<canvas data-processing-sources="./pde/Ex1-Size-300.pde"></canvas>
+						
+						</div>
+
+						<div class="columnright2">
+						<pre><code data-trim="" class="java">
+void setup()
+{
+ 	size(300,300);
+}
+
+						</code></pre>
+						</div>			
+					</section>
+
+				
+<section style="top: -20px; display: none;" class="future" data-section="Processing" data-subsection="Introduction">
+						<h2>
+							Changer la couleur de fond
+						</h2>
+						<ul>
+							<li>La commande background
+								<ul>
+									une valeur entre blanc(255) et noir (0)
+								</ul>
+							</li>
+						</ul>
+
+
+						<br>
+
+<div class="columnleft2">
+						
+						<canvas data-processing-sources="./pde/Ex1-Back.pde"></canvas>
+						
+						</div>
+
+						<div class="columnright2">
+						<pre><code data-trim="" class="java">
+void setup()
+{
+ 	size(300,300);
+ 	background(128);
+}
+
+						</code></pre>
+						</div>			
+					</section>
+
+<section style="top: -20px; display: none;" class="future" data-section="Processing" data-subsection="Introduction">
+	<h2>
+		Changer la couleur de fond
+	</h2>
+	<ul>
+		<li>La commande background
+			<ul>
+				<li>Trois valeurs Rouge, Vert et Bleu</li>
+			</ul>
+		</li>
+	</ul>
+	<br>
+	<div class="columnleft2">
+		<canvas data-processing-sources="./pde/Ex1-Back-RGB.pde"></canvas>
+	</div>
+
+	<div class="columnright2">
+		<pre><code data-trim="" class="java">
+void setup()
+{
+ 	size(300,300);
+ 	background(10,195,205);
+}
+		</code></pre>
+	</div>			
+</section>
+
+<section style="top: -20px; display: none;" class="future" data-section="Processing" data-subsection="Introduction">
+	<h2>
+		Dessiner des formes
+		<br> Le rectangle
+	</h2>
+	<ul>
+		<li>La commande rect
+			<ul>
+				<li>quatre valeurs : 
+				<ul>
+					<li>La position</li>
+					<li>les longueurs</li>
+				</ul>
+
+				</li>
+			</ul>
+		</li>
+	</ul>
+	<br>
+	<div class="columnleft2">
+		<canvas data-processing-sources="./pde/Ex1-Rect-1.pde"></canvas>
+	</div>
+
+	<div class="columnright2">
+		<pre><code data-trim="" class="java">
+void setup() 
+{
+  size(300, 300);
+  background(128);
+  rect(10,80,30,50);
+}
+		</code></pre>
+	</div>			
+</section>
+<section style="top: -20px; display: none;" class="future" data-section="Processing" data-subsection="Introduction">
+	<h2>
+		Dessiner des formes
+		<br> Le rectangle
+	</h2>
+	<ul>
+		<li>La commande rect
+			<ul>
+				<li>quatre valeurs : 
+				<ul>
+					<li>La position</li>
+					<li>les longueurs</li>
+				</ul>
+
+				</li>
+			</ul>
+		</li>
+	</ul>
+	<br>
+	<div class="columnleft2">
+		<canvas data-processing-sources="./pde/Ex1-Rect-2.pde"></canvas>
+	</div>
+
+	<div class="columnright2">
+		<pre><code data-trim="" class="java">
+void setup() 
+{
+  size(300, 300);
+  background(128);
+  rect(10,80,90,90);
+}
+		</code></pre>
+	</div>			
+</section>
+<section style="top: -20px; display: none;" class="future" data-section="Processing" data-subsection="Introduction">
+	<h2>
+		Dessiner des formes
+		<br> L'ellipse	
+	</h2>
+	<ul>
+		<li>La commande ellipse
+			<ul>
+				<li>quatre valeurs : 
+				<ul>
+					<li>La position</li>
+					<li>les longueurs</li>
+				</ul>
+
+				</li>
+			</ul>
+		</li>
+	</ul>
+	<br>
+	<div class="columnleft2">
+		<canvas data-processing-sources="./pde/Ex1-Ellipse.pde"></canvas>
+	</div>
+
+	<div class="columnright2">
+		<pre><code data-trim="" class="java">
+void setup() 
+{
+  size(300, 300);
+  background(128);
+  ellipse(150,100,60,120);
+}
+		</code></pre>
+	</div>			
+</section>
+<section style="top: -20px; display: none;" class="future" data-section="Processing" data-subsection="Introduction">
+	<h2>
+		Changer la couleur de remplissage	
+	</h2>
+	<ul>
+		<li>La commande fill
+			<ul>
+				<li>Trois valeurs Rouge, Vert et Bleu</li>
+				<li>Change la couleur pour ce qui est dessiné après</li>
+			</ul>
+		</li>
+	</ul>
+	<br>
+	<div class="columnleft2">
+		<canvas data-processing-sources="./pde/Ex1-Ellipse-red.pde"></canvas>
+	</div>
+
+	<div class="columnright2">
+		<pre><code data-trim="" class="java">
+void setup() 
+{
+  size(300, 300);
+  background(128);
+  fill(255,0,0);
+  ellipse(150,100,60,120);
+}
+		</code></pre>
+	</div>			
+</section>
+<section style="top: -20px; display: none;" class="future" data-section="Processing" data-subsection="Introduction">
+	<h2>
+		Beaucoup d'autres commandes
+	</h2>
+	<ul>
+		<li> Processing défini des variables
+			<ul>
+				<li>int height et int width : la taille de la fenêtre</li>
+				<li>int mouseX et int mouseY : la position de la souris</li>
+				<li>boolean mousePressed : vrai si un bouton de la souris est pressé</li>
+			</ul>
+		</li>
+		<li>Et beaucoup d'autres commandes</li>
+		<li>La reference de Processing est <a href ="https://processing.org/reference/" target="blank_">ici</a></li>
+	</ul>
+	<br>
+	
+</section>
+<section style="top: -20px; display: none;" class="future" data-section="Processing" data-subsection="Introduction">
+	<h2>
+		Dessiner dynamiquement	 <br> Premier exemple
+	</h2>
+	<ul>
+		<li>Dessiner une ellipse sous la souris
+			
+		</li>
+	</ul>
+	<br>
+	<div class="columnleft2">
+		<canvas data-processing-sources="./pde/Ex1-Ellipse-Dyn.pde"></canvas>
+	</div>
+
+	<div class="columnright2">
+		<pre><code data-trim="" class="java">
+void setup() 
+{
+  size(300, 300);
+  background(128);
+  fill(255,0,0);
+}
+void draw() 
+{
+  ellipse(mouseX,mouseY,30,30);
+}
+		</code></pre>
+	</div>			
+</section>
+
+<section style="top: -20px; display: none;" class="future" data-section="Processing" data-subsection="Introduction">
+	<h2>
+		Dessiner dynamiquement	 
+		<br> Premier exemple - 2
+	</h2>
+	<ul>
+		<li>Effacer le fond
+			<ul>
+				<li>remplir le fond avec la couleur de fond</li>
+			</ul>
+		</li>
+		<li>Dessiner une ellipse sous la souris	</li>		
+	</ul>
+		
+	<br>
+	<div class="columnleft2">
+		<canvas data-processing-sources="./pde/Ex1-Ellipse-Dyn-2.pde"></canvas>
+	</div>
+
+	<div class="columnright2">
+		<pre><code data-trim="" class="java">
+void setup() 
+{
+  size(300, 300);
+  background(128);
+  fill(255,0,0);
+}
+void draw() 
+{
+  background(128);
+  ellipse(mouseX,mouseY,30,30);
+}
+		</code></pre>
+	</div>			
+</section>
+
+<section style="top: -20px; display: none;" class="future" data-section="Processing" data-subsection="Exercices">
+	<h2>
+		Quelques exercices
+	</h2>
+	<ol>
+		<li> Tracer un rectangle de taille 30 par 30 à une position demandée a l'utilisateur</li>
+		<li> Tracer une ellipse à une position aléatoire choisie dans la fenètre</li>		
+		<li> Tracer un rectangle aux longueurs et à la position aléatoire</li>
+		<li> </li>
+	</ol>
+	<br>
+	En utilisant les instructions conditionnelles	
+		<ol>
+		<li> Reprenez un des exemples précedents et affichez une ellipse uniquement si un bouton de la souris est pressé</li>
+		<li> Dessiner un cercle de rayon 20 au centre de la fenetre. Ce cercle devra grossir (la variable contenant son rayon devra augmenter), jusqu'a atteindre le bord de la fenetre </li>
+		<li> Modifier l'exercice précedent pour faire diminuer le rayon du cercle une fois qu'il a atteint les bords de la fenetre</li>
+	</ol>
+		
+</section>
+
+<section style="top: -20px; display: none;" class="future" data-section="Processing" data-subsection="Exercices">
+	<h2>
+		Quelques exercices
+	</h2>
+	<ol>
+		<li> Dessiner cette fois un cercle de rayon 20, se deplacant sur l'axe des x. Ce cercle ne devra pas dépasser les bords de la fenêtre. Il devra rebondir losqu'il a atteind le bord de la fenetre et repartir dans l'autre sens</li>
+		<li>Modifier le code précédent pour faire augmenter la taille du cercle à chaque fois qu'il rebondit</li>
+		<li>Bonus : Vous pouvez également, avec un peu de trigonometrie, calculer des rebonds quelconques pour afficher un cercle partant avec une direction aléatoire et rebondissant à l'intérieur de la fenêtre. </li>
+	</ol>
+	<br>
+	
+		
+</section>
+			</div>
+
+
+
+
+
+
+
+			<script src="lib/js/head.min.js" type="text/javascript">
+</script><script src="js/reveal.min.js" type="text/javascript">
+</script><script type="text/javascript">
+
+			// Full list of configuration options available here:
+			// https://github.com/hakimel/reveal.js#configuration
+			Reveal.initialize({
+
+				controls: true,
+				progress: true,
+				history: true,
+				center: true,
+
+				theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
+				transition: Reveal.getQueryHash().transition || 'linear', // default/cube/page/concave/zoom/linear/fade/none
+
+				backgroundTransition: "slide",
+
+				// Optional libraries used to extend on reveal.js
+				dependencies: [
+					{ src: 'lib/js/classList.js', condition: function() { return !document.body.classList; } },
+					{ src: 'plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+					{ src: 'plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+					{ src: 'plugin/highlight/highlight.js', async: true, callback: function() { hljs.initHighlightingOnLoad(); } },
+					{ src: 'plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+					{ src: 'plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }
+				]
+			});
+	
+
+			function $(id){ return document.getElementById(id); }
+
+			var mainsection = document.createElement("h2");
+			mainsection.id  = "mainsection";
+			
+			var subsection  = document.createElement("h2");
+			subsection.id   = "subsection";
+			
+			var presentation = document.getElementsByClassName("reveal")[0];
+			presentation.appendChild( mainsection );
+			presentation.appendChild( subsection  );
+
+			Reveal.indexh = 0;
+
+			Reveal.addEventListener( 'slidechanged', function( event ) {
+				var slide      = event.currentSlide;
+				var section    = slide.getAttribute("data-section");
+				var subsection = slide.getAttribute("data-subsection");
+				if ( section!=null )
+					$("mainsection").textContent = section;
+				if ( subsection!=null )
+					$("subsection").textContent = subsection + " #" + (event.indexv+1);
+				// event.previousSlide, event.currentSlide, event.indexh, event.indexv
+			}, false );
+
+			Reveal.configure({
+  keyboard: {
+  	37: 'prev',
+    39: 'next', // go to the next slide when the ENTER key is pressed
+    //27: function() {}, // do something custom when ESC is pressed
+    //32: null // don't do anything when SPACE is pressed (i.e. disable a reveal.js default binding)
+  }
+});
+
+			window.addEventListener("resize", function(ev){
+				var section = $("mainsection");
+				var subsection = $("subsection");
+				var h = document.body.clientHeight;
+				section.style.fontSize = h * 0.06 + "px";
+				subsection.style.fontSize = h * 0.04 + "px";
+			}, false);
+
+		</script>
+	</body>
+</html>

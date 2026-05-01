@@ -1,0 +1,33 @@
+Soient (m, r) et (m', r') deux couples appartenant à Z_N x (Z_N)*.
+E(m, r) = E(m', r') => (1 + N)^(m - m') x (r/r')^N = 1 [N^2] (1 + N est inversible car si d premier (d = p ou q), d|N^2, alors d|N ; et idem pour r' avec de plus le fait que pgcd(r', N) = 1).
+
+Donc (r/r')^N = 1 [N].
+Comme p, q divise N, on obtient (r/r')^(pq) = 1 [p] et 1 [q].
+Comme p et q sont premiers, d'après le petit théorème de Fermat, on trouve r/r' = 1 [p] et 1 [q].
+Donc avec le théorème des restes chinois, on a r/r' = 1 [N], ce qui nous donne r = r' [N].
+
+En remplaçant dans l'équation, on trouve (1 + N)^(m - m') = 1 [N^2].
+Or Z_(N^2)* est un groupe multiplicatif d'ordre phi(N^2) = phi(p^2) x phi(q^2) = (p^2 - p)(q^2 - q) = N(p - 1)(q - 1).
+Donc (m - m') est divisible par phi(N^2), donc par N.
+Donc m = m' [N].
+
+On vient de démontrer que E est injective.
+
+Comme les ensembles considérés sont finis et que card(Z_N x (Z_N)*) = N x phi(N) = N(p-1)(q-1) = phi(N^2) = card(Z_(N^2)*), on obtient le résultat voulu : E est bijective.
+
+// on génére les deux nombres premiers nécessaires à la construction de N
+p := RandomPrime(2^256);
+q := RandomPrme(2^256);
+N := p*q;
+
+// on construit la fonction de chiffrement
+E := function(m, r)
+
+// on génére une suite de 1000 bits
+u := [Random(2) for i := 0 : 1000)];
+u;
+
+// on chiffre la suite
+
+
+

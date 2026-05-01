@@ -1,0 +1,604 @@
+% vim: set  =utf-8 ft=latex
+% !Mode:: "TeX:UTF-8"
+% !TEX encoding = UTF-8 Unicode 
+% -*- mode: latex -*-
+% -*- coding: UTF-8 -*-
+% kate: encoding utf-8;
+
+\documentclass[usenames,dvipsnames]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[francais]{babel}
+\usepackage{graphicx, verbatim, array, xspace, booktabs, tikz, url, etoolbox,multirow,tabularx,minibox,tikz-qtree, paralist}
+
+\usetikzlibrary{calc,backgrounds}
+\usetikzlibrary{shapes}
+
+\usepackage{cancel}
+\usepackage{stmaryrd} 
+
+\usepackage{bussproofs}
+
+
+%\usepackage{minted}
+
+%\usepackage[sfdefault,light,semibold]{FiraSans}
+\usetheme{metropolis}
+\definecolor{beamer@blendedblue}{rgb}{1,0,0}
+\colorlet{darkgreen}{green!50!black}
+\newcommand{\imgp}[2]{
+  \begin{figure}
+  \begin{center}
+  \includegraphics[scale=#2]{#1.pdf}
+  \end{center}
+  \end{figure}
+}
+\setbeamersize{text margin left=12pt,text margin right=12pt}
+\definecolor{mygreen}{HTML}{4F7C00}
+\makeatletter
+\renewcommand{\metropolis@colors@light}{
+  \setbeamercolor{normal text}{%
+    fg=mDarkTeal,
+    bg=red
+  }
+}
+\setbeamercolor{background canvas}{bg=white}
+\makeatother
+\setbeamercolor{alerted text}{%
+  fg=mygreen,
+}
+\setbeamerfont{alerted text}{series=\fontseries{m}}
+\newcommand{\redalert}[1]{\textcolor{red}{\fontseries{m}\selectfont #1}}
+\setbeamertemplate{navigation symbols}{}
+\makeatletter
+\newcommand{\myitemarrow}{$\rightarrow$}
+\setbeamertemplate{footline}
+{%
+  \hfill \insertframenumber/\inserttotalframenumber \hspace{0.2cm}
+  \vspace{0.2cm}
+}%
+\makeatother
+\newenvironment{changemargin}[2]{%
+  \begin{list}{}{%
+    \setlength{\topsep}{apt}%
+    \setlength{\leftmargin}{#1}%
+    \setlength{\rightmargin}{#2}%
+    \setlength{\listparindent}{\parindent}%
+    \setlength{\itemindent}{\parindent}%
+    \setlength{\parsep}{\parskip}%
+  }%
+  \item[]}{\end{list}} 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHRM %%
+%%%%%%%%%%%%%%%%%
+\def\ra{{\mathrm{a}}} \def\rB{{\mathrm{B}}} \def\rC{{\mathrm{C}}}
+\def\rD{{\mathrm{D}}} \def\rE{{\mathrm{E}}} \def\rF{{\mathrm{F}}}
+\def\rG{{\mathrm{G}}} \def\rH{{\mathrm{H}}} \def\rI{{\mathrm{I}}}
+\def\rJ{{\mathrm{J}}} \def\rK{{\mathrm{K}}} \def\rL{{\mathrm{L}}}
+\def\rM{{\mathrm{M}}} \def\rN{{\mathrm{N}}} \def\rO{{\mathrm{O}}}
+\def\rP{{\mathrm{P}}} \def\rQ{{\mathrm{Q}}} \def\rR{{\mathrm{R}}}
+\def\rS{{\mathrm{S}}} \def\rT{{\mathrm{T}}} \def\rU{{\mathrm{U}}}
+\def\rV{{\mathrm{V}}} \def\rW{{\mathrm{W}}} \def\rX{{\mathrm{X}}}
+\def\rY{{\mathrm{Y}}} \def\rZ{{\mathrm{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHBB %%
+%%%%%%%%%%%%%%%%%
+\def\aa{{\mathbb{a}}} \def\BB{{\mathbb{B}}} \def\CC{{\mathbb{C}}}
+\def\DD{{\mathbb{D}}} \def\EE{{\mathbb{E}}} \def\FF{{\mathbb{F}}}
+\def\GG{{\mathbb{G}}} \def\HH{{\mathbb{H}}} \def\II{{\mathbb{I}}}
+\def\JJ{{\mathbb{J}}} \def\KK{{\mathbb{K}}} \def\LL{{\mathbb{L}}}
+\def\MM{{\mathbb{M}}} \def\NN{{\mathbb{N}}} \def\OO{{\mathbb{O}}}
+\def\PP{{\mathbb{P}}} \def\QQ{{\mathbb{Q}}} \def\RR{{\mathbb{R}}}
+\def\SS{{\mathbb{S}}} \def\TT{{\mathbb{T}}} \def\UU{{\mathbb{U}}}
+\def\VV{{\mathbb{V}}} \def\WW{{\mathbb{W}}} \def\XX{{\mathbb{X}}}
+\def\YY{{\mathbb{Y}}} \def\ZZ{{\mathbb{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHBF %%
+%%%%%%%%%%%%%%%%%
+\def\ba{{\mathbf{a}}} \def\bB{{\mathbf{B}}} \def\bC{{\mathbf{C}}}
+\def\bD{{\mathbf{D}}} \def\bE{{\mathbf{E}}} \def\bF{{\mathbf{F}}}
+\def\bG{{\mathbf{G}}} \def\bH{{\mathbf{H}}} \def\bI{{\mathbf{I}}}
+\def\bJ{{\mathbf{J}}} \def\bK{{\mathbf{K}}} \def\bL{{\mathbf{L}}}
+\def\bM{{\mathbf{M}}} \def\bN{{\mathbf{N}}} \def\bO{{\mathbf{O}}}
+\def\bP{{\mathbf{P}}} \def\bQ{{\mathbf{Q}}} \def\bR{{\mathbf{R}}}
+\def\bS{{\mathbf{S}}} \def\bT{{\mathbf{T}}} \def\bU{{\mathbf{U}}}
+\def\bV{{\mathbf{V}}} \def\bW{{\mathbf{W}}} \def\bX{{\mathbf{X}}}
+\def\bY{{\mathbf{Y}}} \def\bZ{{\mathbf{Z}}}
+
+\def\ba{{\mathbf{a}}} \def\bb{{\mathbf{b}}} \def\bc{{\mathbf{c}}}
+\def\bd{{\mathbf{d}}} \def\be{{\mathbf{e}}} \def\bf{{\mathbf{f}}}
+\def\bg{{\mathbf{g}}} \def\bh{{\mathbf{h}}} \def\bi{{\mathbf{i}}}
+\def\bj{{\mathbf{j}}} \def\bk{{\mathbf{k}}} \def\bl{{\mathbf{l}}}
+\def\bm{{\mathbf{m}}} \def\bn{{\mathbf{n}}} \def\bo{{\mathbf{o}}}
+\def\bp{{\mathbf{p}}} \def\bq{{\mathbf{q}}} \def\br{{\mathbf{r}}}
+\def\bs{{\mathbf{s}}} \def\bt{{\mathbf{t}}} \def\bu{{\mathbf{u}}}
+\def\bv{{\mathbf{v}}} \def\bw{{\mathbf{w}}} \def\bx{{\mathbf{x}}}
+\def\by{{\mathbf{y}}} \def\bz{{\mathbf{z}}}
+
+\def\bDelta{{\mathbf{\Delta}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHCaL %%
+%%%%%%%%%%%%%%%%%%
+\def\ca{{\mathcal{a}}} \def\cB{{\mathcal{B}}} \def\cC{{\mathcal{C}}}
+\def\cD{{\mathcal{D}}} \def\cE{{\mathcal{E}}} \def\cF{{\mathcal{F}}}
+\def\cG{{\mathcal{G}}} \def\cH{{\mathcal{H}}} \def\cI{{\mathcal{I}}}
+\def\cJ{{\mathcal{J}}} \def\cK{{\mathcal{K}}} \def\cL{{\mathcal{L}}}
+\def\cM{{\mathcal{M}}} \def\cN{{\mathcal{N}}} \def\cO{{\mathcal{O}}}
+\def\cP{{\mathcal{P}}} \def\cQ{{\mathcal{Q}}} \def\cR{{\mathcal{R}}}
+\def\cS{{\mathcal{S}}} \def\cT{{\mathcal{T}}} \def\cU{{\mathcal{U}}}
+\def\cV{{\mathcal{V}}} \def\cW{{\mathcal{W}}} \def\cX{{\mathcal{X}}}
+\def\cY{{\mathcal{Y}}} \def\cZ{{\mathcal{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHGOTH %%
+%%%%%%%%%%%%%%%%%%%
+\def\ga{{\mathfrak{a}}} \def\gB{{\mathfrak{B}}} \def\gC{{\mathfrak{C}}}
+\def\gD{{\mathfrak{D}}} \def\gE{{\mathfrak{E}}} \def\gF{{\mathfrak{F}}}
+\def\gG{{\mathfrak{G}}} \def\gH{{\mathfrak{H}}} \def\gI{{\mathfrak{I}}}
+\def\gJ{{\mathfrak{J}}} \def\gK{{\mathfrak{K}}} \def\gL{{\mathfrak{L}}}
+\def\gM{{\mathfrak{M}}} \def\gN{{\mathfrak{N}}} \def\gO{{\mathfrak{O}}}
+\def\gP{{\mathfrak{P}}} \def\gQ{{\mathfrak{Q}}} \def\gR{{\mathfrak{R}}}
+\def\gS{{\mathfrak{S}}} \def\gT{{\mathfrak{T}}} \def\gU{{\mathfrak{U}}}
+\def\gV{{\mathfrak{V}}} \def\gW{{\mathfrak{W}}} \def\gX{{\mathfrak{X}}}
+\def\gY{{\mathfrak{Y}}} \def\gZ{{\mathfrak{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ga{{\mathfrak{a}}}
+\def\gb{{\mathfrak{b}}}
+\def\gm{{\mathfrak{m}}}
+\def\gn{{\mathfrak{n}}}
+\def\gp{{\mathfrak{p}}}
+\def\gq{{\mathfrak{q}}}
+
+
+
+
+\DeclareMathOperator{\ppcm}{ppcm}       %identity
+\DeclareMathOperator{\pgcd}{pgcd}       %identity
+\DeclareMathOperator{\id}{id}       %identity
+\DeclareMathOperator{\aut}{aut}     %automorphisms
+\DeclareMathOperator{\supp}{supp}   %support
+\DeclareMathOperator{\im}{im}       %image
+\DeclareMathOperator{\vol}{vol}     %Volume
+\DeclareMathOperator{\diam}{diam}   %diameter
+\DeclareMathOperator{\Div}{div}     %divergence
+\DeclareMathOperator{\grad}{grad}   %gradient
+\DeclareMathOperator{\rot}{rot}     %rotationel
+\DeclareMathOperator{\curl}{curl}   %
+\DeclareMathOperator{\dist}{dist}   %distance
+\DeclareMathOperator{\ord}{ord}     %order
+\DeclareMathOperator{\End}{End}     %endomorphisms
+\DeclareMathOperator{\Hom}{Hom}     %homomorphisms
+\DeclareMathOperator{\Span}{span}   %spanned matrix space
+\DeclareMathOperator{\diag}{diag}   %diagonal
+\DeclareMathOperator{\spec}{Spec}   %spectra
+\DeclareMathOperator{\trace}{trace} %trace
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\res}{res}     %restriction or residue
+\DeclareMathOperator{\coker}{coker} %cokernel
+\DeclareMathOperator{\Char}{Char}   %characteristic
+\DeclareMathOperator{\ind}{ind}     %indices
+\DeclareMathOperator{\sgn}{sgn}     %sign
+\DeclareMathOperator{\Ric}{Ric}     %Ricci curvature
+\DeclareMathOperator{\scal}{scal}   %scalar curvature
+\DeclareMathOperator{\meas}{meas}   %measure, in English
+\DeclareMathOperator{\mes}{mes}     %mesure, in French
+\DeclareMathOperator{\dirlim}{dirlim}
+\DeclareMathOperator{\invlim}{invlim}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\disc}{disc}
+
+\DeclareMathOperator{\td}{td}
+\DeclareMathOperator{\rem}{rem}
+\DeclareMathOperator{\mdeg}{mdeg}
+
+
+\newcommand{\leg}[2]{\left( \frac{#1}{#2} \right)} %symbole legendre
+\newcommand{\ps}[2]{ \left\langle #1, #2 \right\rangle } % produit scalaire
+
+\newcommand{\SVP}{\textsf {SVP} }
+\newcommand{\CVP}{\textsf {CVP} }
+\newcommand{\LLL}{\textsf {LLL} }
+\newcommand{\RSa}{\textsf {RSa} }
+\newcommand{\TFD}{\textsf {TFD} }
+\newcommand{\LWE}{\textsf {LWE} }
+
+\newcommand{\TInv}{\textsc{TInv}{} }
+\newcommand{\LUP}{\textsc{LUP}{} }
+\newcommand{\Inv}{\textsc{Inv}{} }
+
+
+\newenvironment{tikzpic}{\shorthandoff{!} \shorthandoff{:}  \begin{tikzpicture}}{\end{tikzpicture}  \shorthandon{!} \shorthandon{:} }
+
+\newenvironment{ctikzpic}{ \begin{center} \shorthandoff{!} \shorthandoff{:} \begin{tikzpicture}}{\end{tikzpicture}   \end{center} \shorthandon{!} \shorthandon{:} }
+
+
+
+\uselanguage{French}
+\languagepath{French}
+
+\title{INF 105 : Théorie des langages}
+\subtitle{Introduction}
+\author{Hieu Phan}
+
+\date{Printemps 2023}
+
+\begin{document}
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Qui suis-je ?}
+
+\begin{center}
+
+\includegraphics[height=4.5cm]{Pictures/hieuphan.png}
+\end{center}
+
+
+\begin{block}{Me contacter}
+Courriel : hieu.phan@telecom-paris.fr\\
+Web : https://www.telecom-paris.fr/phan \\
+Bureau : 4.C57
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Ressources d'étude}
+
+\begin{itemize}
+\item Polycopié THL - Inf 105 : contient le programme de l'examen.
+\item Transparents présentés en classe.
+%\item Deux TP.
+\item Annales des années précédentes.
+\end{itemize}
+
+Toutes les ressources seront disponibles sur E-Campus.\\
+%\url{https://ecampus.paris-saclay.fr/course/view.php?id=32265}
+
+\end{frame}
+
+
+
+\begin{frame}{Déroulé du cours}
+
+\begin{itemize}
+\item Séances \alert{1-4/5} : Langages rationnels et automates finis
+\item Séance \alert{5/6-8} : Langages algébriques
+\item Séance \alert{9-10} : Calculabilité.
+\end{itemize}
+
+NB : programme d'option MP = séances 1-4.% (sans l'algorithme de Berry-Sethi). 
+
+\end{frame}
+
+
+\begin{frame}{Objectifs du cours: Étudier les langages. }
+
+\begin{tikzpicture}[remember picture, overlay]
+\node[xshift=-1.5cm,yshift=-1.5cm] (D) at (current page.north east) { 1956};
+\node at ($(D) + (0,-1.3cm)$) {\includegraphics[height=2cm]{pictures/chomsky}};
+\node at ($(D) + (0,-2.5cm)$)  {\tiny \emph{Noam Chomsky}};
+\node at ($(D) + (0,-2.8cm)$) {\tiny  (1928)};
+\end{tikzpicture}
+
+
+\begin{enumerate}
+\item Les langages « rationnels » définis par:
+\begin{itemize}
+ \item des expressions rationnelles 
+ \item des automates finis
+\end{itemize}
+\item Les langages « algébriques » définis par:
+\begin{itemize}
+ \item  des grammaires hors contexte
+ \item des automates à piles non déterministes
+\end{itemize}
+\item Les langages « décidables » et « semi décidables » définis par:
+\begin{itemize}
+ \item des algorithmes (machine de Turing) 
+\end{itemize}
+\end{enumerate}
+
+\end{frame}
+
+
+
+\begin{frame}{Applications}
+
+
+\begin{tikzpicture}[remember picture, overlay]
+%\node[xshift=-1.5cm,yshift=-1.5cm] (D) at (current page.north east) { 1956};
+\node at ($(D) + (-1cm,-3.3cm)$) {\includegraphics[height=4cm]{compilation}};
+\node at ($(D) + (-1cm,-5.7cm)$)  {\tiny \emph{Compilateur (image: Wiki)}};
+%\node at ($(D) + (0,-2.8cm)$) {\tiny  (1928)};
+\end{tikzpicture}
+
+\begin{itemize}
+\item La compilation
+
+\begin{itemize}
+ \item Analyse lexicale
+
+ \item Analyse syntaxique
+
+\end{itemize}
+\item L’étude des langages naturels
+
+\begin{itemize}
+ \item  un mot appartient-il au langage ?
+
+ \item une phrase est-elle correcte ?
+
+\end{itemize}
+\item La bioinformatique (alphabet ATCG)
+\item Calculabilité (machines de Turing)
+%\item Logique formelle
+
+\end{itemize}
+
+\end{frame}
+
+
+%\begin{columns}
+%\begin{column}{0.5\textwidth}
+%\begin{enumerate}
+%\item<2-> expressions régulières
+%\item<3-> grammaires formelles
+%\item<4-> calculabilité
+%\end{enumerate}
+%\end{column}
+%\begin{column}{0.5\textwidth}  
+%\begin{enumerate}
+%\item<5-> langages rationnels
+%\item<6-> langages algébriques
+%\item<7-> langages décidables
+%\end{enumerate}
+%\end{column}
+%\end{columns}
+
+
+
+\begin{frame}{Si vous avez suivi l'option info de MP}
+
+TP 1 : 
+\url{https://perso.telecom-paristech.fr/madore/inf105/tp1-nocorr.pdf}
+
+Pour télécharger le fichier sur lequel travailler : 
+\texttt{wget https://perso.telecom-paristech.fr/madore/inf105/liste1}
+
+\alert{Rappel :} pour installer, \texttt{apt-get install grep} (debian, ubuntu) ou  \texttt{brew install grep} (mac).
+
+\end{frame} 
+
+\section{Les mots}
+
+\begin{frame}{Les mots}
+
+\begin{definition} Un \alert{alphabet} est un ensemble fini de symboles.
+\end{definition}
+\pause
+
+\begin{example}
+$\Sigma = \{ \texttt{a}, \texttt{b}\}$
+\end{example}
+\pause
+
+\begin{definition} Un \alert{mot} sur l'alphabet $\Sigma$ est une suite finie de symbole de $\Sigma$..
+\end{definition}
+\pause
+
+\begin{example}
+Le $abbab$ est un mot sur l'alphabet $\Sigma = \{ \texttt{a}, \texttt{b}\}$.
+\end{example}
+\pause
+
+L'ensemble des mots se note $\Sigma^*$. Le mot vide se note $\varepsilon$.
+\pause
+
+\begin{definition} La longueur d'un \alert{mot} est son nombre de lettre.
+\end{definition}
+\pause
+
+\begin{example}
+Le mot  \texttt{abbab} est de longueur 5.
+\end{example}
+
+\end{frame}
+ 
+\begin{frame}{Les opérations sur les mots}
+
+\begin{definition} Si $u = x_1 \dots x_m$ et $v = y_1 \dots y_n$ sont deux mots, la \alert{concaténation} de $u$ et $v$ est 
+$$uv=  x_1 \dots x_m y_1 \dots y_n.$$
+\end{definition}
+
+Lorsque $w \in \Sigma^*$ et $r \in \NN$, $w^r$ désigne 
+$$ \underbrace{w \, w \, \cdots \, w}_{r \text{ fois}}. $$
+
+\end{frame} 
+
+\begin{frame}{Préfixe et suffixe}
+
+\begin{definition} Lorsqu'un mot est de la forme $w = uv$ avec $u \in \Sigma^*$ et $v \in \Sigma^*$, on dit que $u$ est un \alert{préfixe} de $w$ et que $v$ est un \alert{suffixe} de $w$.
+\end{definition}
+\pause
+
+\begin{definition} Lorsqu'un mot est de la forme $w = u_1 v u_2 $ avec $u_1, v, u_2 \in \Sigma^*$ , on dit que $v$ est un \alert{facteur} de $w$.
+\end{definition}
+\pause
+
+\begin{definition} Lorsqu'un mot est de la forme $w = x_1 x_2 \dots x_n $ avec $x_1, x_2, \dots, x_n \in \Sigma^n $ , on dit que $x_{i_1} x_{i_2}  \cdots x_{i_t} $ est un \alert{sous-mot} de $w$ si $i_1 < i_2 < \cdots < i_t$.
+\end{definition}
+\pause
+
+\begin{definition} Le mot \alert{miroir} ou \alert{transposé} de $w = x_1 x_2 \dots x_n $ avec $x_1, x_2, \dots, x_n \in \Sigma^n $ est 
+$$w^\top = x_n x_{n-1} \dots x_1  $$
+\end{definition}
+
+\end{frame} 
+
+\section{Les langages}
+
+\begin{frame}{Langages} 
+
+\begin{definition} Un \alert{langage} est un ensemble de mots sur un alphabet.
+\end{definition}
+
+\end{frame}
+
+\begin{frame}{Les opérations sur les langages} 
+
+
+\begin{definition} Si $L_1$ et $L_2$ sont des langages, 
+ l'\alert{union} $L_1  \cup L_2$ et l'\alert{intersection} $L_1 \cap L_2$ sont des langages.
+\end{definition}
+\pause
+
+\begin{definition} Si $L$ est un langage, 
+  le  \alert{complémentaire} $\Sigma^* \smallsetminus L$ est un langage.
+\end{definition}
+\pause
+
+\begin{definition} Si  $L_1$ et $L_2$ sont des langages, 
+  la \alert{concatenation} $L_1   L_2 =  \{ w_1 w_2 ; w_1 \in L_1 , \; w_2 \in L_2 \} $
+est un langage.
+\end{definition}
+\pause
+
+\begin{definition}  Si $L$ est un langage, 
+ l'\alert{étoile de Kleene}  
+$$ L^* =  \{ w_1 w_2 \cdots w_r ;  r \in \NN \text{ et } w_1, w_2 , \dots, w_r \in L  \} $$
+est un langage.
+\end{definition}
+
+
+\end{frame}
+
+\section{Les langages rationnels}
+ 
+\begin{frame}{Les langages rationnels}
+La classe des \alert{langages rationnels} est la plus petite collection de langages contenant : \pause
+\begin{itemize}
+\item le langage vide $\emptyset$, \pause
+\item le langage formé du mot vide $\{ \varepsilon\}$,  \pause
+\item les langages formés d'un mot unique lettre $\{ x \}  $ avec $x \in \Sigma$
+\end{itemize} \pause
+et stable par \alert{union}, \alert{concatenation} et \alert{étoile de Kleene}. 
+
+
+\end{frame} 
+
+ 
+\begin{frame}{Les langages rationnels}
+
+Autrement dit : 
+\begin{itemize}
+\item{}[Axiome] Le langage vide $\emptyset$, le langage formé du mot vide $\{ \varepsilon\}$, les langages formés d'un mot unique lettre $\{ x \}  $ avec $x \in \Sigma$ sont des langages rationnels \pause
+\item{}[Concatenation] Si $L_1$ et $L_2$ sont deux langages rationnels, alors $L_1 L_2$ est un langage rationnel. \pause 
+\item{}[Union] Si $L_1$ et $L_2$ sont deux langages rationnels, alors $L_1 \cup L_2$ est un langage rationnel. \pause
+\item{}[\'Etoile de Kleene] Si $L$ est un langage rationnel, alors $L^*$ est un langage rationnel.
+\end{itemize}
+\end{frame} 
+
+\begin{frame}{Exemple}
+
+Soit $\Sigma = \{  \texttt{a}, \texttt{b}\}$ un alphabet et $L$ le langage des \alert{mots} sur $\Sigma$ de \alert{longueur impaire}
+$$ L  = \{ w \in \Sigma^* ;  \; |w| \text{ impaire} \}.$$
+Le langage $L$ est-il rationnel ? 
+\pause
+
+{\scriptsize
+\begin{prooftree}
+\AxiomC{}  \RightLabel{\scriptsize(ax.)}
+\UnaryInfC{$ \{  \texttt{a}\} $}
+\AxiomC{}  \RightLabel{\scriptsize(ax.)}
+\UnaryInfC{$ \{  \texttt{b}\} $} \RightLabel{\scriptsize(union)}
+\BinaryInfC{$  \{  \texttt{a}, \texttt{b}\} $} 
+\AxiomC{}  \RightLabel{\scriptsize(ax.)}
+\UnaryInfC{$ \{  \texttt{a}\} $}
+\AxiomC{}  \RightLabel{\scriptsize(ax.)}
+\UnaryInfC{$ \{  \texttt{b}\} $} \RightLabel{\scriptsize(union)}
+\BinaryInfC{$  \{  \texttt{a}, \texttt{b}\} $}
+\AxiomC{}  \RightLabel{\scriptsize(ax.)}
+\UnaryInfC{$ \{  \texttt{a}\} $}
+\AxiomC{}  \RightLabel{\scriptsize(ax.)}
+\UnaryInfC{$ \{  \texttt{b} \} $} \RightLabel{\scriptsize(union)}
+\BinaryInfC{$  \{  \texttt{a}, \texttt{b} \} $} \RightLabel{\scriptsize(concat)}
+\BinaryInfC{$  \{ \texttt{aa}, \texttt{ab}, \texttt{ba}, \texttt{bb}\} $} \RightLabel{\scriptsize(étoile)}
+\UnaryInfC{$ \{  \texttt{aa}, \texttt{ab}, \texttt{ba}, \texttt{bb} \}^* $}  \RightLabel{\scriptsize(concat)}  
+\BinaryInfC{$  \{    \texttt{a}, \texttt{b} \}  \{  \texttt{aa}, \texttt{ab}, \texttt{ba}, \texttt{bb} \}^*$}
+\end{prooftree}
+}
+\pause
+\begin{center}
+Le langage $L$ est \alert{rationnel} ! 
+\end{center}
+\end{frame}
+
+\begin{frame}{Les expressions régulières }
+Pour dénoter un langage rationnel, on utilise les expressions régulières selon les règles de construction
+\begin{columns}
+\begin{column}{0.5\textwidth}
+\begin{enumerate}
+\item<2-> $r = \bot$ 
+\item<3-> $r = \underline{\varepsilon}$ 
+\item<4-> $r = x$, avec $x \in \Sigma$
+\item<5-> $r = r_1r_2$
+\item<6-> $r = r_1 | r_2$
+\item<7-> $r = (r_1)*$
+\end{enumerate}
+\end{column}
+\begin{column}{0.5\textwidth}  
+\begin{enumerate}
+\item<2-> $L(r) = \emptyset$
+\item<3-> $L(r) = \{ \varepsilon \} $
+\item<4-> $L(r) = \{ x \} $
+\item<5-> $L(r) = L(r_1) L(r_2) $
+\item<6-> $L(r) = L(r_1) \cup L(r_2) $
+\item<7-> $L(r) = L(r_1) ^* $
+\end{enumerate}
+\end{column}
+\end{columns}
+
+\end{frame} 
+
+\begin{frame}{Exemples}
+
+\begin{center}
+\begin{tabular}{ll}
+\uncover<1->{$r_1 = \texttt{(a|b)}$}  &  \uncover<2->{$L(r_1) = \{ \texttt{a}, \texttt{b} \}$} \\
+\uncover<3->{$r_2 = \texttt{(a|b)c}$}  & \uncover<4->{$L(r_2) = \{ \texttt{ac}, \texttt{bc} \}$} \\
+\uncover<5->{$r_3 = \texttt{(bc)*}$ }& \uncover<6->{$L(r_3) = \{ \varepsilon, \texttt{bc}, \texttt{bcbc}, \texttt{bcbcbc}, \dots \}$}\\
+\uncover<7->{$r_4 = \texttt{(a|(bc)*)}$ }& \uncover<8->{$L(r_4) = \{  \varepsilon,\texttt{a} , \texttt{bc}, \texttt{bcbc}, \texttt{bcbcbc}, \dots \}$}\\
+\uncover<9->{$r_5 = \texttt{(a|(bc)*)d}$ }& \uncover<10->{$L(r_5) = \{  \texttt{d},\texttt{ad} , \texttt{bcd}, \texttt{bcbcd}, \texttt{bcbcbcd}, \dots \}$}\\
+\uncover<11->{$r_6 = \bot\texttt{d}$}  &  \uncover<12->{$L(r_6) =  \emptyset $} \\
+\uncover<13->{$r_7 = \bot\texttt{|d}$}  &  \uncover<14->{$L(r_7) =  \{ \texttt{d} \} $} \\
+\uncover<15->{$r_8 = \underline{\varepsilon} \texttt{d}$}  &  \uncover<16->{$L(r_8) =  \{ \texttt{d} \} $} \\
+\uncover<17->{$r_9 =  \underline{\varepsilon}  \texttt{|d}$}  &  \uncover<18->{$L(r_9) =  \{ \varepsilon, \texttt{d} \} $} \\
+ \end{tabular}
+\end{center}
+ \end{frame}
+
+\begin{frame}{Dans la \og vraie \fg{} vie}
+
+Les outils de manipulation de texte disposent de \alert{moteurs d'expressions régulières} (en anglais : regexp). Cf. TP.
+
+Ces outils permettent de retrouver une chaîne de caractère à partir d'un motif spécifié sous forme d'expression régulière. 
+
+Attention, en général, ces moteurs disposent de fonctionnalités enrichies qui permettent des recherches hors du champ des expressions régulières au sens strict.
+
+ \end{frame}
+
+%\begin{frame}{Moteur de recherche \texttt{egrep} }
+%
+%TP 1 : 
+%\url{https://perso.telecom-paristech.fr/madore/inf105/tp1-nocorr.pdf}
+%
+%Pour télécharger le fichier sur lequel travailler : 
+%\texttt{wget https://perso.telecom-paristech.fr/madore/inf105/liste1}
+%
+%\end{frame} 
+ 
+\end{document}

@@ -1,0 +1,13 @@
+initial = 'z'
+finals = {'u', 'd'}
+trans = { 'z':{'a':'z' , 'b':'u'},
+          'u':{'a':'u' , 'b':'d'},
+          'd':{'a':'d' , 'b':'z'} }
+
+def accepte(q0,w):
+  if w=="":
+    return (q0 in finals)
+  else:
+    return accepte(trans[q0][w[0]], w[1:])
+
+accepte(initial,"abbab")

@@ -1,0 +1,264 @@
+\documentclass{iacrtrans} %[runningheads]{llncs}
+
+\usepackage{pgfplots} % to plot data with Tikz figures
+\usepgfplotslibrary{groupplots,dateplot}
+
+\usepackage{tikz} % to have tikz figures
+\usetikzlibrary{shapes,arrows}
+\usetikzlibrary{positioning,fit,calc}
+\tikzstyle{block} = [draw, fill=white, rectangle,
+minimum height=3em, minimum width=6em]
+\tikzstyle{input} = [coordinate]
+\tikzstyle{output} = [coordinate]
+\usepackage{circuitikz}
+
+\usepackage{todonotes}
+
+% To customize enumerate and itemize environments layout.
+\usepackage{enumitem} 
+
+\usepackage{algorithm2e}
+\RestyleAlgo{ruled}
+
+%\usepackage{arydshln} % To have dashed lines in tabular environments
+\usepackage{graphicx}           % to handle figures
+\usepackage{caption,subcaption} % to handle subfihures environments
+
+%\usepackage[style=alphabetic]{biblatex}
+%\addbibresource{refs}
+%\newcommand{\ccite}[1]{\citeauthor{#1}\cite{#1}} %macro to cite authors  + refs
+
+\usepackage{amsmath,amssymb,amsfonts} %Math symbols and fonts
+
+\DeclareMathSymbol{\shortminus}{\mathbin}{AMSa}{"39} %Macro for shorter minus symbol
+
+\newcommand{\E}{ \mathbb{E} } % expectation 
+\renewcommand{\P}{ \mathbb{P} } % probability
+
+\let\leq\leqslant
+\let\geq\geqslant
+\let\eps\varepsilon
+\let\phi\varphi
+\newcommand{\R}{\ensuremath\mathbb{R}}
+\newcommand{\Z}{\ensuremath\mathbb{Z}}
+\newcommand{\N}{\ensuremath\mathbb{N}}
+\newcommand{\F}{\ensuremath\mathbb{F}}
+
+\newcommand{\GCD}{\ensuremath\mathrm{GCD}}
+\newcommand{\RE}{\ensuremath\mathrm{RE}}
+\newcommand{\ARE}{\ensuremath\mathrm{ARE}}
+\newcommand{\FFT}{\ensuremath\mathrm{FFT}}
+\newcommand{\out}{\ensuremath\mathrm{out}}
+\newcommand{\Refresh}{\ensuremath\mathrm{Refresh}}
+\newcommand{\SecMult}{\ensuremath\mathrm{SecMult}}
+\newcommand{\SecLin}{\ensuremath\mathrm{SecLin}}
+
+\newcommand{\EUROCRYPT}[1]{\resizebox{0.9\width}{!}{\textit{EUROCRYPT #1}}}
+\newcommand{\ASIACRYPT}[1]{\resizebox{0.9\width}{!}{\textit{ASIACRYPT #1}}}
+\newcommand{\CRYPTO}[1]{\resizebox{0.9\width}{!}{\textit{CRYPTO #1}}}
+\newcommand{\CHES}[1]{\resizebox{0.9\width}{!}{\textit{CHES #1}}}
+
+\newtheorem{exercice}{Exercice}
+%\newtheorem{solution}{Solution}
+
+\def\sumint{\mathchoice{\xsumint\displaystyle\textstyle\sum}%
+{\xsumint\textstyle\scriptstyle\Sigma}%
+{\xsumint\scriptstyle\scriptstyle\Sigma}%
+{\xsumint\scriptscriptstyle\scriptscriptstyle\Sigma}%
+\!\int}
+\def\xsumint#1#2#3{{\setbox0=\hbox{${#2#3}{#1\int}$}
+\vcenter{\hbox{$#2#3$}}\kern-.5\wd0}}
+
+\usepackage{hyperref} % for hyperlinks
+
+\begin{document}
+	
+\title{TD ACCQ 201}
+\author{Julien Béguinot, Duong Hieu Phan}
+\institute{Télécom Paris}
+\date{}
+
+\maketitle
+
+\section{Rappels}
+
+\subsection{Définitions Essentiels}
+
+\begin{definition}
+    Soit $G$ un groupe et $H$ un sous-groupe de $G$.
+    On dit que $H$ est \textbf{distingué} dans $G$ et 
+    on note $H \lhd G$ si $\forall g \in G, g H = H g$.
+    En d'autre termes les classes à droites et les classes à gauches de
+    $H$ dans $G$ coincident.
+\end{definition}
+
+\begin{definition} 
+    Un groupe engendré par un seul élément est dit \textbf{monogène}. 
+    Un groupe monogène et fini est dit \textbf{cyclique}.
+\end{definition}
+
+\begin{definition} 
+    Le \textbf{centre} $\mathcal{Z}(G)$ est l'ensemble des éléments de $G$ commutants 
+    avec tous les éléments de $G$.
+    Pour $x$ un élément de $G$ le centralisateur de $x$ dans $G$ est l'ensemble 
+    des éléments de $G$ commutant avec $x$. 
+\end{definition}
+
+\begin{definition}
+    Soit $X$ un ensemble et $G$ un groupe. On dit que $G$ \textbf{agit} sur $X$ 
+    s'il existe une fonction (une action de groupe):
+    $
+    \begin{cases}
+        X \times G \mapsto G \\
+        (x,g) \mapsto g \cdot x
+    \end{cases}
+    $
+    tel que
+    $ (i) : \forall (s,g) \in G^2, \forall x \in X, s \cdot (g \cdot x) = (sg) \cdot x $ et 
+    $ (ii) : 
+        e \cdot x = x
+    $.
+    On note $\mathcal{O}_x = \{ g \cdot x | g \in G \}$ l'\textbf{orbite} de $x$ 
+    et $\mathcal{S}_x = \{ g \in G |g \cdot x = x \}$ le \textbf{stabilisateur} de $x$.
+\end{definition}
+
+\begin{definition} 
+    On appele \textbf{indicatrice d'Euler} noté $\phi : \N^* \mapsto \N^*$ l'application 
+    qui donne l'ordre du groupe des inversibles (pour $\times$) de $\Z_n$.
+    C'est une fonction multiplicative et on peut monter que si $N = \prod p_i^{\nu_i}$ alors 
+    $$
+        \phi(N) = \prod p_i^{\nu_i-1} (p_i - 1) p_i^{\nu_i-1} = N \prod \left ( 1 - \frac{1}{p_i} \right ).
+    $$
+\end{definition}
+
+\subsection{Résultats Principaux}
+
+\begin{lemma}[Lagrange] 
+    Soit $G$ un groupe fini et $H$ un sous-groupe de $G$. 
+    Alors l'ordre de $H$ divise l'ordre de $G$. 
+    En particulier il existe un entier noté $[G:H]$ 
+    apppelé ordre de $H$ dans $G$ tel que 
+    $$
+        |G| = [G:H] |H|.
+    $$   
+\end{lemma}
+
+\begin{lemma}[Equation aux Classes]
+    Soit $X$ un ensemble et $G$ un groupe fini agissant sur $X$. 
+    Alors pour tout $x$ de $X$,
+    $$
+        |G| = |\mathcal{O}_x|  |\mathcal{S}_x|.
+    $$
+    En particulier en prenant un representant de chaque orbite dans un ensemble 
+    $\Theta$ on partitione $X$ est donc 
+    $$
+        |X| = \sum_{x \in \Theta} |\mathcal{O}_x|.
+    $$
+\end{lemma}
+
+\begin{lemma}[Formule de Burnside] Soit $G$ un groupe agissant sur l'ensemble $X$,
+    $$
+    |X/G| = \frac{1}{|G|} \sum_{g \in G} |\mathrm{Fix}(g)|
+    $$
+    où $\mathrm{Fix}(g) = \{ x \in X | g \cdot x = x \}$ est l'ensemble des points fixe 
+    de $X$ sous l'action de l'élement $g$.
+\end{lemma}
+
+\begin{theorem}[Caractérisation des Groupes Cycliques]
+    Soit $G$ un groupe cyclique d'ordre $n$ on a 
+    $$
+        G \simeq \Z_n.
+    $$
+\end{theorem}
+
+\begin{theorem}[Théorème des Restes Chinois]
+    Soit $n = \prod_{i=1}^d n_i$ avec $n_1,\ldots,n_d$ premiers deux à deux. 
+    Alors 
+    $$
+     \theta : 
+     \begin{cases}
+        \Z_n \mapsto \Z_{n_1} \times \ldots \times \Z_{n_d}
+        \\
+        x [n] \mapsto ( x [n_1], \ldots, x[n_d] )
+     \end{cases}
+    $$
+    est un isomorphise d'anneaux.
+\end{theorem}
+
+\begin{theorem}
+    Soit $n \in \N^*$,
+    $$
+        n = \sum_{d |  n } \phi(d).
+    $$
+\end{theorem}
+
+\begin{theorem}[Structure des Groupes Abéliens Finis] Soit $G$ un groupe abélien fini d'odre $N$. 
+    Il existe une unique suite $d_r \geq \ldots \geq d_1 > 1$ avec $d_i | d_{i+1}$ tel que 
+    $$
+        G \simeq \Z_{d_1} \times \ldots \times \Z_{d_r}.
+    $$
+    Les entiers $d_1,\ldots,d_r$ sont appelés les \textbf{invariants} du groupe 
+    (et caractérisent donc le groupe à isomorphisme près).
+\end{theorem}
+
+\section{Exercices}
+
+\begin{exercice}[Inverse du TRC]
+    D'après le TRC $\theta : \Z_{35} \mapsto \Z_5 \times \Z_7$ est un isomorphisme.
+    Construire explicitement son inverse $\theta^{-1}$.
+\end{exercice}
+ 
+\begin{exercice} 
+    Soit $G$ un groupe abélien d'ordre $60$. 
+    Décrire à isomorphisme prêt les structures possible pour $G$.
+\end{exercice}
+
+\begin{exercice}[Centre et Abélianité]
+    Soit $G$ un groupe de centre $Z$.
+    \begin{itemize}
+        \item Montrer que $Z \lhd G$
+        \item Montrer que si $G/Z$ est monogène alors $G$ est abélien. 
+    \end{itemize}
+\end{exercice}
+
+\begin{exercice}[Lemme de Cauchy] 
+    Soit $G$ un groupe fini dont l'ordre est un multiple de $p$ un nombre premier.
+    Montrer que $G$ admet un élément d'ordre $p$.
+\end{exercice}
+
+
+\begin{exercice}
+    Soit $G$ un groupe fini d'ordre $p$ ou $p^2$ avec $p$ premier.
+    Montrer que $G$ est abélien. En déduire l'ensemble des structures 
+    possibles pour $G$ à isomorphisme près.
+\end{exercice}
+
+\begin{exercice}[Théorème du Rang]
+    Soit $G$ un groupe et $f : G \mapsto G$ un endomorphisme.
+    Montrer que 
+    $$ 
+        |G| = |\mathrm{Ker} f| |\mathrm{Im} f|.
+    $$ 
+\end{exercice}
+
+\begin{exercice}
+    Soit $G$ un groupe abélien d'ordre $p q$ avec $p,q$ deux nombres premiers. 
+    Montrer que $G$ est un groupe cyclique. Et si $G$ n'est pas abélien ? 
+\end{exercice}
+
+\begin{exercice} 
+    Combien y-a-t'il de collier de perles \textbf{différents} formés à partir de 
+    $4$ perles rouges et $4$ perles bleu ?
+\end{exercice}
+
+\begin{exercice} 
+    Soit $G$ un groupe et $H_1,H_2$ deux sous-groupes de $G$.
+    Il est connu que $H_1 \cap H_2$ est un sous-groupe de $G$. 
+    Qu'en est-il de $H_1 \cup H_2$ ?
+\end{exercice}
+
+\begin{exercice}
+    Soit $G,H,L$ des groupes tels que $L \lhd H$ et $H \lhd G$. A-t-on $L \lhd G$ ?
+\end{exercice}
+
+\end{document}

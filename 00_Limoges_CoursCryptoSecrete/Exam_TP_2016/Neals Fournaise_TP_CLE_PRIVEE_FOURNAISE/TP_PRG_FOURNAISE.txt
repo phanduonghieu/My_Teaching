@@ -1,0 +1,71 @@
+// Générateur de BLUM BLUM SHUB
+
+// Paramètres RSA
+p := RandomPrime(512 : Proof := false);
+q := RandomPrime(512 : Proof := false);
+
+N := p*q;
+e := 65537;
+
+print "p = ", p;
+print "q = ", q;
+print "N = ", N;
+
+// Initialisation de la graine
+S := Random(1, N-1);
+
+Seq1 := [];
+// Génération de la suite de s_1, ..., s_1000 de bits aléatoires
+for i in [1..1000] do
+	// S_i+1 = (S_i)^e mod N
+	S := Modexp(S, e, N);
+	// Récupération du bit de poids faible de S_i
+	Append(~Seq1, S mod 2);
+end for;
+
+// La sécurité de ce générateur est basée sur le fait que le dernier bit de RSA est sûr
+// Si l'on a un oracle qui permet d'obtenir le lsb d'un message chiffré par RSA
+// alors on peut factoriser le module.
+
+
+// Deuxième générateur :
+// Générateur Blum Micali
+// La sécurité de ce générateur est basée sur la difficulté du problème du logarithme discret
+p := RandomPrime(64 : Proof := false);
+K := FiniteField(p);
+// Element générateur du groupe
+// Ne marche pas si p trop grand
+g := PrimitiveElement(K);
+g;
+
+Seq2 := [];
+
+// Graine X_0
+X := Random(1, p-1);
+
+seuil := (p-1)/2;
+// Génération de la suite de x_1, ..., x_1000 de bits aléatoires
+for i in [1..1000] do
+	// X_i+1 = g^X_i mod p
+	X := Modexp(Integers()!g, X, p);
+
+	// Si X_i < (p-i)/2 alors on ajoute 1 à la suite
+	// 0 sinon
+	if X lt seuil then
+		Append(~Seq2, 1);
+	else
+		Append(~Seq2, 0);
+	end if;
+end for;
+
+
+cmpt1 := 0;
+cmpt2 := 0;
+for i in [1..1000] do
+	cmpt1 := cmpt1 + Seq1[i];
+	cmpt2 := cmpt2 + Seq2[i];
+end for;
+print "Taux de bits 1 avec Blum Blum Schub :", cmpt1/1000.0;
+print "Taux de bits 1 avec Blum Micali :", cmpt2/1000.0;
+	
+

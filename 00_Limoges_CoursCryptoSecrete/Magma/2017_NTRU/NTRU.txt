@@ -1,0 +1,118 @@
+
+/*****************************************************************
+
+NTRU
+
+On a suivi la description de NTRU et les recommandations données sur Wikipedia (anglais)
+https://en.wikipedia.org/wiki/NTRUEncrypt
+
+
+******************************************************************/
+
+
+
+//Paramètres N, p, q (standards)
+
+N := 251;
+p := 3;
+q := 512;											// 128 standard, mais cette implémentation échoue pour q=128
+													// (je ne comprends pas pourquoi).
+													// On a peu d'erreurs avec q=256 (de l'ordre de 1 déchiffrement raté sur 1000).
+
+Ap<x> := PolynomialRing(IntegerRing(p));
+Aq<x> := PolynomialRing(IntegerRing(q));
+Z<x> := PolynomialRing(IntegerRing());
+Rp := quo<Ap | x^N-1>;
+Rq := quo<Aq | x^N-1>;
+R := quo<Z | x^N-1>;
+
+
+//Cette fonction renvoie un polynôme aléatoire de anneauDePoly de degré au plus degreMax et
+//dont les coefficients sont tous dans ensembleDesCoeffs:
+
+RandPoly := function(anneauDePoly, variable, ensembleDesCoeffs, degreMax)
+	i := 0;
+	f := anneauDePoly!0;
+	for i in [0..degreMax] do
+		f := f + anneauDePoly!(Random(ensembleDesCoeffs)*variable^i);
+	end for;
+	return f;
+end function;
+
+
+//Définition des polynômes f et g à coefficients dans {-1, 0, 1}.
+//Comme il n'y qu'une probabilité \frac{\sum_{i=0}^{71} C_N^i}{3^N} \approx 10^{-56} pour N=251
+//qu'un polynôme au hasard ait moins de 72 coefficients non nuls, on ne vérifie pas que f et g
+//en ont plus de 72.
+
+repeat
+	f := 1 + p*RandPoly(Z, x, {-1, 0, 1}, N-1);
+until IsUnit(Rq!Aq!f);
+fp := Rp!Ap!1;
+fq := 1/(Rq!Aq!f);
+
+g := Rq!Aq!RandPoly(Z, x, {-1,0,1}, N-1);
+
+
+//Calcul de la clef publique. (f, fp) forme la clef privée du système.
+
+clefPublique := p * R!Z!(fq*g);
+
+
+//Fonctions de chiffrement et de déchiffrement
+
+NTRUEncrypt := function(message)
+	blindingPoly := R!RandPoly(Z, x, [-Floor(p/2)..Floor(p/2)], N-1);
+	return(Z!(blindingPoly * clefPublique + R!message) mod q);
+end function;
+
+NTRUDecrypt := function(chiffre)
+	a := Rq!Aq!chiffre * Rq!Aq!f;
+	a := Z!a;
+	for i in [0..N-1] do								// recentrage des coefficients autour de 0
+		if Coefficient(a, i) gt Floor(q/2) then
+			a := a - Z!(q*x^i);
+		end if;
+	end for;
+	a := Rp!Ap!a;										// c'est-à-dire a:= a mod p;
+	a := Z!(fp*a);
+	for i in [0..N-1] do								// recentrage des coefficients autour de 0
+		if Coefficient(a, i) gt Floor(p/2) then
+			a := a - Z!(p*x^i);
+		end if;
+	end for;
+	return(a);
+end function;
+
+
+//Une fonction pratique pour ne pas se poser de question
+//Elle renvoie un message aléatoire
+
+GenMessage := function()
+	if p eq 2 then
+		return RandPoly(Z, x, [0..1], N-1);
+	end if;
+	return RandPoly(Z, x, [-Floor(p/2)..Floor(p/2)], N-1);
+end function;
+
+
+//Pour finir un exemple d'exécution
+
+m := GenMessage();
+"m =", m;
+c := NTRUEncrypt(m);
+"c =", c;
+d := NTRUDecrypt(c);
+"m =?", Z!d;
+
+
+//Sur k messages chiffrés, affiche combien ont été mal déchiffrés
+k := 1000;
+cpt := 0;
+for i in [1..k] do
+	m := GenMessage();
+	if m ne NTRUDecrypt(NTRUEncrypt(m)) then
+		cpt := cpt + 1;
+	end if;
+end for;
+cpt;

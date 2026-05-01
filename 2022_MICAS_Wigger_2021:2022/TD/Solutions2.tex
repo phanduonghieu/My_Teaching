@@ -1,0 +1,196 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Diese Datei kann mit include in eine andere geladen werden, in welcher
+%% der Befehl \let\maybe=\relax steht.
+%%
+%% conditionals inserted by HP.Schmid, 20.9.95
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\let\maybe=\relax
+
+\documentclass[a4paper,11pt]{article}
+\usepackage{adit1_main}
+
+\newcommand{\titeltext}{Solutions to Problem Set 2}
+\renewcommand{\bf}[1]{{\mathbf{#1}}}
+\begin{document}
+
+  \kopf
+
+
+  \bigskip
+  \bigskip
+  
+
+
+  \renewcommand{\problemname}{Problem 1}
+  \renewcommand{\problemtitel}{Two-Round Feistel Network}
+  \problemkopf
+  
+For the $64$-bit input message $m_1=[0^{32} \| 0^{32}]$, the  $2$-round Feistel network produces
+\begin{align*}
+R_2^1=F_2(K_2,F_1(K_1,0^{32}))\nonumber\\
+L_2^1=F_1(K_1,0^{32})
+\end{align*}
+For the $64$-bit input message
+$m_2=[1^{32} \| 0^{32}]$, it produces
+\begin{align*}
+R_2^2=F_2\left(K_2,F_1(K_1,0^{32})\oplus 1^{32}\right)\nonumber\\
+L_2^2=F_1(K_1,0^{32})\oplus 1^{32}
+\end{align*}
+ Notice that the XOR of the second halfs of the two outputs yields the all-one sequence: 
+ \begin{align*}
+ L_2^1\oplus L_2^2=1^{32}.
+ \end{align*}
+ 
+ 
+An adversary $\bf{A}$ that observes the two ciphertexts $c_1=(c_{1R}, c_{1L})$ and $c_2=(c_{2R}, c_{2L})$, will produce the following output: 
+\begin{equation*}
+{\bf{A}}(c_1,c_2)= \begin{cases} 1 & \textnormal{ if } c_{1L} \oplus c_{2L}= 1^{32} \\
+0& \textnormal{ otherwise}.
+\end{cases}
+\end{equation*}
+If $c_1,c_2$ are produced by a random permutation, the  probability that $\bf{A}(c_1,c_2) =1$ is only $2^{-32}$. For the Feistelnetwork it is $1$. So the advantage of the attacker is 
+\begin{align*}
+\textnormal{Adv}(\mb{A})= 1- 2^{-32}.
+\end{align*} 
+
+
+  \bigskip 
+ \bigskip
+  
+  \renewcommand{\problemname}{Problem 2}
+  \renewcommand{\problemtitel}{CBC and Random CTR Mode Security}
+  \problemkopf
+\begin{enumerate}
+ \item Define the following systems:
+\begin{itemize}
+	\item System $S_0$: The  original  CBC  mode construction with a  PRP $\bf{E}$.
+	\item System $S_1$:  CBC  but where the PRP is replaced by  a purely random permutation $\bf{P}_{R}$
+	\item System $S_2$:  A One-Time Pad (OTP) encryption system.
+\end{itemize}
+Let  $\bf{A}$ be an attacker on the L-block
+CBC construction. Its advantage on a $q$-query chosen plaintext attack (CPA) can be expressed as
+\begin{align}
+\lefteqn{\textnormal{Adv}_{\textnormal{CPA}}(\bf{A})} \nonumber \\
+&=\Big|\Pr(\bf{A}=1\mid b=1) -\Pr(\bf{A}=1\mid b=0)\Big| \nonumber \\
+&=\Big| 
+\Pr_{S_0}(\bf{A}=1\mid b=1) -\Pr_{S_1}(\bf{A}=1\mid b=1)+\Pr_{S_1}(\bf{A}=1\mid b=1) -\Pr_{S_2}(\bf{A}=1\mid b=1)
+\nonumber\\
+&\hspace{.5cm}+ \Pr_{S_2}(\bf{A}=1\mid b=1) -\Pr_{S_2}(\bf{A}=1\mid b=0) +\Pr_{S_2}(\bf{A}=1\mid b=0) -\Pr_{S_1}(\bf{A}=1\mid b=0) \nonumber \\
+&\hspace{8cm}+ \Pr_{S_1}(\bf{A}=1\mid b=0) -\Pr_{S_0}(\bf{A}=1\mid b=0) 
+\Big|
+\nonumber\\
+\allowdisplaybreaks\nonumber
+\\
+&\stackrel{(a)}\leq 
+\underbrace{\Big| \Pr_{S_0}(\bf{A}=1\mid b=1) -\Pr_{S_1}(\bf{A}=1\mid b=1)\Big|}_{\stackrel{(b)}=\text{Adv}_{\textnormal{PRP}}(\bf{B})}
++\underbrace{\Big| \Pr_{S_1}(\bf{A}=1\mid b=1) -\Pr_{S_2}(\bf{A}=1\mid b=1)\Big|}_{\stackrel{(c)}\leq\frac{q^2\cdot L^2}{|\mathcal{X}|}} 
+\nonumber
+\\
+&\hspace{.5cm}+\underbrace{\Big| \Pr_{S_2}(\bf{A}=1\mid b=1) -\Pr_{S_2}(\bf{A}=1\mid b=0)\Big| }_{\frac{1}{2}-\frac{1}{2}=0}
++\underbrace{\Big| \Pr_{S_2}(\bf{A}=1\mid b=0) -\Pr_{S_1}(\bf{A}=1\mid b=0)\Big| }_{\stackrel{(c)}\leq\frac{q^2\cdot L^2}{|\mathcal{X}|}}
+\nonumber\\
+&\hspace{.5cm}+\Big| \underbrace{\Pr_{S_1}(\bf{A}=1\mid b=0) -\Pr_{S_0}(\bf{A}=1\mid b=0)}_{\stackrel{(b)}\leq \text{Adv}_{\textnormal{PRP}}(\bf{B})}\Big|\nonumber\\
+&\leq 2\cdot \text{Adv}_{\textnormal{PRP}}(\bf{B})+2\cdot \frac{q^2\cdot L^2}{|\mathcal{X}|} \nonumber
+\end{align}
+where here
+\begin{itemize}
+\item$(a)$ holds because of  the triangle inequality.
+\item$(b)$ holds by defining the following PRP $qL$-queries adversary $\bf{B}$: $\bf{B}$ challenges the following inputs for $i=1,\ldots, q$:
+\begin{equation}\label{eq:inputs1}
+x_{(i-1)L+1}=m_{i,b}[0] \oplus \textnormal{IV}_i, \; x_{(i-1):+2} = c[0] \oplus m_{i,b}[1] , \; \cdots,  \; x_{iL}= c[L-1] \oplus m_{i,b}[L-1]  \end{equation}
+depending on whether $b=0$ or $b=1$. The adversary then concatenates the answers to obtain the ciphertexts $c_i=c_i[0] \| \cdots \| c_i[L-1]$, for $i=1,\ldots, q$ and subsequently acts exactly in the same way as the original adversary  $\bf{A}$. The PRP- advantage of the described adversary $\bf{B}$ is then equal to $| \Pr_{S_0}(\bf{A}=1\mid b=1) -\Pr_{S_1}(\bf{A}=1\mid b=1)|$ or $| \Pr_{S_0}(\bf{A}=1\mid b=0) -\Pr_{S_1}(\bf{A}=1\mid b=0)|$, depending on whether $b=1$ or $b=0$. 
+\item$(c)$ holds  because when the inputs in \eqref{eq:inputs1} are all different, then the random permutation $\bf{P}_{R}$ produces a purely random sequence as used for the one-time pad encryption. Therefore, by the difference lemma: 
+\begin{eqnarray*}
+| \Pr_{S_1}(\bf{A}=1\mid b=1) -\Pr_{S_2}(\bf{A}=1\mid b=1)|  &\leq &\Pr[ \textnormal{inputs in }\eqref{eq:inputs1} \textnormal{ are NOT all different}] \\
+& = & \Pr[ \exists \; i,j ,k,l \colon   x_{i,k}  = x_{j,l}] 
+\\
+& \leq & \sum_{ (i,k) < (j, l) } \Pr[x_{i,k}  = x_{j,l}]  \\
+& = & \binom{qL}{2} \frac{1}{|\mathcal{X}|} \leq \frac{q^2L^2}{2|\mathcal{X}|}.
+\end{eqnarray*}
+where the last inequality holds because $ \binom{qL}{2}=\frac{qL(qL-1)}{2}$.
+\end{itemize}
+\item Define the following systems:
+\begin{itemize}
+	\item System $S_0$: The  original Random Counter  mode construction with  PRF $\bf{F}$.
+	\item System $S_1$:  R-CTR mode but where the PRF is replaced by  a purely random function $\bf{F}_{R}$
+	\item System $S_2$:  A One-Time Pad (OTP) encryption system.
+\end{itemize}
+Let  $\bf{A}$ be an attacker on the L-block
+Random Counter Mode construction. The advantage can be expressed as
+\begin{align}
+\lefteqn{\textnormal{Adv}_{\textnormal{CPA}}(\bf{A})} \nonumber \\
+&=\Big|\Pr(\bf{A}=1\mid b=1) -\Pr(\bf{A}=1\mid b=0)\Big| \nonumber \\
+&=\Big| 
+\Pr_{S_0}(\bf{A}=1\mid b=1) -\Pr_{S_1}(\bf{A}=1\mid b=1)+\Pr_{S_1}(\bf{A}=1\mid b=1) -\Pr_{S_2}(\bf{A}=1\mid b=1)
+\nonumber\\
+&\hspace{1cm}+ \Pr_{S_2}(\bf{A}=1\mid b=1) -\Pr_{S_2}(\bf{A}=1\mid b=0)
++\Pr_{S_2}(\bf{A}=1\mid b=0) -\Pr_{S_1}(\bf{A}=1\mid b=0)\nonumber \\
+ & \hspace{1cm} + \Pr_{S_1}(\bf{A}=1\mid b=0) -\Pr_{S_0}(\bf{A}=1\mid b=0) \Big|
+\nonumber\\
+&\stackrel{(a)}\leq 
+\underbrace{\Big| \Pr_{S_0}(\bf{A}=1\mid b=1) -\Pr_{S_1}(\bf{A}=1\mid b=1)\Big|}_{\stackrel{(b)}=\text{Adv}_{\textnormal{PRF}}(\bf{B})}
++\underbrace{\Big| \Pr_{S_1}(\bf{A}=1\mid b=1) -\Pr_{S_2}(\bf{A}=1\mid b=1)\Big|}_{\stackrel{(c)}\leq\frac{q^2\cdot L}{|\mathcal{X}|}} 
+\nonumber
+\\
+&\hspace{1cm}+\underbrace{\Big| \Pr_{S_2}(\bf{A}=1\mid b=1) -\Pr_{S_2}(\bf{A}=1\mid b=0)\Big| }_{\frac{1}{2}-\frac{1}{2}=0}
++\underbrace{\Big| \Pr_{S_2}(\bf{A}=1\mid b=0) -\Pr_{S_1}(\bf{A}=1\mid b=0)\Big| }_{\stackrel{(c)}\leq\frac{q^2\cdot L}{|\mathcal{X}|}}
+\nonumber\\
+&\hspace{2cm}+\Big| \underbrace{\Pr_{S_1}(\bf{A}=1\mid b=0) -\Pr_{S_0}(\bf{A}=1\mid b=0)}_{\stackrel{(b)}\leq \text{Adv}_{\textnormal{PRF}}(\bf{B})}\Big|\nonumber\\
+&\leq 2\cdot \text{Adv}_{\textnormal{PRF}}(\bf{B})+2\cdot \frac{q^2\cdot L}{|\mathcal{X}|} \nonumber
+\end{align}
+where here
+\begin{itemize}
+\item$(a)$ holds because of  the triangle inequality.
+\item$(b)$ holds by defining the following PRF adversary $\bf{B}$: $\bf{B}$ challenges the inputs 
+\begin{equation}\label{eq:inputs}
+x_1=\textnormal{IV}_1, \; x_2 = \textnormal{IV}_1+1, \; \cdots, \; \textnormal{IV}_1+L-1, \; \cdots,  \; x_{(q-1)L+1}=\textnormal{IV}_q, \; \cdots, \; x_{qL}=\textnormal{IV}_q+L-1
+\end{equation}
+produces the stream 
+\begin{equation*}
+f= (f_1 || f_2 || \cdots || f_{qL})
+\end{equation*} from the answers and XORs it with either the challenged messages  $m_{i,1}$ (when b=1) or with messages $m_{i,0i}$ (when $b=0$). Then, it acts exactly in the same way as the original adversary  $\bf{A}$. The PRF- advantage of the described adversary $\bf{B}$ is then equal to $| \Pr_{S_0}(\bf{A}=1\mid b=1) -\Pr_{S_1}(\bf{A}=1\mid b=1)|$ or $| \Pr_{S_0}(\bf{A}=1\mid b=0) -\Pr_{S_1}(\bf{A}=1\mid b=0)|$, depending on whether $b=1$ or $b=0$. 
+\item$(c)$ holds  because when the inputs in \eqref{eq:inputs} are all different, then the random function $\bf{F}_{R}$ produces a purely random sequence as used for the one-time pad encryption. Therefore, by the difference lemma: 
+\begin{eqnarray*}
+| \Pr_{S_1}(\bf{A}=1\mid b=1) -\Pr_{S_2}(\bf{A}=1\mid b=1)|  &\leq &\Pr[ \textnormal{inputs in }\eqref{eq:inputs} \textnormal{ are NOT all different}] \\
+& \leq & \Pr[ \exists \; i,j  \colon \big| \textnormal{IV}_{i} - \textnormal{IV}_j \big| \leq L] 
+\\
+& \leq & \sum_{1 \leq i < j \leq q} \Pr[\big| \textnormal{IV}_{i} - \textnormal{IV}_j \big| \leq L] \\
+& = & \binom q 2 \frac{2 L}{|\mathcal{X}|} \leq \frac{q^2L}{|\mathcal{X}|}.
+\end{eqnarray*}
+where the last inequality holds because $ \binom q2=\frac{q(q-1)}{2}$.
+\end{itemize}
+
+\end{enumerate}
+    \bigskip
+    \bigskip
+  \renewcommand{\problemname}{Problem 3}
+  \renewcommand{\problemtitel}{Derived MACs}
+  \problemkopf
+ 
+ \begin{enumerate}
+	\item The derived MAC $(\bf{S}', \bf{V}')$ is not a secure MAC. In fact, for any pair $(\bf{S}, \bf{V})$, message $m_1=[0\cdots 0] $  has  tag $\bf{S}(k, [1\cdots1])$ (by the first condition) and $m=[1\cdots 1] $ has the same tag $\bf{S}(k, [1\cdots1])$ (by the second condition). 
+	
+	An adversary can thus query the tag of message $m_1$. If it obtains the tag $t_1 =\bf{S}(k,m_1)$ from the challenger, it will simply produce the pair $(m,t_1)$ as a challenge. By above observation, the probability that the verification algorithm $\bf{V}$ accepts the pair $(m_2,t_1)$ is 1. So the attacker's advantage is $1$. 
+\item  The derived MAC $(\bf{S}', \bf{V}')$ is secure. This can be proved by showing that any $q$-round attacker $\bf{A}'$ on the derived MAC $(\bf{S}', \bf{V}')$ with advantage $\delta$ can be  transformed into a $q$-round attacker $\bf{A}$ that has same advantage $\delta$ on  the original MAC $(\bf{S},\bf{V})$. In fact, $\bf{A}$ can be obtained from $\bf{A}'$ simply by replacing each  queried message $m_i'$ and the challenged message $m'$ by their complements $m_i=m_i' \oplus 1$, for $i=1,\ldots, q$, and $m=m' \oplus 1$.  
+\item   The derived MAC $(\bf{S}', \bf{V}')$ is not secure. The proof is the same as for 1.) because the tag $t_1=\bf{S}(k, m_1)$ is valid also for above message $m_2= m_1 \oplus 1$. 
+\item   The derived MAC  $(\bf{S}', \bf{V}')$ is secure. This is again proved by showing that any $q$-round attacker $\bf{A}'$ on the derived MAC $(\bf{S}', \bf{V}')$ with advantage $\delta$ can be  transformed into a $q$-round attacker $\bf{A}$ that has same advantage $\delta$ on  the original MAC $(\bf{S},\bf{V})$.
+
+ In fact, $\bf{A}$ can be obtained from $\bf{A}'$ as follows. Adversary $\bf{A}$ draws a key $k_2$ completely at random and locally calculates the tags $\tilde{t}_i = \bf{S}(k_2, m_i')$, where $m_1', \ldots, m_q'$ are the queries produced by adversary $\bf{A}'$. Moreover, it also sends these queries $m_i'$ to the challenger to obtain the tags $t_i=\bf{S}(k, m_i')$, for $i=1,\ldots, q$. (The messages can also be queried adaptively, if necessary.) Adversary $\bf{A}$ then forms the pair-tags $(t_i, \tilde{t}_i)$, for $i=1,\ldots, q$ and proceeds in exactly the same way as adversary $\bf{A}'$. This way, the new adversary $\bf{A}$ on the MAC $(\bf{S}, \bf{V})$ will have exactly the same advantage as adversary $\bf{A}'$  on the MAC $(\bf{S}', \bf{V}')$.
+\end{enumerate}
+ 
+   \bigskip
+\bigskip
+
+    \renewcommand{\problemname}{Problem 4}
+    \renewcommand{\problemtitel}{One-Time and Manytime MAC}
+    \problemkopf
+   
+   \begin{enumerate} 
+\item Let $t_{CW}=(r,t)=\bf{S}_{CW}((k_1,k_2),m)$. For validation, it suffices to first produce $\tilde{t}=t\oplus \bf{F}(k_1,r)$ and to apply the  verification function on it: 
+\begin{equation*}
+\bf{V}_{CW}((k_1,k_2),m,(r,t))=V(k_2,m,t \oplus \bf{F}(k_1,r))
+\end{equation*}
+\item Since a different randomness is used at each query and for the final challenge, previous queries reveal nothing about future queries or the tags on the last challenge. After each query round, the MAC is thus as secure as it is in a one-time application.
+\end{enumerate}
+
+ \end{document}

@@ -1,0 +1,31 @@
+E_simulation := function()
+
+	Chiffrement := function(m,N)
+		r := Random(3,N-1);
+		N_carre := N*N;
+		tmp := 1+N;
+		tmp := Modexp(tmp,m,N_carre);
+		r_tmp := Modexp(r,N,N_carre);
+		resultat := tmp*r_tmp;
+		return resultat;
+	
+	end function;
+ 
+
+	p := RandomPrime(256);
+	q := NextPrime(p);
+
+	N := p*q;
+
+
+A:=1;
+B:=0;
+voteA:= Chiffrement(1,N);
+voteB :=Chiffrement(0,N);
+printf "chiffrement de vote de A"; print voteA;
+printf "chiffrement de vote de B"; print voteB;
+
+return voteA,voteB;
+
+end function;
+		

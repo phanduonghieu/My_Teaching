@@ -1,0 +1,22 @@
+p:=RandomPrime(512);
+q:=RandomPrime(512);
+n:=p*q;
+m:=Random(n);
+e:=3;
+phi:=(p-1)*(q-1);
+while (Gcd(e,phi) ne 1) do
+	e:= Random(n);
+end while;
+d:=InverseMod(e,phi);
+P<x>:=PolynomialRing(IntegerRing(n));
+
+S:=[];
+for i:=1 to 1024 do
+	s:=Modexp(m,e,n);  
+	S:=S cat [m mod 2];
+	m:=s;              
+end for;  
+"La suite pseudo-generateur S :", S;
+"La valeur de e :", e;
+"La valeur de d : ", d;
+&+[IntegerRing()!b:b in S];

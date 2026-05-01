@@ -1,0 +1,53 @@
+// Signature FDH-RSA
+
+//on genere un module de taille 1024
+
+s:=Random(1,2^31);
+SetSeed(s);
+GetSeed();
+
+n:=Random(2^1024,2^1025);
+while not(IsPrime(n)) do
+    s:=s+1;
+    SetSeed(s);
+    GetSeed();
+    n:=Random(2^1024,2^1025);
+end while;
+
+//On prend un message aleatoire m entre 1 et n 
+
+m:=Random(1,n);
+print(m);
+
+// on pose e= 65537
+e:=65537;
+// on cherche d
+
+d:=InverseMod(e,n);
+print(d);
+
+// on fefinit la fonction de hachage H
+
+Hash:=function(x)
+x:=x+1;
+x:=x*x;
+x:=x mod n;
+return x;
+end function;
+
+
+//simulation de l'attaque
+
+// on creer deux tableaux avec les clairs et les signatures correspondantes
+clair := [ C[i] : i in [1..1000] ];
+sign := [ S[i] : i in [1..1000] ];
+
+// l'attaquant va demander 1000 fois la signature d'un message
+
+//il doit remplir le tableau de clair qu'il desire
+
+for i in [1..1000] do
+	S[i]:=Hash(C[i]);
+end do;
+
+// grace a des collisions de la fonction de hachage, l'attaquant va pouvoir retrouver la signature du message qu il desire car elle est dans le tableau des signatures retournees

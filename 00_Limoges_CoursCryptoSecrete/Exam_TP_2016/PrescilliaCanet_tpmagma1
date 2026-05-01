@@ -1,0 +1,125 @@
+// doc generateur de GEFFE
+Z:= Integers();
+F:=GF(2);
+K<x>:=PolynomialRing(F);
+
+/* polynomes primitifs de rtroaction des 3 LFSR */
+q1:=x^7+x^3+x^2+x+1;
+q2:=x^12+x^10+x^7+x^5+1;
+q3:=x^13+x^12+x^8+x^2+1;
+
+/* fonction boolenne de combinaison */
+f:=function(x1,x2,x3)
+return x1*x2+x2*x3+x3;
+end function;
+
+RandSeq:=function(r) 
+/* retourne retourne un r-uplet binaire alatoire */
+K:=[];
+for i:=1 to r do
+Append(~K,Random(F));
+end for;
+return K;
+end function;
+
+RandState:=function()
+return [RandSeq(7),RandSeq(12),RandSeq(13)];
+end function;
+
+/* Initialisation alatoire du gnrateur, i.e. 
+gnration alatoire d'une cl secrte de 32 bits coupe en 3 parties pour chaque LFSR */
+
+PRGGeffe:=function(State,N)
+/* State: tat initial, N: longueur de la suite en sortie */
+St:=State;
+OUT:=[f(St[1,1],St[2,1],St[3,1])];
+for i:=2 to N do
+St[1]:=LFSRStep(q1,St[1]);
+St[2]:=LFSRStep(q2,St[2]);
+St[3]:=LFSRStep(q3,St[3]);
+Append(~OUT,f(St[1,1],St[2,1],St[3,1]));
+end for;
+return OUT;
+end function;
+
+//on fait la generation 
+T:=PRGGeffe(RandState(),1000);
+un:=0;
+zero:=0;
+
+//on test voir combien de bits valent 1 et combien de bits valent 0
+
+for i in [1..1000] do
+    if (T[i] eq 0) then
+        zero:=zero+1;
+    else
+        un:=un+1;
+    end if;
+end for;
+
+//On affiche la somme trouvee sur les 1000 generations
+print "le nombre de zero generes est : " ,zero;
+print "le nombre de un genere est " ,un;
+
+
+
+
+
+
+// Pour le 2eme generateur j'ai decide de prendre blum blum shub
+
+//je genere p, q, et donc n
+
+s:=Random(1,2^31);
+SetSeed(s);
+GetSeed();
+
+s:=Random(1,2^31);
+SetSeed(s);
+GetSeed();
+
+p:=Random(2^500,2^505);
+while not(IsPrime(p)) do
+    s:=s+1;
+    SetSeed(s);
+    GetSeed();
+    p:=Random(2^500,2^505);
+end while;
+print p;
+
+q:=Random(2^505,2^510);
+while not(IsPrime(q)) do
+    s:=s+1;
+    SetSeed(s);
+    GetSeed();
+    q:=Random(2^505,2^510);
+end while;
+print q;
+
+n:=p*q;
+
+
+
+// je cree la fonction qui fait blum blum shub
+T := [ T[i] : i in [1..1000] ];
+
+blum:=function(x,n,nb)
+for i in [1..nb] do
+	x:=x*x;
+	x:=x mod n;
+	T:=ElementToSequence(x mod 2);
+end for;
+end function;
+
+un:=0;
+zero:=0;
+
+for i in [1..1000] do
+    if (T[i] eq 0) then
+        zero:=zero+1;
+    else
+        un:=un+1;
+    end if;
+end for;
+print "le nombre de zero generes est : " ,zero;
+print "le nombre de un genere est " ,un;

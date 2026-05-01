@@ -1,0 +1,401 @@
+% $Header: /cvsroot/latex-beamer/latex-beamer/examples/beamerexample1.tex,v 1.46 2004/10/07 20:53:07 tantau Exp $
+
+\documentclass{beamer}
+%\documentclass{article}
+%\usepackage[envcountsect]{beamerarticle}
+
+% Do NOT take this file as a template for your own talks. Use a file
+% in the directory solutions instead. They are much better suited.
+
+% Try the class options [notes], [notes=only], [trans], [handout],
+% [red], [compress], [draft] and see what happens!
+
+% Copyright 2003 by Till Tantau <tantau@users.sourceforge.net>.
+%
+% This program can be redistributed and/or modified under the terms
+% of the LaTeX Project Public License Distributed from CTAN
+% archives in directory macros/latex/base/lppl.txt.
+
+% For a green structure color use:
+%\colorlet{structure}{green!50!black}
+
+\mode<article> % only for the article version
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+
+\mode<presentation>
+{
+%  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+
+  \usetheme{Darmstadt}
+%  \usefonttheme[onlysmall]{structurebold}
+}
+
+%\setbeamercolor{math text}{fg=green!50!black}
+%\setbeamercolor{normal text in math text}{parent=math text}
+
+%\usepackage{pgf,pgfarrows,pgfnodes,pgfautomata,pgfheaps,pgfshade}
+\usepackage{amsmath,amsfonts,amssymb}
+%\usepackage{amsmath,amssymb}
+\usepackage[latin1]{inputenc}
+\usepackage{colortbl}
+\usepackage[english]{babel}
+
+%\usepackage{lmodern}
+%\usepackage[T1]{fontenc} 
+
+\usepackage{times}
+
+\setbeamercovered{dynamic}
+
+%
+% The following defintions are peculiar to this particular
+% presetation. They have nothing to do with the beamer class
+%
+
+\newcommand{\Lang}[1]{\operatorname{\text{\textsc{#1}}}}
+
+\newcommand{\Class}[1]{\operatorname{\mathchoice
+  {\text{\normalfont\small #1}}
+  {\text{\normalfont\small #1}}
+  {\text{\normalfont#1}}
+  {\text{\normalfont#1}}}}
+
+\newcommand{\DOF}{\Class{DOF}}
+\newcommand{\NOF}{\Class{NOF}}
+\newcommand{\DOFpoly}{\Class{DOF}_{\operatorname{poly}}}
+\newcommand{\NOFpoly}{\Class{NOF}_{\operatorname{poly}}}
+
+
+
+
+\newcommand{\tape}[9]{%
+  \pgfputat{#1}{%
+  \pgfsetlinewidth{0.8pt}%
+  \pgfrect[stroke]{\pgfxy(0,0)}{\pgfxy(4,0.5)}%
+  \pgfsetlinewidth{0.4pt}%
+  \pgfline{\pgfxy(0.5,0)}{\pgfxy(0.5,0.5)}%
+  \pgfline{\pgfxy(1.0,0)}{\pgfxy(1.0,0.5)}%
+  \pgfline{\pgfxy(1.5,0)}{\pgfxy(1.5,0.5)}%
+  \pgfline{\pgfxy(2.0,0)}{\pgfxy(2.0,0.5)}%
+  \pgfline{\pgfxy(2.5,0)}{\pgfxy(2.5,0.5)}%
+  \pgfline{\pgfxy(3.0,0)}{\pgfxy(3.0,0.5)}%
+  \pgfline{\pgfxy(3.5,0)}{\pgfxy(3.5,0.5)}%
+  %
+  \pgfputat{\pgfxy(0.25,0.25)}{\pgfbox[center,center]{#2}}%
+  \pgfputat{\pgfxy(0.75,0.25)}{\pgfbox[center,center]{#3}}%
+  \pgfputat{\pgfxy(1.25,0.25)}{\pgfbox[center,center]{#4}}%
+  \pgfputat{\pgfxy(1.75,0.25)}{\pgfbox[center,center]{#5}}%
+  \pgfputat{\pgfxy(2.25,0.25)}{\pgfbox[center,center]{#6}}%
+  \pgfputat{\pgfxy(2.75,0.25)}{\pgfbox[center,center]{#7}}%
+  \pgfputat{\pgfxy(3.25,0.25)}{\pgfbox[center,center]{#8}}%
+  \pgfputat{\pgfxy(3.75,0.25)}{\pgfbox[center,center]{#9}}%
+  %
+  \pgfputat{\pgfxy(0,0.7)}{\pgfbox[left,base]{\structure{tape}}}%
+  }%
+  %
+  \pgfnodecircle{n1}[virtual]{\pgfrelative{#1}{\pgfxy(0.25,0)}}{2pt}%
+  \pgfnodecircle{n2}[virtual]{\pgfrelative{#1}{\pgfxy(0.75,0)}}{2pt}%
+  \pgfnodecircle{n3}[virtual]{\pgfrelative{#1}{\pgfxy(1.25,0)}}{2pt}%
+  \pgfnodecircle{n4}[virtual]{\pgfrelative{#1}{\pgfxy(1.75,0)}}{2pt}%
+  \pgfnodecircle{n5}[virtual]{\pgfrelative{#1}{\pgfxy(2.25,0)}}{2pt}%
+  \pgfnodecircle{n6}[virtual]{\pgfrelative{#1}{\pgfxy(2.75,0)}}{2pt}%
+  \pgfnodecircle{n7}[virtual]{\pgfrelative{#1}{\pgfxy(3.25,0)}}{2pt}%
+  \pgfnodecircle{n8}[virtual]{\pgfrelative{#1}{\pgfxy(3.75,0)}}{2pt}%
+}
+
+\newcommand{\putmachine}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{computerimage}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+\newcommand{\putmachineworking}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{computerworkingimage}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+
+\newcommand{\putmachinea}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{apple}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+\newcommand{\putmachineworkinga}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{appleworking}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+
+\newcommand{\selectpos}[1]{%
+   \pgfsetlinewidth{0.6pt}%
+   \color{structure}%
+   \pgfsetendarrow{\pgfarrowto}%
+   \pgfnodeconncurve{machine}{n#1}{90}{-90}{.5cm}{.5cm}%
+}
+
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\Set}[1]{\{#1\}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\is}{\ensuremath{\leftarrow}}
+\newcommand{\rand}[1][R]{\ensuremath{\stackrel{#1}{\is}}}
+\newcommand{\A}{\mathcal{A}}
+
+\newcommand{\qee}{\mathbb{Q}}
+
+\newcommand{\cee}{\mathbb{C}}
+%\newcommand{\proof}{{\sc D\'emonstration.} }
+\newcommand{\ov}{\operatornamewithlimits}
+\newcommand{\noi}{\noindent}
+\newcommand{\ree}{\mathbb{R}}
+\newcommand{\nee}{\mathbb{N}}
+\newcommand{\ds}{\displaystyle}
+
+\newtheorem{fdefi}{D\'efinition}
+\newtheorem{flem}{Lemme}
+\newtheorem{fteo}{Th\'eor\`eme}
+\newtheorem{fcor}{Corollaire}
+\newtheorem{fres}{R\'esultat}
+\newtheorem{frem}{Remarque}
+\newtheorem{exemple}{Exemple}
+\newtheorem{exo}{Exercice}
+\newtheorem{prop}{Proposition}
+\newtheorem{preuve}{Preuve}
+
+
+\title[Séries ] % (optional, use only with long paper titles)
+{Révisions : Suites numériques}
+
+\subtitle
+{} % (optional)
+\author[Duong Hieu Phan]{Duong Hieu Phan}%{Dß½ng Hi®u Phan}
+
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+\institute[Université Paris 8] % (optional, but mostly needed)
+{%Université Paris 8\\
+hieu.phan@univ-paris8.fr\\
+{{\color{blue} \url{http://ufr6.univ-paris8.fr/maths/phan/}}}
+}
+% - Use the \inst command only if there are several affiliations.
+% - Keep it simple, no one is interested in your street address.
+
+\date[Short Occasion] % (optional)
+{07 Octobre 2008}
+
+\subject{Talks}
+
+
+%
+% The following info should normally be given in you main file:
+%
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+%\section<presentation>*{Outline}
+
+
+%\AtBeginSubsection[]
+%{
+%  \begin{frame}<beamer>
+%    \frametitle{Outline}
+%    \tableofcontents[current,currentsubsection]
+%  \end{frame}
+%}
+
+\part<presentation>{Main Talk}
+
+%\section*{Introduction}
+\begin{frame}
+  \frametitle{Avant de commencer}
+
+\begin{block}{13 séances}
+\begin{itemize}
+\item Octobre : 7, 21, 28 \alert{(Pas de cours : 14 oct)}
+\item Novembre : 4, 11, 18, 25 \alert{(Examen partiel : 25 nov)}
+\item Decembre : 2, 9, 16 \item Janvier : 6, 13, 20 \alert{(Examen final : 20 jav)}
+\end{itemize}
+\end{block}
+\begin{alertblock}{Notes de cours et transparents}
+sont disponible sur ma page web :\\
+{{\color{blue} \url{http://ufr6.univ-paris8.fr/maths/phan/series.html}}}
+\end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Suites numériques}
+
+\begin{block}{Définition}
+\begin{itemize}
+\item Une suite num\'erique ${\bf u}$ est une application de $\mathbb{N}$ dans $\ree$.
+\item Forme index\'ee :$$(u_n)_{n \in \mathbb{N}},$$ 
+\item Rang d'une suite est $n_0$ si $u_n$ est bien défini $\forall n \geq n_0$ et $u_n$ n'est pas défini pour $n \leq n_0 -1$. 
+\end{itemize}
+\end{block}
+
+
+\begin{exampleblock}{Examples}
+$$ u_n = \sqrt{n-7}$$
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Convergence/divergence}
+
+\begin{block}{Définition}
+Une suite $(u_n)_{n \in \nee}$ \alert{converge} vers un r\'eel $\ell$ si,
+
+$$\forall \varepsilon >0, \; \; \exists N \in \nee,  \quad \forall n \geq N  \; \; |u_n - \ell| \leq \varepsilon.$$
+On note : $\ell = \ds \lim_{n \rightarrow + \infty} u_n \mbox{ ou }u_n  \ds \ov{\rightarrow}_{n \rightarrow + \infty}  \ell$\\
+Si une suite ne converge pas, on dit qu'elle \alert{diverge}\\
+Une suite $(u_n)_{n \in \nee}$ \alert{diverge vers $+\infty$} si
+$$\forall A>0 \; \; \exists N \in \nee \; \; \forall n \geq N \quad u_n \geq A.$$
+\end{block}
+\begin{exampleblock}{Unicité de la limite}
+Si $(u_n)_{n \in \nee}$ converge, alors sa limite est unique. 
+% Plus pr\'ecis\'ement, cela signifie que si $\; u_n  \ds \ov{\rightarrow}_{n \rightarrow + \infty}  \ell \; $ et $\; u_n  \ds \ov{\rightarrow}_{n \rightarrow + \infty}  \ell'$ alors $\ell=\ell'$.
+\end{exampleblock}
+\end{frame}
+
+
+
+\begin{frame}
+  \frametitle{Convergence/divergence : Examples}
+
+\begin{exampleblock}{Etudier la convergence/divergence des suites}
+\begin{enumerate}
+\item Suite arithmétique
+$$u_n = u_{n-1}+r, \mbox{ où } r, u_0 \in \ree.$$
+\item Suite g\'eom\'etrique
+$$u_{n}=q u_{n-1}, \mbox{ où } q, u_0 \in \ree^+.$$
+\item $$u_n = \frac{1}{n}.$$
+%\item $$u_n = n^2.$$
+\end{enumerate}
+\end{exampleblock}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Opérations sur les suites}
+
+\begin{block}{}
+Soient $(u_n)_{n \in \nee}$ et $(v_n)_{n \in \nee}$ convergent respectivement vers $\ell$ et $\ell'$. Alors :
+\begin{itemize}
+\item la suite $$w_n=\lambda u_n + \mu v_n, \mbox{ où } \lambda, \mu \in \ree$$ 
+est convergente et admet pour limite $\lambda \ell+ \mu \ell'$.
+\item la suite $$w_n= u_n v_n$$ 
+est convergente et admet pour limite $ \ell \ell'$.
+\item la suite $$w_n= \frac{1}{u_n} $$ 
+est convergente et admet pour limite $ \frac{1}{\ell}$ si $\ell \neq 0$.
+
+\end{itemize}
+\end{block}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Comparaison de suites}
+\begin{block}{Théorème des gendarmes}
+Soient $(a_n)_{n \in \nee}$ et $(b_n)_{n \in \nee}$ deux suites de nombres r\'eels qui convergent vers une m\^eme limite $\ell$. Si la suite $(u_n)_{n \in \nee}$ v\'erifie
+$$\forall n \in \nee \quad a_n \leq u_n \leq b_n, $$
+alors elle est convergente et admet $\ell$ pour limite.
+\end{block}
+
+\begin{exampleblock}{Exercices}
+Etudier la nature (convergence/divergence) de la suite de terme générale :
+$$u_n = \frac{\sin{n}}{n}$$
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Croissance/Décroissance}
+
+\begin{block}{Théorème fondamental}
+Soit une suite de nombres r\'eels $(u_n)_{n \in \nee}$. 
+\begin{itemize}
+\item Si elle est croissante et major\'ee alors elle est convergente vers sa borne sup\'erieure,
+$$ u_n  \ds \ov{\rightarrow}_{n \rightarrow + \infty} \ds \sup_{k \in \nee} u_k$$
+\item Si elle est décroissante et minor\'ee alors elle est convergente vers sa borne inf\'erieure,
+$$ u_n  \ds \ov{\rightarrow}_{n \rightarrow + \infty} \ds \inf_{k \in \nee} u_k$$
+
+\end{itemize}
+\end{block}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Relation Suites - Fonctions continues}
+
+\begin{block}{Propositions}
+Soit une application $f:I \rightarrow \ree$. Les assertions suivantes sont \'equivalentes:
+\begin{description} 
+\item[i.~~] $f$ est continue en $a$, \\
+\item[ii.~] pour toute suite $(x_n)_{n \in \nee}$ \`a valeurs dans $I$ qui converge vers $a$, on a 
+$$ \lim_{n \rightarrow + \infty} f(x_n)=f(a),$$
+\end{description}
+\end{block}
+
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Exercices}
+
+\begin{exampleblock}{}
+Déterminer si les suites suivantes sont convergente et calculer ses limite (si elles existent) :
+\begin{enumerate}
+\item $$ u_0 = \sqrt{2}, \quad \quad u_{n+1} = \sqrt{2u_n}$$
+\item $$ u_0 = 1, \quad \quad u_{n+1} = \sqrt{u_n +2}$$
+
+\end{enumerate}
+\end{exampleblock}
+\end{frame}
+
+
+
+
+
+\begin{frame}
+  \frametitle{Suites adjacentes}
+
+\begin{block}{Définition}
+Deux suites de nombres r\'eels $(u_n)_{n \in \nee}$ et $(v_n)_{n \in \nee}$ sont dites adjacentes si elles v\'erifient:
+\begin{itemize}
+\item $(u_n)_{n \in \nee}$ est croissante et $(v_n)_{n \in \nee}$ est d\'ecroissante,
+\item ~$u_n \leq v_n \quad \forall n$,
+\item $\; (u_n-v_n)  \ds \ov{\rightarrow}_{n \rightarrow + \infty} 0. $
+\end{itemize}
+\end{block}
+\begin{exampleblock}{Théorème}
+Si deux suites $(u_n)_{n \in \nee}$ et $(v_n)_{n \in \nee}$ sont 
+adjacentes alors elles sont toutes les deux convergentes et elles admettent la m\^eme limite.\\
+Preuve : exercice.
+
+\end{exampleblock}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Exercice}
+
+\begin{exampleblock}{}
+Soient deux suites:
+$$u_n = \sum_{k=1}^n \frac{1}{k!}$$
+$$v_n = u_n + \frac{1}{n (n!)}$$
+Montrer que $(u_n)$ et $(v_n)$ sont convergentes.
+\end{exampleblock}
+\end{frame}
+
+\end{document}
+
+#######################################

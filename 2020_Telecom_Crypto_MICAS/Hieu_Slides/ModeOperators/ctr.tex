@@ -1,0 +1,68 @@
+\documentclass{standalone}
+\usepackage{tikz}
+
+%%% Commom TiKZ Library
+\usetikzlibrary{positioning}
+
+%%% Custom TikZ addons
+\usetikzlibrary{crypto.symbols}
+\tikzset{shadows=no}        % Option: add shadows to XOR, ADD, etc.
+
+%% Document
+\begin{document}
+\begin{tikzpicture}[scale=1.5]  
+  
+  \begin{scope}
+	\node[draw,thick,minimum width=2em,minimum height=2em] (e) {$\mathcal E_{K}$} ;
+	\node[XOR,thick,below = 2em of e] (xor) {};
+	\node[above = 2em of e] (iv) {$IV$};
+	\node[below = 2em of xor] (c) {$c_{0}$};
+	\node[left = 2em of xor] (m) {$m_{0}$};
+	\draw[edge] (iv) -- (e);
+	\draw[edge] (e) -- (xor);
+	\draw[edge] (m) -- (xor);
+	\draw[edge] (xor) -- (c);
+  \end{scope}
+  
+  \begin{scope}[xshift=4em]
+	\node[draw,thick,minimum width=2em,minimum height=2em] (e) {$\mathcal E_{K}$} ;
+	\node[XOR,thick,below = 2em of e] (xor) {};
+	\node[above = 2em of e] (iv) {$IV\oplus 1$};
+	\node[below = 2em of xor] (c) {$c_{1}$};
+	\node[left = 2em of xor] (m) {$m_{1}$};
+	\draw[edge] (iv) -- (e);
+	\draw[edge] (e) -- (xor);
+	\draw[edge] (m) -- (xor);
+	\draw[edge] (xor) -- (c);
+  \end{scope}
+  
+  \begin{scope}[xshift=8em]
+	\node[draw,thick,minimum width=2em,minimum height=2em] (e) {$\mathcal E_{K}$} ;
+	\node[XOR,thick,below = 2em of e] (xor) {};
+	\node[above = 2em of e] (iv) {$IV\oplus 2$};
+	\node[below = 2em of xor] (c) {$c_{2}$};
+	\node[left = 2em of xor] (m) {$m_{2}$};
+	\draw[edge] (iv) -- (e);
+	\draw[edge] (e) -- (xor);
+	\draw[edge] (m) -- (xor);
+	\draw[edge] (xor) -- (c);
+  \end{scope}
+
+  \begin{scope}[xshift=11em]
+	\node at (0,0) {$\cdots\cdots$};
+  \end{scope}
+  
+  \begin{scope}[xshift=14em]
+	\node[draw,thick,minimum width=2em,minimum height=2em] (e) {$\mathcal E_{K}$} ;
+	\node[XOR,thick,below = 2em of e] (xor) {};
+	\node[above = 2em of e] (iv) {$IV\oplus t$};
+	\node[below = 2em of xor] (c) {$c_{t}$};
+	\node[left = 2em of xor] (m) {$m_{t}$};
+	\draw[edge] (iv) -- (e);
+	\draw[edge] (e) -- (xor);
+	\draw[edge] (m) -- (xor);
+	\draw[edge] (xor) -- (c);
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}

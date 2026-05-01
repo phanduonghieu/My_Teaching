@@ -1,0 +1,80 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2016-2017}
+
+%\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+%\usepackage[frenchb]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Complexit\'e et calculabilit\'e} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+
+\begin{itemize}
+\item Duration 1h30.
+\item Manuscripts are authorized.  Neighbour's documents are not authorized. 
+\item Use of mobile terminal (e.g. phone) is strictly forbidden.
+\item The scale is indicative.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{exo}{{\bf Register Machine} [6 points]} 
+\begin{enumerate}
+\item Is the $x \mapsto x^2 +1$ computable with a register machine?  If so, give a register machine which compute this function.
+
+\item Write down a register machine which computes the gcd (Greatest Common Divisor) of $m$ and $n$, with $m>n$ two positive integers.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{{\bf Turing Machine} [5 points]} Let $A=\{a,b,c\}$ be an alphabet and ${\cal L}=\{(ab)^{n}\cdot (bc)^{n} \mid n\in \N\}$ the language of words formed with a number $n$ of ``$ab$'' followed by a number $n$ of ``$bc$''.  Give the transition table of a one-tape Turing machine, which stops in an accepting state when the input word is in $\cal L$, and stops in a rejecting state when not.(The machine is said {\em to decide} the $\cal L$ language).  The head is initially put on the input leftmost symbol (for a non-empty word), and on the $\square$ symbol if the word is empty ($n=0$ case). It is allowed to modify the input word.
+\end{exo}
+
+\begin{exo} {{\bf Graph coloring} [9 points]\\} 
+In this excercice, by ``graph'' we mean a non-oriented graph: $G = (V;A)$, where $V$ is a finite set of vertices, and $A$ is a set of pairs $\{u,v\}$ of vertices, called edges.  If $\{u,v\}\in A$, we say that $u$ and $v$ are neighbours and that they are the ends of the edge $\{u,v\}$.
+
+
+For each integer $k \in \N$, a {\em $k$-coloring} of $G$ is a map $c$ from $V$ to $[1, k]$ such that $c(u) \neq c(v)$ when vertices $u$ and~$v$ are neighbours.  $c(v)$ is called the {\em color} of the vertex $v$.  If a $k$-coloring of $G$ can be found, $G$ is said {\em  $k$-colorable}. 
+
+The $k$-coloring problem is the following:\\
+
+\begin{tabular}{|ll|}
+\hline 
+Input : & \\
+& A graph $G = (V;A)$ and a positive integer $k$\\
+\hline 
+Output :& \\
+& Decide if G is $k$-colorable.\\
+\hline 
+\end{tabular}
+
+\begin{enumerate}
+\item Is the $2$-coloring problem in the complexity class~P~? [5 points]
+\item For all $k\in\N^*$, is the $k$-coloring problem in the class NP~? [4 points]
+\end{enumerate}
+
+
+\end{exo} 
+\end{document}

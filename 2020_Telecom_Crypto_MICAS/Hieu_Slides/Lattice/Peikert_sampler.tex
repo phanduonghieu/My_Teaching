@@ -1,0 +1,33 @@
+\documentclass[crop,tikz]{standalone}
+
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\tikzstyle{point}=[circle,scale=0.3,fill=black] 
+\tikzstyle{cpoint}=[circle,scale=0.3,fill=red,draw=black] 
+
+\begin{document}
+\begin{tikzpicture}
+    \clip (2.5,-1.2) rectangle (7cm,3cm);
+
+    \node (c)  at (4.7,.8) {};
+
+    \foreach\i in {1,2,...,99} {
+        \draw[fill=purple!\i,draw=none,radius={1.2*sqrt(ln(100/\i)}] (c) circle;
+    }
+    \draw[fill=none,draw=black,radius={1.2}] (c) circle;
+
+    \pgftransformcm{1}{0}{0.7}{0.3}{\pgfpoint{0cm}{0cm}};
+
+    \node [cpoint,label={[xshift=1mm, yshift=-1mm]{\tiny \textbf{c}}}] (c)  at (c) {};
+
+    \foreach \x in {-4,-2,0,2,4,6,8,10} {
+        \foreach \y in {-4,-2,0,2,4,6,8,10} {
+            \node at (\x,\y) [point] {};
+        }
+    }
+        
+    \draw[style=help lines,dashed] (-10,-10) grid[step=2cm] (14,14);
+
+\end{tikzpicture}
+\end{document}

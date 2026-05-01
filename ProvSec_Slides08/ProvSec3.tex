@@ -1,0 +1,531 @@
+% $Header: /cvsroot/latex-beamer/latex-beamer/examples/beamerexample1.tex,v 1.46 2004/10/07 20:53:07 tantau Exp $
+
+\documentclass{beamer}
+%\documentclass{article}
+%\usepackage[envcountsect]{beamerarticle}
+
+% Do NOT take this file as a template for your own talks. Use a file
+% in the directory solutions instead. They are much better suited.
+
+% Try the class options [notes], [notes=only], [trans], [handout],
+% [red], [compress], [draft] and see what happens!
+
+% Copyright 2003 by Till Tantau <tantau@users.sourceforge.net>.
+%
+% This program can be redistributed and/or modified under the terms
+% of the LaTeX Project Public License Distributed from CTAN
+% archives in directory macros/latex/base/lppl.txt.
+
+% For a green structure color use:
+%\colorlet{structure}{green!50!black}
+
+\mode<article> % only for the article version
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+%******* COMMAND USED .....
+\def\bG{{\bf G}}
+\def\GGame{\mathbf{Game}}
+\def\calA{\ensuremath{\mathcal A}}
+\def\calB{\ensuremath{\mathcal B}}
+\def\calC{\ensuremath{\mathcal C}}
+\def\calCF{\ensuremath{\mathcal {C}_F}}
+\def\calCG{\ensuremath{\mathcal {C}_G}}
+\def\calCH{\ensuremath{\mathcal {C}_H}}
+\def\calD{\ensuremath{\mathcal D}}
+\def\calH{\ensuremath{\mathcal H}}
+\def\calF{\ensuremath{\mathcal F}}
+\def\calG{\ensuremath{\mathcal G}}
+\def\calO{\ensuremath{\mathsf{Same}}}
+\def\test{\ensuremath{\mathsf{test}}}
+\def\calP{\ensuremath{\mathcal P}}
+\def\calS{\ensuremath{\mathcal S}}
+\def\calInP{\ensuremath{\mathcal P^{-1}}}
+\def\Abort{\ensuremath{\mathsf{Abort}}}
+\def\DecryptInit{\ensuremath{\mathsf{Decrypt{\tiret}Init}}}
+\def\DecryptTSR{\ensuremath{\mathsf{Decrypt{\tiret}TSR}}}
+\def\DecryptTSnoR{\ensuremath{\mathsf{Decrypt{\tiret}TSnoR}}}
+\def\DecryptTnoS{\ensuremath{\mathsf{Decrypt{\tiret}TnoS}}}
+\def\DecryptnoT{\ensuremath{\mathsf{Decrypt{\tiret}noT}}}
+\def\EvalP{\ensuremath{\mathsf{EvalP}}}
+\def\InvP{\ensuremath{\mathsf{InvP}}}
+\def\Chal{\ensuremath{\mathsf{Chal}}}
+\def\ChalA{\ensuremath{\mathsf{ChalAdd}}}
+\def\ChalC{\ensuremath{\mathsf{ChalC}}}
+\def\GAdd{\ensuremath{\mathsf{EvalGAdd}}}
+\def\HCha{\ensuremath{\mathsf{EvalHCha}}}
+\def\GoodB{\ensuremath{\mathsf{GoodB}}}
+
+\newcommand{\eps}{\varepsilon}
+\def\getR{\stackrel{R}{\gets}}
+\def\inR{\in_R}
+\newcommand{\set}{\leftarrow}
+
+\def\adv{\textrm{{\sf Adv}}}
+\def\suc{\textrm{{\sf Succ}}}
+\def\Guess{\textsf{Guess}}
+\def\Corrupted{\textsf{Corrupted}}
+\def\AskF{\normalfont\textsf{AskF}}
+\def\AskH{\normalfont\textsf{AskH}}
+\def\AskHA{\normalfont\textsf{AskHA}}
+\def\AskGA{\normalfont\textsf{AskGA}}
+\def\AskG{\normalfont\textsf{AskG}}
+\def\AskGHA{\normalfont\textsf{AskGHA}}
+
+\def\AskHC{\normalfont\textsf{AskHBC}}
+\def\AskRbS{\normalfont\textsf{AskRbS}}
+\def\AskSbT{\normalfont\textsf{AskSbT}}
+\newcommand{\BadP}{\ensuremath{\normalfont\textsf{BadP}}}
+
+\newcommand{\EvS}{\normalfont\textsf{S}}
+\newcommand{\ie}{\normalfont\textsl{i.e.}}
+\def\phi{\varphi}
+
+%#################
+
+\newcommand{\pdow}{\mathsf{pd}\textsf{-}\mathsf{ow}}
+\newcommand{\PDOW}{\mathsf{PD}\textsf{-}\mathsf{OW}}
+\newcommand{\spdow}{\mathsf{s}\textsf{-}\mathsf{pd}\textsf{-}\mathsf{ow}}
+\newcommand{\SPDOW}{\mathsf{S}\textsf{-}\mathsf{PD}\textsf{-}\mathsf{OW}}
+\newcommand{\ow}{\mathsf{ow}}     \newcommand{\OW}{\mathsf{OW}}
+\newcommand{\gap}{\mathsf{gap}}
+
+\newcommand{\ind}{\mathsf{ind}}   \newcommand{\IND}{\mathsf{IND}}
+\newcommand{\scca}{\mathsf{cca2}}    \newcommand{\SCCA}{\textsf{CCA2}}
+\newcommand{\wcca}{\mathsf{cca1}}   \newcommand{\WCCA}{\textsf{CCA1}}
+\newcommand{\cca}{\mathsf{cca}}    \newcommand{\CCA}{\mathsf{CCA}}
+\newcommand{\cpa}{\mathsf{cpa}}    \newcommand{\CPA}{\mathsf{CPA}}
+\newcommand{\rcca}{\mathsf{rcca}}    \newcommand{\RCCA}{\mathsf{RCCA}}
+\newcommand{\tiret}{\textsf{-}}
+\newcommand{\oaep}{\mathsf{oaep}\textsf{-}\mathsf{3}}
+
+
+\newcommand{\key}{\mathsf{k}}
+\newcommand{\kd}{\mathsf{k}_d}
+\newcommand{\ke}{\mathsf{k}_e}
+\newcommand{\sk}{\mathsf{sk}}
+\newcommand{\pk}{\mathsf{pk}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\Ke}{\mathcal{K}_e}
+\newcommand{\Kd}{\mathcal{K}_d}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\B}{\mathcal{B}}
+
+\newcommand{\setE}{\mathrm{E}}
+\newcommand{\setF}{\mathrm{F}}
+\newcommand{\setR}{\mathrm{R}}
+\newcommand{\setX}{\mathrm{X}}
+
+
+\newcommand{\bbbN}{\mathbb{N}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+\newcommand{\arrow}[1]{\overrightarrow{#1}}
+
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\Random}{\cS_\mathsf{R}}
+\newcommand{\is}{\ensuremath{\leftarrow}}
+\newcommand{\rand}[1][R]{\ensuremath{\stackrel{#1}{\is}}}
+\newcommand{\randleft}[1][R]{\ensuremath{\stackrel{#1}{\mapsto}}}
+
+\newcommand{\testeq}{\ensuremath{\stackrel{?}{=}}}
+\newcommand{\Succ}[2]{\mathsf{Succ}^{#1}_{#2}}
+\newcommand{\Adv}[2]{\mathsf{Adv}^{#1}_{#2}}
+\newcommand{\Advf}[2]{\mathsf{Advf}^{#1}_{#2}}
+\newcommand{\Ind}{\mathsf{Ind}}
+\newcommand{\Ask}{\mathsf{Ask}}
+\newcommand{\Coll}{\mathsf{Coll}}
+\newcommand{\CollP}{\mathsf{CollP}}
+\newcommand{\CollM}{\mathsf{CollM}}
+\newcommand{\Incoh}{\mathsf{Incoh}}
+\newcommand{\AskP}{\mathsf{AskP}}
+\newcommand{\AskInP}{\mathsf{AskInvP}}
+\newcommand{\List}{\mathsf{List}}
+\newcommand{\FList}{\calF\mbox{-}\List}
+\newcommand{\GList}{\calG\mbox{-}\List}
+\newcommand{\HList}{\calH\mbox{-}\List}
+\newcommand{\DList}{\calD\mbox{-}\List}
+\newcommand{\GHList}{\calG\calH\mbox{-}\List}
+
+\newcommand{\fail}{\bot}
+\newcommand{\GAME}[1]{\mathsf{Game}_{#1}}
+
+\newcommand{\ree}{\mathbb{R}}
+\newcommand{\nee}{\mathbb{N}}
+\def\eqDef{\stackrel{\mathsf{def}}{=}}
+
+\mode<presentation>
+{
+%  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+
+  \usetheme{Darmstadt}
+%  \usefonttheme[onlysmall]{structurebold}
+}
+
+%\setbeamercolor{math text}{fg=green!50!black}
+%\setbeamercolor{normal text in math text}{parent=math text}
+
+%\usepackage{pgf,pgfarrows,pgfnodes,pgfautomata,pgfheaps,pgfshade}
+\usepackage{amsmath,amsfonts,amssymb}
+%\usepackage{amsmath,amssymb}
+\usepackage[latin1]{inputenc}
+\usepackage{colortbl}
+\usepackage[english]{babel}
+\usepackage{hyperref}
+
+%\usepackage{lmodern}
+%\usepackage[T1]{fontenc} 
+
+\usepackage{times}
+
+\setbeamercovered{dynamic}
+
+%
+% The following defintions are peculiar to this particular
+% presetation. They have nothing to do with the beamer class
+%
+
+\newcommand{\Lang}[1]{\operatorname{\text{\textsc{#1}}}}
+
+\newcommand{\Class}[1]{\operatorname{\mathchoice
+  {\text{\normalfont\small #1}}
+  {\text{\normalfont\small #1}}
+  {\text{\normalfont#1}}
+  {\text{\normalfont#1}}}}
+
+\newcommand{\DOF}{\Class{DOF}}
+\newcommand{\NOF}{\Class{NOF}}
+\newcommand{\DOFpoly}{\Class{DOF}_{\operatorname{poly}}}
+\newcommand{\NOFpoly}{\Class{NOF}_{\operatorname{poly}}}
+
+
+
+
+\newcommand{\tape}[9]{%
+  \pgfputat{#1}{%
+  \pgfsetlinewidth{0.8pt}%
+  \pgfrect[stroke]{\pgfxy(0,0)}{\pgfxy(4,0.5)}%
+  \pgfsetlinewidth{0.4pt}%
+  \pgfline{\pgfxy(0.5,0)}{\pgfxy(0.5,0.5)}%
+  \pgfline{\pgfxy(1.0,0)}{\pgfxy(1.0,0.5)}%
+  \pgfline{\pgfxy(1.5,0)}{\pgfxy(1.5,0.5)}%
+  \pgfline{\pgfxy(2.0,0)}{\pgfxy(2.0,0.5)}%
+  \pgfline{\pgfxy(2.5,0)}{\pgfxy(2.5,0.5)}%
+  \pgfline{\pgfxy(3.0,0)}{\pgfxy(3.0,0.5)}%
+  \pgfline{\pgfxy(3.5,0)}{\pgfxy(3.5,0.5)}%
+  %
+  \pgfputat{\pgfxy(0.25,0.25)}{\pgfbox[center,center]{#2}}%
+  \pgfputat{\pgfxy(0.75,0.25)}{\pgfbox[center,center]{#3}}%
+  \pgfputat{\pgfxy(1.25,0.25)}{\pgfbox[center,center]{#4}}%
+  \pgfputat{\pgfxy(1.75,0.25)}{\pgfbox[center,center]{#5}}%
+  \pgfputat{\pgfxy(2.25,0.25)}{\pgfbox[center,center]{#6}}%
+  \pgfputat{\pgfxy(2.75,0.25)}{\pgfbox[center,center]{#7}}%
+  \pgfputat{\pgfxy(3.25,0.25)}{\pgfbox[center,center]{#8}}%
+  \pgfputat{\pgfxy(3.75,0.25)}{\pgfbox[center,center]{#9}}%
+  %
+  \pgfputat{\pgfxy(0,0.7)}{\pgfbox[left,base]{\structure{tape}}}%
+  }%
+  %
+  \pgfnodecircle{n1}[virtual]{\pgfrelative{#1}{\pgfxy(0.25,0)}}{2pt}%
+  \pgfnodecircle{n2}[virtual]{\pgfrelative{#1}{\pgfxy(0.75,0)}}{2pt}%
+  \pgfnodecircle{n3}[virtual]{\pgfrelative{#1}{\pgfxy(1.25,0)}}{2pt}%
+  \pgfnodecircle{n4}[virtual]{\pgfrelative{#1}{\pgfxy(1.75,0)}}{2pt}%
+  \pgfnodecircle{n5}[virtual]{\pgfrelative{#1}{\pgfxy(2.25,0)}}{2pt}%
+  \pgfnodecircle{n6}[virtual]{\pgfrelative{#1}{\pgfxy(2.75,0)}}{2pt}%
+  \pgfnodecircle{n7}[virtual]{\pgfrelative{#1}{\pgfxy(3.25,0)}}{2pt}%
+  \pgfnodecircle{n8}[virtual]{\pgfrelative{#1}{\pgfxy(3.75,0)}}{2pt}%
+}
+
+\newcommand{\putmachine}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{computerimage}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+\newcommand{\putmachineworking}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{computerworkingimage}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+
+\newcommand{\putmachinea}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{apple}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+\newcommand{\putmachineworkinga}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{appleworking}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+
+\newcommand{\selectpos}[1]{%
+   \pgfsetlinewidth{0.6pt}%
+   \color{structure}%
+   \pgfsetendarrow{\pgfarrowto}%
+   \pgfnodeconncurve{machine}{n#1}{90}{-90}{.5cm}{.5cm}%
+}
+
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\Set}[1]{\{#1\}}
+
+\newcommand{\qee}{\mathbb{Q}}
+
+\newcommand{\cee}{\mathbb{C}}
+%\newcommand{\proof}{{\sc D\'emonstration.} }
+\newcommand{\ov}{\operatornamewithlimits}
+\newcommand{\noi}{\noindent}
+\newcommand{\ds}{\displaystyle}
+
+\newtheorem{fdefi}{D\'efinition}
+\newtheorem{flem}{Lemme}
+\newtheorem{fteo}{Th\'eor\`eme}
+\newtheorem{fcor}{Corollaire}
+\newtheorem{fres}{R\'esultat}
+\newtheorem{frem}{Remarque}
+\newtheorem{exemple}{Exemple}
+\newtheorem{exo}{Exercice}
+\newtheorem{prop}{Proposition}
+\newtheorem{preuve}{Preuve}
+
+
+\title[Provable Security ] % (optional, use only with long paper titles)
+{Cours 3 : Générateurs pseudo-aléatoires}
+
+\subtitle
+{} % (optional)
+\author[Duong Hieu Phan]{Duong Hieu Phan}%{Dß½ng Hi®u Phan}
+
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+\institute[Université Paris 8] % (optional, but mostly needed)
+{Université Paris 8\\
+hieu.phan@univ-paris8.fr\\
+{{\color{blue} \url{http://ufr6.univ-paris8.fr/maths/phan/}}}
+}
+% - Use the \inst command only if there are several affiliations.
+% - Keep it simple, no one is interested in your street address.
+
+\date[Short Occasion] % (optional)
+{30 Octobre 2008}
+
+\subject{Talks}
+
+
+%
+% The following info should normally be given in you main file:
+%
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+%\section<presentation>*{Outline}
+
+
+%\AtBeginSubsection[]
+%{
+%  \begin{frame}<beamer>
+%    \frametitle{Outline}
+%    \tableofcontents[current,currentsubsection]
+%  \end{frame}
+%}
+
+\part<presentation>{Main Talk}
+
+%\section*{Introduction}
+
+\begin{frame}
+  \frametitle{Application de Hard-core bit}
+
+\begin{block}{Chiffrement à un bit}
+$$E(x) = (f(x), b(x) \oplus m) $$
+\end{block}
+
+\begin{exampleblock}{Schéma d'engagement (Commitment Scheme)}<2->
+
+\end{exampleblock}
+
+
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Générateur pseudo-aléatoire : Plan}
+
+\begin{block}{Intuition}
+\end{block}
+
+\begin{exampleblock}{Notion d'Indistinguabilité calculatoire}
+\end{exampleblock}
+
+\begin{alertblock}{Construction}
+\begin{enumerate}
+\item De $n$ bits à $n+1$ bits en utilisant hard-core predicate
+\item de $n$ bits à $poly(n)$ en réintégrer l'étape précédente $poly(n)$ fois. Preuve avec la \alert{Technique hybride}.
+\end{enumerate}
+
+\end{alertblock}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Distance statistique}
+\begin{block}{Distance statistique}
+Deux ensembles des variables aléatoires ${\cal X} = \{X_n\}_{n \in \nee}$ et ${\cal Y} = \{Y_n\}_{n \in \nee}$ sont statistiquement proche l'un de l'autre si la différence statistique entre eux, définie comme suit, est négligéable :
+$$ \Delta(n) := \frac12 \sum_\alpha \big |\Pr[X_n = \alpha] - \Pr[Y_n = \alpha] \big |$$
+\end{block}
+\begin{alertblock}{Remarque}<2->
+Il n'existe pas de générateur statistiquement aléatoire
+\end{alertblock}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Indistinguabilité calculatoire [Goldwasser-Micali 84]}
+
+\begin{exampleblock}{Definition}
+Deux ensembles des variables aléatoires ${\cal X} = \{X_n\}_{n \in \nee}$ et ${\cal Y} = \{Y_n\}_{n \in \nee}$ sont dites indistinguable en temps polynomial si pour tout algorithme probabilistique $\cal D$ en temps polynomial,
+$$\big |\Pr[{\cal D} (X_n, 1^n)] - \Pr[{\cal D} (Y_n, 1^n)] \big | $$
+est négigeable.
+\end{exampleblock}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Générateur pseudo-aléatoire (PRG)}
+
+\begin{exampleblock}{Définition}
+\alert{Générateur pseudo-aléatoire} : un algorithme $G$ déterministe en temps polynomial qui vérifie les deux conditions:
+\begin{description}
+\item[Expansion : ] Il existe d'une fonction $\ell : \nee \to \nee $ tel que $\ell(n) \geq n+1, \forall n\in \nee$ et $|G(s)| = \ell(|s|), \forall s \in \{0,1\}^\star$\\
+($\ell(.)$ est dite facteur d'expansion)
+\item[Pseudo-aléatoire : ] $\{G(U_n)\}_{n \in \nee}$ et $\{U_{\ell(n)}\}_{n \in \nee}$ sont calculatoirement indistinguable.
+\end{description}
+\end{exampleblock}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{PRG à partir d'une permutation à sens unique}
+
+\begin{alertblock}{Théorème}
+Etant donnée $f$ une permutation à sens unique et $b$ est un hard-core predicate de $f$. Alors :
+$$ g(x) := f(x)||b(x) $$
+est un PRG.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Augmenter la facteur d'expansiton des PRGs}
+
+\begin{exampleblock}{De $l(n) = n+1$ à $l(n) = poly(n)$}
+Etant donné un PRG $G_1$ avec $l(n) = n+1$. On définit :
+$$G(s) := \sigma_1\sigma_2...\sigma_{p(n)}, $$
+où :
+\begin{itemize}
+\item $s_0 := s$
+\item $\sigma_i$ est le bit $lsb(G_1(s_{i-1}))$
+\item $s_i := |s|$ premiers bits de $G_1(s_{i-1})$
+\end{itemize}
+\end{exampleblock}
+\begin{alertblock}{Théorème}<2->
+Si $G_1$ est un PRG, $G$ est un PRG aussi.
+\end{alertblock}
+
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Preuve : Technique hybride}
+
+\begin{exampleblock}{}
+\begin{itemize}
+\item $$H^0_n(U_n) := G(U_n)$$
+\item $$H^k_n(U_n) := U_{k\times n}{\sf pref}_{p(n)-k}G(U_n)$$
+\item $$H^{p(n)}_n(U_n) := U_{p(n)}$$
+\end{itemize}
+\end{exampleblock}
+\begin{alertblock}{Proposition}
+S'il existe un distinguer entre $H^k_n(U_n)$ et $H^{k+1}_n(U_n)$, alors il existe un distinguer entre $U_{n+1}$ et $G_1(U_n)$
+\end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Application de PRG}
+
+\begin{block}{Identification}
+\begin{itemize}
+\item Les membres partagent un grain $s$
+\item A la porte du club : challenge $i$
+\item Réponse $G(s)$ à la position $i$ pour montrer l'adhésion.
+\end{itemize}
+\end{block}
+
+\begin{exampleblock}{Chiffrement}
+$$ E(M) = (i,M \oplus G^i(s))$$
+\end{exampleblock}
+
+\begin{alertblock}{Déavantage}
+...\\
+$\to$ Etudier des fonctions pseudo-aléatoires (prochaine séance)
+
+\end{alertblock}
+
+
+
+\end{frame}
+
+
+
+\begin{frame}
+  \frametitle{Exercice}
+
+\begin{block}{}
+S'il existe une générateur pseudo-aléatoire avec $\ell(n) = 2n$, alors il existe une fonction à sens unique.
+\end{block}
+
+\begin{exampleblock}{}
+Lecture sur Commitment Scheme.
+\end{exampleblock}
+
+
+\end{frame}
+
+
+
+
+\end{document}
+
+
+
+
+
+
+
+\begin{frame}
+  \frametitle{}
+
+\begin{block}{}
+
+
+\end{block}
+
+\end{frame}
+
+
+
+#######################################

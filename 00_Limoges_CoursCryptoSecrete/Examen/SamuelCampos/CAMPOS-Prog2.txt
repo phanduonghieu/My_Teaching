@@ -1,0 +1,8 @@
+s := Random({1..n});
+t := [];
+
+for i in [1..100] do
+	r := IntegerRing() ! (s*P)[1];
+	s := IntegerRing() ! (r*P)[1];
+	t[i] := (r*Q)[1];
+end for;

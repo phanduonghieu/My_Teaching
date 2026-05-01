@@ -1,0 +1,21 @@
+// Programme1
+
+p:=115792089210356248762697446949407573530086143415290314195533631308867097853951;
+a:=-3;
+/* Pour convertir b de la base Hexa en base 10 */
+b0:=Intseq(0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b,10);
+b:=41058363725152142129326129780047268409114441015993725554835256314039467401291; 
+
+Fp:=GF(p);
+E:=EllipticCurve([Fp | a,b]);
+
+n:=Order(E);
+IsPrime(n);
+
+/* L'ordre de E est premier donc on peut considérer que G = E */
+P:=Random(E);
+k:=Random(n);
+Q:=k*P;
+print P, Q;
+
+

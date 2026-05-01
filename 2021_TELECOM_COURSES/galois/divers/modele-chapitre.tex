@@ -1,0 +1,26 @@
+%%% Emacs: -*- mode:latex; coding:utf-8; -*-
+\ifx\danslelivre\undefined
+\documentclass[a4paper,9pt]{amsart}
+\input{../config/preambule}
+\input{../config/macros}
+\title{Chapitre modèle}
+%\externaldocument{categories}
+\begin{document}
+\maketitle
+\tableofcontents
+\else
+\chapter{Chapitre modèle}
+\begingroup
+\fi
+
+\section{Première section}
+
+
+\ifx\danslelivre\undefined
+\bibliography{../biblio/bibliographie-livre}
+\bibliographystyle{../biblio/style-bib-livre}
+Git: \showgitstatus
+\end{document}
+\else
+\endgroup
+\fi

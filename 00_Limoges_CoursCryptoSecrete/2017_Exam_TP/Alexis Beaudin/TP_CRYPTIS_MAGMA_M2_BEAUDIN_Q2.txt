@@ -1,0 +1,27 @@
+//QUESTION 2
+p:=RandomPrime(256);
+print "p=";
+print p;
+q:=RandomPrime(256);
+print "q=";
+print q;
+N:=p*q;
+print "N=";
+print N;
+
+print "On définit m. Ici m est égal à 1.";
+m:=1;
+print "m=";
+print m;
+
+print "On établit r aléatoire. Puis on effectue les calculs demandés.";
+r:=Random(1,N);
+print "r=";
+print r;
+
+c:=(1+N)^m;
+c:=c*Modexp(r, N, N^2);
+c:=c mod N^2;
+
+print "c=";
+print c;

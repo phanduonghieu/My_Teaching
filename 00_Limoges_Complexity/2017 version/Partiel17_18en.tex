@@ -1,0 +1,102 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2017-2018}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Examen : Complexit\'e et calculabilit\'e} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+
+\begin{itemize}
+\item Duration 2h.
+\item Manuscripts and documents are authorized.  Neighbour's documents are not authorized. 
+\item The use of any mobile terminal (e.g. phone) is strictly forbidden.
+\item The scale is indicative.
+\end{itemize}
+
+
+\begin{exo}{{\bf Turing Machine} }  
+
+Let the word $x_kx_{k-1}...x_1x_0$ (with $x_i\in\{0,1,2\}$ for $0\leq i\leq k$) represent the integer $x=\sum_{i=0}^k 3^i x_i$ in base 3.
+\begin{enumerate}
+\item Build a Turing machine with 1 tape, which determines if 3 divides $x$.
+\item Show that 4 divides $x$ if and only if
+$$
+  x_0 - x_1 + \cdots + (-1)^k x_k \equiv 0 \pmod{4}
+$$ 
+For example, the integer 60 is written $2020$ in base 3 and satisfies
+$$ 0-2+0-2 \equiv 0 \pmod{4} $$
+\item Build a Turing machine with 1 tape, accepting $x$ (encoded in base 3) if and only if 4 divides~$x$.
+\end{enumerate}
+
+\end{exo}
+
+
+
+\begin{exo}{{\bf Languages} } 
+
+Let $L_1$ et $L_2$ be two languages over the same alphabet $A$. The notation $L_1 \oplus L_2$ is
+symmetric difference
+$$
+  L_1 \oplus L_2
+  =
+  \big\{x : (x \in L_1) \mbox{ or } (x \in L_2) \mbox{ but } x\notin L_1\cap L_2\big\}
+$$
+Assume that $L_1$ is acceptable (RE).  From the following assertions, which ones are true ?  Justify.
+\begin{enumerate}
+\item If $L_2$ is acceptable, then $L_1 \oplus L_2$ is acceptable.
+\item If $L_2$ is decidable, then $L_1 \oplus L_2$ is acceptable.
+\item If $L_2$ is finite, then $L_1 \oplus L_2$ is acceptable.
+\end{enumerate}
+
+Assume that $L_1$ is decidable (R).  From the following assertions, which ones are true ?  Justify.
+
+\begin{enumerate}
+\item If $L_2$ is acceptable, then $L_1 \oplus L_2$ is decidable.
+\item If $L_2$ is decidable, then $L_1 \oplus L_2$ is decidable.
+\item If $L_2$ is finite, then $L_1 \oplus L_2$ is decidable.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}
+A Boolean formula is in disjonctive normal form ($DNF$) if it is a disjonction of clauses where
+each clause is a conjonction of litterals ($x_i$ or $\overline{x_i}$).  The $DNF_{Sat}$ problem is
+the following~:
+\begin{description}
+
+\item[Input:] A Boolean formula $\phi \in DNF$.
+\item[Answer:] Is $\phi$ est satisfiable ?
+
+\end{description}
+Show that $DNF_{Sat}$ is in P.
+\end{exo}
+
+\end{document}

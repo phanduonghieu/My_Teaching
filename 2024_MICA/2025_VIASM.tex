@@ -1,0 +1,2623 @@
+\documentclass{beamer}
+%\documentclass[handout]{beamer}
+%\usepackage{pgfpages}
+%\setbeameroption{show notes}
+%\pgfpagesuselayout{2 on 1}[a4paper,border shrink=5mm]
+% 1) Metropolis theme with filled, rounded blocks + frametitle progress bar
+\usetheme[
+  block=fill,
+  progressbar=frametitle
+]{metropolis}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+
+%\usepackage[inkscapelatex=true,inkscapearea=page]{svg}
+%\setsvg{inkscapeexe=/path/to/inkscape}
+
+% 2) Encoding, fonts & core packages
+\usepackage[utf8]{inputenc}
+\usepackage{times}               % classic serif/text font
+\usepackage{amsmath,amssymb}     % math environments & symbols
+\usepackage{xcolor}              % color definitions
+\usepackage{multirow}            % tables
+\usepackage{caption}             % captions
+\usepackage{comment}             % block comments
+
+% 3) Define your colors
+\definecolor{Accent}{HTML}{005F73}       % deep teal for primary blocks
+\definecolor{StegTeal}{rgb}{0,0.5,0.5}    % secondary green‐teal (for exampleblocks)
+
+% 4) Rounded blocks with shadow
+\setbeamertemplate{blocks}[rounded][shadow=true]
+
+% 5) Block color customizations
+  % standard block
+  \setbeamercolor{block title}{bg=Accent,      fg=white}
+  \setbeamercolor{block body}{bg=Accent!10,    fg=black}
+  % alertblock
+  \setbeamercolor{alertblock title}{bg=red!80!black, fg=white}
+  \setbeamercolor{alertblock body}{bg=red!20,       fg=black}
+  % exampleblock
+  \setbeamercolor{exampleblock title}{bg=StegTeal!80!black, fg=white}
+  \setbeamercolor{exampleblock body}{bg=StegTeal!30!white, fg=black}
+
+% 6) Tweak itemize bullets for a sleeker look
+\setbeamertemplate{itemize item}{%
+  \raisebox{0.25ex}{\scalebox{0.7}{$\bullet$}}%
+}
+
+
+\newcommand{\Code}{\Gamma}
+\newcommand{\Pred}{\mathsf{D}}
+\newcommand{\fcon}{\mathsf{f_{union}}}
+\newcommand{\Rev}{\mathsf{Rev}}
+\newcommand{\mZ}{\mathbb{Z}}
+
+\newcommand{\Hw}{\mathbf{w}_H}
+\newcommand{\sig}{\mathbf{c}}
+
+\newcommand{\bit}{\{0,1\}}
+
+\newcommand{\FSet}{\mathsf{F}}
+\newcommand{\UFSet}{\mathsf{UF}}
+
+\newcommand{\mv}[1]{\mathbf{#1}}
+\newcommand{\suchthat}{\ | \ }
+
+\newcommand{\cat}{\ | \ }
+
+\newcommand{\cath}{\ || \ }
+
+\renewcommand{\span}{{\mathrm{Span}}}
+\newcommand{\im}{{\mathrm{Im}}}
+\renewcommand{\vec}[1]{{\bf #1}}
+
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\clA}{blue!50}
+\newcommand{\clB}{red!40}
+\newcommand{\clC}{green!40}
+
+\newcommand{\Setup}{\normalfont\textsf{Setup}}
+\newcommand{\ParGen}{\normalfont\textsf{Setup}}
+\newcommand{\KeyGen}{\normalfont\textsf{KeyGen}}
+\newcommand{\Enc}{\normalfont\textsf{Enc}}
+\newcommand{\Dec}{\normalfont\textsf{Dec}}
+\newcommand{\msk}{\textsf{msk}}
+\newcommand{\sk}{\textsf{sk}}
+\newcommand{\id}{\textsf{id}}
+\newcommand{\pk}{\textsf{pk}}
+\newcommand{\dk}{\textsf{dk}}
+\newcommand{\ek}{\textsf{ek}}
+\newcommand{\vk}{\textsf{vk}}
+\newcommand{\Trace}{\normalfont\textsf{Trace}}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\ZZ}{\mathbb{Z}}
+
+\newcommand{\citepaper}[1]{\hfill
+{\footnotesize \bf \textcolor{blue}{\textsf{#1}}}}
+
+
+\def\bbbN{\mathbb{N}}
+\def\bbbZ{\mathbb{Z}}
+\def\ZZ#1{\bbbZ_{#1}}
+\def\ZZs#1{\ZZ{#1}^\star}
+\def\bbbF{\mathbb{F}}
+\def\FF#1{\bbbF_{#1}}
+\def\FFs#1{\FF{#1}^\star}
+\def\barF{\bar{\mathbb{F}}}
+\def\barFF#1{\barF_{#1}}
+
+
+\newcommand{\Fg}{\mathfrak{g}}
+
+
+
+%Anamorphic
+
+\newcommand{\ignore}[1]{}
+
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+
+\newcommand{\enc}{\mathtt{Enc}}
+\newcommand{\dec}{\mathtt{Dec}}
+\newcommand{\kg}{\mathtt{KG}}
+
+%\newcommand{\pk}{\mathtt{pk}}
+\newcommand{\fpk}{\mathtt{fpk}}
+\newcommand{\dpk}{\mathtt{dpk}}
+\newcommand{\dsk}{\mathtt{dsk}}
+
+%\newcommand{\sk}{\mathtt{sk}}
+\newcommand{\ct}{\mathtt{ct}}
+\def \Commit {\mathsf{Commit}}
+
+
+\def\blue{\color[rgb]{0,0,1}}
+\newcommand{\NOTE}[1]{\texttt{\blue[#1]}}
+\def\green{\color[rgb]{0,1,0}}
+\newcommand{\bluetex}[1]{\textcolor{blue}{#1}}
+%\newcommand{\change}[1]{#1}
+\def\red{\color[rgb]{1,0,0}}
+\newcommand{\redtex}[1]{\textcolor{red}{TODO: #1}}
+
+
+
+\title{Cryptography \\Under Two-view Principle}
+%\subtitle{A Novel Approach for Secure Communications}
+\author{
+Duong Hieu Phan}
+\institute{Telecom Paris, Institut Polytechnique de Paris, France.}
+\date{}
+\begin{document}
+
+% Title Page
+\maketitle
+
+%--------------------------
+%\section{Anamorphism}
+%\note{}
+\begin{frame}{Outline of the Talk}
+\begin{enumerate}
+    \item Present key cryptographic primitives 
+    (secure communication, authentication, privacy, etc.) 
+    through the \textbf{two-view principle}:
+    \begin{itemize}
+        \item Mathematical vs.\ Computational view
+        \item Static vs.\ Interactive proof
+        \item Security vs.\ Learnability (classical and quantum)
+    \end{itemize}
+    \item Discuss complex applications such as \textbf{e-Voting}
+    \item Consider strong adversarial models like \textbf{quantum attacks}
+    \item Address emerging security threats from advanced data-collection 
+    technologies (\textit{Crypto Wars}):
+    \begin{itemize}
+        \item Reconsider the security model
+        \item Introduce a proposal: \textbf{Anamorphic Cryptography}
+    \end{itemize}
+\end{enumerate}
+\end{frame}
+
+
+\section{Secure Communication \\through Mathematical vs. Computational Views}
+\note{}
+
+\begin{frame}{Mathematical vs. Computational Views }
+
+  \centering
+\scalebox{0.7}{
+
+\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,253); %set diagram left start at 0, and has height of 253
+
+%Shape: Ellipse [id:dp9391152403596821] 
+\draw  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ][fill={rgb, 255:red, 74; green, 144; blue, 226 }  ,fill opacity=1 ] (75,83.08) .. controls (75,59.93) and (105,41.16) .. (142,41.16) .. controls (179,41.16) and (209,59.93) .. (209,83.08) .. controls (209,106.23) and (179,125) .. (142,125) .. controls (105,125) and (75,106.23) .. (75,83.08) -- cycle ;
+%Shape: Ellipse [id:dp6336317959795312] 
+\draw  [fill={rgb, 255:red, 208; green, 2; blue, 27 }  ,fill opacity=1 ] (451,79.08) .. controls (451,55.93) and (481,37.16) .. (518,37.16) .. controls (555,37.16) and (585,55.93) .. (585,79.08) .. controls (585,102.23) and (555,121) .. (518,121) .. controls (481,121) and (451,102.23) .. (451,79.08) -- cycle ;
+%Left Right Arrow [id:dp48009671677549126] 
+\draw   (217,80) -- (246,60) -- (246,74.84) -- (398,74.84) -- (398,60) -- (427,80) -- (398,100) -- (398,85.16) -- (246,85.16) -- (246,100) -- cycle ;
+
+% Text Node
+\draw (268,31) node [anchor=north west][inner sep=0.75pt]   [align=left] {ISOMORPHISM};
+% Text Node
+\draw (136,191) node [anchor=north west][inner sep=0.75pt]   [align=left] {\begin{minipage}[lt]{266.26pt}\setlength\topsep{0pt}
+\begin{center}
+{\Large Mathematical Views: They are the same} 
+\end{center}
+
+\end{minipage}};
+
+
+\end{tikzpicture}
+}
+%  \centering
+%  \includegraphics[height=5cm]{MathsView_Iso.png}\\
+%  In anamorphic art, an object can be seen from many viewpoints, but the ``complete'' image only appears from a specific angle.
+
+\end{frame}
+
+
+    
+    
+\begin{frame}{Mathematical vs. Computational Views}
+
+  \centering
+\scalebox{0.7}{
+\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,232); %set diagram left start at 0, and has height of 232
+
+%Shape: Ellipse [id:dp06277897492018081] 
+\draw  [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ] (439,78.01) .. controls (439,51.58) and (477.36,30.16) .. (524.67,30.16) .. controls (571.98,30.16) and (610.34,51.58) .. (610.34,78.01) .. controls (610.34,104.44) and (571.98,125.86) .. (524.67,125.86) .. controls (477.36,125.86) and (439,104.44) .. (439,78.01) -- cycle ;
+%Left Right Arrow [id:dp7576742856277463] 
+\draw   (217,80) -- (246,60) -- (246,74.84) -- (398,74.84) -- (398,60) -- (427,80) -- (398,100) -- (398,85.16) -- (246,85.16) -- (246,100) -- cycle ;
+%Shape: Ellipse [id:dp5870931027357458] 
+\draw  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ] (34,80.01) .. controls (34,53.58) and (72.36,32.16) .. (119.67,32.16) .. controls (166.98,32.16) and (205.34,53.58) .. (205.34,80.01) .. controls (205.34,106.44) and (166.98,127.86) .. (119.67,127.86) .. controls (72.36,127.86) and (34,106.44) .. (34,80.01) -- cycle ;
+
+% Text Node
+\draw (268,31) node [anchor=north west][inner sep=0.75pt]   [align=left] {ISOMORPHISM};
+% Text Node
+\draw (98.5,61.9) node [anchor=north west][inner sep=0.75pt]    {$\mathbb{Z} /q\mathbb{Z}$};
+% Text Node
+\draw (102,83.9) node [anchor=north west][inner sep=0.75pt]    {$+,\times $};
+% Text Node
+\draw (454.5,50.9) node [anchor=north west][inner sep=0.75pt]    {$ \begin{array}{l}
+{\displaystyle G\ =\langle g\rangle \ \ of\ order\ q\ }\\
+{\displaystyle =\ \left\{1,g,g^{2} ,..,g^{q-1}\right\} \ }
+\end{array}$};
+% Text Node
+\draw (508,99.4) node [anchor=north west][inner sep=0.75pt]    {$\boxplus ,\boxtimes $};
+% Text Node
+\draw (42,231) node [anchor=north west][inner sep=0.75pt]   [align=left] {\begin{minipage}[lt]{8.67pt}\setlength\topsep{0pt}
+\begin{center}
+\end{center}
+
+\end{minipage}};
+% Text Node
+\draw (470,134.4) node [anchor=north west][inner sep=0.75pt]    {$ \begin{array}{l}
+\ g^{x} \ \boxplus \ g^{y} \ :=\ g^{x+y}\\
+\ g^{x} \ \boxtimes \ g^{y} \ :=\ g^{xy}\\
+\ 
+\end{array}$};
+
+
+\end{tikzpicture}
+}
+
+\end{frame}
+
+
+\begin{frame}{Mathematical vs. Computational Views}
+
+\centering
+\scalebox{0.7}{
+
+
+
+\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+
+\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%uncomment if require: \path (0,296); %set diagram left start at 0, and has height of 296
+
+%Shape: Ellipse [id:dp4710197083162788] 
+\draw  [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ] (439,78.01) .. controls (439,51.58) and (477.36,30.16) .. (524.67,30.16) .. controls (571.98,30.16) and (610.34,51.58) .. (610.34,78.01) .. controls (610.34,104.44) and (571.98,125.86) .. (524.67,125.86) .. controls (477.36,125.86) and (439,104.44) .. (439,78.01) -- cycle ;
+%Left Right Arrow [id:dp49058209043312684] 
+\draw   (217,80) -- (246,60) -- (246,74.84) -- (398,74.84) -- (398,60) -- (427,80) -- (398,100) -- (398,85.16) -- (246,85.16) -- (246,100) -- cycle ;
+%Shape: Ellipse [id:dp07097209578442953] 
+\draw  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ] (34,80.01) .. controls (34,53.58) and (72.36,32.16) .. (119.67,32.16) .. controls (166.98,32.16) and (205.34,53.58) .. (205.34,80.01) .. controls (205.34,106.44) and (166.98,127.86) .. (119.67,127.86) .. controls (72.36,127.86) and (34,106.44) .. (34,80.01) -- cycle ;
+
+% Text Node
+\draw (268,31) node [anchor=north west][inner sep=0.75pt]   [align=left] {ISOMORPHISM};
+% Text Node
+\draw (98.5,61.9) node [anchor=north west][inner sep=0.75pt]    {$\mathbb{Z} /q\mathbb{Z}$};
+% Text Node
+\draw (102,83.9) node [anchor=north west][inner sep=0.75pt]    {$+,\times $};
+% Text Node
+\draw (454.5,50.9) node [anchor=north west][inner sep=0.75pt]    {$ \begin{array}{l}
+{\displaystyle G\ =\langle g\rangle \ \ of\ order\ q\ }\\
+{\displaystyle =\ \left\{1,g,g^{2} ,..,g^{q-1}\right\} \ }
+\end{array}$};
+% Text Node
+\draw (508,99.4) node [anchor=north west][inner sep=0.75pt]    {$\boxplus ,\boxtimes $};
+% Text Node
+\draw (212,169.4) node [anchor=north west][inner sep=0.75pt]    {$ \begin{array}{l}
+\varphi \ :\ \mathbb{Z} /q\mathbb{Z} \ \rightarrow G\ =\langle g\rangle \ of\ order\ q\\
+\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ x\ \mapsto \ g^{x}\\
+\ \ \ \ \ \ \ \ \ \ x+y\ \mapsto \ g^{x} \ \boxplus \ g^{y} \ :=\ g^{x+y}\\
+\ \ \ \ \ \ \ \ \ \ x\times y\ \mapsto \ g^{x} \ \boxtimes \ g^{y} \ :=\ g^{xy}\\
+\ 
+\end{array}$};
+% Text Node
+\draw (42,231) node [anchor=north west][inner sep=0.75pt]   [align=left] {\begin{minipage}[lt]{8.67pt}\setlength\topsep{0pt}
+\begin{center}
+\end{center}
+
+\end{minipage}};
+
+
+\end{tikzpicture}
+
+}
+
+\end{frame}
+
+%  
+%\begin{frame}{Mathematical vs. Computational Views}
+%
+%\centering
+%\scalebox{0.7}{
+%
+%
+%
+%\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+%
+%\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%%uncomment if require: \path (0,330); %set diagram left start at 0, and has height of 330
+%
+%%Shape: Ellipse [id:dp12420554573755327] 
+%\draw  [color={rgb, 255:red, 74; green, 144; blue, 226 }  ,draw opacity=1 ] (24.5,64.08) .. controls (24.5,40.93) and (57.18,22.16) .. (97.5,22.16) .. controls (137.82,22.16) and (170.5,40.93) .. (170.5,64.08) .. controls (170.5,87.23) and (137.82,106) .. (97.5,106) .. controls (57.18,106) and (24.5,87.23) .. (24.5,64.08) -- cycle ;
+%%Shape: Ellipse [id:dp8302245161947013] 
+%\draw  [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ] (403,63.08) .. controls (403,39.93) and (435.68,21.16) .. (476,21.16) .. controls (516.32,21.16) and (549,39.93) .. (549,63.08) .. controls (549,86.23) and (516.32,105) .. (476,105) .. controls (435.68,105) and (403,86.23) .. (403,63.08) -- cycle ;
+%%Straight Lines [id:da8351239108173791] 
+%\draw    (222.5,45) -- (355.5,45) ;
+%\draw [shift={(357.5,45)}, rotate = 180] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%%Straight Lines [id:da11014295995370982] 
+%\draw    (354,76) -- (221.5,74.52) ;
+%\draw [shift={(219.5,74.5)}, rotate = 0.64] [color={rgb, 255:red, 0; green, 0; blue, 0 }  ][line width=0.75]    (10.93,-3.29) .. controls (6.95,-1.4) and (3.31,-0.3) .. (0,0) .. controls (3.31,0.3) and (6.95,1.4) .. (10.93,3.29)   ;
+%
+%% Text Node
+%\draw (74.5,52.9) node [anchor=north west][inner sep=0.75pt]    {$\mathbb{Z} /q\mathbb{Z}$};
+%% Text Node
+%\draw (78,74.9) node [anchor=north west][inner sep=0.75pt]    {$+,\times $};
+%% Text Node
+%\draw (410.5,51.9) node [anchor=north west][inner sep=0.75pt]    {$G\ =\langle g\rangle \ of\ order\ q\ $};
+%% Text Node
+%\draw (455,75.4) node [anchor=north west][inner sep=0.75pt]    {$\boxplus ,\boxtimes $};
+%% Text Node
+%\draw (213,90.9) node [anchor=north west][inner sep=0.75pt]    {$ \begin{array}{l}
+%\varphi ^{-1} \ :\ g^{x} \ \mapsto \ x\ is\ \textcolor[rgb]{0.82,0.01,0.11}{hard}\\
+%( Discrete\ Log\ problem)\\
+%\ \ \ \ \ \ \ \ \ \ 
+%\end{array}$};
+%% Text Node
+%\draw (221.5,16.9) node [anchor=north west][inner sep=0.75pt]    {$\varphi \ :\ x\ \mapsto \ g^{x} \ is\ \textcolor[rgb]{0.29,0.56,0.89}{easy}$};
+%% Text Node
+%\draw (384.5,142.4) node [anchor=north west][inner sep=0.75pt]    {$ \begin{array}{l}
+%Given\ X\ =\ g^{x} ;\ Y=g^{y}\\
+%\textcolor[rgb]{0.82,0.01,0.11}{\ X\ \boxtimes \ Y\ :=\ g^{xy} \ is\ hard}\\
+%( Computational\ Diffie-Hellman)\\
+%\\
+%\textcolor[rgb]{0.29,0.56,0.89}{with\ x:\ X\ \boxtimes \ Y\ is\ easy\ }\\
+%x:\textcolor[rgb]{0.29,0.56,0.89}{local} ,\ does\ not\ depend\ on\ y\ \\
+%\ 
+%\end{array}$};
+%
+%
+%\end{tikzpicture}
+%
+%}
+%
+%\end{frame}
+
+  
+\begin{frame}{Mathematical vs. Computational Views}
+\begin{center}
+  \includegraphics[height=6.5cm]{math_comview}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Insiders' vs. Outsiders' Views }
+
+\begin{center}
+  \includegraphics[height=7cm]{DH_from2views}
+  \end{center}
+%\centering
+  
+
+\end{frame}
+
+
+\begin{frame}{Diffie-Hellman Key Exchange '76 to ElGamal Encryption '85 }
+
+
+\begin{center}
+  \includegraphics[height=7cm]{ElGamal_from2views}
+  \end{center}
+%\centering
+  
+\end{frame}
+
+%    
+%\begin{frame}{Insiders' vs. Outsiders' Views }
+%
+%\centering
+%\scalebox{0.8}{
+%
+%
+%
+%\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+%
+%\begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-1,xscale=1]
+%%uncomment if require: \path (0,222); %set diagram left start at 0, and has height of 222
+%
+%%Shape: Ellipse [id:dp9401075660994527] 
+%\draw  [color={rgb, 255:red, 208; green, 2; blue, 27 }  ,draw opacity=1 ] (232.5,55.75) .. controls (232.5,29.1) and (278.28,7.5) .. (334.75,7.5) .. controls (391.22,7.5) and (437,29.1) .. (437,55.75) .. controls (437,82.4) and (391.22,104) .. (334.75,104) .. controls (278.28,104) and (232.5,82.4) .. (232.5,55.75) -- cycle ;
+%
+%% Text Node
+%\draw (264,36.9) node [anchor=north west][inner sep=0.75pt]    {$G\ =\langle g\rangle \ of\ order\ q\ $};
+%% Text Node
+%\draw (308.5,69.4) node [anchor=north west][inner sep=0.75pt]    {$\boxplus ,\boxtimes $};
+%% Text Node
+%\draw (142,121.9) node [anchor=north west][inner sep=0.75pt]    {$ \begin{array}{l}
+%\left( X\ =\ g^{x} ;\ Y=g^{y}\right) \ :\ X\ \boxtimes \ Y\ :=\ g^{xy} \ is\ \textcolor[rgb]{0.82,0.01,0.11}{hard}\\
+%\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ But\ with\ x:\ X\ \boxtimes \ Y\ =\ Y^{x} \ is\ \textcolor[rgb]{0.29,0.56,0.89}{easy} ,\ for\ all\ Y\\
+%\end{array}$};
+%
+%
+%\end{tikzpicture}
+%
+%}
+%
+%In many algebraic structures (ex: $G$ is a subgroup of finite fields, points on elliptic curves,...): 
+%\begin{itemize}
+%    \item $\boxplus$ is efficiently computable
+%    \item $\boxtimes$ is hard to compute
+%\end{itemize}
+%
+%\end{frame}
+%
+%
+%  \begin{frame}{Insiders' vs. Outsiders' Views }
+%
+%\centering
+%\scalebox{0.7}{
+%
+%}
+%
+%
+%
+%\end{frame}
+
+
+%
+%
+%\begin{frame}{Mathematical vs. Computational Views}
+%
+%
+%\scalebox{0.7}{
+%
+%}
+%
+%Computational Views: In many algebraic structures (ex: $G$ is a subgroup of finite fields, points on elliptic curves,...): 
+%\begin{itemize}
+%    \item $\boxplus$ is efficiently computable
+%    \item $\boxtimes$ is hard to compute
+%\end{itemize}
+%
+%\end{frame}
+
+
+\section{Authentication through \\Static  vs. Interactive Proof}
+    
+
+    
+\begin{frame}{Mathematical vs. Interactive Proofs}
+
+\begin{center}
+  \includegraphics[height=5cm]{WineDisntinguisgher}
+  \end{center}
+%\centering
+  
+\end{frame}
+
+\begin{frame}{Mathematical vs. Interactive Proofs}
+
+
+\centering
+  \includegraphics[height=5cm]{WineInteractive}
+
+\begin{block}{Interactive proofs [Goldwasser, Micali, Rackoff '85]}
+\begin{center}
+"A proof is whatever convinces me" (Shimon Even)\\
+\end{center}
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Mathematical vs. Interactive Proofs}
+%\centering
+\begin{center}
+  \includegraphics[height=4.5cm]{InteractiveProof}
+  \end{center}
+ \begin{exampleblock}{}%{Zero-knowledge proofs: the verifier gets no information}
+\begin{center}
+%Zero-knowledge proofs: IP where \\
+There are zero-knowledge proofs for all NP problems \\
+under the existence of one-way functions \\
+(Goldreich–Micali–Wigderson, 1991).
+\end{center}
+\end{exampleblock}
+
+\end{frame}
+
+
+%\begin{frame}
+% \frametitle{ZKP for the Discrete Logarithm Problem}
+%
+%\textbf{ZKP:} $G=\langle g \rangle$. Given $g$ and $h=g^x$. \\ 
+%If the Discrete Logarithm problem is hard, I can convince you that I know $x$ without revealing it. \\
+%
+%\textbf{Idea:} Consider the space generated by $g$ and $h$ over $\mathbb{Z}/q\mathbb{Z}$: 
+%\begin{itemize}
+%\item Scalar multiplication: $a \times g := g^a$
+%\item Linear combination: $a \times g \boxplus b \times h := g^a h^b$
+%\item Computational independence: $g$ and $h$ are considered independent if we cannot compute $x$ such that $h=g^x$
+%\end{itemize}
+%\pause
+%
+%This space looks different from the Insider and Outsider views:
+%\begin{itemize}
+%\item \textbf{Insider (with $x$):} mathematical view $\to$ 1-dimensional
+%\item \textbf{Outsider:} computational view $\to$ 2-dimensional
+%\end{itemize}
+%
+%\textbf{Proving knowledge of $x$:} Convince the verifier that I live in a 1-dimensional space. 
+%\end{frame}
+
+
+%
+%\begin{frame}
+% \frametitle{ZKP for Discrete Logarithm Problem}
+%
+%%\begin{exampleblock}{Zero-knowledge proofs, a cryptographic example}
+%%\textbf{DL Assumption:} $G=<g>$, given $h=g^x$ $\to$ hard to compute $x$. \\
+%\textbf{ZKP:} $G=<g>$. Given $g$ and $h=g^x$. \\If Discrete Log is hard, I can convince you that I know $x$ without revealing it. \\
+%\textbf{Idea:} Considering the space generated by $g$ and $h$ over $Z/qZ$: 
+%\begin{itemize}
+%\item Scalar multiplication: $a \times g := g ^a$
+%\item Linear combination: $a \times g \boxplus b \times h =  g^ah^b$
+%\item ``Computationally'' independent: $g$ and $h$ are consider independent if we cannot compute $x$ such as $h=g ^x$
+%\end{itemize}
+%\pause
+%This space looks differently from Insider and Outsider View
+%\begin{itemize}
+%\item \textbf{Insider (with $x$)}: mathematical view $\to$ 1-dimension
+%\item \textbf{Outsider:} computational view $\to$ 2-dimension 
+%\end{itemize}
+%{\bf Proving the knowledge of $x$:} Convince that I lives in 1-dimension space. 
+%%\end{exampleblock}
+%\end{frame} 
+
+\begin{frame}
+ \frametitle{ZKP for the Discrete Logarithm Problem}
+
+\textbf{ZKP:} $G=\langle g \rangle$. Given $g$ and $h=g^x$. \\ 
+If the Discrete Logarithm problem is hard, I can convince you that I know $x$ without revealing it. \\
+\pause
+\textbf{Idea:} Consider the space generated by $g$ and $h$ over $\mathbb{Z}_q$: 
+\begin{itemize}
+\item Scalar multiplication: $a \times g := g^a$
+\item Linear combination: $a \times g \boxplus b \times h := g^a h^b$
+\item Computational independence: $g$ and $h$ are considered independent if we cannot compute $x$ such that $h=g^x$
+\end{itemize}
+\pause
+
+This space looks different from the \textcolor{blue}{Insider} and \textcolor{red}{Outsider} views:
+\begin{itemize}
+\item \textbf{\textcolor{blue}{Insider (with $x$):}} mathematical view $\to$ 1-dimensional 
+\item \textbf{\textcolor{red}{Outsider:}} computational view $\to$ 2-dimensional 
+\end{itemize}
+
+\textbf{Proving knowledge of $x$:} Convince the verifier that I live in a 1-dimensional space. 
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{ZKP for Discrete Logarithm Problem}
+
+\begin{center}
+\includegraphics[height=6cm]{ZKP_representation2.jpg}
+%(source: Internet)
+\end{center}
+
+%\begin{itemize}
+%\item I take a random $r$ and send to you $g^r$
+%\item You send me a random $k$
+%\item I finally send back to you $t = r - kx $ that verifies $g^r = g^t y^k$
+%\pause
+%%\item If with the same $r$, I can answer on two different $k$, I need to know $x$. 
+%%\item zero-knowledge: without interacting with me, you can generate $k,t, g^t y^k$  
+%\end{itemize} 
+%{\bf Idea: representing $g^r$ in the basis of $(g,y = g^x)$ requires the knowledge of $x$.}    
+
+
+
+\end{frame} 
+
+
+\begin{frame}{Modern Cryptography}
+%\footnotesize
+\textbf{Advanced Properties}
+\begin{itemize}
+  \item \textbf{Signatures:} \emph{randomizable}, aggregate, threshold, group.
+  \item \textbf{Encryption:} attribute-based, \emph{functional encryption (FE)}, \emph{randomizable}, \emph{(fully) homomorphic encryption (FHE)}.\\
+  \item \textbf{Proofs:} \emph{efficient/short} zero-knowledge proofs such as zk-SNARKs.
+\end{itemize}
+
+$\to$ \textbf{\textcolor{blue}{Importance for Applications in Big Data and AI}}
+\begin{itemize}
+  \item Privacy: computation over encrypted data 
+  \item Authentication \& access control 
+  \item Verifiable computation
+\end{itemize}
+
+$\to$ \textbf{\textcolor{red}{Some Examples:}}
+\begin{itemize}
+\item Combatting \textbf{Deepfakes} (eg. C2PA \url{https://c2pa.org/})  %= Content Provenance \& Authenticity.
+\item \textbf{Privacy in Voting}
+\end{itemize}
+\end{frame}
+
+
+
+
+\begin{frame}
+ \frametitle{Privacy in Electronic Voting}
+\framesubtitle{Mix-Net [Chaum81]}
+\begin{center}
+Challenge to achieve both privacy and public verifiability. 
+\end{center}
+%\begin{center}
+%Typical Exemple: Electronic Voting. 
+%\end{center}
+
+\begin{center}
+\includegraphics[height=4cm]{Mix-Nets.png}
+\end{center}
+
+\end{frame} 
+
+
+
+\begin{frame}
+ \frametitle{Privacy in Electronic Voting}%2. Computing on untrusted servers}
+%\framesubtitle{Context: Electronic Voting}
+\begin{center}
+\includegraphics[height=4cm]{ClassicalMix2.png}
+\end{center}
+\begin{block}{Classical Shuffling:  Re-encryption + Permutation 
+}
+\begin{enumerate}
+\item Re-encrypt $C \to C^a$: $C^a$ and $C$ are unlinkable
+\item The input and output contain the same ballots  \\ \alert{{\bf $\to$ Zero-knowledge Proof (ZKP) of a global permutation }}
+\end{enumerate}
+\end{block}
+\end{frame} 
+
+
+
+\begin{frame}
+ \frametitle{ Electronic Voting  in Practice}
+\begin{center}
+\includegraphics[height=5.5cm]{Education.png}
+\end{center}
+\end{frame} 
+
+
+\begin{frame}
+ \frametitle{New method avoiding global ZKP permutation \\ {\small [Hebant-P.-Pointcheva20]}}
+%\framesubtitle{[Hebant-P.-Pointcheval, PKC '20]}
+%\framesubtitle{Electronic Voting: Avoiding ZKP of a global permutation [PKC20] } %, avec Chloé Hebant et David Pointcheval]}
+\vspace{-0.5cm}
+\begin{center}
+\includegraphics[height=4cm]{Mix_Unlinkability3.png}
+\end{center}
+%Mix-Sever can {\bf randomize} signatures but cannot forge a signature on a chosen message. % the user's verification key. 
+\begin{enumerate}
+\item Each output ballot corresponds uniquely to one input ballot %Each correct output corresponds to an intput 
+\item One cannot link $(vk^a,C^a, S^a,Cer^a)$ to $(vk,C, S,Cer)$
+\item A ZKP on the global relation of all ballots. Idea:
+\begin{itemize}
+    \item Each user $i$ is associated with $(g,g^{u_i})$. This value is randomized to $(g^a,(g^{u_i})^a)$ (same $a$ for all users).
+    \item Then $(g, g^a, \Pi g^{u_i}, \Pi (g^{u_i})^a)$ is a DH-tuple $(g,g^x,g^y,g^{xy})$
+\end{itemize}
+\end{enumerate}
+%\begin{center}
+%\alert{{Tool: Linearly Homomorphic Signature}} %+ Adding some constraints
+%Problem: a malicious mix-server cannot duplicate a signed input!
+%\end{center}
+\end{frame}
+
+\begin{frame}
+ \frametitle{New method avoiding global ZKP permutation \\ {\small [Hebant-P.-Pointcheva20]}}
+%\framesubtitle{[Hebant-P.-Pointcheval, PKC '20]}
+%\framesubtitle{Electronic Voting: Avoiding ZKP of a global permutation [PKC20] } %, avec Chloé Hebant et David Pointcheval]}
+\vspace{-0.5cm}
+\begin{center}
+\includegraphics[height=4cm]{Mix_Unlinkability3.png}
+\end{center}
+%Mix-Sever can {\bf randomize} signatures but cannot forge a signature on a chosen message. % the user's verification key. 
+{\footnotesize
+Current developments of this method:
+\begin{enumerate}
+\item NTT Japan (Abe et al., \url{eprint.iacr.org/2024/1503})
+\item Cosmian, France (Pointcheval), aiming at a national campaign in 2026
+\item Télécom Paris team (Canard–Medley–Nguyen–P.): OMIX - offline mixing with functional encryption (\url{eprint.iacr.org/2025/1232})
+\end{enumerate}
+}
+%\begin{center}
+%\alert{{Tool: Linearly Homomorphic Signature}} %+ Adding some constraints
+%Problem: a malicious mix-server cannot duplicate a signed input!
+%\end{center}
+\end{frame}
+
+
+
+\section{Security Against a Strong Adversarial Model (Quantum)}
+\note{}
+
+
+%\begin{frame}{}
+%
+%Security against strong adversarial model (Quantum)
+%
+%
+%\end{frame}
+
+\begin{frame}{Quantum speedups via hidden structure (period-finding)}
+\footnotesize
+
+
+\medskip
+\textbf{Idea [Shor94].}  \\Let $f:[N]\to S$ have period $r$ (i.e.\ $f(x+r)=f(x)$). Goal: compute $r$.
+\begin{enumerate}
+  \item \emph{Superposition:} $\frac{1}{\sqrt{N}}\sum_x \lvert x\rangle\lvert f(x)\rangle$.
+  \item \emph{Measure second register} obtain $y=f(x_0)$; the first register collapses to
+        \[
+        \lvert \psi\rangle=\frac{1}{\sqrt{m}}\sum_{j=0}^{m-1}\lvert x_0+jr\rangle,\quad m\approx N/r.
+        \]
+  \item \emph{Apply QFT on the first register} $\to$ recover $r$.
+\end{enumerate}
+\pause
+\medskip
+\textbf{Discrete logarithm.}
+Let $G=\langle g\rangle$ of order $q$ and $h=g^x$. Define a homomorphism $f:\mathbb{Z}_q^2\to G$ by
+\[
+f(a,b)=g^{\,a}h^{b}=g^{\,a+bx}.
+\]
+Then
+$\ker f=\{(a,b)\in\mathbb{Z}_q^2:\; a+bx\equiv 0 \!\!\pmod q\}=\langle (x,-1)\rangle .
+$\\
+Since $f((a,b)+ k(x,-1))=f(a,b)$, $(x,-1)$ plays the role of the “period.” 
+\\$\to$ by quantum computation, one can recover $x$. \\
+(In fact,  period-finding was generalized to the class of {\bf  hidden subgroup problems}).
+\end{frame}
+
+
+\begin{frame}{Post-Quantum Security}
+
+\textbf{Building large-scale quantum computers remains extremely expensive:}
+
+\begin{itemize}
+  \item Need thousands logical (error-free) qubits  
+  \item Error correction: requiring thousands of physical qubits per logical qubit $\to$ machines with millions of physical qubits.
+\end{itemize}
+\textbf{My position:} Vietnam should **not** invest in the course of building these quantum machines.\\
+\pause
+\textbf{In contrast, achieving quantum-secure communication is affordable!}
+%\begin{itemize}
+%  \item Quantum attacks (with exponential speedup) are known for a small class of problem. 
+%  \item A large number of problems (ex NP-hard, combinatorial problems) are believed to remain hard to solve with quantum machines. 
+%  \item These problems are already efficiently implementable on conventional machines.  
+%\end{itemize}
+
+%\textbf{Takeaway:}  
+%\emph{Insiders} benefit from efficient schemes on classical machines;  
+%\emph{Outsiders} face infeasible computational barriers - no need to build a quantum computer to achieve post-quantum security.
+%
+
+\end{frame}
+
+
+\begin{frame}{Post-Quantum Security}
+\begin{center}\includegraphics[height=6cm]{PostQuantum}\end{center} 
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{From ElGamal to Matrix-based Encryption}
+ \begin{center}\includegraphics[height=5.5cm]{ElGamal2Matrix.png}\end{center} 
+ {\bf Problems:}
+ {\small 
+  \begin{itemize}
+ \item From $As$, one can recover $s$ $\to$ {\bf add noise: LWE}
+ \item From $xA$, it is easy to find a $x$ $\to$ find {\bf short $x$: SIS}
+ \end{itemize}
+ }
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{From ElGamal to LWE Encryption}
+ \begin{center}\includegraphics[height=7cm]{ElGamal2LWE.png}\end{center} 
+ \end{frame}
+
+
+\begin{frame}
+ \frametitle{Short Integer Solution [Ajtai96] and\\ Learning With Errors [Regev05] problems}
+% \only<1->{
+\begin{tabular}{ll}
+
+\begin{minipage}{0.58\textwidth}
+ \begin{itemize}
+ \item Params: $m,n,q \geq 0, m\geq n \log q$, $A \hookleftarrow U(\mathbb{Z}_q^{m\times n})$
+ \end{itemize}
+\begin{center}\includegraphics[height=2cm]{SIS.png}\end{center} 
+%\vspace*{-.5cm}
+\end{minipage}
+%\pause
+
+\begin{minipage}{0.40\textwidth}
+\vspace*{1cm}
+\textbf{SIS} \newline
+Find small $\vec{x} \in  \mathbb{Z}^m \setminus \vec{0}$ \\ s.t. $\vec{x}^t A = \vec{0}  \ [q]$
+\end{minipage}
+\end{tabular}
+%}
+ %\only<2->{
+%\pause
+\begin{tabular}{ll}
+
+\begin{minipage}{0.58\textwidth}
+\vspace*{0.5cm}
+\begin{center}\includegraphics[height=2cm]{classical_LWE.png}\end{center} 
+\end{minipage}
+%\pause
+
+\begin{minipage}{0.40\textwidth}
+\vspace*{1cm}
+\textbf{LWE} \newline
+Dist. $A\vec{s} +\vec{e} \ [q]$ and $U(\mZ_q^m)$, \\ for $\vec{s} \hookleftarrow U(\mathbb{Z}_q^n)$, noise $\vec{e}  \in \mZ^m$
+\end{minipage}
+\end{tabular}
+%}
+%\uncover<2->{
+
+%}
+
+\end{frame}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SLIDE 3 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{frame}{Advanced Property: Multi-Receiver Encryption}
+
+\begin{itemize}
+  \item GPV08 pre-sampling enables many valid (short) secret keys $x$ per public key $A$ such that $xA=0 \mod q$.
+%  \item For a fixed public-key, one can generate unique secret keys \emph{locally} for each user.
+  \item \textbf{Colluding users} can:
+    \begin{itemize}
+      \item Derive new unauthorized keys
+      \item Create \emph{pirate decoders}
+    \end{itemize}
+  \item Therefore, algorithmic problems must be generalized to model such multi-receiver and collusion threats.\\
+  $\to$ {\bf $k$-SIS \  and  $k$-LWE}
+\end{itemize}
+\end{frame}
+
+%
+%\begin{frame}
+% \frametitle{Advanced Property: Multi-Receiver Encryption}
+%GPV pre-sampling for SIS\\
+%$\to$ for a fixed public-key, there are many corresponding secret keys, each for one user
+%$\to$ collusion of users can produce new keys
+%$\to$ collusion of users can produce new untraceable decoder
+%$\to$ Generalize the algorithmic problems to cover these new threat.
+%\end{frame}
+%
+\begin{frame}
+ \frametitle{SIS $\to$ $k$-SIS \  and \ LWE $\to$ $k$-LWE}
+\begin{tabular}{ll}
+\begin{minipage}{0.58\textwidth}
+ \begin{itemize}
+ \item Params: $m,n,q \geq 0$, $A \hookleftarrow U(\mathbb{Z}_q^{m\times n})$
+\item  \alert{$k$ small hints $(\vec{x}_i)_{i \leq k}$ s.t.\ $\vec{x}_i^t A = \vec{0} \ [q]$}
+ \end{itemize}
+\begin{center}\includegraphics[height=2cm]{SIS.png}\end{center} 
+%\vspace*{-.5cm}
+\end{minipage}
+%\pause
+
+\begin{minipage}{0.40\textwidth}
+\vspace*{1cm}
+\textbf{$k$-SIS} \ [Boneh-Freeman11] \newline
+Find small $\vec{x} \in  \mathbb{Z}^m$ s.t.
+ \begin{itemize}
+\item  $\vec{x}^t A = \vec{0} \ [q]$
+\item \alert{$\vec{x}  \notin \span_{i\leq k}(\vec{x}_i)$}
+ \end{itemize}
+\end{minipage}
+\end{tabular}
+%}
+ %\only<2->{
+\pause
+\begin{tabular}{ll}
+\begin{minipage}{0.58\textwidth}
+\vspace*{-0.5cm}
+\begin{center}\includegraphics[height=2cm]{k_LWE.png}\end{center} 
+\end{minipage}
+%\pause
+\begin{minipage}{0.40\textwidth}
+\vspace*{0.5cm}
+\textbf{$k$-LWE}  \ [Ling-P.-Stehl\'e-Steinfeld14]  \newline
+Distinguish $A\vec{s} +\vec{e}$ \\and \alert{$U(\span_{i\leq k} ( \vec{x}_i)^{\perp})+\vec{e}'$} \\
+for $\vec{s} \hookleftarrow U(\mathbb{Z}_q^n)$ and small noises $\vec{e},\vec{e'} \in \mZ^m$ \\[.5cm]
+\end{minipage}
+\end{tabular}
+%
+%\begin{tabular}{ll}
+%\begin{minipage}{0.38\textwidth}
+%\begin{center}\includegraphics[height=3.7cm]{figs/matrix.png} \end{center}
+%\vspace*{-.5cm}
+% \begin{itemize}
+% \item Params: $m,n,q \geq 0$.
+% \item $A \hookleftarrow  \mathbb{Z}_q^{m\times n}$.
+% \item \alert{$k$ small hints $(\vec{x}_i)_{i \leq k}$ \\ s.t.\ $\vec{x}_i^t A = \vec{0} \ [q].$}
+% \end{itemize}
+%
+%\end{minipage}
+%%\pause
+%
+%
+%\begin{minipage}{0.60\textwidth}
+%\vspace*{-.5cm}
+%\textbf{$k$-SIS} \ [BoFr'11] \newline
+%Find small $\vec{x} \in  \mathbb{Z}^m$ s.t.
+% \begin{itemize}
+%\item  $\vec{x}^t A = \vec{0} \ [q]$,
+%\item \alert{$\vec{x}  \notin \span (\vec{x}_i)$}.
+% \end{itemize}
+%\ \\
+%\textbf{$k$-LWE} \newline
+%Distinguish $A\vec{s} +\vec{e}$ and \alert{$U(\span ( \vec{x}_i)^{\perp})+\vec{e}'$} \\
+%for $\vec{s} \hookleftarrow U(\mathbb{Z}_q^n)$ and small noises $\vec{e},\vec{e'} \in \mZ^m$ \\[.5cm]
+%
+%\only<2->{
+%\quad
+%\begin{footnotesize}
+%\begin{tabular}{cc}
+%\multirow{2}{*}{\includegraphics[height=.8cm]{figs/warning.png}} &  Without these restrictions, \\
+% &  the problems become easy \\
+%\end{tabular}
+%\end{footnotesize}
+%}
+%\end{minipage}
+%\end{tabular}
+
+
+
+\pause
+%\only<3->{
+\vspace*{-0.5cm}
+\begin{block}{}
+Original application of $k$-SIS: Homomorphic signatures [Boneh-Freeman11]
+\end{block}
+%}
+
+\end{frame}
+
+%
+%
+%\begin{frame}
+% \frametitle{Hardness of SIS and LWE}
+%%\framesubtitle{[L{\color{blue}P}SS, Crypto14]}
+%\begin{center}\includegraphics[height=6cm]{hardness1.png}\end{center} 
+%
+%%\begin{block}{SIS}
+%%%\begin{itemize}
+%%%\end{itemize}
+%%%\begin{block}{} \begin{center} allowing \ $k = o(n)$ \ instead of \ $k = o(\log n)$ \  {\scriptsize (as in [BoFr'11])}.\\[1cm] \end{center} \end{block}
+%%\end{block}
+%%\begin{exampleblock}{LWE}
+%%%\vspace*{.6cm}
+%%%\begin{itemize}
+%%%\end{itemize}
+%%\end{exampleblock}
+%\end{frame}
+
+%\begin{frame}
+% \frametitle{Hardness of $k$-SIS }
+%\framesubtitle{[Boneh-Freeman11]}
+%\begin{center}\includegraphics[height=7cm]{hardness2.png}\end{center} 
+%
+%%\begin{block}{SIS}
+%%%\begin{itemize}
+%%%\end{itemize}
+%%%\begin{block}{} \begin{center} allowing \ $k = o(n)$ \ instead of \ $k = o(\log n)$ \  {\scriptsize (as in [BoFr'11])}.\\[1cm] \end{center} \end{block}
+%%\end{block}
+%%\begin{exampleblock}{LWE}
+%%%\vspace*{.6cm}
+%%%\begin{itemize}
+%%%\end{itemize}
+%%\end{exampleblock}
+%\end{frame}
+
+
+
+\begin{frame}
+ \frametitle{Hardness of $k$-SIS }
+\framesubtitle{Open Problem [Boneh-Freeman11]}
+%\begin{center}\includegraphics[height=1.3cm]{BF2.png}\end{center} 
+
+%\begin{center}\includegraphics[height=1.6cm]{BF1.png}\end{center} 
+
+\begin{block}{About BF reduction from SIS to $k$-SIS }
+[Boneh-Freeman11] `` Our reduction degrades exponentially in $k$, which forces us to use a constant-size $k$ if we want our linearly homomorphic scheme to be provably secure based on worst-case lattice problems. \alert{ \bf It is an important open problem to give  a tighter reduction}.''% either a tighter reduction to SIS or a direct reduction from $k$-SIS to worst-case lattice problems. '' \\
+
+
+%An improved reduction would support the use of the $k$-SIS problem in developing cryptosystems for other applications and would also allow us to implement our systems with smaller parameters.
+%%\begin{itemize}
+%%\end{itemize}
+%%\begin{block}{} \begin{center} allowing \ $k = o(n)$ \ instead of \ $k = o(\log n)$ \  {\scriptsize (as in [BoFr'11])}.\\[1cm] \end{center} \end{block}
+\end{block}
+%\begin{exampleblock}{LWE}
+%%\vspace*{.6cm}
+%%\begin{itemize}
+%%\end{itemize}
+%\end{exampleblock}
+\end{frame}
+
+%
+%\begin{frame}
+% \frametitle{Hardness of $k$-LWE and $k$-SIS [Ling-P.-Stehl\'e-Steinfeld14]}
+%\framesubtitle{[Ling-P.-Stehl\'e-Steinfeld, Crypto14, Algorithmica16]}
+%\begin{center}\includegraphics[height=7cm]{hardness3.png}\end{center} 
+%
+%%\begin{block}{SIS}
+%%%\begin{itemize}
+%%%\end{itemize}
+%%%\begin{block}{} \begin{center} allowing \ $k = o(n)$ \ instead of \ $k = o(\log n)$ \  {\scriptsize (as in [BoFr'11])}.\\[1cm] \end{center} \end{block}
+%%\end{block}
+%%\begin{exampleblock}{LWE}
+%%%\vspace*{.6cm}
+%%%\begin{itemize}
+%%%\end{itemize}
+%%\end{exampleblock}
+%\end{frame}
+
+
+
+%
+%\begin{frame}
+% \frametitle{Hardness of $k$-LWE [Ling-P.-Stehl\'e-Steinfeld14]}
+%\framesubtitle{[Ling-Phan-Stehl\'e-Steinfeld, Crypto14]}
+%\begin{center}\includegraphics[height=6.5cm]{hardness_3.png}\end{center} 
+%
+%%\begin{block}{SIS}
+%%%\begin{itemize}
+%%%\end{itemize}
+%%%\begin{block}{} \begin{center} allowing \ $k = o(n)$ \ instead of \ $k = o(\log n)$ \  {\scriptsize (as in [BoFr'11])}.\\[1cm] \end{center} \end{block}
+%%\end{block}
+%%\begin{exampleblock}{LWE}
+%%%\vspace*{.6cm}
+%%%\begin{itemize}
+%%%\end{itemize}
+%%\end{exampleblock}
+%%\hyperlink{SISLWE}{\beamerbutton{back}}
+%
+%\end{frame}
+%
+
+
+\begin{frame}
+ \frametitle{Hardness of $k$-LWE and $k$-SIS\\ {\small [Ling-Phan-Stehl\'e-Steinfeld, Crypto14, Algorithmica16]}}
+%\framesubtitle{[Ling-Phan-Stehl\'e-Steinfeld, Crypto14, Algorithmica16]}
+\begin{center}\includegraphics[height=7cm]{hardness3.png}\end{center} 
+
+%\begin{block}{SIS}
+%%\begin{itemize}
+%%\end{itemize}
+%%\begin{block}{} \begin{center} allowing \ $k = o(n)$ \ instead of \ $k = o(\log n)$ \  {\scriptsize (as in [BoFr'11])}.\\[1cm] \end{center} \end{block}
+%\end{block}
+%\begin{exampleblock}{LWE}
+%%\vspace*{.6cm}
+%%\begin{itemize}
+%%\end{itemize}
+%\end{exampleblock}
+\end{frame}
+
+
+\section{Security in Unconventional Model\\
+Crypto War and Anamorphic Cryptography
+}
+\note{}
+
+
+
+\begin{frame}
+ \frametitle{Two Assumptions for Cryptographic Design}
+%{\color{brown} \em 
+%Encryption guarantees message confidentiality only with respect to 
+%parties that do not have access to  the receiver's private key
+%}
+
+
+
+
+\begin{block}{The receiver-privacy assumption}
+The receiver does not leak the secret key %in a private location
+\end{block}
+\vfill
+%{\color{brown} \em 
+%A ciphertext carries the message that was provided as an input,
+%not the one that the sender wishes to encrypt
+%}
+
+
+
+\begin{block}{The sender-freedom assumption}
+The sender is free to pick the message to be encrypted
+\end{block}
+
+Both assumptions are realistic for ``{\color{purple} normal}'' settings,\\
+but fail in dictatorships (controlled by Big Tech or governments).
+%but not under a dictatorship (whether controlled by big tech or by governments).
+
+\end{frame} 
+
+%
+%\begin{frame}
+%\frametitle{Receiver privacy and Sender freedom}
+%\begin{itemize}
+%\item Both assumptions are realistic for ``{\color{purple} normal}'' settings
+%%\item No wonder Encryption has been developed under these assumptions
+%%\begin{itemize}
+%%\item with no explicit mention
+%%\end{itemize}
+%\pause
+%\vskip .5cm
+%\item In a dictatorship, instead
+%\pause
+%\begin{itemize}
+%\item {\color{blue} No receiver privacy:} 
+%users/citizens might be invited to surrender their private keys
+%
+%%\centerline{\includegraphics[width=4.1cm]{figs/xkcd}}
+%
+%%\centerline{(\tiny Source: \url{https://xkcd.com/538/})}
+%\item {\color{blue} No sender freedom:} 
+%users/dissidents might be forced to send messages to international newspapers
+%to make the dictator look good
+%\end{itemize}
+%\end{itemize}
+%\pause
+%$\to$ This happens in the current ``Crypto War''.
+%\end{frame}
+
+
+\begin{frame}{Crypto War: On the User's Side}
+
+\textbf{The dictator enacts a law mandating weakened encryption or a built-in backdoor.}\\
+\(\to\) A huge risk for \textbf{everyone}, including the dictator (e.g., Clipper chip, Dual\_EC\_DRBG).\\
+\alert{Solution: Public debate, petitions, or technical demonstrations to oppose the approval of such laws.}\\[1em]
+
+\textbf{The dictator permits standard encryption but remotely and massively controls all users:}
+\begin{itemize}
+  \item Require receivers to surrender their \textbf{secret keys} so all messages can be decrypted.
+  \item \textbf{Block} any suspected users.
+\end{itemize}
+
+\alert{We proposed \textbf{anamorphic cryptography} to provide a way to preserve users’ privacy in this scenario.}
+
+\end{frame}
+
+\begin{frame}{Two-View Principle}
+
+  \only<1>{
+\begin{block}{Anamorphic Art: Two Views on the Same Object}
+  \centering
+  \includegraphics[height=5cm]{Ana_Chair1.png}\\
+  In anamorphic art, an object can be seen from many viewpoints, but the ``complete'' image only appears from a specific angle.
+\end{block}
+}
+\pause
+  \only<2>{
+\begin{block}{Anamorphic Art: Two Views on the Same Object}
+  \centering
+  \includegraphics[height=5cm]{Ana_Chair.png}\\
+   These images (\textit{which I took at the National Gallery Singapore}) contain a proof of \textit{anamorphism}: only from my specific position does the complete chair become visible.
+\end{block}
+}
+\pause
+\only<3>{
+\begin{block}{Anamorphic Art: Two Views on the Same Object}
+  \centering
+  \includegraphics[height=3cm]{Ana_Chair.png}
+\end{block}
+\begin{block}{Cryptography: Two Views on the ``Same'' Communication}
+  \begin{itemize}
+    \item \textbf{Real view:} Actual interactions between insiders (holders of secret keys).
+    \item \textbf{Simulated view:} Interactions are produced by a simulator.
+  \end{itemize}
+  \begin{center}
+    \emph{Security: Real view \(\approx\) Simulated view} (e.g., ZKP, MPC)
+  \end{center}
+\end{block}
+}
+\end{frame}
+\note{
+  The term “anamorphic” is inspired by anamorphic art. In anamorphic art, an object can be seen from many viewpoints, but the real image can only be shown from a specific angle. For example, here the pictures I took at the National Gallery Singapore, the complete chair is visible only from my observation point—any other angle shows only a fragment of the chair. 
+  
+  The proof: in the second image, you can see someone blocking part of the chair: that missing segment is actually painted on the wall and only lines up with the real chair from my specific viewpoint.
+
+In Cryptography, two-view principle has been also used in many security proofs. We compare the real view—the actual interactions of parties in a protocol—with the simulated view produced by an outsider simulator. If these two views are indistinguishable, we obtain a security proof, as in zero-knowledge proofs or secure multi-party computation.
+
+}
+
+\begin{frame}{Anamorphic Cryptography\\
+{\small [Persiano-P.-Yung22]}}
+  \begin{center}
+    \textbf{Anamorphic Ciphertext}
+  \end{center}
+\begin{eqnarray*}
+  \xrightarrow{\mathit{View\ with\ normal\_key}}      &\quad \text{a regular message} \\
+  \xrightarrow{\mathit{View\ with\ \textcolor{blue}{double\_key}}}  &\quad \textcolor{blue}{\textit{an anamorphic message}}
+\end{eqnarray*}
+
+  Everything should look normal to a powerful adv. \(\mathcal{D}\) (dictator):\pause
+  \begin{itemize}
+    \item \textbf{Ciphertext rule:} 
+    \begin{center}
+    Anamorphic ciphertexts $\overset{\mathcal{D}}{\approx}$ normal ciphertexts,     
+    \end{center}
+    for an allowed encryption, with a specific public key. 
+    %Anamorphic ciphertexts are indistinguishable from normal ciphertexts 
+     %under the same public key of the underlying scheme.
+    \item \textbf{Key rule:} \(\mathcal{D}\) can request the secret key corresponding to any public key (unlike in \emph{steganography}).\pause
+    \item \textbf{Blocking rule:}  \(D\) can block any party from receiving communications (the fraction of blocked parties must remain bounded).
+  \end{itemize}
+\end{frame}
+\note{
+{\scriptsize Anamorphic Cryptography combine the two-view principle from anamorphic art with the two-view principle from cryptography to provide both functionality and security.
+
+Functionality: An anamorphic ciphertext supports two decryption views: With the normal key, it reveals the regular message. With the double key, it reveals the anamorphic message.
+
+About the Security:Everything must look like an ordinary ciphertext to a powerful adversary—that we call a dictator. This is charaterized by the following rules:
+
+Ciphertext rule: Dictator cannot distinguish anamorphic ciphertexts from those of any standard, allowed public-key scheme.
+
+Key rule: Dictator may request the secret key for any public key (unlike in steganography, where the adversary merely observes).
+
+Blocking rule: A new feature in our model—if the Dictator suspects a user, they may block that user from receiving any messages.
+
+To deal with blocking rule, we generalize to multiple anamorphic channels. Even if the dictator blocks some receivers, at least one unblocked channel delivers the anamorphic message—while all ciphertexts remain indistinguishable from normal ones.}
+}
+
+
+\begin{frame}{PKE with Anamorphic Broadcast Mode}
+  %\vspace*{-1em} % adjust this value to push the image higher if needed
+  \centering
+
+  % Step 1: show only the normal PKE diagram (top-aligned)
+  \only<1>{
+    \includegraphics[width=0.9\linewidth]{normalPKE.png}
+  }
+
+  % Step 2: show the full AnaBroadcast diagram (same vertical alignment)
+  \only<2>{
+    \includegraphics[width=0.9\linewidth]{AnaBroadcast.png}
+  }
+
+\end{frame}
+
+\note{\scriptsize Now I’ll explain our model: public-key encryption with an anamorphic broadcast mode.
+
+In standard PKE, a receiver generates a key pair—publishing a public key (for example, in a PKI) and keeping the corresponding secret key. A sender encrypts a message mmm under the public key pk, producing a ciphertext CCC, and the receiver uses the secret key sk to recover m.
+
+Now the sender can also run a hidden anamorphic broadcast encryption: from the public key of the receiver, they can generate a broadcast system that can encrypt different messages to different users, with each user being given a secret key—a double key—for the anamorphic message. The ciphertext of the anamorphic broadcast should be indistinguishable from the ciphertext of standard PKE, so that everything looks normal to the dictator, even if they obtain the secret key sksksk.
+
+At first glance, it seems counterintuitive that the same ciphertext can encode different messages for different users. Indeed, if ciphertext and message were in a strict one-to-one correspondence, this would be impossible. However, since PKE is a standard scheme, it is secure, probabilistic, and often contains a high level of redundancy. We can exploit this extra information in our design. Also note that if the receiver has an anamorphic key, they can decrypt anamorphic messages.
+
+We also assume that the dictator can block users, but as long as at least one of the receivers is not blocked, anamorphic messages can still be transmitted.
+}
+
+%--------------------------
+%\section{Our Construction}
+%\note{We now describe how we can construct PKE with anamorphic broadcast mode.}
+%\begin{frame}{Anonymity to Anamorphism:\\from Anonymous Multi-channel Broadcast (AnonMCBE)}
+%
+%\begin{block}{Generic Approach}
+%PKE $+$ Associated Anonymous Multi-channel Broadcast \\
+%such that the ciphertexts are indistinguishable. \\
+%Then we can obtain PKE with Anamorphic Broadcast Mode.
+%\end{block}
+%
+%\textbf{How does it work?}
+%\begin{itemize}
+%    \item The sender sets up the AnonMCBE.
+%    \item Instead of sending a PKE ciphertext, they send a AnonMCBE's ciphertext.
+%    \item \alert{Anonymity + PKE ciphertexts $\approx$\ AnonMCBE ciphertexts} \\$\to$ Everything appears normal to the dictator.%, even with access to the receiver's secret key.
+%    \item Double keys are decryption keys of AnonMCBE.
+%    \item Each anamorphic user decrypts to a message depending on the channel they belong to.
+%\end{itemize}
+%
+%\end{frame}
+%\note{\scriptsize Our generic approach is to associate a PKE scheme with an Anonymous Multi-Channel Broadcast Encryption (AnonMCBE) in such a way that PKE ciphertexts and broadcast ciphertexts are of the same form and are indistinguishable. Then, we can achieve PKE with Anamorphic Broadcast Mode as follows:
+%
+%First, the sender sets up the AnonMCBE. Instead of sending a PKE ciphertext, they send an AnonMCBE ciphertext.
+%
+%
+%Because the broadcast is anonymous, no individual receiver’s identity is leaked, the ciphertext remains indistinguishable from PKE, and everything appears normal to the dictator—even with access to the receiver’s secret key.
+%
+%
+%Now, when the ciphertext is sent over a public channel, anyone can access it. With a double key, which is a decryption key for AnonMCBE, an anamorphic user can decrypt the ciphertext to an anamorphic message, depending on the channel they belong to.
+%
+%
+%The main ingredient in our construction is, therefore, an Anonymous Multi-Channel Broadcast that has many channels, and whose ciphertext is of the same form as in PKE.
+%}
+%
+
+\begin{frame}{Anonymity to Anamorphism:\\from Anonymous Multi-channel Broadcast (AnonMCBE)}
+\begin{block}{Generic Approach}
+PKE $+$ Associated Anonymous Multi-channel Broadcast \\such that: 
+the ciphertexts are indistinguishable %(for adversary who has public key and secret key)\\
+\\then we can get PKE with Anamorphic Broadcast Mode.  
+\end{block}
+
+Construction based on a sequence of works:
+{\small
+\begin{itemize}
+    \item Multi-channel Broadcast [P.-Pointcheval-Trinh12].%: not anonymous.%\\[0.5em]
+  \item Multi-receiver Encryption [Ling-P.-Stehl\'e-Steinfeld14]: 1 channel, ciphertext is of the same form as in PKE.%\\[0.5em]
+  \item Anonymous Broadcast [Do-P.-Yung20]: 1 channel, ciphertext is of the same form as in PKE.%\\[1em]
+\end{itemize}
+}
+  \textbf{Our Scheme:}
+  Anonymous Multi-channel Broadcast: many channels, ciphertext is of the same form as in PKE.
+\end{frame}
+\note{Our concrete Construction based on previous works:
+\begin{itemize}
+    \item The first Multi-channel Broadcast was introduced in [PPT12] but not anonymous.\\[0.5em]
+  \item Then the Multi-receiver Encryption where ciphertext is of the same form as in PKE was introduced in [LPSS14], but 1 channel for all users\\[0.5em]
+  \item Anonymous Broadcast for 1 channel was introduced in [DPY20], ciphertext remains the same form as in PKE.\\[1em]
+\end{itemize}
+  \textbf{Our Scheme:} develop this later to achieve an 
+  Anonymous Multi-channel Broadcast: many channels, ciphertext is of the same form as in PKE.
+}
+
+%
+%\begin{frame}
+% \frametitle{Short Integer Solution [Ajtai96] and\\ Learning With Errors [Regev05] problems}
+%% \only<1->{
+%\begin{tabular}{ll}
+%
+%\begin{minipage}{0.58\textwidth}
+% \begin{itemize}
+% \item Params: $m,n,q \geq 0$, $A \hookleftarrow U(\mathbb{Z}_q^{m\times n})$
+% \end{itemize}
+%\begin{center}\includegraphics[height=2cm]{SIS.png}\end{center} 
+%%\vspace*{-.5cm}
+%\end{minipage}
+%%\pause
+%
+%\begin{minipage}{0.40\textwidth}
+%\vspace*{1cm}
+%\textbf{SIS} \newline
+%Find small $\vec{x} \in  \mathbb{Z}^m \setminus \vec{0}$ \\ s.t. $\vec{x}^t A = \vec{0}  \ [q]$
+%\end{minipage}
+%\end{tabular}
+%%}
+% %\only<2->{
+%%\pause
+%\begin{tabular}{ll}
+%
+%\begin{minipage}{0.58\textwidth}
+%\vspace*{0.5cm}
+%\begin{center}\includegraphics[height=3.5cm]{classical_LWE_new.png}\end{center} 
+%\end{minipage}
+%%\pause
+%
+%\begin{minipage}{0.40\textwidth}
+%\vspace*{1cm}
+%\textbf{LWE} \newline
+%Dist. $A\vec{s} +\vec{e} \ [q]$ and $U(\mZ_q^m)$, \\ for $\vec{s} \hookleftarrow U(\mathbb{Z}_q^n)$, noise $\vec{e}  \in \mZ^m$
+%\end{minipage}
+%\end{tabular}
+%%}
+%%\pause
+%%\uncover<2->{
+%
+%%}
+%
+%\end{frame}
+%
+%\note{\scriptsize Now we present a concrete construction based on Dual Regev LWE encryption.
+%First, let’s briefly recall the SIS and LWE problems. Given a random matrix A with appropriate parameters:
+%The SIS assumption states that it is hard to find a short vector x such that xA equals zero.
+%
+%
+%LWE can be seen as the decisional version of SIS, which states that the uniform distribution on the image of A plus noise is indistinguishable from a uniform distribution %over the whole space.
+%
+%
+%The idea behind the encryption is to embed a sample from the image of A plus noise as a mask into the ciphertext. With the secret key x, one can demask: when we multiply x with the mask (which lies in the image of A plus noise), we get x times the noise, which is small. Without the secret key x, due to the LWE assumption, the mask appears random and hides the message.
+%}
+%
+%\begin{frame}
+% \frametitle{$k$-LWE and Anonymous Broadcast}
+%% \only<1->{
+%
+%%}
+% %\only<2->{
+%  \begin{itemize}
+% \item Params: $m,n,q \geq 0$, $A \hookleftarrow U(\mathbb{Z}_q^{m\times n})$ %\cite{C:LPSS14}
+%\item  Given \alert{$k$ small hints $(\vec{x}_i)_{i \leq k}$ s.t.\ $\vec{x}_i^t A = \vec{0} \ [q]$} (from [GPV08])
+% \end{itemize}
+%\begin{tabular}{ll}
+%\begin{minipage}{0.58\textwidth}
+%%\vspace*{0.5cm}
+%\begin{center}\includegraphics[height=6cm]{kLWE_new.png}\end{center} 
+%\end{minipage}
+%%\pause
+%\begin{minipage}{0.45\textwidth}
+%%\vspace*{1cm}
+%%Given \alert{$k$ small hints $(\vec{x}_i)_{i \leq k}$ s.t.\ $\vec{x}_i^t A = \vec{0} \ [q]$}
+%%\begin{itemize}
+%%\item 
+%\textbf{$k$-SIS} \ [BF11] \newline
+%Find small $\vec{x} \in  \mathbb{Z}^m$ s.t.
+% \begin{itemize}
+%\item  $\vec{x}^t A = \vec{0} \ [q]$
+%\item \alert{$\vec{x}  \notin \span_{i\leq k}(\vec{x}_i)$}
+% \end{itemize}
+%%\item
+%\textbf{$k$-LWE}\ [LPSS14] %\newline
+%\newline
+% Distinguish $A\vec{s} +\vec{e}$ \\and \alert{$U(\span_{i\leq k} ( \vec{x}_i)^{\perp})+\vec{e}'$} \\
+%for $\vec{s} \hookleftarrow U(\mathbb{Z}_q^n)$ and small noises $\vec{e},\vec{e'} \in \mZ^m$ \\
+%%\end{itemize}
+%\textbf{Anon-Broadcast} \ [DPY20] \newline
+%Using \alert{$U(\span_{i\leq k} ( \vec{x}_i)^{\perp})+\vec{e}'$}
+%% \begin{itemize}
+%%     \item Only users with a key $\vec{x}_i$ can decrypt
+%%     \item Outsiders look it uniform 
+%% \end{itemize}
+%\end{minipage}
+%\end{tabular}
+%%}
+%\pause
+%%\uncover<2->{
+%
+%%}
+%
+%\end{frame}
+%
+%
+%\note{The multi-receiver and broadcast scheme are based on an extension of LWE, called k-LWE, where k SIS solutions are given. (With the trapdoor for A, from GPV, one can sample many secret keys x1...xk.)
+%
+%In fact, as we have seen, with a secret key x, one can distinguish a random sample from the image of A plus noise with a uniform distribution. However, if we replace the uniform distribution by a uniform distribution from the subspace orthogonal to x, plus noise, then the indistinguishability is still presevedd: multiplying x by either sample results in a small value.
+%
+%This idea generalizes to k secret keys: given k hints x1,...,xk, an LWE sample is indistinguishable from a uniform sample taken from the subspace orthogonal to all the vectors x1,...,xk, plus noise. This is essentially the k-LWE assumption introduced by LPSS at Crypto 2014, which was reduce to the LWE assumption by a polynomial reduction.
+%
+%Also remark that, without any secret keys x1,...,xk,  uniform distribution from the subspace orthogonal to all vectors x1,...,xk are indistinguishable from the uniform distribution. This gives the foundation for anonymous broadcast encryption in DPY20 that randomsamples from the subspace orthogonal to all vectors x1,...,xk are used as the mask for broadcast encryption for the target set of users with keys x1,...,xk. 
+%}
+%
+
+
+\begin{frame}{Anonymous Broadcast Encryption from $k$-LWE\\ in a Bounded Universe of $k$ Users}
+%\subtitle{[Do-Phan-Yung22]}
+\begin{block}
+    
+\begin{center}\includegraphics[height=3cm]{Broadcast.png}\end{center} 
+\end{block}
+\begin{itemize}
+    \item Twist on [LPSS14]: Using \alert{$U(\mathrm{span}_{i \leq t} (\vec{x}_i)^{\perp}) + \vec{e}$} for broadcasting (instead of tracing).
+    \item Any user $\vec{x}_i$ can decrypt (while all others receive a random bit), and the ciphertext remains indistinguishable from standard PKE ciphertexts, under the $k$-LWE assumption.
+\end{itemize}
+
+\note{In fact, for any target set S of t users with secret keys x1,...xt,  we take a random sample from the subspace orthogonal to all the vectors x1, ..., xt, plus noise, as a mask in the ciphertext, then any user with secret keys x1, ..., xt will be able to demask and get the same result. This is because when each xi is multiplied by the sample, it produces a small value.
+Moreover, from the k-LWE assumption, without any secret key lying in the space generated by the legitimate users x1, ..., xk, no one else can decrypt, and the mask looks random.
+
+It is interesting to note that because this mask looks random, it also resembles a mask of a standard ciphertext from the underlying public-key encryption scheme. As a result, it hides the target sets and the scheme is proven to be anonymous.
+}
+\end{frame}
+
+\begin{frame}{Anonymous Multi-channel Broadcast Encryption }
+%\begin{block}
+\begin{center}\includegraphics[height=4cm]{MCBE.png}\end{center} 
+%\end{block}
+  \begin{itemize}
+    \item 1-channel: Using \alert{$\vec{y} \hookleftarrow U(\mathrm{Span}_{i \leq t} ( \vec{x}_i - (\beta,0,\dots,0))^{\perp}) + \vec{e}$} to broadcast, then the decrypted result  is modified, depending on $\beta y_1$ (all users in $S$  still get the same result).    
+    \item \textbf{Multi-channel}: Partition the set into $S_1, \dots, S_j$, where each set $S_i$ is associated with $\beta_i$ $\to$ anyone in the same subset decrypts to the same bit (depending on $\beta_i y_1$).
+\end{itemize}
+
+  % (Content intentionally left blank)  
+  
+  % (Content intentionally left blank)
+
+\end{frame}
+\note{Now, we remark that we can modify the embedded mask by adding a small value beta to the first coordinate of each xi in the target set. In this case, the mask is modified by beta times y1 during decryption, but all legitimate users will still obtain the same result. Therefore,  all users in the same target group will decrypt to the same value.
+
+This modification can then be generalized to different sets, each corresponding to a different channel. We partition the target set S into different subsets S1, ..., Sj, and associate each subset Si with a different value $\beta_i$.
+At the end, users in the same subset will decrypt to the same value. From this, we can broadcast different messages to different channels, ultimately obtaining an anonymous multi-channel broadcast encryption scheme.
+}
+
+%--------------------------
+%\section{Discussion and Open Questions}
+\note{We conclude now with some Discussion and Open Questions}
+
+
+\begin{frame}{Anamorphic Crypto: Current Developments}
+
+Many groups across more than 10 countries have been developing this concept of Anamorphic cryptography:  US (Courant Institute, Georgia Tech, Purdue), France, Switzerland (ETH Zurich), Denmark, Germany, Italy, Spain, Poland, China, India, Vietnam etc.
+ \begin{itemize}
+   \item Sender Anamorphism: The dictator can ask the sender to encrypt a specific message and provide proof of doing so (by giving him the randomness).
+    \item Robustness; Anamorphic Extensions; 
+    \item Anamorphic-Resistance Encryption;
+    \item Anamorphism in other primitives such as Signature, FHE, e-Voting;
+    \item Public-key Anamorphism: No shared double keys.
+%    \item More general question: Even if the dictator imposes a new scheme, can we still establish an anamorphic channel? % $\to$ next talk on Anamorphic-Resistance.
+%    \item Generic constructions for any scheme? 
+\end{itemize}
+%\begin{block}{Open questions}
+%    \begin{itemize}
+%    \item Extend the one-to-many channel model along the above directions, in particular public-key anamorphism.
+%    \item  Anamorphic broadcast mode for more schemes? \\
+%    $\to$ Bounded-Collusion Anonymous Broadcast Encryption. 
+%\end{itemize}
+%\end{block}
+\end{frame}
+
+
+
+%
+%\begin{frame}{Anamorphic Crypto: Recent Active Directions}
+%
+%\begin{itemize}
+%    \item Sender Anamorphism: The dictator can ask the sender to encrypt a specific message and provide proof of doing so (by giving him the randomness).
+%    \item Robustness; Anamorphic Extensions; 
+%    \item Anamorphic-Resistance Encryption (ARE), 
+%    \item Anamorphism in other primitives such as Signature, FHE.
+%    \item Public-key Anamorphism: No shared double keys.
+%%    \item More general question: Even if the dictator imposes a new scheme, can we still establish an anamorphic channel? % $\to$ next talk on Anamorphic-Resistance.
+%    \item Generic constructions for any scheme? ($\to$ next talk.)
+%\end{itemize}
+%\begin{block}{Open questions}
+%    \begin{itemize}
+%    \item Extend the one-to-many channel model along the above directions, in particular public-key anamorphism.
+%    \item  Anamorphic broadcast mode for more schemes? \\
+%    $\to$ Bounded-Collusion Anonymous Broadcast Encryption. 
+%\end{itemize}
+%\end{block}
+%\end{frame}
+\note{\tiny Anamorphic cryptography is currently quite an active area of research. In our work, we mainly focus on receiver-anamorphism, but there is also an interesting direction called sender-anamorphism, which considers the possibility that the dictator could force a user to send a specific message and request a proof of doing so (asking the user to provide the randomness used during encryption).
+
+There are also extended models of anamorphic cryptography, such as robustness; anamorphic extensions that allow double keys to be generated dynamically after setup.
+
+Another important direction is to explore public-key anamorphism, where no pre-shared double key between sender and receiver is required. 
+
+Also, a very important open question is whether there is a generic way to add anamorphism to any encryption scheme, which I believe will be discussed in the next talk by Francesco.
+
+There are several open questions ahead:
+First, how to extend one-to-many anamorphic communication along the directions mentioned above, especially for public-key anamorphism.
+
+Second, how to get anamorphic broadcast  for more schemes. This could advance the direction of the bounded-collusion model. In the context of anamorphism with a blocking dictator, the number of anamorphic users is usually not too large—several hundreds would be enough—so a bounded model, where the size of the target set is limited, becomes appropriate.
+
+This setting allows us to avoid certain impossibility results that appear in the full model. For example, in traditional anonymous broadcast encryption, achieving anonymity for a full user set requires linear-size ciphertexts, which cannot match the efficiency of public-key cryptography.
+
+We believe that focusing on bounded models for advanced primitives is still meaningful and can lead to practical schemes.
+}
+
+
+\begin{frame}
+ \frametitle{Conclusion}
+\begin{center}
+\begin{alertblock}{My (Positive) Expectations}
+\begin{itemize}
+\item Technically: privacy and utility go hand in hand.
+\item People care more about privacy $\to$ governments, organizations will be more committed to ensuring privacy.
+\item Our meta-conjecture (and induced policy implication) [PPY22]: {\em for any standard scheme, there is a technical demonstration  of the futility of the dictator's demands}
+%\includegraphics[height=4cm]{figs/AppleGooglePrivacy.png}
+\end{itemize}
+\end{alertblock}
+\end{center}
+\pause
+ \begin{block}{Rogaway - 2015 IACR Distinguished Lecture}
+\begin{center}
+``I plead for a reinvention of our disciplinary culture to attend not only to puzzles and math, but, also, to the societal implications of our work.''
+\end{center}
+\end{block}
+
+\end{frame} 
+
+%
+%\begin{frame}
+% \frametitle{Conclusion}
+% \begin{block}{Rogaway - 2015 IACR Distinguished Lecture}
+%\begin{center}
+%``I plead for a reinvention of our disciplinary culture to attend not only to puzzles and math, but, also, to the societal implications of our work.''
+%\end{center}
+%\end{block}
+%
+%\only<2>{
+%\begin{center}
+%\begin{exampleblock}{}
+%\begin{itemize}
+%\item Technically, showing that privacy will come together with utility
+%\item When people care more about privacy, organizations will be more committed to ensuring privacy.
+%%\includegraphics[height=4cm]{figs/AppleGooglePrivacy.png}
+%\end{exampleblock}
+%\end{center}
+%}
+%\only<3>{
+%\begin{exampleblock}{}
+%%\framesubtitle{Anamorphic Encryption and Democrypt}
+%The need for independent (government) entities to protect data and privacy (in military, civilian, health, etc.) 
+%\begin{center}
+%
+%\includegraphics[height=3cm]{figs/ANSSI_CNIL.png}
+%
+%\end{center}
+%\end{exampleblock}
+%}
+%\end{frame} 
+
+
+%
+%\begin{frame}
+%\frametitle{Our technical contribution}
+%%
+%%\begin{itemize}
+%%\item  {\color{purple} Receiver Anamorphic} for many bits for Naor-Yung scheme 
+%%    \begin{itemize}
+%%        \item Rejection Sampling only work for few bits
+%%    \end{itemize}
+%% %   \vskip 2cm
+%%\item  {\color{purple} Sender Anamorphic} with no shared key
+%%    \begin{itemize}
+%%        \item Rejection Sampling assumes Alice and Bob share a key
+%%    \end{itemize}
+%%    for this we need extra properties that LWE and Dual-LWE schemes satisfy.
+%%\end{itemize}
+%
+%\begin{itemize}
+%\item  {\color{purple} Receiver Anamorphic} for many bits for Naor-Yung scheme 
+%    
+%\item  {\color{purple} Sender Anamorphic} with no shared key for LWE and Dual-LWE schemes.
+%\end{itemize}
+%
+%
+%\pause
+%
+%\begin{center}
+%
+%{\bf Our meta-conjecture (and induced policy implication):} {\em for any standard scheme, there is a technical demonstration  of the futility of the dictator's demands}
+%
+%
+%\end{center}
+%
+%\end{frame}
+%
+%
+%\begin{frame}
+% \frametitle{Conclusion}
+% \begin{block}{Rogaway - 2015 IACR Distinguished Lecture}
+%\begin{center}
+%``I plead for a reinvention of our disciplinary culture to attend not only to puzzles and math, but, also, to the societal implications of our work.''
+%\end{center}
+%\end{block}
+%
+%\only<2>{
+%\begin{center}
+%\begin{exampleblock}{}
+%When people care more about privacy, organizations will be more committed to ensuring privacy.
+%\includegraphics[height=4cm]{figs/AppleGooglePrivacy.png}
+%\end{exampleblock}
+%\end{center}
+%}
+%\only<3>{
+%\begin{exampleblock}{}
+%%\framesubtitle{Anamorphic Encryption and Democrypt}
+%The need for independent (government) entities to protect data and privacy (in military, civilian, health, etc.) 
+%\begin{center}
+%
+%\includegraphics[height=3cm]{figs/ANSSI_CNIL.png}
+%
+%\end{center}
+%\end{exampleblock}
+%}
+%\end{frame} 
+
+
+\begin{frame}
+ \frametitle{Conclusion}
+Research Themes % (\emph{c.f.} IACR-VIASM Summer School 24/08-30/08)
+\begin{itemize}
+\item Reduce the need for trust in authorities.
+%\item Practical MPC
+\item Decentralization / Computation over Encrypted Data
+\item Post-quantum Security
+\item Privacy in AI
+\item Societal implications of research works
+\end{itemize}
+%\begin{block}{Rogaway - 2015 IACR Distinguished Lecture}
+%\begin{center}
+%``I plead for a reinvention of our disciplinary culture to attend not only to puzzles and math, but, also, to the societal implications of our work.''
+%\end{center}
+%\end{block}
+\ \\
+\small{Many thanks to my co-authors in the works mentionned during this talk: Shweta Agrawal, Herv\'e Chabanne, J\'er\'emy Chotard, Chi Do, Thanh Do, Thai Duong, Romain Gay, Chlo\'e H\'ebant, Mirek Kutylowski, San Ling, Duy Nguyen, Khoa Nguyen, Ky Nguyen, Giuseppe Persiano, David Pointcheval, Edouard Dufour Sans, Damien Stehl\'e, Ron Steinfeld, Ni Trieu, Shota Yamada, Moti Yung, Marcin Zawada.
+\ \\ \ \\
+Thank you for your attention!}
+\end{frame} 
+
+\section{Technical Appendix}
+
+
+\begin{frame}
+ \frametitle{Hardness of $k$-LWE}
+\framesubtitle{[Ling-Phan-Stehl\'e-Steinfeld, Crypto14]}
+\begin{center}\includegraphics[height=6.5cm]{hardness_3.png}\end{center} 
+
+%\begin{block}{SIS}
+%%\begin{itemize}
+%%\end{itemize}
+%%\begin{block}{} \begin{center} allowing \ $k = o(n)$ \ instead of \ $k = o(\log n)$ \  {\scriptsize (as in [BoFr'11])}.\\[1cm] \end{center} \end{block}
+%\end{block}
+%\begin{exampleblock}{LWE}
+%%\vspace*{.6cm}
+%%\begin{itemize}
+%%\end{itemize}
+%\end{exampleblock}
+\hyperlink{SISLWE}{\beamerbutton{back}}
+
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{How to Prove The Hardness of $k$-SIS and $k$-LWE}
+
+\begin{center}
+\includegraphics[height=3.5cm]{figs/reduction.png}
+\end{center}
+
+\begin{block}{Reducing LWE to $k$-LWE}
+\begin{itemize}
+\item Input: a SIS / LWE instance corresponding to $A$
+\item From $A$, construct $A^*$ along with $k$ hints for $A^*$ \pause
+\item Give $A^*$ and the $k$ hints to a $k$-SIS / $k$-LWE solver 
+\item Based on a  $k$-SIS or $k$-LWE solution for $A^*$, \\derive a SIS / LWE solution for $A$ 
+\end{itemize}
+\end{block}
+
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SLIDE 9 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{frame}[t]
+ \frametitle{Hardness of $k$-LWE}
+  \framesubtitle{The  [Boneh-Freeman11] Approach}
+
+
+\begin{center}
+\includegraphics[height=3.7cm]{figs/BF3.png}
+\end{center}
+
+%\begin{onlyenv}<1>
+%\begin{center}
+%\includegraphics[height=5cm]{figs/BF1.png}
+%\end{center}
+ 
+%\end{onlyenv}
+
+%\begin{center}
+%\includegraphics[height=5cm]{figs/BF2.png}
+%\end{center}
+\vspace*{-.6cm}
+%\begin{block}{Main Idea}
+\begin{enumerate}
+\item Sample $k$ hints  $\vec{x}_1, \dots, \vec{x}_k$ that form a $k \times (m
++k)$ matrix $X^* = (H|G)$ \ (using the $\vec{x}_i$'s as rows)
+\item Append to $A$  an extra $k\times n$ matrix $A' = -G^{-1} H \cdot A \ \ [q]$ \pause
+\item Append to $\vec{b}= A\vec{s} + \vec{e}$ an extra $\vec{b}' = -G^{-1} H \cdot  \vec{b} =  A's - G^{-1} H \cdot \vec{e}\ \ [q]$
+\item LWE$(A,\vec{b}) \to$ LWE$(A^*,\vec{b}^* = A^*\vec{s}+(\vec{e}- G^{-1} H \cdot \vec{e}))$
+\end{enumerate}
+% \end{block}
+
+\end{frame}
+
+
+\begin{frame}[t]
+ \frametitle{Hardness of $k$-LWE} 
+ \framesubtitle{The  [Boneh-Freeman11] Approach}
+
+
+\begin{center}
+\includegraphics[height=3.7cm]{figs/BF3.png}
+\end{center}
+
+%\begin{onlyenv}<1>
+%\begin{center}
+%\includegraphics[height=5cm]{figs/BF1.png}
+%\end{center}
+ 
+%\end{onlyenv}
+
+%\begin{onlyenv}<1>
+%\begin{center}
+%\includegraphics[height=5cm]{figs/BF2.png}
+%\end{center}
+
+\vspace*{-.6cm}
+\begin{alertblock}{Obstacle}
+\begin{itemize}
+%\item We have $\vec{b}' = A'\vec{s} + \vec{e}'$ with $\vec{e}' = -G^{-1} H \cdot \vec{e} \ \ [q]$
+\item $\vec{e}' = -G^{-1} H \cdot \vec{e} \ \ [q]$  is not small! 
+\item To fix it, multiply everything by $\det (G)$
+\item Blow-up: $\|\vec{e}'\| \approx k! \|\vec{e}\|$, \ which is $\ll q$ for tiny $k$ 
+\end{itemize}
+ \end{alertblock}
+%\end{onlyenv}
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SLIDE 10 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%
+%\begin{frame}
+% \frametitle{Hardness of $k$-LWE: The  [BF11] Approach}
+%\begin{block}{Main Idea}
+%\begin{enumerate}
+%\item Sample $k$ hints  $\vec{x}_1, \dots, \vec{x}_k$ that form a $k \times (m
+%+k)$ matrix $X^* = (H|G)$ \ (using the $\vec{x}_i$'s as rows)
+%\item Append to $A$  an extra $k\times n$ matrix $A' = -G^{-1} H \cdot A \ \ [q]$ 
+%\item Append to $\vec{b}= A\vec{s} + \vec{e}$ an extra $\vec{b}' = -G^{-1} H \cdot  \vec{b} \ \ [q]$
+%\end{enumerate}
+% \end{block}
+%%\begin{enumerate}
+%%\item Sample $k$ hints  $\vec{x}_1, \dots, \vec{x}_k$ that form a $k \times (m
+%%+k)$ matrix $X^* = (H|G)$ \ (using the $\vec{x}_i$'s as rows)
+%%\item Append to $A$  an extra $k\times n$ matrix $A' = -G^{-1} H \cdot A \ \ [q]$
+%%\item Append to $\vec{b}= A\vec{s} + \vec{e}$ an extra $\vec{b}' = -G^{-1} H \cdot  \vec{b} \ \ [q]$
+%%\end{enumerate}
+%
+%\uncover<2->{
+%\begin{alertblock}{Obstacle}
+%\begin{itemize}
+%\item We have $\vec{b}' = A'\vec{s} + \vec{e}'$ with $\vec{e}' = -G^{-1} H \cdot \vec{e} \ \ [q]$
+%\item $\vec{e}'$ is not small! 
+%\item<3-> To fix it, multiply everything by $\det (G)$
+%\item<3-> Blow-up: $\|\vec{e}'\| \approx k! \|\vec{e}\|$, \ which is $\ll q$ for tiny $k$ 
+%\end{itemize}
+% \end{alertblock}
+%}
+%
+%\end{frame}
+%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SLIDE 11 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+\begin{frame}
+ \frametitle{Idea}
+
+
+
+\begin{center}
+\includegraphics[height=7cm]{lwechange.png}
+\end{center}
+
+%\begin{onlyenv}<1>
+%\begin{center}
+%\includegraphics[height=4cm]{figs/klwereduction.png}
+%\end{center}
+%\end{onlyenv}
+%
+%Ideally...
+%\begin{enumerate}
+%\item Sample  a $k \times (m
+%+k)$ matrix $X^* = (H|G)$ s.t.:
+%\begin{itemize} 
+%\item $X^*$ is Gaussian and small
+%\item $G$ is invertible over $\mZ$ and has small inverse. 
+%\end{itemize}
+%\item<2-> But... that does not exist. 
+%\end{enumerate} 
+
+
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%% SLIDE 12 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%
+%\begin{frame}
+% \frametitle{Our Reduction: Polynomial Loss in $k$}
+%
+%%\begin{onlyenv}<1>
+%\begin{center}
+%\includegraphics[height=3.5cm]{figs/klwereduction.png}
+%\end{center}
+% 
+%%\end{onlyenv}
+%
+%\begin{block}{Main Steps}
+%\begin{enumerate}
+%\item Generate a \alert{small transformation matrix $T$ }such that it is easy to generate gaussian $X^*$ ($k$ hints matrix) : $X^*\times T =0$
+%%\item LWE$(A,A\vec{s}+\vec{e})$ \to $k$-LWE$(TA,T(A\vec{s}+\vec{e})+)$
+%\item $T(A\vec{s}+\vec{e}) = (TA)\vec{s} +(T\vec{e}) = A^*+\vec{e}^*$
+%\item \alert{Avoid ``exponential noise blowup''}, $T\vec{e}$ is of polynomial size in $\vec{e}$
+%\begin{itemize}
+%\item 
+%\end{itemize}
+%%\item Revoking non-legitimate users
+%\end{enumerate}
+%\end{block}
+%\end{frame}
+%
+%
+%\begin{frame}
+% \frametitle{Transformation Matrix $T$ and Hints $X^*$}
+%
+%%\begin{onlyenv}<1>
+%%\begin{center}
+%%\includegraphics[height=4cm]{figs/reduc1.png}
+%%\end{center}
+% 
+%
+%\begin{center}
+%\includegraphics[height=4cm]{figs/reduc2.png}
+%\end{center}
+% 
+%
+%%\begin{block}{The ``Main Tool'' give what we need}
+%\begin{enumerate}
+%\item \alert{Main tool:} A small $U$ such that the first $k$ rows of $U^{-1}$ are small Gaussian (relying on LHL) 
+%\item Sampling a Gaussian matrix $V$  
+%\item Define $X^*$ as the first $k$ rows of  $V  \cath U^{-1}$
+%\item  $LWE(A,A\vec{s}+\vec{e}) \to k-LWE(TA,T(A\vec{s}+\vec{e})+\vec{e'})$
+%%\item This also improves SIS to $k$-SIS reduction:\\ from $(\vec{x}_1\cath \vec{x}_2)(TA)=0$, one gets $\alert{(\vec{x}_1 - \vec{x}_2(UV))} A =0$ 
+%\pause
+%\item SIS $\to$ $k$-SIS:   
+%\end{enumerate}
+% %\end{block}
+%
+%%\end{onlyenv}
+%
+%\end{frame}
+
+
+
+
+
+\begin{frame}
+ \frametitle{Our reduction, with a polynomial loss in $k$}
+
+
+\vspace*{-.2cm}
+\begin{center}
+\includegraphics[height=3.7cm]{lweidea.png}
+\end{center}
+
+%\begin{onlyenv}<1>
+%\begin{center}
+%\includegraphics[height=4cm]{figs/klwereduction.png}
+%\end{center}
+%\end{onlyenv}
+
+\vspace*{-.6cm}
+\begin{block}{Reduction sketch}
+\begin{enumerate}
+\item Construct a $\ell \times (m
++\ell)$ matrix $X^* = (H|G)$ s.t.:
+\begin{itemize} 
+\item The top $k$ rows of $X^*$ are Gaussian and small \ {\scriptsize (the hints) },
+\item $G$ is invertible over $\mZ$ and has small inverse. \\[.2cm]
+\end{itemize}
+\item Define $A' = -G^{-1} H \cdot A$ and $\vec{b}' = -G^{-1} H \cdot  \vec{b}$.\\[.2cm]
+\item This maps  $\vec{e}$ to  $ -G^{-1} H \cdot \vec{e}'$, which is \ $(m+k)^{O(1)}$ \ longer. 
+\end{enumerate} 
+For SIS($A$) to $k$-SIS($A^*)$: from $\vec{x}_1| \vec{x}_2$, outputs $\vec{x}_1- G^{-1} H\vec{x}_2$
+\end{block}
+
+\end{frame}
+
+
+
+\begin{frame}
+% \frametitle{Centre question of Complexity: P vs. NP}
+ 
+\begin{center}
+\Large{Central Question of Complexity: P vs. NP\\ from the {\bf Two-View Principle}} \pause
+\end{center}
+\vspace{0.5cm}
+
+\begin{block}{On a Mathematical Problem: Solver vs. Verifier Views}
+\begin{itemize}
+\item In mathematics: {\bf Solving} a problem is often more difficult than {\bf Verifying} a proposed solution. \pause
+\item In computer science: Tackle this distinction $\to$ formal notion of efficiency and difficulty $\to$ Computational Models \& Algorithms.
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+
+
+\begin{frame}
+ \frametitle{Centre question of Complexity: P vs. NP}
+\begin{block}{}
+\begin{itemize}
+\item P: Problems for which solutions can be \alert{"efficiently" found}
+\item NP: Problems for which solutions can be \alert{"efficiently" verified}
+\end{itemize}
+\end{block}
+\pause
+\begin{block}{Efficiency}
+\begin{itemize}
+\item Formal definition of algorithm (Turing machine)
+\item Church-Turing Thesis: everything that nature computes, can be emulated on a Turing machine
+\item Efficient algorithm: number of basic steps is bounded by a polynome on the size of the input \pause
+\item Example
+\begin{itemize}
+\item P: multiplication, exponentiation modulo a prime number,...
+\item NP: factorisation, discrete logarithm, \bluetex{3-coloring problem, sodoku},...
+\end{itemize}
+\end{itemize}
+\end{block}
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{Centre question of Complexity: P vs. NP}
+\begin{block}{}
+\begin{itemize}
+\item P: Problems for which solutions can be \alert{"efficiently" found}
+\item NP: Problems for which solutions can be \alert{"efficiently" verified}
+\end{itemize}
+\end{block}
+\pause
+
+
+\begin{block}{Definition of an NP Language}
+A language \( \mathcal{L} \) is an NP-language if there is a polynomial-time verifier \( V \) such that:
+
+\begin{itemize}
+    \item \textbf{Completeness:} True theorems have (short) proofs.\\
+  $\text{For all } x \in \mathcal{L}, \text{ there is a polynomial}(|x|)\text{)-size witness (proof) } $\\ 
+        $ w \in \{0,1\}^* \text{ such that } V(x, w) = 1.$
+    
+    \item \textbf{Soundness:} False theorems have no short proofs.\\
+    $ \text{For all } x \notin \mathcal{L}, \text{ there is no witness.}$ \\ 
+     $\text{\emph{i.e.}, for all polynomially long } w \in \{0,1\}^*, V(x, w) = 0.$
+\end{itemize}
+
+\end{block}
+
+
+\end{frame}
+
+
+
+\begin{frame}
+ \frametitle{Cryptography and the P vs. NP problem}
+\begin{block}{(Trapdoor) one-way functions}
+A function $f\,:\,\{0,1\}^*\longrightarrow\{0,1\}^*$  is a (trapdoor) function if it is
+\begin{itemize}
+\item \bluetex{Efficiently computable:} $f(x)$ is efficiently computable for any $x \in_R\{0,1\}^n$
+\item \alert{Hard to invert:} for a random $x \in_R\{0,1\}^n$, given $y=f(x)$, it is hard to find a $\bar{x}$ such that $y=f(\bar{x})$\pause: for all PPT adversary $A$:
+$$
+\Pr_{x\in_R\{0,1\}^n}\Bigl[A\bigl(1^n,f(x)\bigr)=x'\hbox{ et } f(x)=f(x')\Bigr] \mbox{ is negligible.}
+$$ 
+\pause
+\item \bluetex{Trapdoor:} given a trapdoor, it is easy to invert the function $f$.
+\end{itemize}
+\end{block}
+\pause
+\begin{exampleblock}{Necessary conditions for the existence of cryptography}
+\begin{itemize}
+\item One-way function for secret-key cryptography
+\pause
+\item Trapdoor one-way function for public-key cryptography
+\pause
+%\item \bluetex{\bf The existence of one-way function implies P $\neq$ NP}
+\end{itemize}
+\end{exampleblock}
+\begin{alertblock}{}
+\begin{center}
+ \bluetex{\bf The existence of one-way function implies P $\neq$ NP}
+\end{center} 
+\end{alertblock}
+\end{frame}
+
+\begin{frame}
+ \frametitle{5 Worlds in Impagliazzo's view}
+% \framesubtitle{Paper: \url{http://www.cs.mun.ca/~kol/courses/6743-w15/papers/russell-fiveworlds.pdf}}
+%\hyperlink{\url{http://www.cs.mun.ca/~kol/courses/6743-w15/papers/russell-fiveworlds.pdf}}{Impagliazzo's paper}
+%Story Grouse
+\begin{block}{W1-Algorithmica: P = NP}
+One could use the method of verifying the solution to automatically solve the problem! 
+\end{block}
+\pause
+\begin{block}{W2-Heuristica: NP problems are hard in the worst case but easy on average.}
+There exist hard instances of NP problem, but to find such hard instances is itself a hard problem.
+\end{block}
+\pause
+\begin{block}{W3-Pessiland: NP problems hard on average but no one-way functions exist}
+It's easy to generate many hard instances of NP-problems, but no way to generate hard instances where \alert{we know the solution}. 
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{5 Worlds in Impagliazzo's view (cont.)}
+\begin{exampleblock}{Minicrypt: One-way functions exist but public-key cryptography does not exist.}
+\end{exampleblock}
+
+\begin{alertblock}{Cryptomania: Public-key cryptography is possible}
+It is possible for two parties to agree on a secret message using only public accessible channels
+\end{alertblock}
+\end{frame}
+
+\def \Commit {\mathsf{Commit}}
+
+
+
+\begin{frame}
+\begin{center}
+\Large{Security\\ from the {\bf Two-View Principle}} \pause
+\end{center}
+\vspace{0.5cm}
+
+\begin{block}{Communication: Insider vs. Outsider Views}
+\begin{itemize}
+\item Security is often established by showing that communication generated by an \textbf{insider} (who knows the secret) can be \textbf{simulated} by an \textbf{outsider} (who does not know the secret). \pause
+\item[$\to$] This implies that the communication does not leak the secret.
+\end{itemize}
+\end{block}
+\end{frame}
+
+
+
+\begin{frame}
+ \frametitle{Interactive Proofs}
+
+\begin{center}
+\includegraphics[height=4cm]{figs/InteractiveProof.png}
+%(source: Internet)
+\end{center}
+
+$\mathcal{L}$ is an \textbf{\textcolor{red}{IP}-language} if there is a \textbf{\textcolor{blue}{probabilistic poly-time}} verifier $V$:
+\begin{itemize}
+    \item \textbf{Completeness:} If $x \in \mathcal{L}$,
+    \[
+    \Pr[(P, V)(x) = \text{accept}] = 1.
+    \]
+    \item \textbf{Soundness:} If $x \notin \mathcal{L}$, for every $P^*$,
+    \[
+    \Pr[(P^*, V)(x) = \text{accept}]  \text{ is negligible}.
+    \]
+\end{itemize}
+
+ \end{frame}
+\begin{frame}
+ \frametitle{Zero-knowledge Proof: Simulator}
+
+\begin{center}
+\includegraphics[height=7cm]{figs/ZKP_Simulator.png}
+%(source: Internet)
+\end{center}
+ \end{frame}
+
+
+
+\begin{frame}
+ \frametitle{Zero-knowledge Proof of Knowledge: Extractor}
+\begin{center}
+\includegraphics[height=7cm]{figs/ZKP_Extractor.png}
+%(source: Internet)
+\end{center}
+
+ \end{frame}
+
+
+
+\begin{frame}
+ \frametitle{Zero-knowledge Proof of Knowledge on DL}
+ \begin{exampleblock}{Zero-knowledge}
+DL Assumption: $G=<g>$, given $h=g^x$, it is hard to compute $x$. \\
+ZKP: Given $g$ and $h=g^x$, I can convince you that I know $x$ without revealing it. 
+\end{exampleblock}
+\begin{center}
+\includegraphics[height=5cm]{ZKP_representation.png}
+\ \\
+%(source: Internet)
+\end{center}
+ \end{frame}
+
+\begin{frame}
+ \frametitle{Zero-knowledge Proof for DDH}
+ In a group $\mathbb{G} = \langle g \rangle$ of prime order $q$, the \textbf{DDH}$(g, h)$ assumption states it is hard to distinguish
+\[
+\mathcal{L} = (u = g^x, v = h^x) \quad \text{from} \quad \mathcal{G}^2 = (u = g^x, v = h^y)
+\]
+ $\mathcal{P}$ knows $x$, such that $(u = g^x, v = h^x) \in \mathcal{L}$ and wants to prove it to $\mathcal{V}$
+
+
+ \end{frame}
+
+
+\begin{frame}{Zero-Knowledge Proof for DDH}
+    \begin{tikzpicture}[node distance=2cm, auto, thick]
+        % Nodes
+        \node (P) [rectangle, draw] {Prover};
+        \node (V) [rectangle, draw, right of=P, xshift=6cm] {Verifier};
+        
+        % Prover steps
+        \node (P1) [below of=P, node distance=1.5cm, text width=4cm, align=center] {Chooses \( r \in \mathbb{Z}_q^* \) \\ Computes \( U = g^r \), \( V = h^r \)};
+        \node (P2) [below of=P1, node distance=1.5cm, text width=4cm, align=center] {\ \\ \ \\ \ \\Receives \( b \) \\ Computes \( a = r - bx \mod q \)};
+        \node (P3) [below of=P2, node distance=1.5cm, text width=4cm, align=center] {};
+        
+        % Verifier steps
+        \node (V1) [below of=V, node distance=1.5cm, text width=4cm, align=center] {\ \\ \ \\Receives \( U, V \) \\ Chooses \( b \in \mathbb{Z}_q \)};
+   
+        \node (V2) [below of=V1, node distance=1.5cm, text width=4cm, align=center] {};
+
+   
+        \node (V3) [below of=V2, node distance=1.5cm, text width=4cm, align=center] {Receives \( a \) \\ Checks \\ \( U \stackrel{?}{\equiv} g^a u^b \) \\ \( V \stackrel{?}{\equiv} h^a v^b \)};
+        
+        % Arrows
+        \draw[->] (P1.east) -- ++(3,0) node[midway, above] {Sends \( (U, V) \)} -- (V1.west);
+        \draw[->] (V2.west) -- ++(-1.5,0) node[midway, above] {Sends \( b \)} -- (P2.east);
+        \draw[->] (P3.east) -- ++(3,0) node[midway, above] {Sends \( a \)} -- (V3.west);
+        
+        % Additional text
+        \node at (current bounding box.north) [above=0.5cm, align=left] {Prover knows \( x \) such that \( (u = g^x, v = h^x) \in \mathcal{L} \)};
+    \end{tikzpicture}
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{Completeness and Soundness}
+
+ \textbf{Completeness}
+\begin{itemize}
+    \item \textbf{Definition (recall):} If the prover knows the secret $ x $ such that $(u = g^x, v = h^x) \in \mathcal{L}$ and follows the protocol correctly, the verifier will always accept the proof.
+     \item \textbf{Indeed:} If \( \mathcal{P} \) knows \( x \), both checks will hold and the verifier will accept the proof.
+ \end{itemize}    
+ 
+  \textbf{Soundness}
+ \begin{itemize}
+    \item \textbf{Definition (recall):} If the statement is false (i.e., $(u = g^x, v = h^{x'}) \notin \mathcal{L}, x \neq x'$), no prover can convince the verifier except with negligible probability.
+    \item \textbf{Indeed:}
+	The prover can consistently compute \( a \) that satisfies both conditions: 	$U=g^r = g^a u^b$ and  $V = h^{r'} = h^a v^b$, \\which implies $r - r' = b(x-x')$,  for random \( b \) with probability \( 1/q \), which is negligible:
+
+% \item \textbf{Conclusion:} Soundness holds unconditionally, as the prover's success probability is negligible.
+\end{itemize}
+
+ \end{frame}
+
+\begin{frame}
+ \frametitle{Zero-knowledge Proof: Simulator}
+
+\begin{itemize}
+    \item \textbf{Definition:} The verifier learns nothing beyond the validity of the statement.
+    \item \textbf{Simulator Construction:}
+    \begin{enumerate}
+        \item Simulator selects a random \( b \in \mathbb{Z}_q \) and \( a \in \mathbb{Z}_q \).
+        \item Computes \( U = g^{a} u^{b} \) and \( V = h^{a} v^{b} \).
+        \item Output \( (a,b,U, V) \).
+    \end{enumerate}
+    \item \textbf{Indistinguishability:}
+    \begin{itemize}
+        \item Verifier cannot distinguish between real and simulated interactions.
+        \item Transcripts are statistically indistinguishable.
+    \end{itemize}
+%    \item \textbf{Conclusion:} The proof is zero-knowledge as the verifier learns nothing about \( x \).
+\end{itemize}
+
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{Extractor}
+
+\begin{itemize}
+    \item \textbf{Extractor Role:} To show that the prover knows \( x \), an extractor can derive \( x \) from multiple valid responses.
+    \item \textbf{Extractor Construction:}
+    \begin{enumerate}
+        \item For fixed \( (U, V) \), two valid answers \( s \) and \( s' \) satisfy:
+        \begin{eqnarray*}
+            g^a u^b &= U = g^{a'} u^{b'} \\
+            h^a v^b &= V = h^{a'} v^{b'}
+        \end{eqnarray*}
+        \item If one sets \( x^\star \) such that:
+        \[
+        x^\star  = (a - a')(b' - b)^{-1} \mod q
+        \]
+        \item This implies:
+        \[
+        u = g^{x^\star} \quad \text{and} \quad v = h^{x^\star}
+        \]
+    \end{enumerate}
+    \item \textbf{Conclusion:} The existence of the extractor confirms that the prover knows \( x \).
+\end{itemize}
+
+\end{frame}
+
+
+
+
+\begin{frame}{Zero-Knowledge Proof for DDH: Malicious Verifier}
+    \begin{tikzpicture}[node distance=2cm, auto, thick]
+        % Nodes
+        \node (P) [rectangle, draw] {Prover};
+        \node (V) [rectangle, draw, right of=P, xshift=6cm] {Verifier};
+        
+        % Prover steps
+        \node (P1) [below of=P, node distance=1.5cm, text width=4cm, align=center] {Chooses \( r \in \mathbb{Z}_q^* \) \\ Computes \( U = g^r \), \( V = h^r \)};
+        \node (P2) [below of=P1, node distance=1.5cm, text width=4cm, align=center] {\ \\ \ \\ \ \\Receives \( b \) \\ Computes \( a = r - bx \mod q \)};
+        \node (P3) [below of=P2, node distance=1.5cm, text width=4cm, align=center] {};
+        
+        % Verifier steps
+        \node (V1) [below of=V, node distance=1.5cm, text width=4cm, align=center] {\ \\ \ \\Receives \( U, V \) \\ Chooses \( \mathbf{\textcolor{red} {b \in \{0,1\}^t}} \), for small $t$};
+   
+        \node (V2) [below of=V1, node distance=1.5cm, text width=4cm, align=center] {};
+
+   
+        \node (V3) [below of=V2, node distance=1.5cm, text width=4cm, align=center] {Receives \( a \) \\ Checks \\ \( U \stackrel{?}{\equiv} g^a u^b \) \\ \( V \stackrel{?}{\equiv} h^a v^b \)};
+        
+        % Arrows
+        \draw[->] (P1.east) -- ++(3,0) node[midway, above] {Sends \( (U, V) \)} -- (V1.west);
+        \draw[->] (V2.west) -- ++(-1.5,0) node[midway, above] {Sends \( b \)} -- (P2.east);
+        \draw[->] (P3.east) -- ++(3,0) node[midway, above] {Sends \( a \)} -- (V3.west);
+        
+        % Additional text
+        \node at (current bounding box.north) [above=0.5cm, align=left] {Prover knows \( x \) such that \( (u = g^x, v = h^x) \in \mathcal{L} \)};
+    \end{tikzpicture}
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Zero-Knowledge Proof: Simulator}
+
+\begin{itemize}
+    \item \textbf{Definition:} The verifier learns nothing beyond the validity of the statement.
+    \item \textbf{Simulator Construction:}
+    \begin{enumerate}
+        \item Simulator selects a random  \( \mathbf{\textcolor{red} {b' \in \{0,1\}^t}} \) (recall that $t$ is small so that $2^t \in poly(\log q)$) and \( a' \in \mathbb{Z}_q \).
+        \item Computes \( U = g^{a'} u^{b'} \) and \( V = h^{a'} v^{b'} \).
+        \item Sends \( (U, V) \) to the verifier.
+        \item Verifier sends back a challenge \( b \in \{0,1\}^t \).
+        \item If \( b = b' \), simulator sets \( a = a' \) and outputs \( (a,b,U, V) \)  
+        \item If \( b \neq b' \), simulator restarts.
+    \end{enumerate}
+    \item \textbf{Indistinguishability:}
+    \begin{itemize}
+        \item Verifier cannot distinguish between real and simulated interactions.
+        \item Transcripts are statistically indistinguishable.
+    \end{itemize}
+    \item \textbf{Conclusion:} The proof is zero-knowledge as the verifier learns nothing about \( x \).
+\end{itemize}
+
+\end{frame}
+
+%
+%\begin{frame}
+% \frametitle{Zero-knowledge Proof: Extractor}
+%{\bf Extractor:} for a fixed $(U, V)$, two valid answers $s$ and $s'$ satisfy
+%\[
+%g^s u^h = U = g^{s'} u^{h'} \quad \text{and} \quad h^s v^h = V = h^{s'} v^{h'}
+%\]
+%
+%\begin{itemize}
+%    \item if one sets $y = (s - s')(h' - h)^{-1} \mod q \implies u = g^y$ and $v = h^y$
+%%    \item there exists a witness: \textbf{Perfect Soundness}
+%\end{itemize}
+%
+% \end{frame}
+
+\section{Our Construction}
+\note{We now describe how we can construct PKE with anamorphic broadcast mode.}
+\begin{frame}{Anonymity to Anamorphism:\\from Anonymous Multi-channel Broadcast (AnonMCBE)}
+
+\begin{block}{Generic Approach}
+PKE $+$ Associated Anonymous Multi-channel Broadcast \\
+such that the ciphertexts are indistinguishable. \\
+Then we can obtain PKE with Anamorphic Broadcast Mode.
+\end{block}
+
+\textbf{How does it work?}
+\begin{itemize}
+    \item The sender sets up the AnonMCBE.
+    \item Instead of sending a PKE ciphertext, they send a AnonMCBE's ciphertext.
+    \item \alert{Anonymity + PKE ciphertexts $\approx$\ AnonMCBE ciphertexts} \\$\to$ Everything appears normal to the dictator.%, even with access to the receiver's secret key.
+    \item Double keys are decryption keys of AnonMCBE.
+    \item Each anamorphic user decrypts to a message depending on the channel they belong to.
+\end{itemize}
+
+\end{frame}
+\note{\scriptsize Our generic approach is to associate a PKE scheme with an Anonymous Multi-Channel Broadcast Encryption (AnonMCBE) in such a way that PKE ciphertexts and broadcast ciphertexts are of the same form and are indistinguishable. Then, we can achieve PKE with Anamorphic Broadcast Mode as follows:
+
+First, the sender sets up the AnonMCBE. Instead of sending a PKE ciphertext, they send an AnonMCBE ciphertext.
+
+
+Because the broadcast is anonymous, no individual receiver’s identity is leaked, the ciphertext remains indistinguishable from PKE, and everything appears normal to the dictator—even with access to the receiver’s secret key.
+
+
+Now, when the ciphertext is sent over a public channel, anyone can access it. With a double key, which is a decryption key for AnonMCBE, an anamorphic user can decrypt the ciphertext to an anamorphic message, depending on the channel they belong to.
+
+
+The main ingredient in our construction is, therefore, an Anonymous Multi-Channel Broadcast that has many channels, and whose ciphertext is of the same form as in PKE.
+}
+
+
+\begin{frame}{Anamorphic Broadcast: Instantiation}
+\begin{block}{Generic Approach}
+PKE $+$ Associated Anonymous Multi-channel Broadcast \\such that: 
+the ciphertexts are indistinguishable %(for adversary who has public key and secret key)\\
+\\then we can get PKE with Anamorphic Broadcast Mdoe.  
+\end{block}
+
+Concrete Construction based on previous works:
+\begin{itemize}
+    \item Multi-channel Broadcast [PPT12]: not anonymous.\\[0.5em]
+  \item Multi-receiver Encryption [LPSS14]: 1 channel, ciphertext is of the same form as in PKE.\\[0.5em]
+  \item Anonymous Broadcast [DPY20]: 1 channel, ciphertext is of the same form as in PKE.\\[1em]
+\end{itemize}
+  \textbf{Our Scheme:}
+  Anonymous Multi-channel Broadcast: many channels, ciphertext is of the same form as in PKE.
+\end{frame}
+\note{Our concrete Construction based on previous works:
+\begin{itemize}
+    \item The first Multi-channel Broadcast was introduced in [PPT12] but not anonymous.\\[0.5em]
+  \item Then the Multi-receiver Encryption where ciphertext is of the same form as in PKE was introduced in [LPSS14], but 1 channel for all users\\[0.5em]
+  \item Anonymous Broadcast for 1 channel was introduced in [DPY20], ciphertext remains the same form as in PKE.\\[1em]
+\end{itemize}
+  \textbf{Our Scheme:} develop this later to achieve an 
+  Anonymous Multi-channel Broadcast: many channels, ciphertext is of the same form as in PKE.
+}
+
+
+\begin{frame}
+ \frametitle{Short Integer Solution [Ajtai96] and\\ Learning With Errors [Regev05] problems}
+% \only<1->{
+\begin{tabular}{ll}
+
+\begin{minipage}{0.58\textwidth}
+ \begin{itemize}
+ \item Params: $m,n,q \geq 0$, $A \hookleftarrow U(\mathbb{Z}_q^{m\times n})$
+ \end{itemize}
+\begin{center}\includegraphics[height=2cm]{SIS.png}\end{center} 
+%\vspace*{-.5cm}
+\end{minipage}
+%\pause
+
+\begin{minipage}{0.40\textwidth}
+\vspace*{1cm}
+\textbf{SIS} \newline
+Find small $\vec{x} \in  \mathbb{Z}^m \setminus \vec{0}$ \\ s.t. $\vec{x}^t A = \vec{0}  \ [q]$
+\end{minipage}
+\end{tabular}
+%}
+ %\only<2->{
+%\pause
+\begin{tabular}{ll}
+
+\begin{minipage}{0.58\textwidth}
+\vspace*{0.5cm}
+\begin{center}\includegraphics[height=3.5cm]{classical_LWE_new.png}\end{center} 
+\end{minipage}
+%\pause
+
+\begin{minipage}{0.40\textwidth}
+\vspace*{1cm}
+\textbf{LWE} \newline
+Dist. $A\vec{s} +\vec{e} \ [q]$ and $U(\mZ_q^m)$, \\ for $\vec{s} \hookleftarrow U(\mathbb{Z}_q^n)$, noise $\vec{e}  \in \mZ^m$
+\end{minipage}
+\end{tabular}
+%}
+%\pause
+%\uncover<2->{
+
+%}
+
+\end{frame}
+
+\note{\scriptsize Now we present a concrete construction based on Dual Regev LWE encryption.
+First, let’s briefly recall the SIS and LWE problems. Given a random matrix A with appropriate parameters:
+The SIS assumption states that it is hard to find a short vector x such that xA equals zero.
+
+
+LWE can be seen as the decisional version of SIS, which states that the uniform distribution on the image of A plus noise is indistinguishable from a uniform distribution %over the whole space.
+
+
+The idea behind the encryption is to embed a sample from the image of A plus noise as a mask into the ciphertext. With the secret key x, one can demask: when we multiply x with the mask (which lies in the image of A plus noise), we get x times the noise, which is small. Without the secret key x, due to the LWE assumption, the mask appears random and hides the message.
+}
+
+\begin{frame}
+ \frametitle{$k$-LWE and Anonymous Broadcast}
+% \only<1->{
+
+%}
+ %\only<2->{
+  \begin{itemize}
+ \item Params: $m,n,q \geq 0$, $A \hookleftarrow U(\mathbb{Z}_q^{m\times n})$ %\cite{C:LPSS14}
+\item  Given \alert{$k$ small hints $(\vec{x}_i)_{i \leq k}$ s.t.\ $\vec{x}_i^t A = \vec{0} \ [q]$} (from [GPV08])
+ \end{itemize}
+\begin{tabular}{ll}
+\begin{minipage}{0.58\textwidth}
+%\vspace*{0.5cm}
+\begin{center}\includegraphics[height=6cm]{kLWE_new.png}\end{center} 
+\end{minipage}
+%\pause
+\begin{minipage}{0.45\textwidth}
+%\vspace*{1cm}
+%Given \alert{$k$ small hints $(\vec{x}_i)_{i \leq k}$ s.t.\ $\vec{x}_i^t A = \vec{0} \ [q]$}
+%\begin{itemize}
+%\item 
+\textbf{$k$-SIS} \ [BF11] \newline
+Find small $\vec{x} \in  \mathbb{Z}^m$ s.t.
+ \begin{itemize}
+\item  $\vec{x}^t A = \vec{0} \ [q]$
+\item \alert{$\vec{x}  \notin \span_{i\leq k}(\vec{x}_i)$}
+ \end{itemize}
+%\item
+\textbf{$k$-LWE}\ [LPSS14] %\newline
+\newline
+ Distinguish $A\vec{s} +\vec{e}$ \\and \alert{$U(\span_{i\leq k} ( \vec{x}_i)^{\perp})+\vec{e}'$} \\
+for $\vec{s} \hookleftarrow U(\mathbb{Z}_q^n)$ and small noises $\vec{e},\vec{e'} \in \mZ^m$ \\
+%\end{itemize}
+\textbf{Anon-Broadcast} \ [DPY20] \newline
+Using \alert{$U(\span_{i\leq k} ( \vec{x}_i)^{\perp})+\vec{e}'$}
+% \begin{itemize}
+%     \item Only users with a key $\vec{x}_i$ can decrypt
+%     \item Outsiders look it uniform 
+% \end{itemize}
+\end{minipage}
+\end{tabular}
+%}
+\pause
+%\uncover<2->{
+
+%}
+
+\end{frame}
+
+
+\note{The multi-receiver and broadcast scheme are based on an extension of LWE, called k-LWE, where k SIS solutions are given. (With the trapdoor for A, from GPV, one can sample many secret keys x1...xk.)
+
+In fact, as we have seen, with a secret key x, one can distinguish a random sample from the image of A plus noise with a uniform distribution. However, if we replace the uniform distribution by a uniform distribution from the subspace orthogonal to x, plus noise, then the indistinguishability is still presevedd: multiplying x by either sample results in a small value.
+
+This idea generalizes to k secret keys: given k hints x1,...,xk, an LWE sample is indistinguishable from a uniform sample taken from the subspace orthogonal to all the vectors x1,...,xk, plus noise. This is essentially the k-LWE assumption introduced by LPSS at Crypto 2014, which was reduce to the LWE assumption by a polynomial reduction.
+
+Also remark that, without any secret keys x1,...,xk,  uniform distribution from the subspace orthogonal to all vectors x1,...,xk are indistinguishable from the uniform distribution. This gives the foundation for anonymous broadcast encryption in DPY20 that randomsamples from the subspace orthogonal to all vectors x1,...,xk are used as the mask for broadcast encryption for the target set of users with keys x1,...,xk. 
+}
+
+
+
+\begin{frame}{Anonymous Broadcast Encryption from $k$-LWE\\ in a Bounded Universe of $k$ Users}
+%\subtitle{[Do-Phan-Yung22]}
+\begin{block}
+    
+\begin{center}\includegraphics[height=3cm]{Broadcast.png}\end{center} 
+\end{block}
+\begin{itemize}
+    \item Twist on [LPSS14]: Using \alert{$U(\mathrm{span}_{i \leq t} (\vec{x}_i)^{\perp}) + \vec{e}$} for broadcasting (instead of tracing).
+    \item Any user $\vec{x}_i$ can decrypt (while all others receive a random bit), and the ciphertext remains indistinguishable from standard PKE ciphertexts, under the $k$-LWE assumption.
+\end{itemize}
+
+\note{In fact, for any target set S of t users with secret keys x1,...xt,  we take a random sample from the subspace orthogonal to all the vectors x1, ..., xt, plus noise, as a mask in the ciphertext, then any user with secret keys x1, ..., xt will be able to demask and get the same result. This is because when each xi is multiplied by the sample, it produces a small value.
+Moreover, from the k-LWE assumption, without any secret key lying in the space generated by the legitimate users x1, ..., xk, no one else can decrypt, and the mask looks random.
+
+It is interesting to note that because this mask looks random, it also resembles a mask of a standard ciphertext from the underlying public-key encryption scheme. As a result, it hides the target sets and the scheme is proven to be anonymous.
+}
+\end{frame}
+
+\begin{frame}{Anonymous Multi-channel Broadcast Encryption }
+%\begin{block}
+\begin{center}\includegraphics[height=4cm]{MCBE.png}\end{center} 
+%\end{block}
+  \begin{itemize}
+    \item 1-channel: Using \alert{$\vec{y} \hookleftarrow U(\mathrm{Span}_{i \leq t} ( \vec{x}_i - (\beta,0,\dots,0))^{\perp}) + \vec{e}$} to broadcast, then the decrypted result  is modified, depending on $\beta y_1$ (all users in $S$  still get the same result).    
+    \item \textbf{Multi-channel}: Partition the set into $S_1, \dots, S_j$, where each set $S_i$ is associated with $\beta_i$ $\to$ anyone in the same subset decrypts to the same bit (depending on $\beta_i y_1$).
+\end{itemize}
+
+  % (Content intentionally left blank)  
+  
+  % (Content intentionally left blank)
+
+\end{frame}
+\note{Now, we remark that we can modify the embedded mask by adding a small value beta to the first coordinate of each xi in the target set. In this case, the mask is modified by beta times y1 during decryption, but all legitimate users will still obtain the same result. Therefore,  all users in the same target group will decrypt to the same value.
+
+This modification can then be generalized to different sets, each corresponding to a different channel. We partition the target set S into different subsets S1, ..., Sj, and associate each subset Si with a different value $\beta_i$.
+At the end, users in the same subset will decrypt to the same value. From this, we can broadcast different messages to different channels, ultimately obtaining an anonymous multi-channel broadcast encryption scheme.
+}
+
+
+\end{document}

@@ -1,0 +1,23 @@
+\documentclass{standalone}
+
+\usepackage[eulergreek]{sansmath}
+\usepackage{pgfplots}
+
+\pgfplotsset{compat=newest,
+  tick label style={font=\sansmath\sffamily},
+  axis line style={draw=white!80, line width=0.1875ex},
+  tick style={major tick length=0.0ex},major grid style={thin, dash pattern=on 0pt off 2pt, black!50},
+}
+\pgfmathdeclarefunction{gaussian}{3}{%
+  \pgfmathparse{sqrt(0.5*#3/pi)*exp(-0.5*#3*(#1-#2)^2)}%
+}
+\begin{document}
+\begin{tikzpicture}[line cap=round, line join=round]
+    \begin{axis}[scale only axis,xtick = {0}, xticklabels = {},ytick = {0}, yticklabels = {}]
+    \addplot [ybar, domain=0:15, samples=16, fill=blue!50!cyan, draw=none] 
+      (x, {gaussian(x, 7.2, 0.25)});
+    \addplot [very thick, draw=orange,  domain=0:15, samples=100, smooth]
+      (x, {gaussian(x, 7.2, 0.25)});
+    \end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,994 @@
+\documentclass[twoside,11pt]{article}
+%\documentclass[twoside,12pt]{article}
+\usepackage{amsmath,amssymb,fullpage}
+%\usepackage{chapterbib}
+\usepackage[french]{babel}
+\usepackage{fancyheadings}
+%\pagestyle{myheadings}
+
+\textwidth 15cm
+\textheight 24cm
+\oddsidemargin 0.5cm
+\evensidemargin 0.5cm
+\parskip 0.3cm
+%%%%%%%%%%% package des en tetes
+
+
+
+%%%%%%%  remember chapter title
+
+%%%%%%\renewcommand{\sectionmark}[6]
+%%%%%%%%%                  {\markboth{\, {\textit{- Chapitre}}
+%%%%%%%%%%\thechapter \, - \ }{}}
+
+%%%%%%%  section number and title
+
+%%%%%%%%\renewcommand{\sectionmark}[1]%%%%%%%%%%%                  {\markright{\S \, \thesection\ \hbox{\textit{ \small{#1}}}}}
+%%%%%%% headings 
+
+
+
+
+\newcommand{\clearemptydoublepage}{\newpage{\pagestyle{empty}\cleardoublepage}}
+
+
+\usepackage{graphicx}
+\newtheorem{lem}{L\`emme}
+\newtheorem{teo}{Th\'eor\`eme}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollaire}
+\newtheorem{res}{R\'esultat}
+\newtheorem{rem}{Remarque}
+\newtheorem{ann}{R\'esultat annexe}
+
+
+
+
+\newcommand{\qee}{\mathbb{Q}}
+
+\newcommand{\cee}{\mathbb{C}}
+\newcommand{\proof}{{\sc D\'emonstration.} }
+\newcommand{\ov}{\operatornamewithlimits}
+\newcommand{\noi}{\noindent}
+\newcommand{\ree}{\mathbb{R}}
+\newcommand{\nee}{\mathbb{N}}
+\newcommand{\ds}{\displaystyle}
+\newtheorem{fdefi}{D\'efinition}
+\newtheorem{flem}{Lemme}
+\newtheorem{fteo}{Th\'eor\`eme}
+\newtheorem{fcor}{Corollaire}
+\newtheorem{fres}{R\'esultat}
+\newtheorem{frem}{Remarque}
+\newtheorem{exemple}{Exemple}
+\newtheorem{exo}{Exercice}
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%% PAGE DE GARDE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\thispagestyle{empty}
+
+
+\begin{center} {\Large S\'eries de fonctions 2005-2006} \end{center}
+
+\vspace*{1cm}
+ 
+\begin{center} {\huge {\bf S\'eries de $\ree$ et $\mathbb{C}$. }}\end{center}
+
+\vspace*{0.5cm}
+ 
+\begin{center} {\large {\it Support de cours, C. Carlet (d'apr\`es T. Guilbaud). }}\end{center}
+
+
+\vspace*{1cm}
+
+\tableofcontents
+
+\newpage
+
+
+\section{G\'en\'eralit\'es.}
+\subsection{D\'efinitions et convergence.}
+
+\noi Notons $E=\ree$ ou $\mathbb{C}$. Dans les deux cas, on notera de la m\^eme fa\c con $|\, . \,|$ la valeur absolue d'un r\'eel et le module d'un nombre complexe
+.
+
+\begin{fdefi}{\bf [S\'erie.]} La s\'erie  $\sum u_n$ de terme g\'en\'eral  $(u_n)_{n \in \nee}$, de $\ree$ ou $\cee$ est \'egale \`a la suite de terme g\'en\'eral
+$$S_n=u_0+u_1+ \hdots u_n = \ds \sum_{k=0}^n u_k.$$
+$S_n$ est appel\'e somme partielle de la s\'erie.
+\end{fdefi}
+Bien entendu, si la suite de terme g\'en\'eral  $(u_n)_{n \in \nee}$ commence \`a l'indice 1, on d\'efinit $S_n=u_1+ \hdots u_n = \ds \sum_{k=1}^n u_k.$
+
+Les s\'eries sont donc des cas particuliers de suites. Mais r\'eciproquement, toute suite est \'egalement une s\'erie, puisque la suite de terme g\'en\'eral  $(u_n)_{n \in \nee}$ est \'egale \`a la s\'erie dont le terme g\'en\'eral est \'egal \`a $u_0$ pour $n=0$ et \`a $u_n-u_{n-1}$ pour tout $n\geq 1$.
+
+\begin{fdefi}{\bf [Convergence, somme, reste.]} Soit $\sum u_n$ une s\'erie \`a valeurs dans $E$.
+\begin{itemize}
+\item On dit que la s\'erie $\sum u_n$ est \underline{convergente} quand la suite des sommes partielles converge.
+\item Lorsque la s\'erie $\sum u_n$ converge, le nombre $S= \ds \lim_{n \rightarrow +\infty} S_n$ s'appelle \underline{somme} de la s\'erie, not\'ee $\ds \sum_{n=0}^{+ \infty} u_n$.
+\item La suite de terme g\'en\'eral $R_n$ d\'efinie par $R_n = \ds S-S_n$ s'appelle la suite des \underline{restes} de la s\'erie.
+\end{itemize}
+\end{fdefi}
+
+
+\noi Etudier une s\'erie, c'est chercher sa nature, c'est-\`a-dire
+chercher si elle converge ou si elle diverge, puis t\^acher d'obtenir un
+maximum d'information (encadrement, vitesse de convergence...) sur sa somme.
+
+\begin{rem}
+Si on change les valeurs d'un nombre fini de termes de la suite $(u_n)_{n \in \nee}$, on ne change pas la nature de la s\'erie  $\sum u_n$. En effet, \`a partir du rang \'egal \`a l'indice maximum des termes modifi\'es, la nouvelle valeur de la somme partielle diff\`ere de son ancienne valeur par une constante.
+\end{rem}
+
+%\begin{exemple} $\bullet$ On a vu en exercice que la s\'erie $\sum \ds \frac{1}{n!}$, de terme g\'en\'eral $u_n=\ds \frac{1}{n!}$ est convergente et que sa somme est ${\rm e}$:
+%$$\ds \sum_{n=0}^{+ \infty} u_n={\rm e}.$$
+
+%\noi $\bullet$ On a aussi vu en exercice que la s\'erie $\sum \ds \frac{1}{n}$, de terme g\'en\'eral $u_n=\ds \frac{1}{n}$ est divergente.
+
+%\end{exemple}
+
+\bigskip
+
+
+\noi Ce que l'on sait sur les suites \`a valeurs dans $\ree$ ou $\mathbb{C}$ nous donne une condition n\'ecessaire et suffisante de convergence d'une s\'erie: le crit\`ere de Cauchy.
+
+\begin{prop} Soit $\sum u_n$ une s\'erie de $E$. Elle est convergente si et seulement si elle satisfait le crit\`ere de Cauchy des s\'eries:
+$$\forall \varepsilon>0 \; \; \exists N \in \nee, \quad \forall n>m\geq N \quad \left| \ds \sum_{k=m+1}^n u_k \right| \leq \varepsilon.$$
+\end{prop}
+
+
+
+
+
+\subsection{Premiers r\'esultats.}
+
+
+
+
+\begin{prop} Si la s\'erie $\sum u_n$ est convergente alors la suite $(u_n)_{n \in \nee}$ converge vers 0. \label{CN}
+\end{prop}
+\noi \proof La suite des sommes partielles $(S_n)_{n \in \nee}$ est convergente vers la somme $S$. De m\^eme $(S_{n+1})_{n \in \nee}$ converge vers $S$. On en tire la conclusion  car $u_n=S_{n+1}-S_n$. $\Box$ \\ \\
+
+
+\noi {\bf \underline{La r\'eciproque est fausse!}} En effet, il existe des s\'eries divergentes dont le terme g\'en\'eral tend vers 0, par exemple $\sum \ds \frac{1}{n}$. On ne peut donc en aucun cas d\'eduire la convergente d'une s\'erie du fait que son terme g\'en\'eral tend vers 0.
+
+\noi Dans la pratique, on utilise plut\^ot la contrapos\'ee de la proposition:
+
+\begin{center}
+\begin{tabular}{|l|}
+\hline\\
+Si $\ds \lim_{n \rightarrow 0} u_n \neq 0$ alors $\sum u_n$ diverge. \\ \\
+\hline
+\end{tabular}
+\end{center}
+
+\noi Cela nous assure que si la suite de terme g\'en\'eral $u_n$ ne tend pas vers $0$, alors la s\'erie $\sum u_n$ diverge. 
+
+\begin{exemple} La s\'erie de terme g\'en\'eral $u_n= \frac{n-1}{n}$ diverge
+\end{exemple}
+
+
+\begin{prop} Soient $\sum u_n$ et $\sum v_n$ deux s\'eries de $E$, convergentes et de limites respectives $S^u$ et $S^v$. La s\'erie de terme g\'en\'eral
+$$\lambda u_n + \mu v_n, \quad \lambda , \;\mu \in \ree $$
+est convergente et sa somme vaut $\lambda S^u + \mu S^v$. \label{op}
+\end{prop}
+
+\noi \proof C'est une cons\'equence directe des resultats concernant les
+op\'erations sur les limites des suites convergentes, appliqu\'es aux sommes partielles des deux s\'eries. $\Box$
+
+
+\begin{prop} {\bf [Convergence des s\'eries \`a termes positifs]} Soit $\sum u_n$ une s\'erie {\bf \`a termes positifs} (c'est-\`a-dire que $u_n \geq 0 \; \forall n \in \nee$) et soit $(S_n)_{n \in \nee}$ la suite des sommes partielles associ\'ee. On a les propri\'et\'es suivantes:
+\begin{itemize}
+\item $(S_n)_{n \in \nee}$ est croissante.
+\item $\sum u_n$ converge si et seulement si $(S_n)_{n \in \nee}$ est major\'ee.
+\item Si $\sum u_n$ admet $S$ pour limite alors
+$$S_n \leq S \quad \forall n \in \nee.$$
+\end{itemize} \label{termepos}
+\end{prop}
+
+
+\noi \proof C'est une cons\'equence directe du th\'eor\`eme fondamental. $\Box$
+
+
+
+\noi On peut d\'efinir une nouvelle notion de convergence pour les s\'eries: la convergence absolue.
+
+
+\subsection{Convergence absolue.}
+
+
+\begin{fdefi}{\bf [Convergence absolue.]} Une s\'erie $\sum u_n$ \`a valeurs dans $E$ est dite \\
+\underline{absolument convergente} (AC) lorsque la s\'erie $\sum |u_n|$ est convergente. 
+\end{fdefi}
+
+\begin{frem} Une s\'erie de la forme $\sum |u_n|$ est toujours \`a
+  termes positifs. \\
+Une s\'erie dont le terme g\'en\'eral \`a un {\it signe constant} \`a partir
+d'un certain rang est absolument convergente {\it si et seulement si}
+elle est convergente.
+
+\end{frem}
+
+\begin{exemple} La s\'erie $\ds \sum \frac{(-1)^n}{n!}$ est absolument convergente mais la s\'erie $\ds \sum \frac{(-1)^n}{n}$ ne l'est pas.
+
+\end{exemple}
+
+
+
+\noi La  notion de convergence absolue est plus forte que la notion de convergence.
+
+
+\begin{prop} Si une s\'erie \`a valeurs dans $E$ est absolument
+  convergente alors elle est convergente. 
+\begin{center}
+\begin{tabular}{|l|}
+\hline
+~\\
+Convergence absolue $\Rightarrow$ convergence.  \\ \\
+\hline
+\end{tabular}
+\end{center} 
+
+\end{prop}
+
+\noi \proof 
+La s\'erie $\sum |u_n|$ \'etant convergente, elle est donc de Cauchy. 
+Soit $\varepsilon>0$. Il existe $N \in \nee$ tel que 
+$$\forall n>m\geq N \quad  \ds \sum_{k=m+1}^n  |u_k| \leq \varepsilon.$$
+Or, l'in\'egalit\'e triangulaire donne
+$$ \ds \left|\sum_{k=m+1}^n u_k \leq  \right| \sum_{k=m+1}^n  |u_k|, $$
+donc la s\'erie $\sum u_n$ satisfait le crit\`ere de Cauchy. $\Box$
+
+{\footnotesize
+Voici une autre preuve, plus compliqu\'ee mais qui \'eclaire bien le r\'esultat. On commence par le cas o\`u $E=\ree$. Soit $\sum u_n$ une s\'erie absolument convergente. Notons ${\cal S}$ la somme de $\sum |u_n|$ et 
+
+$$\begin{array}{ll}
+u_n^+=\max(0,u_n), \; \; &\mbox{partie positive de $u_n$}, \\ \\
+
+u_n^-=\min(0,u_n),\; \;& \mbox{partie n\'egative de $u_n$}. \\
+\end{array}$$ 
+
+\noi On a $u_n=u_n^++u_n^-$ et $|u_n|=u_n^++u_n^-$. L'id\'ee de la preuve est de montrer que si $\sum |u_n|$ converge alors chacune des s\'eries $\sum u_n^+$ et 
+$\sum u_n^-$ converge. Montrons que $\sum u_n^+$ converge, la preuve pour $\sum u_n^-$ \'etant tout \`a fait similaire. Il est facile de v\'erifier que
+$$\forall n \in \nee \quad 0 \leq u_n^+ \leq |u_n|,$$
+donc $\sum u_n^+$ est une s\'erie \`a termes positifs et
+$$\forall n \in \nee \quad u_0^++ u_1^++ \hdots +u_n^+ \leq |u_0|+|u_1|+ \hdots +|u_n|,$$
+donc la suite des sommes partielles associ\'ee \`a $\sum u_n^+$ est major\'ee. \noi On en d\'eduit que $\sum u_n^+$ converge gr\^ace \`a la proposition \ref{termepos}. On peut montrer de la m\^eme fa\c con que $\sum u_n^-$ converge et donc, d'apr\`es la proposition \ref{op}, la s\'erie $\sum u_n$ de terme g\'gen\'eral 
+$u_n^++u_n^-$ est convergente. \\
+\noi On a donc montr\'e dans le cas o\`u $E=\ree$ que toute s\'erie absolument convergente est convergente. On obtient le m\^eme r\'esultat pour $E=\cee$ en d\'ecomposant $u_n$ de la fa\c con suivante
+$$u_n= \left[{\cal R}e(u_n)\right]^+ + \left[{\cal R}e(u_n)\right]^- +i\left[{\cal I}m(u_n)\right]^+ +i\left[{\cal I}m(u_n)\right]^-.$$}
+
+\noi A titre d'exemple, on va \'etudier la convergence de s\'eries de r\'ef\'erence bien connues, les s\'eries g\'eom\'etriques et les s\'eries de Riemann.
+
+\begin{prop}{\bf [S\'eries g\'eom\'etriques].}  Une s\'erie g\'eom\'etrique est une s\'erie de la forme $\sum q^n$, pour $q \in \mathbb{C}$. La nature d'une s\'erie g\'eom\'etrique la suivante.
+\begin{center}
+\begin{tabular}{|l|}
+\hline
+~\\
+~~~~~~~~~~~~~~~~~~~~~{\sc Nature d'une S\'erie G\'eom\'etrique.} \\ \\
+
+ Si $|q|<1$, alors la s\'erie $\sum q^n$ est absolument convergente et sa somme vaut $ \frac{1}{1-q}$ \\ 
+~\\
+Si $|q| \geq 1$, alors la s\'erie $\sum q^n$ diverge.  \\ \\
+\hline
+\end{tabular}
+\end{center} 
+\end{prop}
+
+
+\noi \proof Rappelons une identit\'e bien connue: $(1-q)(1+q+q^2+\hdots q^n)=1-q^{n+1}.$ En particulier, si $|q| \neq 1$, on a 
+$$1+|q|+|q|^2+\hdots |q|^n = \ds \frac{1-|q|^{n+1}}{1-|q|}.$$
+Si $|q| < 1$ alors $\ds \lim_{n \rightarrow +\infty} |q|^{n+1}=0$, donc
+$\ds \lim_{n \rightarrow +\infty} \frac{1-|q|^{n+1}}{1-|q|}$ existe donc $\sum |q|^n$, ce qui signifie que la s\'erie $\sum q^n$ est absolument convergente. Par un argument similaire, on obtient que 
+$$\ds \lim_{n \rightarrow +\infty}1+q+q^2+\hdots q^n=\frac{1}{1-q},$$
+donc la somme de la s\'erie est bien $ \frac{1}{1-q}$. \\
+
+\noi Dans le cas o\`u $|q| \geq 1$, on a  $\ds \lim_{n \rightarrow +\infty} q^{n} \neq 0$ donc la s\'erie diverge d'apr\`es la proposition \ref{CN}.
+$\Box$
+
+\begin{fdefi}{\bf [S\'eries de Riemann.]} Une s\'erie de Riemann est une s\'erie de la forme $\sum \ds \frac{1}{n^{\alpha}}$, avec $\alpha>0$.
+\end{fdefi}
+
+
+\begin{fteo}{\bf [Nature d'une s\'erie de Riemann.]}Une s\'erie de Riemann est convergente si et seulement si $\alpha>1.$
+\end{fteo}
+\begin{center}
+\begin{tabular}{|l|}
+\hline
+~\\
+~~~~~~~~~{\sc Nature d'une s\'erie de Riemann.} \\ \\
+
+La s\'erie $\sum \ds \frac{1}{n^{\alpha}}$ converge si et seulement si $\alpha>1$.  \\ \\
+\hline
+\end{tabular}
+\end{center}
+\noi \proof  $\bullet$ Montrons que la s\'erie harmonique $\sum \ds \frac{1}{n}$ diverge et que plus g\'en\'eralement, 
+pour $\alpha \leq 1$, la s\'erie de Riemann diverge. 
+
+Nous donnons deux preuves qui ont chacune leur int\'er\^{e}t.
+
+{\em Premi\`ere preuve}: pour tout entier positif ou nul $k$, on a $\frac{1}{2^k+1}+\dots +\frac{1}{2^{k+1}}\geq \frac{1}{2}$, puisque chaque terme est sup\'erieur ou \'egal \`a $\frac{1}{2^{k+1}}$ et que le nombre des termes est \'egal \`a $2^k$. On en d\'eduit que $S_{2^k}\geq \frac{k+2}{2}$. Donc la suite des sommes partielles n'est pas born\'ee.
+
+{\em Deuxi\`eme preuve} (comparaison avec une int\'egrale): pour tout entier positif $n$ on a $\frac{1}{n}\geq \int_n^{n+1} \frac{1}{t} dt$, puisque la fonction $\frac{1}{t}$ est major\'ee par $\frac{1}{n}$ sur l'intervalle $[n,n+1]$ et que cet intervalle est de longueur 1. On en d\'eduit $\sum_{i=1}^n \frac{1}{i^{\alpha}}\geq \sum_{i=1}^n \frac{1}{i}\geq \int_1^{n+1} \frac{1}{t} dt=\ln(n+1)$.
+
+\noi $\bullet$ Nous donnons \'egalement deux preuves de la convergence de la s\'erie $\sum \ds \frac{1}{n^{\alpha}}$ pour $\alpha>1$.
+
+{\em Premi\`ere preuve} (comparaison avec une int\'egrale): pour tout entier $n\geq 2$ on a $\frac{1}{n^{\alpha}}\leq \int_{n-1}^n \frac{1}{t^{\alpha}} dt$, puisque la fonction $\frac{1}{t^{\alpha}}$ est minor\'ee par $\frac{1}{n^{\alpha}}$ sur l'intervalle $[n-1,n]$ et que cet intervalle est de longueur 1. On en d\'eduit $\sum_{i=1}^n \frac{1}{i^{\alpha}}\leq 1+ \int_1^n \frac{1}{t^{\alpha}} dt=1+ \int_1^n t^{-\alpha} dt=1+[\frac{t^{-\alpha +1}}{-\alpha +1}]_1^n=1+\frac{n^{-\alpha +1}}{-\alpha +1}-\frac{1}{-\alpha +1}=1-\frac{n^{-\alpha +1}}{\alpha -1}+\frac{1}{\alpha -1}\leq 1+\frac{1}{\alpha -1} $. Donc la suite des sommes partielles est major\'ee, donc la s\'erie, qui est \`a termes positifs, converge.
+
+{\em Deuxi\`eme preuve}: 
+Soit $(S_n)_{n \geq 1}$ la suite des sommes partielles associ\'ee. Nous allons montrer que la suite extraite  $(S_{2^n})_{n \geq 0}$ converge. Pour $n \in \nee$, on a 
+$$S_{2^n}= \ds \sum_{k=1}^{2^n} \frac{1}{k^{\alpha}}= 1+ \sum_{p=1}^n \left(\sum_{k=2^{p-1}+1}^{2^p} \frac{1}{k^{\alpha}} \right).$$
+
+\noi Or, $p$ \'etant fix\'e, $\forall k \in \{2^{p-1}+1, \hdots,2^p \}$, $\ds 0 \leq \frac{1}{k^{\alpha}} \leq \frac{1}{(2^{p-1})^{\alpha}}$, donc 
+$$\ds \sum_{k=2^{p-1}+1}^{2^p} \frac{1}{k^{\alpha}} \leq \frac{2^{p-1}}{(2^{p-1})^{\alpha}}=\frac{1}{(2^{\alpha-1})^{p-1}}. $$
+\noi Finalement, pour tout $n \in \nee$, on a 
+$$S_{2^n} \leq 1+ \sum_{p=1}^n \left( \frac{1}{2^{\alpha-1}} \right)^{p-1}.$$
+La somme  de droite est la somme partielle d'une s\'erie g\'eom\'etrique
+de raison $\frac{1}{2^{\alpha-1}} \in ]0,1[$, donc la suite
+$(S_{2^n})_{n \geq 0}$ converge. Sa limite majore $S_n$ pour tout
+$n$. On en d\'eduit que $\sum \ds \frac{1}{n^{\alpha}}$ est
+convergente. $\Box$\\ \\
+
+
+
+\medskip
+
+\noi Arriv\'e \`a ce stade du cours, on peut d\'ej\`a commencer \`a ordonner les diff\'erents r\'esultats obtenus pour d\'egager un plan d'\'etude d'une s\'erie.
+
+
+\noi {\sc \underline{Premier plan d'\'etude d'une s\'erie.}} Pour \'etudier la nature d'une s\'erie $\sum u_n$ on peut suivre le plan (partiel) suivant.
+\begin{description}
+\item[1.] Etude de $\ds \lim_{n \rightarrow +\infty} u_n$.
+    \begin{description}
+       \item[1.1] Si $\ds \lim_{n \rightarrow +\infty} u_n \neq 0$, c'est fini, la s\'erie diverge.
+      \item[1.2] Si $\ds \lim_{n \rightarrow +\infty} u_n= 0$, on ne peut pas conclure, on continue, en {\bf 2.}
+     \end{description}
+
+\item[2.] Etude de la convergence abolue de $\sum u_n$.
+\begin{description}
+        \item[2.1] Si $\sum |u_n|$ converge, c'est fini, la s\'erie est absolument convergente, donc convergente.
+    \item[2.2] Si $\sum |u_n|$ diverge, la s\'erie n'est pas absolument
+    convergente, on continue, \`a suivre.....
+\end{description}
+\end{description}
+
+
+
+\noi Ainsi, on est toujours amen\'e au point {\bf 2.} du plan \`a \'etudier une s\'erie \`a termes positifs. De plus, comme on l'a vu \`a la proposition \ref{termepos}, ces s\'eries ont des propri\'et\'es particuli\`eres qui vont simplifier leur \'etude. C'est l'objet de la prochaine section.
+
+
+\section{S\'eries AC}
+
+
+\noi Cette section est ordonn\'ee de la fa\c con suivante: on va commencer par \'etablir  des r\`egles de comparaison g\'en\'erales pour la  convergence absolue des s\'eries (dans le cas des s\'eries \`a termes positifs, ces r\'esultats porteront donc sur la convergence usuelle), c'est-\`a-dire des r\`egles permettant d'\'etablir la nature d'une s\'erie \`a partir de la nature d'une autre s\'erie. Ensuite on va particulariser ces r\`egles aux cas de s\'eries de r\'ef\'erences dont on conna\^{\i}t par avance la nature: les s\'eries de Riemann et les s\'eries g\'eom\'etriques.
+
+\subsection{Th\'eor\`emes g\'en\'eraux de comparaison.}
+
+\begin{fteo}{\bf [Premier th\'eor\`eme de comparaison]} \label{teo-comp1} Soient $\sum u_n$ et $\sum v_n$ deux s\'eries telles qu'il existe $n_0 \in \nee$ tel que $$\forall n \geq n_0 \quad 0 \leq |u_n| \leq |v_n|.$$  Si $\sum v_n$ est AC, alors $\sum u_n$ est AC.
+\end{fteo}
+
+\noi \proof C'est une cons\'equence directe de la proposition \ref{termepos}. $\Box$
+
+\begin{fteo} {\bf [Deuxi\`eme  th\'eor\`eme de comparaison]}\label{teo-comp} Soient $\sum u_n$ et $\sum v_n$ deux s\'eries telles que
+$$\ds \lim_{n \rightarrow +\infty }   \frac{|u_n|}{|v_n|} = k  \; \in \ree^+.$$
+Si $\sum v_n$ est AC, alors $\sum u_n$ est AC.
+\end{fteo} 
+
+\noi \proof Puisque la suite de terme g\'en\'eral $\frac{|u_n|}{|v_n|}$ est convergente, elle est major\'ee  par un nombre $M$.
+On applique alors le th\'eor\`eme pr\'ec\'edent \`a $u_n$ et $Mv_n$ pour conclure.
+$\Box$
+
+
+\begin{frem} Le th\'eor\`eme pr\'ec\'edent inclut en particulier le cas o\`u les termes g\'en\'eraux des deux s\'eries sont \'equivalents: $k=1$.
+\end{frem}
+
+
+
+\begin{fteo}{\bf [Troisi\`eme  th\'eor\`eme de comparaison]}\label{teo-comp2} Soient $\sum u_n$ et $\sum v_n$ deux s\'eries  telles qu'il existe $n_0 \in \nee$ tel que $$\forall n \geq n_0 \quad \ds \frac{|u_{n+1}|}{|u_n|} \leq \frac{|v_{n+1}|}{|v_n|}.$$ Alors, si $\sum v_n$ est AC, alors $\sum u_n$ est AC. 
+\end{fteo}
+
+\noi \proof Par hypoth\`ese, on a $$\forall n \geq n_0 \quad \ds \frac{|u_{n+1}|}{|v_{n+1}|} \leq \frac{|u_n|}{|v_n|}$$
+(notons que l'hypoth\`ese implique que $v_n$ est non nul pour tout $n \geq n_0$, ce qui implique que $v_{n+1}$ est non nul pour tout $n \geq n_0$, on peut donc diviser par $|v_{n+1}|$). Donc la suite de terme g\'en\'eral $\frac{|u_n|}{|v_n|}$ est d\'ecroissante donc major\'ee par un nombre $M$. On applique alors le premier th\'eor\`eme de comparaison \`a $u_n$ et $Mv_n$ pour conclure. $\Box$
+
+\noi On peut tirer des r\`egles pratiques de calcul pour l'\'etude des s\'eries  en particularisant ces deux th\'eor\`emes tr\`es simples \`a des s\'eries connues, dites de r\'ef\'erence. Dans les deux sections suivantes, nous \'etablissons de telles r\`egles, avec successivement les s\'eries de Riemann et les s\'eries g\'eom\'etriques comme s\'eries de r\'ef\'erence.
+
+\subsection{Comparaison d'une s\'erie avec une s\'erie de Riemann}
+
+
+\noi Tr\`es souvent, l'\'etude d'une s\'erie  $\sum u_n$ se ram\`enera au calcul de la limite de la suite $n^\alpha |u_n|$, afin d'appliquer le th\'eor\`eme \ref{teo-comp}. 
+
+
+\begin{prop} Soit $\sum u_n$ une s\'erie  telle que 
+$$\ds \lim_{n \rightarrow +\infty} n^\alpha |u_n|=k \in \ree_+ \cup \{+\infty\}.$$
+On a le r\'esultat suivant:
+\begin{center}
+\begin{tabular}{|l|}
+\hline
+~\\
+~~~~~~~~{\sc Comparaison avec une s\'erie de Riemann:}\\ \\
+
+Si $\ds \lim_{n \rightarrow +\infty} n^\alpha |u_n| \in ]0, +\infty[$ alors $\sum |u_n|$ et $\sum \ds \frac{1}{n^\alpha}$ ont m\^eme nature.\\ \\
+Si $\ds \lim_{n \rightarrow +\infty} n^\alpha |u_n|=0$ {\bf et} $\alpha>1$ alors $\sum u_n$ est AC. \\ \\
+Si $\ds \lim_{n \rightarrow +\infty} n^\alpha |u_n|=+\infty$ {\bf et} $\alpha\leq1$ alors $\sum u_n$ n'est pas AC. \\ \\
+\hline
+\end{tabular}
+\end{center}
+
+\end{prop}
+
+\noi \proof C'est une application directe du deuxi\`eme th\'eor\`eme de comparaison. Le dernier point, cas o\`u $\ds \lim_{n \rightarrow +\infty} n^\alpha |u_n|=+\infty$ est laiss\'e en exercice. $\Box$
+
+
+\noi Un cas particulier des th\'eor\`emes pr\'ec\'edents est celui o\`u le 
+terme g\'en\'eral d'une s\'erie  est \'equivalent \`a $\ds  k \frac{1}{n^{\alpha}}$, $k \in \ree$, au voisinage de $+\infty$. La s\'erie de d\'epart aura alors la m\^eme nature que la s\'erie de Riemann correspondante. Rappelons que deux suites $(u_n)_{n \in \nee}$ et $(v_n)_{n \in \nee}$ sont \'equivalentes au voisinage de $+\infty$, not\'e $u_n  v_n$ si
+$$u_n=v_n+o(v_n).$$
+
+\begin{exemple} Consid\'erons la s\'erie $\ds \sum(1-\cos(\frac{1}{n}))$. On sait que (d\'eveloppement limit\'e \`a l'ordre 2 de la fonction $\cos$ au voisinage de 0) $\ds \cos(\frac{1}{n})=1- \frac{1}{2 n^2} + o\left(\frac{1}{n^2} \right)$,
+donc
+$$1-\cos(\frac{1}{n}) \sim   \frac{1}{2 n^2},$$
+et la s\'erie est donc convergente.
+\end{exemple}
+
+\noi Il faut bien s'assurer de la positivit\'e des termes de la s\'erie que l'on \'etudie avant d'utiliser ces arguments comme le montre l'exemple qui sera trait\'e \`a la fin du chapitre sur les s\'eries num\'eriques. 
+
+\subsection{Comparaison d'une s\'erie avec une s\'erie g\'eom\'etrique}
+
+\noi La nature d'une s\'erie g\'eom\'etrique en fonction de sa raison a d\'ej\`a \'et\'e \'etablie dans l'exemple 1. En utilisant les s\'eries g\'eom\'etriques comme s\'eries de r\'ef\'erence, on obtient des r\`egles de convergence tr\`es simples \`a mettre en \oe uvre.
+
+\begin{fteo}{\bf [R\`egle de Cauchy.]} Soit $\sum u_n$ une s\'erie . Supposons que $$\ds \lim_{n \rightarrow +\infty} |u_n|^{\frac{1}{n}} =\ell.$$ 
+On a le r\'esultat suivant:
+\begin{center}
+\begin{tabular}{|l|}
+\hline
+~\\
+~~~~~~~~~~~~~~~~{\sc R\`egle de Cauchy:}\\ \\
+
+Si $\ds \lim_{n \rightarrow +\infty} |u_n|^{\frac{1}{n}}=\ell<1$ alors $\sum u_n$ est AC.\\ \\
+Si $\ds \lim_{n \rightarrow +\infty} |u_n|^{\frac{1}{n}}=\ell>1$ alors $\sum u_n$ n'est pas AC. \\ \\
+\hline
+\end{tabular}
+\end{center}
+\end{fteo}
+
+\noi \proof  Si $\ds \lim_{n \rightarrow +\infty} |u_n|^{\frac{1}{n}} =\ell < 1$, alors il existe $\lambda \in ]0, \ell[$ et $n_0 \in \nee$ tels que
+$$\forall n \geq n_0 \quad 0 \leq u_n \leq \lambda^n.$$
+
+\noi On obtient le premier point  en utilisant le th\'eor\`eme \ref{teo-comp1} avec la s\'erie g\'eom\'etrique $\sum \lambda^n$, qui converge. Le deuxi\`eme point s'obtient de mani\`ere similaire.$\Box$
+
+
+\begin{frem} Dans le cas o\`u $\ell>1$, on peut en fait facilement montrer que 
+$$\lim_{n \rightarrow +\infty} u_n=+\infty.$$
+\end{frem}
+
+
+\begin{frem} Dans la r\`egle de Cauchy, le cas o\`u $\ell=1$ est dit ``cas douteux''. C'est un cas o\`u on ne peut pas conclure. En effet, consid\'erons les deux s\'eries de Riemann $\sum \frac{1}{n}$ et $\sum \frac{1}{n^2}$. La premi\`ere diverge et la seconde converge et il est facile d'\'etablir que
+$$\ds \lim_{n \rightarrow +\infty} \sqrt[n]{\frac{1}{n}}=1$$
+et 
+$$\ds \lim_{n \rightarrow +\infty} \sqrt[n]{\frac{1}{n^2}}=1.$$
+\end{frem}
+
+
+
+
+
+\noi Comme on le voit dans la d\'emonstration, on peut reformuler le th\'eor\`eme sans faire l'hypoth\`ese que la limite $\ell$ existe:
+\begin{itemize}
+\item s'il existe $\lambda <1$ et $n_0 \in \nee$ tels que
+$$\forall n \geq n_0 \quad 0 \leq  |u_n|^{\frac{1}{n}} \leq \lambda,$$ alors $\sum u_n$ converge;
+\item s'il existe $\lambda >1$ et $n_0 \in \nee$ tels que
+$$\forall n \geq n_0 \quad  |u_n|^{\frac{1}{n}} \geq \lambda,$$ alors $\sum u_n$ diverge.
+\end{itemize}
+
+\noi On pourra faire la m\^eme remarque pour la r\`egle de d'Alembert.
+
+\begin{fteo}{\bf [R\`egle de d'Alembert.]} Soit $\sum u_n$ une s\'erie \`a termes strictement positifs. Supposons que $$\ds \lim_{n \rightarrow +\infty} \frac{u_{n+1}}{u_n} =\ell.$$ 
+On a le r\'esultat suivant:
+\begin{center}
+\begin{tabular}{|l|}
+\hline
+~\\
+~~~~~~~~~~~{\sc R\`egle de d'Alembert:}\\ \\
+
+Si $\ds \lim_{n \rightarrow +\infty} \frac{u_{n+1}}{u_n}=\ell<1$ alors $\sum u_n$ converge.\\ \\
+Si $\ds \lim_{n \rightarrow +\infty}  \frac{u_{n+1}}{u_n}=\ell>1$ alors $\sum u_n$ diverge. \\ \\
+\hline
+\end{tabular}
+\end{center}
+\end{fteo}
+
+
+\noi \proof Si $\ds \lim_{n \rightarrow +\infty} \frac{u_{n+1}}{u_n} =\ell < 1$, alors il existe $\lambda \in ]0, \ell[$ et $n_0 \in \nee$ tels que
+$$\forall n \geq n_0 \quad 0 \leq \frac{u_{n+1}}{u_n} \leq \lambda.$$ On obtient le premier point r\'esultat en utilisant le th\'eor\`eme \ref{teo-comp2} avec la s\'erie g\'eom\'etrique $\sum \lambda^n$ qui est convergente. Le deuxi\`eme point s'obtient de mani\`ere similaire. $\Box$
+
+\begin{frem} Dans le cas o\`u $\ell>1$, on peut, comme pour la r\`egle de d'Alembert, montrer que 
+$$\lim_{n \rightarrow +\infty} u_n=+\infty.$$
+\end{frem}
+
+
+
+\noi Dans ces deux th\'eor\`emes, on ne conclut rien dans le cas o\`u la
+limite $\ell=1$. Pour les deux r\`egles, ce cas est dit ``douteux'' car
+il inclut aussi bien des s\'eries convergentes que divergentes
+(consid\'erer par exemple $\sum \frac{1}{n}$ et $\sum
+\frac{1}{n^2}$). Le th\'eor\`eme suivant nous indique que si la r\`egle
+de Cauchy ne permet pas de conclure alors la r\`egle
+de d'Alembert ne permet pas de conclure non plus. 
+
+
+\begin{fteo}{\bf [``d'Alembert $\Rightarrow$ Cauchy'']} Soit $(u_n)_{n \in \nee}$ une suite de r\'eels strictement positifs. \\
+Si $\ds \frac{|u_{n+1}|}{|u_n|}  \ov{\rightarrow}_{n \rightarrow +\infty} \ell$ alors $\ds |u_n|^{\frac{1}{n}} \ov{\rightarrow}_{n \rightarrow +\infty} \ell$.
+\end{fteo}
+
+\noi \proof   On se limitera au cas o\`u $\ell \in ]0, +\infty[$, les cas limite $\ell=0$ et $\ell=+\infty$ se traitant de mani\`ere analogue. Sans perte de g\'en\'eralit\'e, on peut supposzer les suites \`a termes positifs. On suppose donc que $\ds \frac{u_{n+1}}{u_n}  \ov{\longrightarrow}_{n \rightarrow +\infty} \ell$. Par d\'efinition et puisque que la suite est suppos\'ee positive,
+$$\forall \varepsilon >0 \; \; \exists N \in \nee, \quad \forall n \geq N \; \;  0< \frac{u_{n+1}}{u_n} \leq \ell + \varepsilon.$$
+\noi Soit $n>N$. On r\'e\'ecrit l'in\'egalit\'e pr\'ec\'edente pour chaque entier compris entre $N$ et $n$:
+$$0< \frac{u_{N+1}}{u_N} \leq \ell + \varepsilon, \quad 0< \frac{u_{N+2}}{u_{N+1}} \leq \ell + \varepsilon, \quad \hdots, \quad 0< \frac{u_{n}}{u_{n-1}} \leq \ell + \varepsilon.$$
+En multipliant les membres entre eux, on obtient
+$$0<\frac{u_{n}}{u_N} \leq (\ell + \varepsilon)^{n-N},$$
+ou encore
+$$0<(u_n)^{\frac{1}{n}} \leq u_N^{\frac{1}{n}} (\ell+\varepsilon)^{1-\frac{N}{n}}.$$  
+Puisque $\ds \lim_{n \rightarrow +\infty} (u_N)^{\frac{1}{n}}=1$ et $\ds \lim_{n \rightarrow +\infty} (\ell+\varepsilon)^{1-\frac{N}{n}}=\ell+\varepsilon$, il existe $N' \in \nee$ tel que pour $n \geq N'$, $$(u_N)^{\frac{1}{n}} (\ell+\varepsilon)^{1-\frac{N}{n}}  \leq \ell + \varepsilon +\varepsilon.$$ 
+\noi Finalement, pour $n \geq \max(N,N')$, on a 
+$$0<u_n^{\frac{1}{n}} \leq \ell + 2 \varepsilon.$$
+$\Box$
+
+
+
+\subsection{{\footnotesize Compl\'ements sur la comparaison s\'eries-int\'egrales}}
+
+{\footnotesize 
+
+\begin{fdefi} {\bf [Int\'egrale impropres.]} Soit $f: \; [a, +\infty[ \rightarrow \ree$ une application continue. On dit que l'int\'egrale de $f$ converge sur $[a, +\infty[$ si 
+$$\ds \lim_{x \rightarrow +\infty} \int_a^x f(t) dt \; \mbox{existe dans $\ree$.}$$
+
+\noi On note alors cette limite
+$$\int_a^{+\infty} f(t) dt$$
+et on l'appelle \underline{int\'egrale impropre} de $f$ sur $[a, +\infty[$. Dans le cas contraire, on dit qu'elle diverge.
+\end{fdefi}
+
+
+\begin{exemple} {\bf Int\'egrales de Riemann en $+\infty$:}   $\quad \ds \int_1^{+\infty} \frac{ dt}{t^{\alpha}}$. Soit $x>1$. un calcul direct donne
+$$\ds \int_1^{x} \frac{ dt}{t^{\alpha}} \quad = \quad \left\{
+\begin{array}{ll}
+\ds \frac{1}{1-\alpha} \left( x^{1-\alpha} -1 \right) \quad & \mbox{si $\alpha \neq 1$}, \\ \\
+
+\log(x) \quad & \mbox{si $\alpha = 1$}.
+\end{array} \right .$$
+\noi On en d\'eduit:
+\begin{itemize}
+\item Si $\alpha \leq 1$, $\quad \ds \int_1^{+\infty} \frac{ dt}{t^{\alpha}}$ diverge. \\
+
+\item  Si $\alpha \leq 1$, $\quad \ds \int_1^{+\infty} \frac{ dt}{t^{\alpha}}=\frac{1}{\alpha -1}$. \\
+\end{itemize}
+\end{exemple}
+
+\noi Un premier r\'esultat concernant les fonctions \`a valeurs dans $\ree^+$ va \^etre \'etabli (on notera une similarit\'e \'evidente avec les s\'eries \`a termes positifs). Quelques rappels sont n\'ecessaires pour en faire la preuve.
+
+
+{\footnotesize \noi Tout d'abord rappelons de fa\c con rigoureuse la d\'efinition de  la limite d'une fonction en $+ \infty$. Soit $g: \; [a, +\infty[ \rightarrow \ree$. On dit que $g$ admet $\omega$ pour limite en $+ \infty$ si
+$$\forall \varepsilon>0 \; \; \exists R>0 \quad \forall x \in [a, +\infty[, \; \; x \geq R \; \Rightarrow |f(x)-\omega| \leq \varepsilon.$$  
+\noi On dit que $g$ tend vers $+\infty$ en $+ \infty$ si
+$$\forall A>0 \; \; \exists R>0 \quad \forall x \in [a, +\infty[, \; \; x \geq R \; \Rightarrow f(x) > A.$$  
+
+\begin{prop} Soit $g: \; [a, +\infty[ \rightarrow \ree$ une fonction \underline{croissante}. Alors
+$$\ds \lim_{x \rightarrow +\infty} g(x) \; \; {\rm existe } \quad \Leftrightarrow \quad g \; \; \mbox{ est  major\'ee  sur } \ree.$$
+De plus, si $\ds \lim_{x \rightarrow +\infty} g(x) $ n'existe pas dans $\ree$, elle vaut $+\infty$. 
+\end{prop}
+
+
+\noi \proof Commen\c cons par $\Leftarrow$. Si $g$ est major\'ee sur $\ree$, alors l'ensemble $g(\ree)$ est (non vide) major\'e. Il admet donc une borne sup\'erieure $\beta$. Montrons que $\ds \lim_{x \rightarrow +\infty} g(x)=\beta.$ Par d\'efinition de la borne sup\'erieure, 
+$$\forall \varepsilon>0 \quad \exists \bar{x} \in g(\ree) \quad \beta -\varepsilon \leq g(\bar{x}) \leq \beta.$$
+Fixons $\varepsilon>0$ et le $\bar{x}$ correspondant. Puisque $\beta$ est un majorant de $g(\ree)$, $\forall x \geq \bar{x}, \quad g(x) \leq \beta$. D'autre part, puisque $g$ est croissante,  $\forall x \geq \bar{x}, \quad \beta -\varepsilon \leq g(x)$. Finalement, on a,
+$$\forall x \in \bar{x} \quad |g(x)-\beta| \leq \varepsilon,$$
+ce qu'il fallait d\'emontrer. \\ \\
+
+\noi Maintenant $\Rightarrow$. Inversement, supposons que $g$ n'est pas major\'ee. Alors, 
+$$\forall A>0 \quad \exists \bar{x} >A \quad g(\bar{x}) \geq A.$$
+Puisque $g$ est croissante, on obtient,
+$$\forall A>0 \quad \exists \bar{x}  \; \;  \forall x \geq \bar{x} \quad  g(x)\geq A,$$
+ce qui signifie $\ds \lim_{x \rightarrow +\infty} g(x) =+\infty$.  $\Box$
+
+} 
+
+
+\begin{prop} Soit $f: \; [a, +\infty[ \rightarrow \ree_+$ une fonction continue. L'int\'egrale $\ds \int_a^{+\infty} f(t) dt$ converge si et seulement si la fonction $F: \; x \ds \mapsto \int_a^{x} f(t) dt$ est major\'ee.
+\end{prop}
+
+\noi \proof Puisque $f$ est positive, $F$ est croissante et le r\'esultat d\'ecoule de la proposition pr\'ec\'edente. $\Box$
+
+\noi On en tire le r\'esultat suivant, tr\`es utile dans la pratique.
+
+\begin{fteo}{\bf [Comparaison s\'erie-int\'egrale.]} Soit $f: \; [a, +\infty[ \rightarrow \ree_+$, continue. Posons $X_0=a$ et soit $(X_n)_{n \in \nee}$ une suite strictement croissante \`a valeurs dans $[a, +\infty[$ telle que $\ds \lim_{n \rightarrow +\infty} X_n =+\infty$. Posons $u_n=\ds \int^{X_n}_{X_{n+1}} f(t)dt, \quad n  \in \nee.$ \\
+L'int\'egrale $\ds \int_a^{+\infty} f(t) dt$ converge si et seulement la s\'erie $\sum u_n$ converge. Dans ce cas, $$\ds \int_a^{+\infty} f(t) = \sum u_n.$$
+\end{fteo}
+
+\noi \proof D'abord $\Rightarrow$. Si $\ds \int_a^{+\infty} f(t) dt$ converge, notons $S$ sa valeur. Puisque $f \geq 0$, pour tout $n \in \nee$, $\quad \ds \sum_{k=0}^n u_k= \int_a^{X_n} f(t) dt \leq S$ donc, $\sum u_n$ \'etant \`a termes positifs, la s\'erie est convergente. De plus, en passant \`a la limite, on obtient
+$$\sum u_n=\ds \int_a^{+\infty} f(t) dt=S.$$ 
+Montrons  $\Leftarrow$. Si $\sum u_n$ converge, soit $s$ sa somme, et soit $X \in \ree^+$. Puisque $(X_n)_{n \in \nee}$ diverge vers $+\infty$, il existe $n_0$ tel que $X_{n_0} \geq X$ donc
+$$\ds \int_a^{X} f(t) dt \leq \int_{a}^{X_n} f(t)dt \leq s, $$
+donc $\ds \int_a^{+\infty} f(t) dt$ converge, d'apr\`es la proposition pr\'ec\'edente, et $S=s$, d'apr\`es ce que l'on vient de d\'emontrer.   $\Box$
+
+
+\noi On utilisera dans la pratique un corollaire de ce r\'esultat.
+
+\begin{fcor} Soit $f: \; \ree^+ \rightarrow \ree^+$, continue,
+  \underline{positive et d\'ecroissante}. L'int\'egrale $\ds \int_0^{+\infty} f(t) dt$ et la s\'erie $\sum f(n)$ sont de m\^eme nature.
+\end{fcor}
+
+\noi \proof  Prenons $X_n=n$ et $u_n= \ds \int_{n}^{n+1} f(t)dt$ pour
+tout $n  \in \nee$, d'apr\`es le th\'eor\`eme pr\'ec\'edent,  $\ds
+\int_0^{+\infty} f(t) dt$ et la s\'erie $\sum u_n$ sont de m\^eme
+nature. Notons $(S_n)_{n \in \nee}$ la suite des sommes partielles
+associ\'ee. Comme $f$ est d\'ecroissante, $$\forall x \in [n, n+1] \quad f(x) \in [f(n+1), f(n)],$$
+d'o\`u en int\'egrant, pour tout $n \in \nee$,
+$$f(n+1) \leq  \ds \int_{n}^{n+1} f(t)dt \leq f(n).$$
+On obtient donc, pour tout $n \in \nee$,
+$$\begin{array}{ccccc}
+u_1 &\leq& \ds \int_{0}^{1} f(t)dt &\leq& u_0 \\ \\
+
+u_2 &\leq& \ds \int_{1}^{2} f(t)dt &\leq& u_1 \\ \\ 
+
+\vdots &\leq& \vdots &\leq&  \vdots \\\\ 
+
+u_{n+1} &\leq& \ds \int_{n}^{n+1} f(t)dt &\leq& u_n. \\ \\
+
+\end{array}$$
+En sommant membre \`a membre et en utilisant la relation de Chasles, on
+obtient
+$$S_{n+1} - u_1 \leq \int_{0}^{n+1} f(t)dt \leq S_{n},$$ 
+
+\noi ce qui donne le r\'esultat. $\Box$
+
+\noi Cela permet, par exemple, de retrouver plus simplement le r\'esultat de convergence des s\'eries de Riemann. 
+}
+
+ 
+\section{S\'eries semi-convergentes.}
+
+\noi Dans cette section, nous nous int\'eressons aux s\'eries qui ne sont pas absolument convergentes. Nous allons donc \'etablir quelques r\'esultats g\'en\'eraux de convergence pour des s\'eries \`a termes quelconques dans $E(=\ree$ ou $ \mathbb{C})$.
+
+
+\begin{fdefi}{\bf [S\'erie semi-convergente.]} Une s\'erie est dite semi-convergente si elle est convergente mais pas absolument convergente.
+\end{fdefi}
+
+\noi On remarquera qu'un telle s\'erie ne peut pas avoir un terme g\'en\'eral de signe constant (car dans ce cas, convergence et absolue convergence sont \'equivalentes.)
+
+
+\subsection{S\'eries altern\'ees.}
+
+\begin{fdefi}{\bf [S\'erie altern\'ee.]} On dit qu'une s\'erie $\sum u_n$ \`a valeur dans $\ree$ est altern\'ee si son terme g\'en\'eral est de la forme $u_n=(-1)^n \alpha_n$ avec $\alpha_n \geq 0$.
+\end{fdefi}
+
+\begin{fteo}{\bf [Convergence d'une s\'erie altern\'ee.]} Soit $\sum (-1)^n \alpha_n$ une s\'erie altern\'ee. On a le r\'esultat suivant:
+\begin{center}
+\begin{tabular}{|c|}
+\hline
+~\\
+{\sc Convergence d'une s\'erie altern\'ee:}\\ \\
+
+Si la suite $(\alpha_n)_{n \in \nee}$ \underline{d\'ecro\^{\i}t} vers 0 alors  \\ \\
+
+$\sum (-1)^n \alpha_n$\\ \\
+
+est convergente et \\ \\
+
+$\forall n \in \nee \quad |R_n| \leq \alpha_{n+1}.$\\ \\
+\hline
+\end{tabular}
+\end{center}
+\end{fteo}
+
+
+
+\noi \proof Soit $(S_n)_{n \in \nee}$ la suite des sommes partielles associ\'ee \`a la s\'erie. On va montrer que les deux sous-suites $(S_{2n})_{n \in \nee}$ et $(S_{2n+1})_{n \in \nee}$ sont adjacentes. \\
+Puisque $(\alpha_n)_{n \in \nee}$ est d\'ecroissante,  pour tout $n \in \nee$, $$ S_{2(n+1)}-S_{2n}=\alpha_{2n+2}-\alpha_{2n+1} \leq 0, $$
+et $$S_{2(n+1)+1}-S_{2n+1}=-\alpha_{2n+3}+\alpha_{2n+2} \geq 0. $$
+On en d\'eduit que $(S_{2n})_{n \in \nee}$ est d\'ecroissante et que
+$(S_{2n+1})_{n \in \nee}$ est d\'ecroissante.
+Comme $(\alpha_n)_{n \in \nee}$ d\'ecro\^{\i}t vers 0, la suite  $S_{2n+1}-S_{2n}=-\alpha_{2n+1}$ cro\^{\i}t vers 0, (par valeurs n\'egatives). Donc les deux suites sont bien adjacentes. Elles admettent une limite commune $S$, qui est aussi la limite de $(S_n)_{n \in \nee}$.  Montrons maintenant la majoration du reste. D'apr\`es ce que l'on vient de montrer, on a 
+$$\forall n \in \nee \quad S_{2n+1} \leq S \leq S_{2n+2} \leq S_{2n}.$$
+On en d\'eduit les relations suivantes, pour tout $n \in \nee$,
+$$\begin{array}{lcl}
+|R_{2n}| &=& |S-S_{2n}| \\ \\
+
+    &=& S_{2n}-S \\ \\
+    
+&\leq& S_{2n}-S_{2n+1} = \alpha_{2n+1},
+\end{array}$$
+et 
+$$\begin{array}{lcl}
+|R_{2n+1}| &=& |S-S_{2n+1}| \\ \\
+
+    &=& S-S_{2n+1} \\ \\
+    
+&\leq& S_{2n+2}-S_{2n+1} = \alpha_{2n+2}.
+\end{array}$$
+
+
+\noi On obtient donc bien $\forall n \in \nee \quad |R_{n}| \leq \alpha_{n+1}.$ $\quad \Box$
+
+
+\begin{exemple} Les s\'eries $\ds \sum \frac{(-1)^n}{n}$ et $\ds \sum \frac{(-1)^n}{\sqrt{n}}$ sont convergentes (mais pas absolument convergentes).
+\end{exemple}
+
+\section{S\'eries commutativement convergentes}
+\begin{fdefi} On dit qu'une s\'erie $\sum u_n$ est commutativement convergente si elle est convergente et si, pour toute bijection $\sigma$ de $\nee$ dans $\nee$, la s\'erie $\sum u_{\sigma(n)}$ est convergente et a m\^{e}me somme que $\sum u_n$.
+\end{fdefi}
+
+\begin{fteo} Soit $\sum u_n$ une s\'erie \`a valeurs dans $\ree$. On a le r\'esultat suivant:
+\begin{center}
+\begin{tabular}{|l|}
+\hline
+~\\
+ \\
+
+Si $\sum u_n$ est AC alors elle est commutativement convergente;\\ \\
+
+Si $\sum u_n$ est semi-convergente, alors:\\
+- il existe des bijections $\sigma$ telles que la s\'erie $\sum u_{\sigma(n)}$ diverge \\
+- pour tout $s\in \ree$, il existe $\sigma$ telle que la s\'erie $\sum u_{\sigma(n)}$ converge et admette $s$ pour somme.\\ \\
+\hline
+\end{tabular}
+\end{center}
+\end{fteo}
+
+
+
+\noi \proof 
+$\bullet$ Si $\sum u_n$ est AC alors, elle est convergente: $$\forall \varepsilon>0 \; \; \exists N_1 \in \nee, \quad \forall n\geq N_1 \quad \left| \ds \sum_{k=0}^n u_k -S\right| \leq \varepsilon/2$$ et elle est de Cauchy: $$\forall \varepsilon>0 \; \; \exists N_2 \in \nee, \quad \forall I\subseteq [N_2,+\infty [ \quad \sum_{k\in I} |u_k|  \leq \varepsilon/2.$$
+Montrons par l'absurde que, pour tout $N$, il existe $N'$ tel que $\{0,\dots ,N\}\subseteq \sigma(\{0,\dots ,N'\})$. Sinon, il existe $N$ tel que, pour tout $N'$, on ait $\{0,\dots ,N\}\not\subseteq \sigma(\{0,\dots ,N'\})$. Il existe alors $n$ tel que, pour tout $N'$, on ait $n\not\in \sigma(\{0,\dots ,N'\})$, ce qui contredit la surjectivit\'e de $\sigma$.
+
+ En appliquant cette propri\'et\'e \`a $N=\max (N_1,N_2)$, on en d\'eduit:
+$$ \forall n\geq N' \quad \left| \ds \sum_{k=0}^n u_{\sigma(k)} -S\right| \leq \left| \ds \sum_{k=0}^N u_k -S\right|+ \sum_{k\in \sigma(\{0,\dots ,n\})\setminus \{0,\dots ,N\}} |u_k|\leq \varepsilon/2+\varepsilon/2=\varepsilon.$$
+$\bullet$ Nous ne donnons qu'une id\'ee de la d\'emonstration du reste du th\'eor\`eme,  dont une r\'edaction rigoureuse serait un peu longue. \\
+- Si $\sum u_n$ est semi-convergente, alors, puisqu'elle n'est pas AC, la s\'erie de ses termes positifs diverge. On en d\'eduit l'existence d'un entier $p_1$ tel que la somme de ses $p_1$ premiers termes positifs soit minor\'ee par 1. Soit $n_{1}$ l'indice du premier terme n\'egatif. Il existe un entier $p_2>p_1$ tel que la somme des $p_2$ premiers termes positifs et du terme $u_{n_{1}}$ soit sup\'erieure \`a 2. Soit $n_2$ le deuxi\`eme terme n\'egatif. Il existe un entier $p_3>p_2$ tel que la somme des $p_3$ premiers termes positifs et des termes $u_{n_{1}}$ et $u_{n_{2}}$ soit sup\'erieure \`a 3. On obtient ainsi de proche en proche une bijection $\sigma$ telle que la suite $\sum_{i=0}^n u_{\sigma(i)}$ tende vers $+\infty$.\\
+- Soit $s\in \ree$. Sans perte de g\'en\'eralit\'e, on suppose $s\geq 0$. Il existe un entier $p_1$ tel que la somme $S_1$ des $p_1$ premiers termes positifs soit minor\'ee par $s$. On prend $p_1$ le plus petit possible. Il existe un entier $n_1$ (pris le plus petit possible) tel que la somme $S'_1$ des $n_1$ premiers termes n\'egatifs et de $S_1$ soit major\'ee par $s$. Il existe un entier $p_2>p_1$ (pris le plus petit possible) tel que la somme $S_2$ des $p_2$ premiers termes positifs et de $S'_1$ soit minor\'ee par $s$. De proche en proche, on cr\'ee une bijection $\sigma$ telle que la somme partielle de la s\'erie $\sum u_{\sigma(n)}$ soit alternativement sup\'erieure et inf\'erieure \` a $s$. Comme le terme g\'en\'eral de la s\'erie tend vers 0, et comme les indices $p_1$, $n_1$, $p_2$ etc ont \'et\'e choisis les plus petits possible, la s\'erie converge et admet $s$ pour somme.
+\section{{\footnotesize Compl\'ements}}
+\subsection{{\footnotesize R\`egle d'Abel.}}
+
+{\footnotesize 
+
+\noi Quand toutes les r\`egles usuelles ont \'echou\'e, il reste un  outil relativement facile \`a mettre en \oe uvre: le crit\`ere d'Abel. Il s'applique \`a des s\'eries de la forme 
+$$\sum u_n v_n$$
+o\`u $(u_n)_{n \in \nee}$ et $(v_n)_{n \in \nee}$ sont deux suites \`a valeurs dans $E$. Le r\'esultat qui va \^etre \'etabli est bas\'e sur la transformation suivante, dite {\it transformation d'Abel} (ou encore {\it sommation par parties}). Quelques notations sont n\'ecessaires, avec $p \geq n$:
+$$\begin{array}{lcll}
+s_{p}&=& \ds \sum_{k=0}^{p} v_{k}&  \quad \quad \quad (1)\\ \\
+
+S_{n,p}&=& \ds \sum_{k=n}^{p} u_{k}v_{k} & \quad \quad \quad (2)
+\end{array}$$
+
+\noi La transformation repose sur le simple fait que, pour tout $k \in \nee^*$,
+$$\begin{array}{lcl}
+v_{k} &=& s_{k}-s_{k-1}.
+\end{array}$$
+
+\noi Introduisant cette diff\'erence dans l'\'equation (2), on obtient, pour $p>n \geq 1$,
+$$S_{n,p}=\ds \sum_{k=n}^{p} u_{k} (s_{k}-s_{k-1}).$$
+
+\noi En r\'eordonnnant les termes (i.e. en factorisant par $s_{n}$), on trouve
+
+
+$$S_{n,p}= \ds -u_n s_{n-1}+\sum_{k=n}^{p-1} s_{k} (u_{k}-u_{k+1}) +u_{p}s_{p}.$$\\ 
+\medskip
+
+\begin{fteo}{\bf [Crit\`ere d'Abel.]} Soit $\sum w_n$ une s\'erie dans laquelle$$w_n=u_n v_n$$ 
+avec $(u_n)_{n \in \nee}$ et $(v_n)_{n \in \nee}$ deux suites \`a valeurs dans $E$. Pour que $\sum w_n$ converge, il suffit que les trois conditions suivantes soient satisfaites:
+\begin{description}
+\item[i.~~] la suite $(\ds \sum_{k=0}^n v_k)_{n \in \nee}$ est born\'ee, \\
+
+\item[ii.~] la suite  $(u_n)_{n \in \nee}$ admet 0 pour limite, \\
+
+\item[iii.] la s\'erie $\sum |u_n -u_{n+1}|$ est convergente. 
+\end{description}
+
+\end{fteo}
+
+
+\noi \proof Soit $(S_n)_{n \in \nee}$ la suite des sommes partielles associ\'ee \`a la s\'erie. La preuve consiste \`a montrer que si l'on a {\bf i.}, {\bf ii.} et {\bf iii.} alors $(S_n)_{n \in \nee}$ est de Cauchy.\\
+D'abord, d'apr\`es {\bf i.}, il existe $M \in \ree$ tel que pour tout $k \in \nee^*$, $|s_{k}| \leq M$.  Soit $p>n \in \nee$. En utilisant la transformation d'Abel, on obtient
+$$|S_{n,p}| \leq M \left( \sum_{k=n}^{p}  |u_{k}-u_{k+1}| + |u_{p}| + |u_n|\right).$$ 
+Soit $\varepsilon>0$. D'apr\`es {\bf ii.}, pour $n,p$ assez grands, on a
+$$|u_n| \;  {\rm et } \; |u_{p}| \leq \ds \frac{\varepsilon}{3 M}.$$ 
+D'apr\`es {\bf iii.}, pour $n$ et $p$ assez grands, on a
+$$\sum_{k=n}^{p}  |u_{k}-u_{k+1}| \leq \ds \frac{\varepsilon}{3 M},$$
+car la s\'erie  $\sum |u_n -u_{n+1}|$ est de Cauchy. Finalement, il existe $N \in \nee$ tel que, pour tout $p>n \geq N$, on a
+$$|S_{n,p}| \leq \varepsilon,$$
+ce qui signifie exactement que la s\'erie $\sum w_n$ est de Cauchy. Elle est donc convergente. $\Box$
+
+\begin{frem} Dans le cas o\`u la suite  $(u_n)_{n \in \nee}$ est \`a valeurs dans $\ree$, on peut remplacer les conditions {\bf i.} et {\bf ii.} par:
+$$(u_n)_{n \in \nee} \mbox{ d\'ecro\^{\i}t vers 0.}$$
+En effet, dans ce cas, on a bien {\bf i.} De plus, la s\'erie $\sum |u_n -u_{n+1}|$ est en fait la s\'erie $\sum (u_n -u_{n+1})$ qui est bien convergente et on a {\bf ii.}
+\end{frem}
+
+\noi On notera aussi que le r\'esultat \'etabli pr\'ec\'edemment pour les s\'eries altern\'ees est en fait un cas particulier du th\'eor\`eme d'Abel.
+
+\begin{exemple} Nous allons \'etudier la convergence de la s\'erie de terme g\'en\'eral
+$$\ds \frac{e^{i n \theta}}{n}.$$
+\noi Il est clair que la s\'erie n'est pas absolument convergente et que
+pour $\theta=2k\pi$, $k \in \mathbb{Z}$, la s\'erie diverge. Etudions le
+cas o\`u $\theta\in \ree \backslash 2\pi \mathbb{Z}$.\\
+
+\noi La suite $\left(\ds \frac{1}{n} \right)_{n \in \nee}$ d\'ecro\^{\i}t vers 0. Par ailleurs, pour tout $n \in \nee$, on a
+$$\begin{array}{lcl}
+\left| \ds \sum_{k=0}^{n} e^{i k \theta}\right| &=&  \left|\ds \frac{1-e^{i (n+1) \theta}}{1-e^{i \theta}}   \right| \quad =  \ds \left|  \frac{e^{-i \frac{n+1}{2} \theta}-e^{i \frac{n+1}{2} \theta}}{e^{-i \frac{\theta}{2}}-e^{i \frac{\theta}{2}}}    \right|  \\ \\
+
+&=&  \ds \frac{ \left| \sin(\frac{n+1}{2} \theta) \right|}{ \left| \sin \frac{\theta}{2} \right|} \quad \leq   \frac{ 1}{ \left| \sin{\frac{\theta}{2} } \right|},
+\end{array}$$
+
+\noi donc pour tout $n \in \nee$, $\ds\sum_{k=0}^n e^{ik\theta}$ est
+born\'e. Le crit\`ere d'Abel nous assure donc de la convergence de la
+s\'erie  $\ds \frac{e^{i n \theta}}{n}$ pour tout $\theta\in \ree \backslash 2\pi \mathbb{Z}$.
+
+\end{exemple}
+
+
+}
+
+\newpage
+
+{\footnotesize \section*{{\footnotesize Trousse de survie d'Int\'egration.}}
+\addcontentsline{toc}{section}{{\footnotesize  Trousse de survie d'Int\'egration.}}
+
+
+\noi {\bf 1. Int\'egrabilit\'e au sens de Riemann: d\'efinition.} On se donne un intervalle $[a,b]$ avec $a, \; b \in \ree$ et $a<b$. On appelle {\it subdivision} de $[a,b]$, la donn\'ee de $N+1$ r\'eels $(a_i)_{i=0, \hdots,N }$ tels que
+$$a_0=a<a_1< \hdots <a_N=b.$$
+On notera ${\cal S}$ l'ensemble des subdivisions de $[a,b]$.\\
+ Consid\'erons
+ une fonction {\it born\'ee}  $f: \; [a,b] \rightarrow \ree$ et une subdivision $s \in {\cal S}$. On leur associe les {\it somme de Darboux inf\'erieure} $\sigma(s,f)$ et {\it somme de Darboux sup\'erieure} $\Sigma(s,f)$ d\'efinies par
+$$\sigma(s,f)= \ds \sum_{i=0}^{N-1} m_i (a_{i+1}-a_i),$$ 
+o\`u pour $i=0, \hdots, N-1$, $$m_i=\ds \inf_{x \in [a_i, a_{i+1}]} f(x),$$
+ et 
+$$\Sigma(s,f)= \ds \sum_{i=0}^{N-1} M_i (a_{i+1}-a_i),$$ 
+o\`u pour $i=0, \hdots, N-1$, $$M_i=\ds \sup_{x \in [a_i, a_{i+1}]} f(x).$$ 
+Puisque $f$ est born\'ee, l'ensemble
+$$\left\{\sigma(s,f), \; \; s \in {\cal S} \right\}$$
+est major\'e donc il admet une borne sup\'erieure not\'ee $I_*$, de m\^eme l'ensemble
+$$\left\{\Sigma(s,f), \; \; s \in {\cal S} \right\}$$
+est minor\'e donc il admet une borne inf\'erieure not\'ee $I^*$. On a toujours
+$$I_* \leq I^*.$$
+La fonction $f$ est dite {\it int\'egrable au sens de Riemann} lorsque l'on a
+l'\'egalit\'e $I_* = I^*=I$. Le nombre $I$ s'appelle l'int\'egrale de
+$f$ sur $[a,b]$, not\'e
+$$I=\ds \int_a^b f(x)dx.$$
+
+
+\vspace*{1cm}
+
+\noi {\bf 2. Quelques propri\'et\'es de l'int\'egrale.}
+
+\noi L'int\'egration est une op\'eration \underline{lin\'eaire}:
+\begin{itemize}
+\item Si $f$ et $g$ sont deux fonctions born\'ees et int\'egrables sur $[a,b]$ alors la fonction $f+g$ l'est aussi et 
+$$\ds \int_a^b \left( f(x)+g(x)\right)dx=\int_a^b f(x) dx \; + \;\int_a^b g(x) dx. $$
+\item Soit $f$ born\'ee et int\'egrable sur $[a,b]$ et $\lambda \in \ree$. La fonction $\lambda \, f$ est born\'ee int\'egrable sur $[a,b]$ et 
+$$\ds  \int_a^b \lambda f(x) dx=\lambda \int_a^b f(x) dx. $$
+\end{itemize}
+
+\noi Relation de Chasles: soit $f$ born\'ee et int\'egrable sur $[a,b]$ et $c \in [a,b]$. On a la relation suivante:
+$$\int_a^b f(x) dx= \int_a^c f(x) dx \;+ \;\int_c^b f(x) dx.$$
+
+\noi Inversion de l'ordre des bornes:  soit $f$ born\'ee et int\'egrable
+sur $[a,b]$, on a 
+
+$$\int_a^b f(x) dx=- \int_b^a f(x) dx.$$
+
+
+\vspace*{1cm}
+
+
+\noi {\bf 3. Quelques classes de fonctions int\'egrables.} Toutes les
+fonctions born\'ees ne sont pas int\'egrables, comme on peut le montrer
+facilement sur la fonction $1_{\mathbb{Q}}$, la fonction
+caract\'eristique de $\mathbb{Q}$. Il existe toutefois des classes
+larges de fonctions born\'ees qui sont int\'egrables: par exemple les
+fonctions monotones et les fonctions continues.
+ 
+\noi {\bf Proposition }{\bf [Fonctions monotones.]} {\sl Si $f: [a,b] \rightarrow \ree$ est monotone sur $[a,b]$ alors elle est int\'egrable au sens de Riemann.
+}
+
+
+\noi {\bf Proposition }{\bf [Fonctions continues.]} {\sl Si $f: [a,b] \rightarrow \ree$ est continue sur $[a,b]$ alors elle est int\'egrable au sens de Riemann.}
+
+
+\vspace*{1cm}
+
+\noi {\bf 4. Primitives.} Soit une fonction $f: \; [a,b] \rightarrow \ree$. On dit qu'une fonction $F$ est une {\it primitive} de $f$ sur $[a,b]$ si 
+$$\forall x \in [a,b] \quad F'(x)=f(x).$$
+On a le r\'esultat fondamental suivant.
+
+\noi {\bf Th\'eor\`eme } {\sl Si $f: \; [a,b] \rightarrow \ree$ est continue sur $[a,b]$ alors 
+l'application $F$ d\'efinie sur $[a,b]$ par
+$$x \mapsto \ds \int_c^x f(t)dt,$$
+avec $c \in [a,b]$ est l'unique primitive de $f$ qui s'annule en $c$.}
+
+\noi Cela a une cons\'equence importante pour le calcul int\'egral. Si $f$ est une fonction continue sur $[a,b]$, et $F$ une primitive de $f$, on a 
+
+\begin{center}
+\begin{tabular}{|l|}
+\hline 
+\\
+$\ds \int_a^b f(t)dt \; =\; \left[F(x) \right]_a^b \; =\; F(b)-F(a).$ \\ \\
+\hline
+\end{tabular}
+\end{center}
+
+\medskip
+
+\noi Quelques exemples de calcul d'int\'egrales: \\
+
+$\bullet$ Calcul de $\ds \int_0^{1} x^n \,dx$, pour $n
+\geq 1$. La fonction $[0,1] \rightarrow \ree$, $x \mapsto x^n$ est
+continue donc born\'ee int\'egrable sur  $[0,1]$ et 
+$$\ds \int_0^{1} x^n \,dx \; =\; \left[\ds
+  \frac{1}{n+1}x^{n+1} \right]_0^1 \; = \;\frac{1}{n+1}. $$
+
+$\bullet$ Calcul de $\ds \int_0^{\frac{\pi}{2}} \sin x \cos x \,dx.$ La
+fonction $g:$ $[0,\frac{\pi}{2}] \rightarrow \ree$, $x \mapsto \sin x \cos x$ est
+continue donc born\'ee int\'egrable sur  $[0,\frac{\pi}{2}]$ et la
+fonction
+$$G: \; [0,\frac{\pi}{2}] \rightarrow \ree, \; \; x \mapsto
+\ds\frac{1}{2} \sin ^2 x$$
+est une primitive de $g$ sur $[0,\frac{\pi}{2}]$. On en d\'eduit
+$$\ds \int_0^{\frac{\pi}{2}} \sin x \cos x \,dx \; = \; \left[\ds
+ \frac{1}{2} \sin ^2 x  \right]_0^{\frac{\pi}{2}} \; =\; \frac{1}{2}.$$
+\vspace*{1cm}
+
+
+\noi {\bf 5. Int\'egration par parties.} Il s'agit d'une formule tr\`es simple et tr\`es pratique pour calculer l'int\'egrale de certains produits. Soit $f$ et $g$ deux fonctions d\'erivables sur un intervalle $[a,b]$. La formule d'int\'egration par parties est la suivante:
+
+\begin{center}
+\begin{tabular}{|l|}
+\hline \\
+$\ds \int_a^b f(x)g'(x)dx \; =\; \left[f(x)g(x) \right]_a^b \; -\, \int_a^b f'(x)g(x)dx.$ \\ \\
+\hline
+\end{tabular}
+\end{center}
+
+\noi Cette formule s'obtient tout simplement en int\'egrant la fonction $x \mapsto (f(x)g(x))'$, ce qui donne 
+$$\ds \int_a^b (f'(x)g(x)+f(x)g'(x)) dx=\left[f(x)g(x) \right]_a^b.$$
+
+\medskip 
+
+\noi Un exemple: calcul explicite de la primitive de $h:\;x \mapsto x
+e^{-x}$ qui s'annule en 0. Cette primitive est la fonction suivante,
+d\'efinie de $\ree$ dans $\ree$:
+$$H: \; x \mapsto \ds \int_0^x  te^{-t} dt.$$
+Calculons explicitement cette int\'egrale, pour $x \in \ree$. On prend:
+$$f(t)=t \quad {\rm et } \quad g'(t)=e^{-t}.$$
+On a donc
+$$f'(t)=1 \quad {\rm et } \quad g(t)=-e^{-t} (+ {\rm constante}).$$
+La formule d'int\'egration par parties donne alors
+
+$$\ds \int_0^x t e^{-t} dt \; = \; \left[ -te^{-t} \right]_0^x \; - \;
+\int_0^x -e^{-t} dt\; = \; \left[ -te^{-t} \right]_0^x \;  \;\left[
+  e^{-t} \right]_0^x \; =\; 1- e^{-x}(1+x).$$
+
+\noi On a donc 
+$$\forall x \in \ree, \quad G(x)=1- e^{-x}(1+x).$$
+
+\newpage
+\pagenumbering{roman}
+
+
+
+%\noi Pour finir nous allons \'etudier deux s\'eries \`a termes quelconques \'equivalents au voisinage de l'infini, mais de natures diff\'erentes.
+
+
+%\begin{exemple} Consid\'erons les s\'eries $\sum u_n$ et $\sum v_n$ de termes g\'en\'eraux, pour $\alpha>0$,
+%$$u_n=\ds \frac{(-1)^n}{n^{\alpha}+(-1)^n}$$
+%et $$v_n=\ds \frac{(-1)^n}{n^{\alpha}}.$$
+%Ils sont \'equivalents  au voisinage de $+\infty$. L'\'etude de  $\sum v_n$ est triviale. Par contre, $\sum u_n$ est une s\'erie altern\'ee pour laquelle le th\'eor\`eme g\'en\'eral ne s'applique pas. Pour $\alpha>0$, on a
+%$$|u_n| \ds \sim \frac{1}{n^{\alpha}},$$
+%donc la s\'erie est absolument convergente pour $\alpha>1$ et au plus semi-convergente pour $\alpha \leq 1$. Etudions alors ce cas. On a 
+%$$\ds \frac{(-1)^n}{n^{\alpha}+(-1)^n}=\ds \frac{(-1)^n}{n^{\alpha}} \left( \frac{1}{1+ \ds \frac{(-1)^n}{n^{\alpha}}}\right)=\frac{(-1)^n}{n^{\alpha}} \left( 1-\ds \frac{(-1)^n}{2n^{\alpha}} +o(\frac{1}{n^{\alpha}})\right).$$
+%On peut donc \'ecrire $\sum u_n$ comme la somme d'une s\'erie altern\'ee convergente et d'une s\'erie \`a terme g\'en\'eral de signe constant \'equivalent \`a $\ds -\frac{1}{2n^{2\alpha}}$. Finalement, $\sum u_n$ converge pour $\alpha \in ]\frac{1}{2},1]$  et diverge pour $\alpha \in ]0,\frac{1}{2}]$. Remarquons que dans ce dernier cas, la s\'erie $\sum v_n$ converge et que $u_n \sim v_n$. On ne peut donc pas utiliser les \'equivalents pour des s\'eries \`a termes quelconques.}
+
+%\end{exemple}
+
+
+\newpage
+
+\pagenumbering{roman}
+
+
+
+
+\end{document}
+

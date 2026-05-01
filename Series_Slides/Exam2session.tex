@@ -1,0 +1,185 @@
+
+%%******************************************************************
+%%
+%% Revision pour le cours Crypto Prouvable
+%%
+%%******************************************************************
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsfonts,newcent,epsfig}
+\usepackage[french]{babel}
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\def\mN{{\mathbb N}}
+\def\mR{{\mathbb R}}
+
+\newcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+\def\ree{{\mathbb R}}
+
+%%******************************************************************
+%%   Definitions de macros
+%%******************************************************************
+\makeatletter
+\topmargin 6pt
+\advance \topmargin by -\headheight
+\advance \topmargin by -\headsep
+\textheight 23cm
+\textwidth 15.5cm
+\oddsidemargin .21cm
+\evensidemargin .21cm
+\marginparwidth 83pt
+\marginparsep 10pt
+\footskip 30pt
+\marginparwidth 0.5in
+
+\def\squareforqed{\hbox{\rlap{$\sqcap$}$\sqcup$}}
+\def\qed{\ifmmode\squareforqed\else{\unskip\nobreak\hfil
+\penalty50\hskip1em\null\nobreak\hfil\squareforqed
+\parfillskip=0pt\finalhyphendemerits=0\endgraf}\fi}
+
+\reversemarginpar
+
+\newcommand{\article}[4][0]%
+{\bigskip
+  {\samepage
+  {\noindent\marginpar{\hfill%
+      {\Large$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}}
+    {\large\hspace*{-.7ex}\bf\emph{#2}}\par\smallskip\nopagebreak 
+    \noindent {\em #3}}}\par\bigskip\nopagebreak
+    \addcontentsline{loa}{subsection}{
+    \hspace*{-5em}\hbox to 5em{\hfill
+      {$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}\hspace*{1em}}{#2}}
+    \textsf{\textbf{Résumé~:} #4}\par\medskip\nopagebreak}
+\def\endarticle{\par\nopagebreak\centerline{\rule{5cm}{.1pt}}\par}
+
+\def\theme#1{
+    \newpage
+    \subsection{#1}
+    \addcontentsline{loa}{section}{#1}}
+
+\newcommand\listofarticles{
+  \@starttoc{loa}}
+%% Utilisation :
+%% -----------
+%% \begin{article}[note]{Titre}{Auteurs}{Résumé}
+%%   Barratin
+%% \end{article}
+\makeatother
+
+
+%%******************************************************************
+%%   Debut du Document
+%%******************************************************************
+
+\begin{document}
+\pagestyle{empty}
+\begin{center}
+{\Huge \sc Suites et Séries des fonctions } \\ [1.5em]
+{\Huge \sc Examen } \\ [1em]
+{\Large Enseignant : Hieu Phan } \\[1em]
+{\large Email : hieu.phan@univ-paris8.fr}
+\end{center}
+
+%\bigskip
+
+\section*{Exercice 1 : }
+
+
+Soit $ (u_n)$ la suite réelle définie par récurrence en posant:
+$$ u_0=1 \mbox{ et } u_{n+1}=\sqrt{1+u_n} \mbox{ si } n\in \mathbb{N}^{*}$$
+\begin{enumerate}
+\item Montrer que $ (u_n)$ est croissante et majorée.
+\item Montrer que $ (u_n)$ converge vers le nombre réel positif $ l$ qui vérifie $ l^2-l-1=0$ et calculer $ l$.
+\end{enumerate}
+
+
+
+\section*{Exercice 2 : }
+\begin{enumerate}
+   \item Soient $ a,b > 0$. Montrer que $ \sqrt{ab} \leq \frac{a+b}{2}$.
+   \item Montrer les inégalités suivantes ( $ b \geq a > 0$) :
+
+      $\displaystyle a \leq \frac{a+b}{2} \leq b$   et$\displaystyle \qquad a \leq \sqrt{ab} \leq b.$
+
+   \item Soient $ u_0$ et $ v_0$ des réels strictement positifs avec $ u_0 < v_0$. On définit deux suites $ (u_n)$ et $ (v_n)$ de la façon suivante :
+
+      $\displaystyle u_{n+1} = \sqrt{u_nv_n}$   et$\displaystyle \quad v_{n+1}=\frac{u_n+v_n}{2}.$
+\begin{enumerate}
+
+         \item Montrer que $ u_n \leq v_n$ quel que soit $ n\in \mathbb{N}$.
+         \item Montrer que $ (v_n)$ est une suite décroissante.
+         \item Montrer que $ (u_n)$ est croissante En déduire que les suites $ (u_n)$ et $ (v_n)$ sont convergentes et quelles ont la même limite.
+\end{enumerate}
+\end{enumerate}
+
+
+
+
+\section*{Exercice 3 : }
+
+Etudier la covergence simple et la convergence uniforme des suites de fonctions suivantes :
+\begin{enumerate}
+\item $$ f_n: \ree_+ \to \ree, \quad f_n(x) = \frac{x^n - 1}{x^n+1}$$
+% \item $$   f_n: \ree \to \ree, \quad f_n(x) = \frac{nx}{1+ n^2x^2}$$
+\item $$f_n: [0,1] \rightarrow \ree, \quad f_n(x)  = \frac{1 - x^n}{1+x^{2n}}$$
+\end{enumerate}
+
+\section*{Exercice 4 : }
+Etant donné la formule : $$\forall t \in ]-1,1[, \quad \quad ln(1-t) = -\sum_{n=1}^{+\infty}\frac{t^n}{n} $$
+Développer la fonction suivante en série entière :
+$$f: ]-1,1[ \to \ree, \quad \quad f(x) = ln(x^2-7x+12)$$
+
+\end{document}

@@ -1,0 +1,64 @@
+/* On propose le premier PRNG construit a partir du problème du logarithme discret :
+on choisi un entier p de taille 1024 et on clacule r_i = r_{i-1}^2 mod p et après on retourne le bit du poid le plus faible 
+*/
+
+print "+-------------------------------------+";
+print "|----------DL problem PRNG------------|";
+print "+-------------------------------------+";
+p := RandomPrime(1024);
+G := GF(p);
+print "|----------Primes Generated-----------|";
+seed := Random(p);
+s := G!seed;
+print "|-----------Seed Generated------------|";
+print "+-------------------------------------+";
+N := 1000;
+nb1 := 0;
+for i in [1..N] do
+	s := s^2;
+	b := IntegerRing()!s mod 2;
+	if b eq 1 then
+		nb1 := nb1 + 1;
+	end if;
+end for;
+print "nb(0) =", N-nb1;
+print "nb(1) =", nb1;
+
+/* On propose le deuxieme PRNG construit à partir du problème de factorisation :
+	- on choisi deux premiers p et q
+	- on calcule N = p*q
+	- on choisi e telle que PGCD(e, phi(N)) = 1
+	- on calcule la séquance de r_i = r{i-1}^e mod N
+	- on retourne le bit le plus faible
+*/
+print "+-------------------------------------+";
+print "|-----Factorisation problem PRNG------|";
+print "+-------------------------------------+";
+p := RandomPrime(512);
+q := RandomPrime(512);
+N := p*q;
+print "|----------Primes Generated-----------|";
+G := IntegerRing(N);
+e := 3;
+while (N mod e) eq 0 do
+	e := NextPrime(e);
+end while;
+print "|---------Exposant Generated----------|";
+print "+-------------------------------------+";
+s := Random(N);
+s := G!s;
+nb1 := 0;
+for i in [1..1000] do
+	s := s^e;
+	b := IntegerRing()!s mod 2;
+	if b eq 1 then
+		nb1 := nb1 + 1;
+	end if;
+end for;
+print "nb(0) =", 1000-nb1;
+print "nb(1) =", nb1;
+
+
+
+exit;
+

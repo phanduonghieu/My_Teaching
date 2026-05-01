@@ -1,0 +1,106 @@
+
+p := 115792089210356248762697446949407573530086143415290314195533631308867097853951 ;
+a := -3; 
+b := 0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b ;
+
+
+F := GF(p);  //géneration du corps fini F(p)
+E := EllipticCurve([F!a, F!b]); // courbe elliptique
+n:=Order(E);
+if (IsPrime(n)eq true) then         //    verifier si n est premier
+ print " E est un groupe d'ordre premier";
+end if;
+
+P:=Random(E);    // choisir aleatoirement P dans E
+k:=Random(n);   // choisir aleatoirement 1<=k<=n
+Q:=k*P;
+
+//---------------------------------------------------------
+
+
+
+s:=Random(n);
+
+for i in [1..100] do       
+
+for j in [1..3] do
+ PP:=[];  // correspant au corrdoné X
+ QQ:=[];                                    
+
+PP:=ElementToSequence(seqs[i]*P);    
+seqr[i+1]:=PP[1];
+PP:=ElementToSequence(seqs[i+1]*P);
+seqs[i+1]:=PP[1];
+QQ:=ElementToSequence(seqr[i+1]*P)
+seqt[i+1]:= QQ[1];
+
+ 
+seqr;
+seqs;
+seqt;
+
+
+end for;
+end for;
+
+
+
+
+------------------------------------------------------------------------------
+--------------------------------------autre méthode-------------------
+
+
+
+//----------------fonction qui return le X----------------
+
+
+Xco:= function(I)          // j'ai esseyer de travailler avec une fonction mais j'ai pas pu donner l'argument comme point
+for i in [1..3] do
+ Seq:=[];
+
+Seq:=ElementToSequence(I);
+end for;
+return Seq[1];
+
+end function;
+s:=Random(n);
+
+for i in [1..100] do       
+
+
+       
+
+
+//seqs:=AssociativeArray();
+//seqr:=AssociativeArray();
+//seqt:=AssociativeArray();
+//seqs[1]:=F!s;
+
+//seqr[i+1]:=[Xco((F!seqs[i])*P)];
+//seqs[i+1]:=[Xco((F!seqr[i+1])*P)];
+//seqt[i+1]:=[Xco((F!seqr[i+1])*Q)];
+
+//seqs:=[s];
+//seqr:=[];
+//seqt:=[];
+
+
+//Append(~seqr,Xco((IntegerRing()!seqs[i])*P));
+//Append(~seqs,Xco((IntegerRing()!seqr[i])*P));
+//Append(~seqt,Xco((IntegerRing()!seqr[i])*Q));
+
+
+
+
+
+
+seqr;
+seqs;
+seqt;
+
+
+end for;
+end for;
+
+
+

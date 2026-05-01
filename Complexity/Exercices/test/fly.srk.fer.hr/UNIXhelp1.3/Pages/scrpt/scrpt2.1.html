@@ -1,0 +1,61 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN//2.0">
+<HTML>
+<!-- Copyright University of Edinburgh -->
+<!-- Version 1.3 -->
+<!-- scrpt/scrpt2.1.html -->
+
+<HEAD>
+<TITLE>Passing arguments to the shell</TITLE>
+</HEAD>
+
+<BODY>
+<H1>Passing arguments to the shell</H1>
+
+<P>Shell scripts can act like standard UNIX commands and
+take arguments from the command line.</P>
+
+<P>Arguments are passed from the command line into a shell
+program using the positional parameters <SAMP>$1</SAMP> through to 
+<SAMP>$9</SAMP>. Each parameter corresponds to the position of the
+argument on the command line.</P>
+
+<P>The positional parameter <SAMP>$0</SAMP> refers to the command name or
+name of the executable file containing the shell script.</P>
+
+<P>Only nine command line arguments can be accessed, but you
+can access more than nine 
+<A HREF="scrpt2.1.3.html">using the shift</A> command.</P>
+
+<P>All the positional parameters can be referred to using
+the special parameter $*. This is useful when passing
+filenames as arguments. For example:</P>
+
+<PRE WIDTH=80>   <STRONG>cat printps</STRONG>
+   # This script converts ASCII files to PostScript
+   # and sends them to the PostScript printer ps1
+   # It uses a local utility "a2ps"
+   a2ps $* | lpr -Pps1
+   <STRONG>printps elm.txt vi.ref msg</STRONG>
+</PRE>
+
+<P>This processes the three files given as arguments to the
+command <SAMP>printps</SAMP>.</P>
+
+<UL>
+<LI><A HREF="scrpt2.1.2.html">Example</A></LI>
+<LI><A HREF="scrpt2.1.3.html">Using the shift command</A></LI>
+</UL>
+
+<!--Footer-->
+<HR>
+<ADDRESS>
+<A HREF="../index.html"><IMG SRC="../Images/weetop.gif" ALT="[Home]"></A>
+<A HREF="http://fly.cc.etf.hr/cgi-bin/unixhelp_search"><IMG SRC="../Images/weesearch.gif" ALT="[Search]"></A>
+<A HREF="../index/index.html"><IMG SRC="../Images/weeindex.gif" ALT="[Index]"></A>
+ This site maintained by
+<A HREF="mailto:ivac@fly.cc.etf.hr">ivac@fly.cc.etf.hr</A>
+
+</ADDRESS>
+
+</BODY>
+</HTML>

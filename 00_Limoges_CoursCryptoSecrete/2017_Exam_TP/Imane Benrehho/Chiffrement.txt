@@ -1,0 +1,18 @@
+Chiffrement := function(Message)
+
+	p := RandomPrime(256); // On génére p un nombre premier aléatoire de taille 256 bits 
+	q := RandomPrime(256); // De la même manière on génère q
+	while p eq q do
+		q := RandomPrime(256);
+	end while;
+	
+	N := p*q; // On définit le module N = p*q
+
+	N2 := N^2; // On calcule N²
+	x := (1+N)^Message mod N2;
+	r := Random(1,N-1);
+	y := r^N mod N2;
+	C := x*y;
+	return C;
+
+end function;

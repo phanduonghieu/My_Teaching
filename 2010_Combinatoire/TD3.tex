@@ -1,0 +1,202 @@
+
+%%******************************************************************
+%%
+%% Revision pour le cours Crypto Prouvable
+%%
+%%******************************************************************
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsfonts,newcent,epsfig}
+\usepackage[french]{babel}
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\def\mN{{\mathbb N}}
+\def\mR{{\mathbb R}}
+
+\newcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+\def\Sig{{\mathsf{Sign}}}
+\def\rsa{{\mathsf{rsa}}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+%%******************************************************************
+%%   Definitions de macros
+%%******************************************************************
+\makeatletter
+\topmargin 6pt
+\advance \topmargin by -\headheight
+\advance \topmargin by -\headsep
+\textheight 23cm
+\textwidth 15.5cm
+\oddsidemargin .21cm
+\evensidemargin .21cm
+\marginparwidth 83pt
+\marginparsep 10pt
+\footskip 30pt
+\marginparwidth 0.5in
+
+\def\squareforqed{\hbox{\rlap{$\sqcap$}$\sqcup$}}
+\def\qed{\ifmmode\squareforqed\else{\unskip\nobreak\hfil
+\penalty50\hskip1em\null\nobreak\hfil\squareforqed
+\parfillskip=0pt\finalhyphendemerits=0\endgraf}\fi}
+
+\reversemarginpar
+
+\newcommand{\article}[4][0]%
+{\bigskip
+  {\samepage
+  {\noindent\marginpar{\hfill%
+      {\Large$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}}
+    {\large\hspace*{-.7ex}\bf\emph{#2}}\par\smallskip\nopagebreak 
+    \noindent {\em #3}}}\par\bigskip\nopagebreak
+    \addcontentsline{loa}{subsection}{
+    \hspace*{-5em}\hbox to 5em{\hfill
+      {$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}\hspace*{1em}}{#2}}
+    \textsf{\textbf{Résumé~:} #4}\par\medskip\nopagebreak}
+\def\endarticle{\par\nopagebreak\centerline{\rule{5cm}{.1pt}}\par}
+
+\def\theme#1{
+    \newpage
+    \subsection{#1}
+    \addcontentsline{loa}{section}{#1}}
+
+\newcommand\listofarticles{
+  \@starttoc{loa}}
+%% Utilisation :
+%% -----------
+%% \begin{article}[note]{Titre}{Auteurs}{Résumé}
+%%   Barratin
+%% \end{article}
+\makeatother
+
+
+%%******************************************************************
+%%   Debut du Document
+%%******************************************************************
+
+\begin{document}
+\pagestyle{empty}
+\begin{center}
+{\huge \sc Combinatoire : Cours-TD 3-4} \\ [1.5em]
+{\Large Enseignant : Hieu Phan } \\[1em]
+{\large Email : hieu.phan@univ-paris8.fr}
+\end{center}
+
+%\bigskip
+
+\section{Combinaison composées, formule de Pascal, triangle de Pascal}
+Démontrer le formule de Pascal 
+$$C^{p-1}_{n-1} + C^{p}_{n-1}=  C^p_n$$
+
+\textbf{Exercice 1 :} Développer le triangle de Pascal pour 10 premières ligines
+
+\textbf{Exercice 2 :}  Démontrer les formules suivantes :
+$$k C^k_n = n C^{k-1}_{n-1}$$
+$$ C^k_n  = \frac{n}{k}C^{k-1}_{n-1}$$
+
+\textbf{Exercice 3 :}  En dérivant $(1 + x)^n$ et son développement , démontrer que :
+
+$$ \sum_{k=1}^n kC^k_n =n 2^{n-1}$$
+
+\section{Formule du binôme de Newton}
+
+$$ \forall a,b \in \mathbb{R}, n\in \mathbb{N}, (a+b)^n = \sum_{p=0}^n C^p_n a^{n-p}b^p$$
+
+\textbf{Exercice  4 :}   Développer $(2x+3)^5$  en utilisant le binôme de Newton.
+
+\textbf{Exercice  5 :} Soit le binôme 
+$$ (x - \frac{1}{x})^9$$
+\begin{enumerate}
+\item Trouver le 4è  terme du développement de ce binôme.
+\item Trouver le terme en $x$ du développement de ce binôme.
+\end{enumerate}
+
+\textbf{Exercice  6 :}  Montrer l'identité suivante en utilisant le binôme de Newton .
+$$C^0_n -  C^1_n + C^2_n - C^3_n + ... +(-1)^n C^n_n = 0$$
+
+\textbf{Exercice  7 :}  En tant que patron d'une entreprise de 12 employés, on vous avertit
+qu'une délégation d'au moins 3 de vos employés viendra vous visiter.
+Combien existe-t-il de possibilités de délégations différentes pouvant
+se présenter devant vous?
+
+\textbf{Exercice 8 :} Soient, $n$ et $k$, deux nombres entiers naturels. De combien de façons est-il
+possible de choisir $k$ nombres entiers naturels $i_1, i_2, \cdots i_k$ tels que $i_1 + i_2 + \cdots + i_k = n $?
+
+\section{Coefficients multinomiaux}
+\textbf{Exercice 9 :}
+Découper un ensemble de $n$ éléments en $r$ sous-ensembles de tailles $n_1, n_2, \cdots, n_r$, tels que $n_1+n_2+\cdots+n_r = n$. Déterminer le nombre
+de découpages possibles.
+
+Exemple : Découper l'ensemble $\{1, 2,3,4\}$ en 3 sous-ensembles de tailles 2, 1 et 1 et vérifier qu'il y en a 12 découplage.
+
+\textbf{Exercice 10 :} Démontrer le théorème multinomial
+$$ (x_1+\cdots+x_r)^n = \sum_{n_1,\cdots,n_r : \sum_{i=1}^r n_i=n} C^{n_1,n_2\cdots,n_r}_n x_1^{n_1}x_2^{n_2}\cdots x_r^{n_r}$$
+où
+$$ C^{n_1,n_2\cdots,n_r}_n = \frac{n!}{n_1! n_2! \cdots n_r!}$$
+
+\textbf{Exercice 11 :} Quatre joueurs Georges, Jacques, Tony et Angela reçoivent 13
+cartes d'un jeu de 52. Combien y a-t-il de répartitions possibles des cartes
+entre ces 4 joueurs ?
+
+\section{La multiplication de polynômes}
+Soit $P$ et $Q$ deux polynômes tels que 
+$$P(x) = a_0 + a_1 x + \cdots + a_n x^n$$ 
+$$Q(x) =b_0 + b_1 x + \cdots + b_m x^m$$ 
+alors le polynôme produit $PQ$ vérifie :
+$$PQ(x) = \sum_{i=0}^{m+n} x^i \sum_{p,r,p+r=i}a_pb_r$$
+
+\textbf{Exercice 12 :} (L'identité de Vandermonde). Montrer que si $k \leq min(m, n)$ alors :
+$$ C^0_nC^k_m + C^1_nC^{k-1}_m + \cdots C^k_nC^{0}_m = C^k_{m+n}$$
+\textit{Indice :} Regardons le polynôme $(1+x)^{n+m} = (1+x)^n(1+x)^m$ . Calculer le coefficient de $x^k$ par deux manières différentes.
+
+\end{document}

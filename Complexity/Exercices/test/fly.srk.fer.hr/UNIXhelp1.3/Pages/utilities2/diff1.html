@@ -1,0 +1,68 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN//2.0">
+<HTML>
+<!-- Copyright University of Edinburgh -->
+<!-- Version 1.3 -->
+<!-- utilities2/diff1.html -->
+
+<HEAD>
+<TITLE>Examples of using the diff command</TITLE>
+</HEAD>
+
+<BODY>
+<H1>Examples of using the <SAMP>diff</SAMP> command</H1>
+
+<P>To compare the contents of two files:</P>
+
+<PRE WIDTH=80>   <STRONG>diff email addresses</STRONG>
+   2a3,4
+   &gt Jean JRS@pollux.ucs.co
+   &gt Jim  jim@frolix8
+</PRE>
+
+<P>This displays a line by line difference between the file
+<SAMP>email</SAMP> and <SAMP>addresses</SAMP>.</P>
+
+<P>To make these files match you need to add (<SAMP>a</SAMP>) lines
+3 and 4 (<SAMP>3,4</SAMP>) of the file <SAMP>addresses</SAMP>
+(<SAMP>&gt</SAMP>) after line 2 in the file <SAMP>email</SAMP>.</P>
+
+<P>Here are the contents of files 
+
+<SAMP>email</SAMP> and <SAMP>addresses</SAMP>
+used in this example.  Line numbers are shown at the
+beginning of each line to help you follow this example.</P>
+
+<PRE WIDTH=80>email                           addresses
+1 John erpl08@ed                1 John erpl08@ed
+2 Joe  CZT@cern.ch              2 Joe  CZT@cern.ch
+3 Kim  ks@x.co                  3 Jean JRS@pollux.ucs.co
+4 Keith keith@festival		4 Jim  jim@frolix8
+                                5 Kim  ks@x.co
+                                6 Keith keith@festival
+</PRE>
+
+<HR>
+
+<P>To compare two files ignoring differences in the
+case of the letters and blank spaces:</P>
+
+<PRE WIDTH=80>   <STRONG>diff -iw part1 part_one</STRONG>
+</PRE>
+
+<P>Lines in the two files that differ only in case and by
+the number of spaces they contain are considered to be
+identical.</P>
+
+<!--Footer-->
+<HR>
+<ADDRESS>
+<A HREF="../index.html"><IMG SRC="../Images/weetop.gif" ALT="[Home]"></A>
+<A HREF="http://fly.cc.etf.hr/cgi-bin/unixhelp_search"><IMG SRC="../Images/weesearch.gif" ALT="[Search]"></A>
+<A HREF="../index/index.html"><IMG SRC="../Images/weeindex.gif" ALT="[Index]"></A>
+ This site maintained by
+<A HREF="mailto:ivac@fly.cc.etf.hr">ivac@fly.cc.etf.hr</A>
+
+</ADDRESS>
+
+</BODY>
+</HTML>

@@ -1,0 +1,403 @@
+% $Header: /cvsroot/latex-beamer/latex-beamer/examples/beamerexample1.tex,v 1.46 2004/10/07 20:53:07 tantau Exp $
+
+\documentclass{beamer}
+%\documentclass{article}
+%\usepackage[envcountsect]{beamerarticle}
+
+% Do NOT take this file as a template for your own talks. Use a file
+% in the directory solutions instead. They are much better suited.
+
+% Try the class options [notes], [notes=only], [trans], [handout],
+% [red], [compress], [draft] and see what happens!
+
+% Copyright 2003 by Till Tantau <tantau@users.sourceforge.net>.
+%
+% This program can be redistributed and/or modified under the terms
+% of the LaTeX Project Public License Distributed from CTAN
+% archives in directory macros/latex/base/lppl.txt.
+
+% For a green structure color use:
+%\colorlet{structure}{green!50!black}
+
+\mode<article> % only for the article version
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+
+\mode<presentation>
+{
+%  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+
+  \usetheme{Darmstadt}
+%  \usefonttheme[onlysmall]{structurebold}
+}
+
+%\setbeamercolor{math text}{fg=green!50!black}
+%\setbeamercolor{normal text in math text}{parent=math text}
+
+%\usepackage{pgf,pgfarrows,pgfnodes,pgfautomata,pgfheaps,pgfshade}
+\usepackage{amsmath,amsfonts,amssymb}
+%\usepackage{amsmath,amssymb}
+\usepackage[latin1]{inputenc}
+\usepackage{colortbl}
+\usepackage[english]{babel}
+
+%\usepackage{lmodern}
+%\usepackage[T1]{fontenc} 
+
+\usepackage{times}
+
+\setbeamercovered{dynamic}
+
+%
+% The following defintions are peculiar to this particular
+% presetation. They have nothing to do with the beamer class
+%
+
+\newcommand{\Lang}[1]{\operatorname{\text{\textsc{#1}}}}
+
+\newcommand{\Class}[1]{\operatorname{\mathchoice
+  {\text{\normalfont\small #1}}
+  {\text{\normalfont\small #1}}
+  {\text{\normalfont#1}}
+  {\text{\normalfont#1}}}}
+
+\newcommand{\DOF}{\Class{DOF}}
+\newcommand{\NOF}{\Class{NOF}}
+\newcommand{\DOFpoly}{\Class{DOF}_{\operatorname{poly}}}
+\newcommand{\NOFpoly}{\Class{NOF}_{\operatorname{poly}}}
+
+
+
+
+\newcommand{\tape}[9]{%
+  \pgfputat{#1}{%
+  \pgfsetlinewidth{0.8pt}%
+  \pgfrect[stroke]{\pgfxy(0,0)}{\pgfxy(4,0.5)}%
+  \pgfsetlinewidth{0.4pt}%
+  \pgfline{\pgfxy(0.5,0)}{\pgfxy(0.5,0.5)}%
+  \pgfline{\pgfxy(1.0,0)}{\pgfxy(1.0,0.5)}%
+  \pgfline{\pgfxy(1.5,0)}{\pgfxy(1.5,0.5)}%
+  \pgfline{\pgfxy(2.0,0)}{\pgfxy(2.0,0.5)}%
+  \pgfline{\pgfxy(2.5,0)}{\pgfxy(2.5,0.5)}%
+  \pgfline{\pgfxy(3.0,0)}{\pgfxy(3.0,0.5)}%
+  \pgfline{\pgfxy(3.5,0)}{\pgfxy(3.5,0.5)}%
+  %
+  \pgfputat{\pgfxy(0.25,0.25)}{\pgfbox[center,center]{#2}}%
+  \pgfputat{\pgfxy(0.75,0.25)}{\pgfbox[center,center]{#3}}%
+  \pgfputat{\pgfxy(1.25,0.25)}{\pgfbox[center,center]{#4}}%
+  \pgfputat{\pgfxy(1.75,0.25)}{\pgfbox[center,center]{#5}}%
+  \pgfputat{\pgfxy(2.25,0.25)}{\pgfbox[center,center]{#6}}%
+  \pgfputat{\pgfxy(2.75,0.25)}{\pgfbox[center,center]{#7}}%
+  \pgfputat{\pgfxy(3.25,0.25)}{\pgfbox[center,center]{#8}}%
+  \pgfputat{\pgfxy(3.75,0.25)}{\pgfbox[center,center]{#9}}%
+  %
+  \pgfputat{\pgfxy(0,0.7)}{\pgfbox[left,base]{\structure{tape}}}%
+  }%
+  %
+  \pgfnodecircle{n1}[virtual]{\pgfrelative{#1}{\pgfxy(0.25,0)}}{2pt}%
+  \pgfnodecircle{n2}[virtual]{\pgfrelative{#1}{\pgfxy(0.75,0)}}{2pt}%
+  \pgfnodecircle{n3}[virtual]{\pgfrelative{#1}{\pgfxy(1.25,0)}}{2pt}%
+  \pgfnodecircle{n4}[virtual]{\pgfrelative{#1}{\pgfxy(1.75,0)}}{2pt}%
+  \pgfnodecircle{n5}[virtual]{\pgfrelative{#1}{\pgfxy(2.25,0)}}{2pt}%
+  \pgfnodecircle{n6}[virtual]{\pgfrelative{#1}{\pgfxy(2.75,0)}}{2pt}%
+  \pgfnodecircle{n7}[virtual]{\pgfrelative{#1}{\pgfxy(3.25,0)}}{2pt}%
+  \pgfnodecircle{n8}[virtual]{\pgfrelative{#1}{\pgfxy(3.75,0)}}{2pt}%
+}
+
+\newcommand{\putmachine}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{computerimage}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+\newcommand{\putmachineworking}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{computerworkingimage}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+
+\newcommand{\putmachinea}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{apple}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+\newcommand{\putmachineworkinga}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{appleworking}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+
+\newcommand{\selectpos}[1]{%
+   \pgfsetlinewidth{0.6pt}%
+   \color{structure}%
+   \pgfsetendarrow{\pgfarrowto}%
+   \pgfnodeconncurve{machine}{n#1}{90}{-90}{.5cm}{.5cm}%
+}
+
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\Set}[1]{\{#1\}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\is}{\ensuremath{\leftarrow}}
+\newcommand{\rand}[1][R]{\ensuremath{\stackrel{#1}{\is}}}
+\newcommand{\A}{\mathcal{A}}
+
+\newcommand{\qee}{\mathbb{Q}}
+
+\newcommand{\cee}{\mathbb{C}}
+%\newcommand{\proof}{{\sc D\'emonstration.} }
+\newcommand{\ov}{\operatornamewithlimits}
+\newcommand{\noi}{\noindent}
+\newcommand{\ree}{\mathbb{R}}
+\newcommand{\nee}{\mathbb{N}}
+\newcommand{\ds}{\displaystyle}
+
+\newtheorem{fdefi}{D\'efinition}
+\newtheorem{flem}{Lemme}
+\newtheorem{fteo}{Th\'eor\`eme}
+\newtheorem{fcor}{Corollaire}
+\newtheorem{fres}{R\'esultat}
+\newtheorem{frem}{Remarque}
+\newtheorem{exemple}{Exemple}
+\newtheorem{exo}{Exercice}
+\newtheorem{prop}{Proposition}
+\newtheorem{preuve}{Preuve}
+
+
+\title[Séries ] % (optional, use only with long paper titles)
+{S\'eries enti\`eres}
+
+\subtitle
+{} % (optional)
+\author[Duong Hieu Phan]{Duong Hieu Phan}%{Dß½ng Hi®u Phan}
+
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+\institute[Université Paris 8] % (optional, but mostly needed)
+{Université Paris 8\\
+Hieu.Phan@univ-paris8.fr\\
+http://ufr6.univ-paris8.fr/lit-math/maths/phan/
+}
+% - Use the \inst command only if there are several affiliations.
+% - Keep it simple, no one is interested in your street address.
+
+\date[Short Occasion] % (optional)
+{18 Janvier 2008}
+
+\subject{Talks}
+
+
+%
+% The following info should normally be given in you main file:
+%
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+%\section<presentation>*{Outline}
+
+
+%\AtBeginSubsection[]
+%{
+%  \begin{frame}<beamer>
+%    \frametitle{Outline}
+%    \tableofcontents[current,currentsubsection]
+%  \end{frame}
+%}
+
+\part<presentation>{Main Talk}
+
+%\section*{Introduction}
+
+\begin{frame}
+  \frametitle{S\'erie enti\`ere}
+
+\begin{block}{Définition}
+On appelle \underline{s\'erie enti\`ere} d'une variable complexe toute s\'erie de la forme $\sum a_n z^n$, o\`u $z \in \cee$ et $(a_n)_{n \in \nee}$ est une suite \`a  valeurs dans  $\cee$.
+\end{block}
+
+\begin{exampleblock}{Remarque}
+C'est en particulier une s\'erie de fonctions,
+\end{exampleblock}
+
+\begin{alertblock}{Domaine de convergence}
+$$D= \{z \in \cee, \quad \sum a_n z^n \; \; {\rm converge \;
+  simplement.} \}.$$
+
+\end{alertblock}
+
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Disque ouvert, ferm\'e}
+
+\begin{exampleblock}{Définition}
+On appelle \alert{disque ouvert} de rayon $R \geq 0$ et de centre $a \in \cee$, l'ensemble not\'e $D(a,R)$ d\'efini par
+$$D(a,R)=\{ z \in \cee, \quad |z-a| <R\}.$$
+On appelle \alert{disque ferm\'e} de rayon $R \geq 0$ et de centre $a \in \cee$, l'ensemble not\'e $\overline{D(a,R)}$ d\'efini par
+$$\overline{D(a,R)}=\{ z \in \cee, \quad |z-a| \leq R\}.$$
+\end{exampleblock}
+\end{frame}
+
+
+
+\begin{frame}
+  \frametitle{Rayon de convergence}
+
+\begin{exampleblock}{Lemme d'Abel}
+Soit $(a_n)_{n \in \nee}$ une suite de $\cee$. S'il existe $Z \in \cee^*$ tel que la suite   $(a_n Z^n)_{n \in \nee}$ est born\'ee, alors, pour tout $z \in \cee$ tel que $|z|<|Z|$, la s\'erie $\sum a_n z^n$ est absolument convergente.
+\end{exampleblock}
+\begin{block}{Proposition}
+Soit $\sum a_n z^n$ une s\'erie enti\`ere. Il existe $R \geq 0$ tel que $$D(0,R) \subset D \subset \overline{D(0,R)}$$
+\end{block}
+\begin{alertblock}{Définition}
+Le nombre $R$ et le disque ouvert $D(0,R)$ s'appellent respectivement le \underline{rayon de convergence} et \\
+le \underline{disque de convergence} de la s\'erie enti\`ere $\sum a_n z^n$.
+\end{alertblock}
+
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Calcul du rayon de convergence}
+
+\begin{exampleblock}{Proposition (règle de Cauchy appliqu\'ee \`a $\sum a_n z^n$)}
+Soit $\sum a_n z^n$ une s\'erie enti\`ere de rayon de convergence $R$. Supposons que 
+$$ \ds \lim_{n \rightarrow +\infty} \sqrt[n]{|a_n|}= \ell \in \ree^+.$$ 
+Alors $$R= \ds \frac{1}{\ell}$$
+\noi (avec la convention que si $\ell=0$, $\ds \frac{1}{\ell}=+\infty$).
+\end{exampleblock}
+
+\end{frame}
+\begin{frame}
+  \frametitle{Calcul du rayon de convergence (suite)}
+
+\begin{exampleblock}{Proposition (règle d'Alembert appliqu\'ee \`a $\sum a_n z^n$)}
+Soit $\sum a_n z^n$ une s\'erie enti\`ere de rayon de convergence $R$. Supposons que 
+$$ \ds \lim_{n \rightarrow +\infty} \frac{|a_{n+1}|}{|a_n|}= \ell \in \ree^+.$$ 
+Alors $$R= \ds \frac{1}{\ell}$$
+\end{exampleblock}
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Exemple}
+
+\begin{exampleblock}{Calculer le rayon de convergence:}
+\begin{enumerate}
+\item $$\sum a^n z^n, a \in \ree^*$$
+\item $$\sum \frac{1}{n^2} z^n, a \in \ree^*$$
+
+\end{enumerate}
+\end{exampleblock}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Continuité - Dérivabilité}
+
+\begin{block}{Proposition (continuité)}
+Soit $\sum a_n z^n$ une s\'erie enti\`ere de rayon de convergence $R$. Sa somme $f$ est continue sur $D(0,R)$
+\end{block}
+
+\begin{exampleblock}{Proposition (dérivabilité)}
+Soit $\sum a_n z^n$ une s\'erie enti\`ere de rayon de convergence $R$. La s\'erie enti\`ere $\sum n a_n z^{n-1}$  (resp. $\sum \frac{1}{n+1} a_n z^{n+1}$) appel\'ee \underline{s\'erie d\'eriv\'ee} (resp. \underline{s\'erie primitive}) admet $R$ pour rayon de convergence.
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Dérivée d'ordre $k$}
+
+\begin{exampleblock}{Proposition}
+Soit $\sum a_n z^n$ une s\'erie enti\`ere de rayon de convergence $R>0$. On d\'efinit la fonction somme $f$ sur l'intervalle (de $\ree$) $]-R,+R[$ par
+$$f(x)=\sum a_n x^n, \quad \forall x \in ]-R,+R[.$$
+Alors $f$ est de classe $C^{\infty}$ sur $]-R,+R[$ et pour tout $k \in \nee$,
+$$f^{(k)}(x)= \ds \sum_{n=k}^{+\infty} n(n-1) \hdots (n-k+1) a_n x^{n-k} \quad \forall x \in ]-R,+R[ $$
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Remarque}
+
+\begin{alertblock}{}
+Si $\sum a_n x^n$ est une
+s\'erie enti\`ere de rayon de convergence non nul, alors
+n\'ecessairement, sa somme $f$ v\'erifie  
+$$a_n = \ds \frac{f^{(n)}(0)}{n!} \quad \forall n \in \nee.$$
+\end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{D\'eveloppement en s\'erie enti\`ere}
+
+\begin{exampleblock}{Définition: Fonction d\'eveloppable en s\'erie enti\`ere}
+Soit
+  $f$ une fonction de $\ree$ dans $\ree$. On dit que $f$ est
+  d\'eveloppable en s\'erie enti\`ere (au voisinage de 0) s'il existe une s\'erie enti\`ere $\sum a_n x^n$ de rayon de convergence $R>0$, telle que
+$$\forall x \in ]-R, +R[ \quad f(x)=\sum a_n x^n$$
+Dans ce cas, on a nécessairement:
+$$a_n = \ds \frac{f^{(n)}(0)}{n!} \quad \forall n \in \nee.$$
+
+\end{exampleblock}
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{S\'erie de Taylor}
+
+\begin{exampleblock}{Définition:}
+Soit $f$ une fonction de $\ree$
+  dans $\ree$ de classe $C^{^\infty}$ au voisinage de 0. On appelle \underline{s\'erie de Taylor} associ\'ee \`a $f$ la s\'erie enti\`ere d\'efinie par $\sum \ds \frac{f^{(n)}(0)}{n!} x^n $ (\'eventuellement de rayon de convergence nul).
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Quand une fonction est développable en s\'erie de Taylor}
+\begin{exampleblock}{Proposition}
+Soit $f$ une fonction de classe $C^{\infty}$ telle qu'il existe $M>0$ et $r>0$ tels que
+$$\forall n \in \nee \quad |f^{(n)}(x)| \leq M, \quad \forall x \in ]-r,r[.$$
+Alors $f$ est d\'eveloppable en s\'erie enti\`ere sur 
+$]-r,r[$: $$\forall x \in ]-r,r[ \quad f(x) =\sum \ds \frac{f^{n}(0)}{n!} x^n.$$ 
+\end{exampleblock}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Exercices}
+\begin{alertblock}{Développer les fonctions suivantes en séries de fonctions}
+\begin{enumerate}
+\item $$f(x)=e^x$$
+\item $$f(x)=\sin(x)$$ 
+\item $$f(x)=\cos(x)$$ 
+\item $$f(x)=\frac{1}{1+x}$$ 
+\item $$f(x)=\log(1+x)$$ 
+
+
+
+\end{enumerate}
+\end{alertblock}
+\end{frame}
+
+\end{document}
+
+#######################################
+
+%\begin{exampleblock}{Suite numérique d'une suite de fonctions à un point fixé}
+%
+%On consid\`ere la s\'erie enti\`ere \`a variable r\'eelle :$$\frac{x}{1\cdot 2}+\frac{x^2}{2\cdot 2^2}+\cdots +\frac{x^n}{n\cdot 2^n}+\cdots$$
+%1. D\'eterminer son rayon de convergence.\\
+%2. Etudier la convergence de la s\'erie aux bornes du disque de convergence.\\
+%3. En d\'eduire le domaine de convergence de la s\'erie.\\
+%4. Calculer la somme de la s\'erie d\'eriv\'ee et en d\'eduire la somme $f(x)$ de la s\'erie elle-m\^eme.\\
+%
+%
+%\end{exampleblock}
+

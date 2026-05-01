@@ -1,0 +1,71 @@
+// Fonction de hachage
+Hash := function(x, N)
+	return Modexp(x+1, 2, N);
+end function;
+
+// Generation des clés RSA
+RSAKeyGen := function(bits)
+	// Paramètres RSA
+	bits := Integers()!(bits/2);
+	p := RandomPrime(bits : Proof := false);
+	q := RandomPrime(bits : Proof := false);
+	N := p*q;
+	e := 65537;
+
+	Phi_N := (p-1)*(q-1);
+
+	d := Random(1, N-1);
+	while GCD(Phi_N, d) ne 1 do
+		d := Random(1, N-1);
+	end while;
+	return p, q, N, e, d;
+end function;
+
+// Fonction d oracle de signature
+OracleSignature := function(d, N, m)
+	return Modexp(Hash(m, N), d, N);
+end function;
+
+// Setup RSA
+p, q, N, e, d := RSAKeyGen(512);
+print "N =", N;
+
+// On construit un message M qui sera aléatoire
+// mais on garde une "backdoor" m.
+// M = m² - 1 modulo N
+// donc FDH-RSA(M) = Hash(M)^d mod N = ((M+1)^2)^d mod N
+// <=> ((m^2)^2)^d mod N
+// On peut alors obtenir cette signature seulement grâce à m
+// en demandant à l oracle FDH-RSA(m-1) = Hash(m-1)^d mod N
+// = (m^2)^d mod N que l on mettra au carré 
+// pour obtenir ((m^2)^d)^2 <=> ((m^2)^2)^d mod N = Signature(M)
+m := Random(1, N-1);
+
+// comme m est aléatoire, M sera aléatoire car on applique
+// simplement une permutation 
+M := ((m*m) -1) mod N;
+
+// Vérifions que M != m-1
+print "M = ", M;
+print "m-1 = ", m-1;
+print "M = m-1 ?", M eq (m-1);
+
+// Requête oracle sur un message différent
+s := OracleSignature(d, N, m-1);
+S_forgee := s*s mod N;
+print "Signature forgée :", S_forgee;
+
+
+S := OracleSignature(d, N, M);
+print "Bonne signature :", S;
+
+print "Sign forgée = signature valide ?", S_forgee eq S;
+
+
+
+
+
+
+
+
+

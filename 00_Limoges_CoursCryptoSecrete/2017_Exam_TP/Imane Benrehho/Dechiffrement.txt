@@ -1,0 +1,19 @@
+Dechiffrement := function(p,q,R)
+	
+	// On commence par calculer r
+	N := p*q; // On calcule N 
+	Phi_N := (p-1)*(q-1); // On calcule l'indicatrice d'Euler de N
+	N1 := InverseMod(N,Phi_N); // On calcule l'inverse de N mod Phi_N
+	r := Modexp(R,N1,N); // On détermine r = R^(N^(-1) mod phi(N)) mod N
+	
+	// Maintement on détermine le message Clair M
+	N2 := N^2; // On calcule N²
+	L := (-1)*N;
+	r2 := r^L;
+	r1 := r2 mod N2; // On calcule r^(-N)
+	x := (R*r1 mod N2) - 1; // On détermine (R*r^(-N)  mod N²) -1
+	M := x/N;
+
+	return M;
+
+end function;

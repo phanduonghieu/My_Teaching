@@ -1,0 +1,147 @@
+load "Library.mgm";
+
+/*Definition de la Sbox et de la permutation de tour
+Sb: liste de longueur 16 en entiers.
+SbInv: inverse de la boite S en entiers
+SbBin: representation de chaque element en binaire sur 4 bits
+SbInvBin: idem pour la Sbox inverse
+*/
+
+
+/* Sb: Sbox en hexadecimal */
+Sb:=[0xc,0x5,0x6,0xb,0x9,0x0,0xa,0xd,0x3,0xe,0xf,0x8,0x4,0x7,0x1,0x2];
+
+/* SbInv: Sbox Inverse en decimal */
+
+
+SbInv:=[5,14,15,8,12,1,2,13,11,4,6,3,0,7,9,10];
+
+
+/* Fonctions
+Sbox(L): fonction Sbox, entree 4 bits, sortie 4 bits
+SboxInv(L): fonction Sbox inverse, entree 4 bits, sortie 4 bits
+Permut(L): applique la permutation a une liste de 4 listes de taille 4. 
+DeriveCle(cle,r): cle: cle maitre de 16 bits, r: nombre de tours,retourne une liste de r cles de tour de 16 bits.
+Tour(L,Cle); 1 tour de Present, cle de tour Cle, L: liste de 16 blocs de 4 bits. Sortie meme format.
+Present(Mess,CM,r): applique Present au message Mess, cle maitre CM en r tours format message:16 blocs de 4 bits. 
+TourInv(L,Cle); fonction de tour inverse
+PresentInv(Mess,CM,r): inverse de present en r tours
+ */
+
+
+
+/* fonction Sbox, entree 4 bits, sortie 4 bits */
+Sbox:=function(L)
+Lint:=SeqToInt(L);
+ResInt:=Sb[Lint+1];
+ResBin:=IntToSeqN(ResInt,4);
+return ResBin;
+end function;
+
+       
+/* fonction Sbox, entree 4 bits, sortie 4 bits */
+SboxInv:=function(L)
+/* L=L[1..4] a coefs dans GF(2) */
+Lint:=SeqToInt(L);
+ResInt:=SbInv[Lint+1];
+ResBin:=IntToSeqN(ResInt,4);
+return ResBin;
+end function;
+
+
+Perm:=function(L)
+/* applique la permutation perm a la liste de 4 listes L */
+LR:=L;
+for i:=1 to 4 do
+   for j:=1 to 4 do
+      LR[i,j]:=L[j,i];
+   end for;
+end for;
+return LR;
+end function;
+
+
+Union:=function(L)
+/* L liste de listes, concatene le tout */
+LR:=L[1];
+TailleL:=#L;
+for i:=2 to TailleL do
+   LR cat:= L[i];
+end for;
+return LR;
+end function;
+
+
+/* Algorithme de derivation de cle */
+
+
+Geffe:=function(Etat)
+/* filtre l'etat interne du LFSR sur les indices 1, 8 et 16 */
+return Etat[1]*Etat[8]+Etat[8]*Etat[16]+Etat[16];
+end function;
+
+/* polynome caracteristique du LFSR (reciproque du polynome de retroaction) */
+q:=x^20+x^10+x^9+x^7+x^6+x^5+x^4+x+1;
+
+DeriveCle:=function(cle,r)
+/* cle: cle maitre de 16 bits, r: nombre de tours,
+retourne une liste de r cles de tours de 16 bits chacune */
+CT:=[];
+Etat:=cle;
+t:=16*r;
+for i:=1 to t do
+   Append(~CT,Geffe(Etat));
+   Etat:=LFSRStep(q,Etat);
+end for;
+return Partition(CT,16);
+end function;
+
+
+/* Algorithme de chiffrement */
+
+/* fonction de tour */
+Tour:=function(L,Cle);
+LL:=L;
+LL:=Partition(LL,4);
+//  print "partition=",LL;
+for i:=1 to 4 do LL[i]:=Sbox(LL[i]);
+end for;
+//  print "Sbox",LL;
+LR:=Perm(LL);
+//  print "permute",LR;
+LLL:=XOR(Union(LR),Cle);
+// print "bloc",LLL;
+return LLL;
+end function;
+
+/* chiffrement. en entree le message a chiffrer  Mess, la cle maitre CM, le nombre de tour r */
+Present:=function(Mess,CM,r)
+CT:=DeriveCle(CM,r);
+Ch:=Mess;
+for i:=1 to r do
+
+// "tour= ",i;
+Ch:=Tour(Ch,CT[i]);
+end for;
+return Ch;
+end function;
+
+/* fonction de tour inverse */
+TourInv:=function(L,Cle);
+LR:=XOR(L,Cle);
+LL:=Perm(Partition(LR,4));
+for i:=1 to 4 do LL[i]:=SboxInv(LL[i]);
+end for;
+return Union(LL);
+end function;
+
+
+/* dechiffrement. en entree le message a dechiffrer  Cryp, la cle maitre CM, le nombre de tour r */
+PresentInv:=function(Cryp,CM,r)
+CT:=Reverse(DeriveCle(CM,r));
+Mess:=Cryp;
+for i:=1 to r do
+Mess:=TourInv(Mess,CT[i]);
+end for;
+return Mess;
+end function;

@@ -1,0 +1,1108 @@
+%\documentclass[xcolor=table..]{beamer}
+%\usepackage[latin1]{inputenc}
+%\usetheme{CambridgeUS}
+\documentclass[xcolor=pdftex,dvipsnames,table]{beamer}
+\mode<presentation>
+{
+  %\usetheme{Warsaw}
+  %\usetheme{CambridgeUS}
+  \usetheme{Boadilla}
+\usecolortheme{beaver}
+  % or ...
+
+  %\setbeamercovered{transparent}
+  % or whatever (possibly just delete it)
+}
+
+
+\usepackage[english]{babel}
+% or whatever
+
+\usepackage[latin1]{inputenc}
+% or whatever
+
+\usepackage{times,xcolor,amsfonts}
+%\usepackage[T1]{fontenc}
+% Or whatever. Note that the encoding and the font should match. If T1
+% does not look nice, try deleting the line with the fontenc.
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\clA}{blue!50}
+\newcommand{\clB}{red!40}
+\newcommand{\clC}{green!40}
+
+\newcommand{\NP}{\mathbf{NP}}
+\newcommand{\coNP}{\mathbf{co-NP}}
+
+\newcommand{\Poly}{\mathbf{P}}
+\newcommand{\FNP}{\mathbf{FNP}}
+\newcommand{\FP}{\mathbf{FP}}
+\newcommand{\NL}{\mathbf{NL}}
+\newcommand{\coNL}{\mathbf{co-NL}}
+
+\newcommand{\EXP}{\mathbf{EXP}}
+\newcommand{\PSPACE}{\mathbf{PSPACE}}
+\newcommand{\SPACE}{\mathbf{SPACE}}
+\newcommand{\NSPACE}{\mathbf{NSPACE}}
+
+\newcommand{\NPSPACE}{\mathbf{NPSPACE}}
+\newcommand{\PH}{\mathbf{PH}}
+\newcommand{\BPP}{\mathbf{BPP}}
+\newcommand{\IP}{\mathbf{PSPACE}}
+
+\newcommand{\DTIME}{\mathsf{DTIME}}
+\newcommand{\DSPACE}{\mathsf{DSPACE}}
+\newcommand{\reduc}{\mathsf{\leq_P}}
+
+
+%Liste des problèmes
+
+
+\newcommand{\QBF}{\mathsf{QBF}}
+\newcommand{\SAT}{\mathsf{SAT}}
+
+
+
+\title[Complexité]{Théorie de la Complexité}
+\author{Duong Hieu Phan}\institute{University of Paris 8}
+
+%\subtitle{Include Only If Paper Has a Subtitle}
+
+\author[{Duong Hieu Phan}] % (optional, use only with lots of authors)
+{\structure{Duong Hieu Phan}\\}
+% - Give the names in the same order as the appear in the paper.
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+\institute[Paris 8] % (optional, but mostly needed)
+{
+  \url{hieu.phan@univ-paris8.fr} %Université Paris 8 %\logo{\includegraphics[height=0.5cm]{logo_p8.jpg}}
+}%
+% - Use the \inst command only if there are several affiliations.
+% - Keep it simple, no one is interested in your street address.
+
+\date[Cours de Master 1] % (optional, should be abbreviation of conference name)
+{07 octobre 2009}
+% - Either use conference name or its abbreviation.
+% - Not really informative to the audience, more for people (including
+%   yourself) who are reading the slides online
+
+\subject{}
+% This is only inserted into the PDF information catalog. Can be left
+% out. 
+
+
+
+% If you have a file called "university-logo-filename.xxx", where xxx
+% is a graphic format that can be processed by latex or pdflatex,
+% resp., then you can add a logo as follows:
+
+% \pgfdeclareimage[height=0.5cm]{university-logo}{university-logo-filename}
+% \logo{\pgfuseimage{university-logo}}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>{Outline}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+% If you wish to uncover everything in a step-wise fashion, uncomment
+% the following command: 
+
+%\beamerdefaultoverlayspecification{<+->}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+%\begin{frame}{Outline}
+%  \tableofcontents
+  % You might wish to add the option [pausesections]
+%\end{frame}
+
+%\section{Présentation des cours}
+
+\begin{frame}
+ \frametitle{Présentation des cours}
+\begin{block}{Les sujets principaux}
+\begin{description}
+\item Modèle de calcul: machine de Turing
+\pause
+\item Les classes de complexité $\Poly, \NP,\PSPACE,...$
+\pause
+\item Question $\Poly$ vs. $\NP$, problème $\NP$-complet\pause
+
+\item Classes probabilistes.\pause
+
+\item Machines intéracrives et applications.\pause
+
+\end{description}
+\end{block}
+\begin{exampleblock}{Doccumentation}
+Le livre : 
+\begin{center}
+Computational Complexity: A Modern Approach\\
+Sanjeev Arora and Boaz Barak\\
+\url{http://www.cs.princeton.edu/theory/index.php/Compbook/Draft}
+\end{center}
+
+\end{exampleblock}
+
+\end{frame}
+
+
+
+%\subsection*{Machine de Turing}
+
+
+\begin{frame}
+ \frametitle{Introduction}
+\begin{block}{Problèmes, Algorithmes}
+Etant donné un problème, trouver une solution ou une suite des étapes pour le résoudre.
+\end{block}
+\pause
+\begin{block}{Example 1: algorithmes de tri}
+Trier une suite d'élément $a_1,a_2,\ldots,a_n$ dans l'ordre croissant.
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Algorithmes de tri: borne inférieure et borne supérieure}
+\begin{block}{Tri par sélection: une borne supérieure}
+Le nombre de comparaisons : $\approx N^2/2$
+\end{block}\pause
+
+\begin{block}{Tri rapide : une autre borne supérieure en cas moyen}
+Le nombre de comparaisons en moyen : $\approx N log(N)$
+\end{block}\pause
+
+\begin{exampleblock}{Tri de fusion : une bonne borne supérieure}
+Le nombre de comparaisons : $\approx N log(N)$
+\end{exampleblock}\pause
+
+\begin{alertblock}{Borne inférieure}
+Il est démontré que $Nlog(N)$ est aussi la borne inféreure.\\
+
+\end{alertblock}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Example 2: voyageur de commerce}
+\begin{block}{Problème}
+\begin{description}
+\item[Instance : ] Un graphe $G = (V, E)$, les distances $d(i , j) \in \mathbb{N}$
+pour $(i , j) \in E$
+\item[Question : ] Quel est le cycle de longueur minimum?
+\end{description}
+\end{block}\pause
+\begin{exampleblock}{borne inférieure et borne supérieure}
+\begin{itemize}
+\item solution triviale : $O(n!)$
+\item une borne inférieure : $O(n log n)$
+\item la meuilleure algorithme connu $O(n^2 2^n)$
+\item entre les deux bornes, un champs d'ignorance
+\end{itemize}
+\end{exampleblock}
+
+\end{frame}
+
+%\begin{frame}
+% \frametitle{voyageur: borne inférieure et borne supérieure}
+%\begin{block}{}
+%
+%\end{block}
+%
+%\end{frame}
+
+%\begin{frame}
+% \frametitle{D'autres examples}
+%\begin{block}{See }
+%
+%\end{block}
+%
+%\end{frame}
+
+\begin{frame}
+ \frametitle{Formalisation de la notion ``Algorithme'' }
+\begin{block}{La nécessité}
+Pour prouver une borne inférieure, ce n'est pas simplement donner un algorithme spécifique (comme pour une borne supérieure), il nous faut faire une preuve sur tous les algorithmes possibles!
+\end{block}
+\pause
+\begin{exampleblock}{Ce qui demande...}
+une définition mathématique de la notion  ``Algorithme''. 
+\begin{itemize}
+\item notion de calculabilité
+\item modèle de calcul
+\end{itemize}
+\end{exampleblock}
+
+\end{frame}
+
+%\begin{frame}
+% \frametitle{Formaliser des algorithmes: la necessité d'avoir un modèle de calcul}
+%\begin{block}{}
+%
+%\end{block}
+%
+%\end{frame}
+
+
+
+\begin{frame}
+ \frametitle{Calculabilité}
+\begin{block}{Calculabilité}
+\begin{itemize}
+\item Fonctions récursives primitives ne suffit pas (Fonction d'Ackermann)
+\item Fonctions récursives partielles
+\end{itemize}
+\end{block}
+\pause
+\begin{alertblock}{Thèse de Church}
+La classe de fonctions récursives partielles est égale à la classe
+de fonctions calculables par un algorithme quelconque
+\end{alertblock}\pause
+
+\begin{block}{Remarque}
+Il s'agit d'une thèse (et pas un théorème) puisque la classe de fonctions récursives
+partielles est formellement définie tandis que ¿la classe de fonctions calculables par un algorithme quelconque est une notion intuitive et informelle.
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Modèles de calcul}
+\begin{block}{Objectifs}
+\begin{itemize}
+\item Puissant pour capturer toutes les fonctions calculables
+\item Suffisamment simple pour être analysés
+\end{itemize}
+\end{block}\pause
+
+\begin{block}{Automate fini}
+Extremement simple mais peu puissant (language correspondant: language régulière)
+\end{block}\pause
+
+\begin{block}{Automate push-down}
+Très simple mais pas suffisant (language correspondant: language free-context)
+\end{block}\pause
+
+\begin{alertblock}{Machine de Turing}
+Encore très simple et suffisant!
+\end{alertblock}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Machine de Turing}
+\begin{block}{}
+La classe de fonctions récursives partielles est égale à la classe
+de fonctions calculables par les machine de Turing
+\end{block}
+\begin{alertblock}{Thèse de Church-Turing}
+La classe de fonctions calculables par les machine de Turing est égale à la classe
+de fonctions calculables par un algorithme quelconque.
+\end{alertblock}
+\pause
+
+\begin{block}{Modèles équivalents}
+\begin{itemize}
+\item Lambda calculus
+\item Machine RAM
+\item ...
+\end{itemize}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Machine de Turing}
+\begin{block}{Intuition}
+Une machine de Turing se compose de
+\begin{description}
+\item[Unité centrale :] une partie de contrôle qui est constituée d'un nombre fini d'états possibles et de transitions qui régissent les calculs de la machine. \pause
+\item[Bande de données :] une bande infinie sur laquelle se trouvent écrits des symboles\pause
+
+\item[Tête de lecture :] les symboles de la bandes sont lus et écrits par l'intermédiaire d'une tête de lecture
+\end{description}
+\begin{center}
+\includegraphics[height=2cm]{turing.png}
+\end{center}
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Machine de Turing}
+\begin{block}{}
+Machine de Turing déterministe $M = (Q,\Sigma,\Gamma,\delta,q_{START},q_{YES},q_{NO})$
+\begin{description}
+\item[\alert{$Q$} :] l'ensemble fini des états de contrôle.\pause
+
+\item[\alert{$\Sigma$} :] alphabet (fini) d'entrée\pause
+
+\item[\alert{$\Gamma$} :] $= \Sigma \bigcup \{\rhd,\Box\}$ = alphabet de travail\pause
+
+\begin{itemize}
+\item[$\rhd$] : limite gauche
+\item[$\Box$] : symbol blanc
+\end{itemize}\pause
+
+\item[\alert{$\delta$}] : transition
+$$Q \times (\Sigma \cup \{\Box\}) \to \times (\Sigma \cup \{\Box\}) \times \{L, N, R\} \times Q$$\pause
+
+\item[\alert{$q_{START}$}] : l'état de départ ($q_{START} \in Q$)
+\item[\alert{$q_{YES},q_{NO} $}] : les états d'arrêt. YES = acceptation, NO = rejet.
+\end{description}
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Configuration}
+\begin{block}{Configuration}
+Une configuration d'une machine de Turing est l'{\bf \em état global} de la machine à un {\bf \em instant donné}. Elle comprend
+\begin{enumerate}
+\item l'état de contrôle qui est un élément de $Q$,
+\item le contenu de la bande,
+\item la position de la tête de lecture sur la bande.
+\end{enumerate}
+\pause
+
+Une configuration peut être représente par :
+$$(q,u,v) \in Q \times \Gamma^\star \times \Gamma^\star$$
+ce qui se traduit:
+\begin{itemize}
+\item la machine se trouve dans l'état $q$
+\item $u$ est le contenu de la bande (strictement) à gauche de la tête de lecture
+\item $v$ est le contenu de la bande à droite de la tête de lecture
+\item le symbole sous la tête de lecture est donc le premier symbole de $v$
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Configuration}
+\begin{block}{}
+\begin{center}
+\includegraphics[height=2cm]{turing.png}
+\end{center}
+\pause
+Configuration : $(q,abAaaBAb,abbbBA)$ 
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Example sur les MT}
+\begin{block}{Example}
+Construire une machine de Turing qui fait addition de deux nombres (en représentation unitaire)
+\end{block}
+\pause
+\begin{exampleblock}{Solution}
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+$\delta$ & $\Box$ & 1 \\
+\hline
+$q_{START}$ & $\Box,R,q_{YES}$ & $\Box,R,q_{1}$  \\
+\hline
+$q_{1}$ & $1,L,q_{2}$ & $1,R,q_{1}$  \\
+\hline
+$q_{2}$ & $\Box,R,q_{YES}$ & $1,L,q_{2}$  \\
+\hline
+\end{tabular}
+\end{center}
+\end{exampleblock}
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{Langages acceptés par les MT}
+\begin{block}{Calcul sur une machine $M$}
+Un pas de $M$ :
+$$(q,w,t) \vdash_M (q',w',t')  $$
+si la transition corresponddante (déterminée par $q$ et le symbol sou la tête de lecture) transforme la configuration $(q,w,t)$ à $(q',w',t')$.
+Plusieurs pas :
+$$(q,w,t) \vdash^*_M (q',w',t')  $$
+\end{block}
+\pause
+\begin{exampleblock}{Langages acceptés par $M$}
+$$L(M) = \{x \in \Sigma^* | (q_{START},(\rhd||x)) \vdash^*_M (q_{YES}, w, t)\}$$
+%\begin{itemize}
+%\item Le problème de décision ne s'interesse qu'au problème `` $x$ est accepté par $M$ ou pas ''
+%\item Le problème de recherche s'interesse en plus au résultat de calcul de $M$ (c-a-d, $w$).
+%\end{itemize}
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Langages acceptés par les MT}
+\begin{block}{Calcul sur une machine $M$}
+Pour une machine M et un mot $x \in \Sigma^*$, $M(x)$ est le résultat du calcul
+de $M$ sur $x$
+\begin{itemize}
+\item $M(x) = YES$ si $M$ accepte $x$ ($x \in L(M)$)
+\item $M(x) = NO$ si $M$ rejette $x$ ($x \in L(M)$)
+\item $M(x) = \perp$ si $M$ ne s'arrête pas sur $x$
+\end{itemize}
+\pause
+Si pour un langage $L$ il existe une machine de Turing $M$, telle que
+\begin{itemize}
+\item si $x \in L$ alors $M(x) = YES$
+\item si $x \in L$ alors $M(x) = NO$
+\end{itemize}
+nous disons que $M$ décide le langage $L$.
+\end{block}
+\end{frame}
+
+%\begin{frame}
+% \frametitle{Problème de décision vs. problème de recherche}
+%\begin{block}{Quelques raisons pour s'interreser sur problème de décision}
+%\begin{itemize}
+%\item 
+%\end{itemize}
+
+\begin{frame}
+ \frametitle{Machine de Turing déterministe multi-bande}
+\begin{block}{}
+Machine de Turing déterministe $k$-ruban ($k \in \mathbb{N}$) est définie par
+\begin{center} $M = (Q,\Sigma,\Gamma,\delta,q_{START},q_{YES},q_{NO})$\end{center}
+\begin{itemize}
+\item $\rhd$ : tous les éléments sont similaires à ceux de la machine à une bande, sauf la fonction de transition
+\item Rappel: transition pour la machine à une bande
+\begin{center}$\delta : Q \times (\Sigma \cup \{\Box\}) \to \times \Sigma \cup \{\Box\} \times \{L, N, R\} \times Q$\end{center}
+\pause
+\item \alert{Transition pour la machine multi-bande}
+$$\delta : Q \times (\Sigma \cup \{\Box\})^k \to \times (\Sigma \cup \{\Box\} \times \{L, N, R\})^k \times Q$$
+\end{itemize}
+\end{block}
+\pause
+\begin{block}{Configuration d'une machine de Turing multi-bande}
+$$ (q,u_1,v_1,u_2,v_2,\ldots, u_k,v_k)$$
+%\begin{itemize}
+%\item première bande: la donnée d'entré
+%\item les autres bandes: les bandes de travail
+%\end{itemize}
+\end{block}
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{Complexité en temps et en espace}
+\begin{block}{}
+Si pour une machine de Turing $M$ avec $k$ rubans et l'entrée $x$ nous 	avons
+\begin{center}$\{(q_{START},(\rhd||x),(\rhd||\emptyset)^{k-1} ) \vdash^t_M (q_{END}, u^t_1,v^t_1,\ldots,u^t_k,v^t_k )\}$\end{center}
+pour $q_{END} \in \{q_{YES},q_{NO}\} $ alors:
+\begin{description}
+\item[Temps :] le temps de travail de $M$ sur $x$ est $\alert{t}$
+\pause
+\item[Espace :] l'espace de travail de $M$ sur $x$ est $\alert{ \sum_{i=2}^{k} \max_{1\leq j \leq t} (u^j_i v^j_i)}$
+\end{description}
+\end{block}
+\begin{exampleblock}{}
+On dit que la machine $M$ travaille en temps (respectvement, en espace) $f(n)$ si pour
+chaque mot $x$ le temps (resp., l¿espace) de travail de $M$ sur $x$ est au plus $f(|x|)$. La
+fonction $f(n)$ est la borne temporelle (resp;, la borne spatiale) de $M$.
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Complexité temporelle, spaciale}
+\begin{block}{}
+Supposons que le langage $L \in \Sigma^*$ est décidé par une machine de
+Turing M multi-bande travaillant en temps (resp., en espace) $f (n)$ . Nous écrivons alors
+$$L \in \DTIME(f (n)) (\mbox{resp.,} L \in \DSPACE(f (n))) $$
+\pause
+
+$\DTIME(f (x))$ (resp.  $\DSPACE(f (n)$) est un ensemble de langages. Il contient
+exactement les langages décidables par une machine de Turing
+multi-ruban travaillant en temps (resp., en espace) $f(x)$.\\
+\begin{center}
+{\bf $\DTIME(f (n))$ (resp., $\DSPACE(f (n)$)  est une classe de complexité}
+\end{center}
+\end{block}
+\end{frame}
+
+
+
+\begin{frame}
+ \frametitle{Complexité asymtotique}
+\begin{block}{Ordres de grandeur}
+Soit deux fonctions $f$ et $g$
+\begin{itemize}
+\item $f$ est dominée asymptotiquement par $g (f (n) = O(g(n)))$ si :
+\begin{center} $\exists n_0, \exists M > 0 \mbox{ t.q. } \forall n > n_0, |f (n)| \leq M|g(n)|$ \end{center}
+\pause
+\item $f$ domine asymptotiquement $g (f (n) = \Omega(g(n)))$ si :
+\begin{center}$\exists n_0, \exists M > 0 \mbox{ t.q. } \forall n > n_0, |f (n)| \geq M|g(n)|$\end{center}
+\pause
+
+\item $f$ est asymptotiquement équivalent à $g (f (n) = \Theta(g(n)))$ si :
+\begin{center}$f (n) = O(g(n))$ et $f (n) = \Omega(g(n))$\end{center}
+
+\pause
+
+\item $f$ est asymptotiquement négligeable par rapport à $g$ ($f (n) = o(g(n))$) si : 
+\begin{center}$\forall M > 0,\exists n_0  \mbox{ t.q.} \forall n > n_0, |f (n)| < M|g(n)|$\end{center}
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Un classement des fonctions de complexité}
+\begin{block}{}
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+notation & complexité\\
+\hline
+$O(1)$ & constante \\
+\hline
+$O(log(n))$ & logarithmique\\
+\hline
+$O((log(n)^c)$ & poly-pogarithmique\\
+
+\hline
+$O(n)$ & linéaire\\
+
+\hline
+$O(n^2)$ & quadratique\\
+
+\hline
+$O(n^c)$ & polynomial\\
+\hline
+$O(n^{log(n)})$ & sous-exponentielle\\
+\hline
+$O(c^n)$ & exponentielle\\
+\hline
+$O(n!)$ & factorielle\\
+\hline
+\end{tabular}
+
+\end{center}
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{MT multi-bande vs. MT une bande}
+\begin{block}{Théorème}
+Pour chaque machine de Turing $M$ avec $k$ rubans travaillant en temps
+$f(n)$, il existe une machine de Turing $M'$ travaillant en temps $O(f(n)^2)$,
+telle que $$\forall x :  M(x) = M'(x)$$
+\end{block}
+\pause
+\begin{block}{Preuve}
+L'utilisation d'une tablette de $2k$ lignes dont : $k$ lignes pour représenter les $k$ bandes de $M$ et $k$ autres lignes pour représenter les positions des $k$ têtes de lecture.
+\end{block}
+\pause
+\begin{alertblock}{Conclusion}
+Il est inutile de distinguer les machines de Turing à une
+ou plusieures bandes.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Accélération linéaire}
+\begin{block}{Théorème}
+Soit $L \in DTIME(f(n))$. Alors $L \in DTIME(f'(n))$ où $f'(n) = cf(n) + n + 2$, pour chaque $c > 0$.
+\end{block}
+\pause
+\begin{block}{Idée de la preuve: pour le cas $c = 1/2$}
+\begin{itemize}
+\item Utiliser un alphabet plus grande ($\Sigma' = \Sigma^2$)
+\item Simuler deux pas de $M$ par un seul pas.
+\end{itemize}
+\end{block}\pause
+\begin{alertblock}{Conclusion}
+$L \in DTIME(f(n))$ et $L \in DTIME(O(f(n)))$ signifient la même chose.
+\end{alertblock}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Machine de Turing Universelle}
+
+\begin{block}{}
+Il s'agit d'une machine $\mathcal{U}$ qui est capable de simuler toutes les autres machines.
+\begin{description}
+\item[Entrée de $\mathcal{U}$ :] la description d'une machine $M$ et $\alpha$
+\item[Sortie de $\mathcal{U}$ :] $M(\alpha)$
+\end{description}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Encodage des machine}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{Equivalence des différents modèles des Machines de Turing}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{Indécidable : Problème de l'arrêt des machines de Turing}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Indécidable : Technique de Diagonalisation}
+
+\begin{block}{Histoire}
+\begin{itemize}
+\item cantor invente cette technique pour montrer que l'ensemble des nombres réels sont innomrables http://math.ias.edu/~virgi/greatcs/diagonal.pdf
+\item Godel utilise la même technique pour prouver le théorème d'incompletenesse
+\end{itemize}
+\end{block}
+\begin{block}{A voir}
+\begin{itemize}
+\item preuve du problème de l'arrêt des machines de Turing  
+\item technique pour montrer la separation des classes
+\item Mais on va prouver aussi que: cette technique ne sert pas à résoudre le problème $\mathbf{P} \mbox{ versus }\mathbf{NP}$
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Problème de l'arrêt des machines de Turing}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Vérification polynomiale}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{Classe de complexité NP: certificat-based definition}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Exercices}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{Machine de Turing non-déterministe}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{Classe de complexité sur les machines non-déterministe}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Equivalence entre deux définition de $\NP$}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Certificate-based definition de $\NL$}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Réduction polynomial (réduction-Karp)}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Problème NP-complet}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+\begin{frame}
+ \frametitle{Exercice: 2-SAT est dans $\Poly$}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Théorème de Cook-Levin: $\SAT$ est NP-complet}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Exercices sur les problèmes NP-complet}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Optimisation: Problème de recherche}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Problème de décision vs. Problème de recherche}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Relation-NP}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Les classes de complexité $\mathbf{FP, FNP}$}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Sur la question $\mathbf{FP} \mbox{ versus }\mathbf{FNP}$}
+
+\begin{alertblock}{Théorème}
+$$\mathbf{FP} = \mathbf{FNP} \equiv \mathbf{P} = \mathbf{NP}$$
+\end{alertblock}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Quelques problème où Recherche est ``plus difficile'' que décision}
+
+\begin{block}{Factorisation}
+
+\end{block}
+
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Les schémas de chiffrements}
+\begin{block}{Les schémas de chiffrements}
+
+\end{block}
+
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Fonctions à sens-unique}
+\begin{block}{Fonctions à sens-unique}
+
+\end{block}
+
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Si $\mathbf{P}=\mathbf{NP}$, la crypto collapse!!!}
+\begin{block}{}
+
+\end{block}
+
+
+\end{frame}
+
+
+
+\begin{frame}
+ \frametitle{Un problème de décision et 2 problèmes de recherche}
+
+\begin{block}{Teste de primalité}
+
+\end{block}
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{Succinct Certificates}
+
+\begin{block}{NP vs. co-NP}
+\begin{itemize}
+\item $\NP$ est ensemble des languages
+$$ L  = \{x \in \Sigma^*: \exists y \in \Sigma^* R(x,y)\},$$ où $R$ est NP-relation.
+\item $\coNP$ est ensemble des languages
+$$ L  = \{x \in \Sigma^*: \forall y \in \Sigma^* R'(x,y)\},$$ où $R'$ est NP-relation.
+
+\item $\NP$: the collection of languages with succinct certicates of
+membership.
+\item $\coNP$: 	the collection of languages with succinct certicates of
+disqualication.
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{$\NL = \coNL$}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Hiérachie polynomial}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{Complexité en espace}
+
+\begin{block}{Relation entre $\NPSPACE$ et d'autre classe en temps}
+$$ \NPSPACE \subseteq \EXP$$ 
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Complexité en espace}
+
+\begin{block}{Théorème}
+$$ \NP \subseteq \PSPACE$$
+\end{block}
+
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{Complexité en espace : $\NPSPACE$ vs. $\PSPACE$}
+
+\begin{block}{Théorème}
+$$ \NSPACE(f(n)) \subseteq \SPACE(f^2(n))$$
+ce qui donne :
+$$ \NPSPACE = \PSPACE$$
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Problème de connectivité}
+
+\begin{block}{Théorème}
+$$ \NSPACE(f(n)) \subseteq \SPACE(f^2(n))$$
+ce qui donne :
+$$ \NPSPACE = \PSPACE$$
+
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Expression booléenne quantifiéé}
+
+\begin{block}{$\QBF$}
+
+\end{block}
+
+\begin{block}{$\QBF$ est dans $\PSPACE$}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{}
+
+\begin{block}{Exercice: jeu de deux joueurs}
+
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Machine de Turing Probabiliste (PTM)}
+
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Identité polynômiale}
+
+\begin{block}{}
+
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Test de primalité}
+
+\begin{block}{Symbol Jacobi}
+
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Deux problèmes de recherche}
+
+\begin{block}{}
+
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{$\BPP \subseteq \Poly/poly$}
+
+\begin{block}{}
+
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Relation avec $\PH$}
+
+\begin{block}{Théorème}
+Si $\PH$ collapse à $\Sigma^p_2$ (donc $\NP \nsubseteq \Poly/poly$),//
+ tout NP-complet problème ne peut pas être résolu par des algorithmes probabilistes en temps poly.
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{$\BPP$ vs. $\Poly$}
+
+\begin{block}{}
+
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Preuves intéractives}
+
+\begin{block}{Généralisation de $\NP$ et $\BPP$}
+
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Preuves intéractives avec un vérifieur déterministe}
+
+\begin{block}{Théorème}
+$$\mathbf{dIP}  = \NP$$
+\end{block}
+\begin{block}{Question}
+Il semble que:
+\begin{itemize}
+\item Intéraction seule ne donne pas de l'avantage
+\item Randomness seul ne donne pas de l'avantage non plus
+\end{itemize}
+Donc, Intéraction + Randomness donne-t-elle vraiment des avantages?
+
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Théorème: $\IP = \PSPACE$}
+
+\begin{block}{}
+
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Graphes non-isomorphismes}
+
+\begin{block}{}
+
+\end{block}
+\end{frame}
+
+
+\end{document}
+
+\begin{frame}
+ \frametitle{}
+
+\begin{block}{}
+
+\end{block}
+\end{frame}
+
+

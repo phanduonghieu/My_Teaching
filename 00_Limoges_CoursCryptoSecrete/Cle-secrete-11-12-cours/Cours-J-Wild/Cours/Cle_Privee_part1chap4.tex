@@ -1,0 +1,312 @@
+%-------------------------------------------------------------------------------%
+%		          	PARTIE 1 - CHAP 4 				      %
+% 			            Chiffrement à flot				      %
+%-------------------------------------------------------------------------------%
+
+
+\textsc{Principe:} ``One Time Pad'' , ``Masque jetable''\\
+\\
+$m=(m_{0},\dots,m_{n},\dots)$\\
+$s=(s_{0},\dots,s_{n},\dots)$ suite aléatoire : clé secrète\\
+
+\textsc{Chiffrement:} $c=m\oplus s$\\
+
+\textsc{Déhiffrement:} $m=c\oplus s$\\
+\\
+En pratique, on remplace la suite aléatoire par une suite pseudo-aléatoire générée par un générateur pseudo-aléatoire et une clé $k$.
+
+%%%%% SCHEMA  %%%%%
+\begin{center}
+\begin{tikzpicture}
+  \path (0,1) node (k) {$k$}
+            (0,0)  node(recta) [inner sep=5pt,rectangle,draw] { PRG }
+            (1,-1) node (o) {$\oplus$}
+            (0,-1) node (m) {$m$}
+ 	   (2,-1) node (c) {$c$}
+	   (5,1) node (k1) {$k$}
+            (5,0)  node(recta1) [inner sep=5pt,rectangle,draw] { PRG }
+            (6,-1) node (o1) {$\oplus$}
+            (5,-1) node (c1) {$c$}
+ 	   (7,-1) node (m1) {$m$};
+  \draw[->] (k) --+ (recta); \draw(recta)--(1,0); 	
+  \draw[->] (1,0)--+(o);
+  \draw [->] (m) --+ (c);	
+  \draw[->] (k1) --+ (recta1); \draw(recta1)--(6,0); 	
+  \draw[->]  (6,0)--+(o1);
+  \draw [->] (c1) --+ (m1);	
+\end{tikzpicture}
+\end{center}\\
+  \\
+%%%%% FIN SCHEMA   %%%%%
+\\
+Problème de l'initialisation:
+\begin{itemize}
+\item On en peut pas utiliser deux fois la même suite chiffrante.
+\item On ne peut pas constamment changer la clé secrète.\\
+$\hookrightarrow $ Procédé de rafraichissement de clé secrète avec l'IV: Initial Value, l'IV est connue
+\end{itemize}
+
+%%%%% SCHEMA  %%%%%
+\begin{center}
+\begin{tikzpicture}
+  \path (0.4,-0.25) node{k}
+  	(1.2,-0.25) node{IV}
+	(0.8,-1.5)  node(rect) [inner sep=5pt,rectangle,draw] { PRG };
+  \draw(0,0)  -- (1.6,0) -- (1.6,-0.5) -- (0,-0.5) -- (0,0); 	
+  \draw[->] (0.8,0)--+(0,-1.1);
+  \draw[->] (rect) --+ (1,0);
+\end{tikzpicture}
+\end{center}\\
+  \\
+%%%%% FIN SCHEMA   %%%%%
+\\
+Phase d'initialisation pour mélanger la clé et l'IV. \textcolor{red}{ Attention: 90\% des attaques}
+\newpage
+%================================================%
+%%%%%%%%%%%%...  Section 1.1  ...%%%%%%%%%%%%
+%================================================%
+\section{Chiffrement à flot dérivé d'un algorithme par bloc}
+\subsection{Mode OFB (Output Feed Back)}
+
+%%%%% OFB  %%%%%
+\begin{center}
+\begin{tikzpicture}
+  \path
+  	   (-1,0)node{$IV$:}
+            (0,0)  node(recta1) [inner sep=5pt,rectangle,draw] { $x_{1}$ }
+            (-0.2,-0.5)node{\small{$n$}}
+  	   (0,-1) node (recta2)  [inner sep=5pt,rectangle,draw] { $E_{k}$ }
+	   (-0.2,-1.5)node{\small{$n$}}
+	   (0,-2) node (recta3) [inner sep=5pt,trapezium,rotate=180,draw] {} (-2,-2)node{\small{ extraction de $r$ bits}}
+	   (-0.2,-2.5)node{\small{$r$}}
+	   (0,-3) node(a){$s_{0},\dots,s_{r}$}
+	   (0,-4) node (o1){$\oplus$}
+	   (-2,-4)node(m1){$m_{0},\dots,m_{r}$}
+	   
+	   (3,0)  node(rectb1) [inner sep=5pt,rectangle,draw] { $x_{2}$ }
+  	   (3,-1) node (rectb2)  [inner sep=5pt,rectangle,draw] { $E_{k}$ }
+	   (3,-2) node (rectb3) [inner sep=5pt,trapezium,rotate=180,draw] {}
+	   (3,-3) node(b){$s_{r},\dots,s_{2r-1}$}
+	   (3,-4) node(o2){$\oplus$}
+	   
+	   (6,0)  node(rectc1) [inner sep=5pt,rectangle,draw] { $x_{3}$ }
+  	   (6,-1) node (rectc2)  [inner sep=5pt,rectangle,draw] { $E_{k}$ }
+	   (6,-2) node (rectc3) [inner sep=5pt,trapezium,rotate=180,draw] { } 	   (6,-3) node(c){  }
+	   (6,-4) node (o3){$\oplus$}
+	 
+	   ;
+	  \draw (recta1)--(recta2)-- (recta3) -- (a) -- (o1);
+	   \draw (rectb1)--(rectb2)-- (rectb3) -- (b) -- (o2);
+	    \draw (rectc1)--(rectc2)-- (rectc3) -- (c) -- (o3);
+	    
+	   \draw[->](0,-1.6) -- (1.5,-1.6) -- (1.5,0) -- +(rectb1);
+	   \draw[->](3,-1.6) -- (4.5,-1.6) -- (4.5,0) -- +(rectc1);
+	   \draw[->](6,-1.6) -- (7.5,-1.6) -- (7.5,0) -- +(1,0);
+	   
+	   \draw[->](m1)--(o1);
+	   \draw[->](2,-4)--(o2);
+	   \draw[->](5,-4)--(o3);
+\end{tikzpicture}
+\end{center}
+%%%%% FIN OFB   %%%%%
+
+
+%================================================%
+%%%%%%%%%%%%...  Section 1.2  ...%%%%%%%%%%%%
+%================================================%
+\subsection{Mode CTR (Mode Compteur)}
+
+%%%%% CTR  %%%%%
+\begin{center}
+\begin{tikzpicture}
+  \path
+  	   (0,1)node(iv){$IV$}
+            (0,0)  node(oa1) { $\oplus$ }
+  	   (0,-1) node (recta2)  [inner sep=5pt,rectangle,draw] { $E_{k}$ }
+	   (0,-2) node (recta3) [inner sep=5pt,trapezium,rotate=180,draw] {}
+	   (0,-3) node (oa2){$\oplus$}
+	   (-1,-3)node(m1){$m$}
+	   (-1,0)node(ct1){$ct_{1}$}
+	   
+	   (3,0)  node(ob1) { $\oplus$ }
+  	   (3,-1) node (rectb2)  [inner sep=5pt,rectangle,draw] { $E_{k}$ }
+	   (3,-2) node (rectb3) [inner sep=5pt,trapezium,rotate=180,draw] {}
+	   (3,-3) node (ob2){$\oplus$}
+	   (2,-3)node(m2){ }
+	   (2,0)node(ct2){$ct_{2}$}
+	   
+	   (6,0)  node(oc1) { $\oplus$ }
+  	   (6,-1) node (rectc2)  [inner sep=5pt,rectangle,draw] { $E_{k}$ }
+	   (6,-2) node (rectc3) [inner sep=5pt,trapezium,rotate=180,draw] {}
+	   (6,-3) node (oc2){$\oplus$}
+	   (5,-3)node(m3){ }
+	   (5,0)node(ct3){$ct_{3}$}
+	   ;
+	   
+	  \draw (iv)--(recta2)-- (recta3)  -- (oa2);
+	   \draw (3,0.5)-- (rectb2)-- (rectb3)  -- (ob2);
+	    \draw (6,0.5)--(rectc2)-- (rectc3)  -- (oc2);
+	 \draw(0,0.5)--(7,0.5);   
+
+\draw[->] (ct1)--(oa1); \draw[->] (ct2)--(ob1); \draw[->] (ct3)--(oc1);
+	   
+	   \draw[->](m1)--(oa2);
+	   \draw[->](m2)--(ob2);
+	   \draw[->](m3)--(oc2);
+\end{tikzpicture}
+\end{center}
+%%%%% FIN CTR   %%%%%
+
+Référence: AES en mode compteur
+
+
+%================================================%
+%%%%%%%%%%%%...  Section 2  ...%%%%%%%%%%%%%
+%================================================%
+\section{Algorithmes de chiffrement à flot dédiés}
+\textbf{Principe:} \\
+On dispose d'une automate de taille $n$. A l'instant $t$, l'automate est dans un état $E(t)\in \F_{2}^{n}$. On dispose d'une fonction de transition $T$.
+\[ E(t+1) = T\big(E(t)\big) \]
+On a aussi une fonction d'extraction $f:\F_{2}^{n} \rightarrow \F_{2}^{r}$ ($r=1,8,16,32,...$) avec $r \ll n$ (i-e $r$ petit devant $n$)\\
+\\
+Le nombre d'état est fini: il existe un $t_{0}$ et une période $P$ telle que : 
+\[ \forall t\geq t_{0} \vg E(t+P) = E(t) \textrm{ et } P\leq 2^{n} \]
+
+
+%%%%% CTR  %%%%%
+\begin{center}
+\begin{tikzpicture}
+  \path
+  	   (0,0.7)node(iv){$k+IV$}
+            (0,0) node (rect)  [inner sep=5pt,rectangle,draw] {$Init$ }
+            (2.5,0)node{Phase d'initialisation}
+  	   (0,-1) node (recta)  [inner sep=5pt,rectangle,draw] { $E(0)$ }
+	   (0,-2) node (f1){$f$}
+	   (0,-3) node (sa){$s_{0}$}
+	
+	   (3,-1) node (rectb)  [inner sep=5pt,rectangle,draw] { $E(1)$ }
+	   (3,-2) node (f2){$f$}
+	   (3,-3) node (sb){$s_{1}$}
+	   
+	   (6,-1) node (rectc)  [inner sep=5pt,rectangle,draw] { $E(2)$ }
+	   (6,-2) node (f3){$f$}
+	   (6,-3) node (sc){$s_{2}$}
+	   
+	   (8,-1)node(dot){$\dots$}
+	   
+	   (10,-1) node (rectd)  [inner sep=5pt,rectangle,draw] { $E(t)}$ }
+	   (10,-2) node (f4){$f$}
+	   (10,-3) node (sd){$s_{t}$}
+	   
+	   
+	   ;
+	   
+	  \draw (rect)--(recta)--(f1)--(sa);
+	  \draw (rectb)--(f2)--(sb); \draw (rectc)--(f3)--(sc);\draw (rectd)--(f4)--(sd);
+
+          \draw[->](recta)--(rectb)node[midway, above]{T};
+           \draw[->](rectb)--(rectc)node[midway, above]{T};
+            \draw[->](rectc)--(dot);
+             \draw[->](dot)--(rectd);
+
+\end{tikzpicture}
+\end{center}
+%%%%% FIN CTR   %%%%%
+$f$: fonction d'extraction\\
+$s_{i}\in \F_{2}^{r}$\\
+\\
+On cherche la plus grande période possible.\\
+\\
+\textbf{Contraintes:} La taille de l'état interne doit être suffisamment grande pour résister à une recherche exhaustive sur l'état interne: $^{\#}K\leq n$\\
+\\
+\textbf{Attaques par compromis données/temps/mémoire: TMD}\\ 
+$\hookrightarrow$ de l'ordre de $2^{n/2}$ en temps, $2^{n/2}$ en taille de mémoire, $2^{n/2}$ en taille des données disponibles.\\
+
+\textbf{Principe:} on exige $n\geq 2\times^{\#}k$ et $^{\#}IV\simeq\, ^{\#}k$\\
+\\
+Au moins une des deux fonctions $T$ ou $f$ doit être non linéaire.\\
+\\
+
+\textbf{Trois familles de PRG:}
+\begin{enumerate}
+\item $T$ est linéaire, $f$ est non-linéaire, LFRS filtrés ou LFSR combinés.\\
+$\Rightarrow$ sensible à des attaques algébriques.\\
+La sécurité repose en grande partie sur les qualités de la fonction de filtrage.
+\item $T$ est non-linéaire ($f$ peut éventuellement être linéaire), F-FCSR, TRIVIUM
+\item Automates hybrides: GRAIN
+\end{enumerate}
+
+%%%%% Automates hybrides  %%%%%
+\begin{center}
+\begin{tikzpicture}
+  \path (0,0) node (NL)  [inner sep=5pt,rectangle,fill=blue!20] {Non-linéaire }
+  	   (4,0) node (L)  [inner sep=5pt,rectangle,fill=blue!20] { Linéaire }
+	   (2.2,-1.5) node(h)[inner sep=5pt,rectangle,fill=blue!20] {$h$}
+	   (2.2,-3) node(f)[inner sep=5pt,rectangle,fill=blue!20] {$f$}
+	   (8,0)node[fill=red!20]{$\leftarrow$ garantie de la période}
+	   (-4.5,0)node[fill=red!20]{garantie de la non-linéarité $\rightarrow$} ;
+\draw[->][violet](L)--(2.7,0)--(2.7,0.6)--(5.3,0.6)--(5.3,0)--(L);
+\draw[->][violet](L)--(h);
+\draw[->][violet](NL)--(h);
+\draw[->][violet](h)--(f)--(2.2,-4);
+\draw[->][violet](h)--(-1.7,-1.5)--(-1.7,0)--(NL);
+\end{tikzpicture}
+\end{center}
+%%%%% FIN Automates hybrides   %%%%%
+
+Les suites produites par un PRG doivent passer des tests statistiques. Tests de normalité par rapport à une distribution attendue (test du $\chi^{2}$)\\
+
+\textbf{Batterie de tests:}\\
+$\bullet$ Test du NIS, DIEHARD, Crypt-XS\\
+$\bullet$ Test de fréquence, de fréquence par bloc (on vérifie la bonne distribution des blocs de 4 bits)\\
+$\bullet$ Marches aléatoires\\
+$\bullet$ Tests de type ``rang de matrice binaire''\\
+$\bullet$ Complexité linéaire\\
+$\bullet$ Tests d'entropie\\
+$\bullet$ Tests de complexité de Ziv Lempel (on essaie de voir si on peut compresser)  
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

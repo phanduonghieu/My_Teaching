@@ -1,0 +1,68 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2016-2017}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color,url}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 2 Math - CRYPTIS\\[2mm]
+Examen TP - Cryptographie à clée secrète} % 
+
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+
+\begin{itemize}
+\item Dur\'ee 2h.
+\item Manuscrits et documents autoris\'es. Les documents du voisin ne sont pas des documents autoris\'es. 
+%\item La consultation d'un terminal  mobile (et notamment d'un t\'el\'ephone) est formellement interdite, pour quelque raison que ce soit. 
+\item Pour chaque programme, on rédigera des explications et on joindra le fichier source magma associé
+\item Les documents électroniques sont à envoyer par mail à \url{duong-hieu.phan@unilim.fr} avant la fin de l'épreuve 
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\begin{exo}
+
+\paragraph{{\bf Générateur pseudo-aléatoire.}} 
+
+Sur la base de la construction d'un générateur à partir des fonctions à sens-unique, proposez deux générateurs. Programez ces générateurs sur Magma et précisez les hypothèses pour garantir leur sécurité. 
+
+Evaluez le taux des bits $0$ et de $1$ parmi 1000 bits générés.
+\paragraph{{\bf Signature RSA.}} 
+
+Programez la signature FDH-RSA avec la fonction de hachage $H$ qui est définie par: 
+$$H(x) = (x+1)^2 \mod N $$
+(pour simplifier, on prend $N$ de l'ordre 1024 bits).
+
+Simulez ensuite en Magma l'attaque suivante:
+\begin{itemize}
+\item L'attaquant choisit un message aléatoire $M\in  \mathbb{Z}_N $ et son objectif est de forger un signature sur $M$.
+\item L'attaquant est de type CMA (chosen message attack): il peut demander des signatures sur des messages $m' \neq M$ de son choix.  
+\end{itemize}
+
+\end{document}

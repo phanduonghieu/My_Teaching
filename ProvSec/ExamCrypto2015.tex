@@ -1,0 +1,191 @@
+%%******************************************************************
+%%
+%% Revision pour le cours Crypto Prouvable
+%%
+%%******************************************************************
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsfonts,newcent,epsfig}
+\usepackage[french]{babel}
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\newcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+\def\G{\cal G}
+\def\E{\cal E}
+\def\D{\cal D}
+
+%%******************************************************************
+%%   Definitions de macros
+%%******************************************************************
+\makeatletter
+\topmargin 6pt
+\advance \topmargin by -\headheight
+\advance \topmargin by -\headsep
+\textheight 23cm
+\textwidth 15.5cm
+\oddsidemargin .21cm
+\evensidemargin .21cm
+\marginparwidth 83pt
+\marginparsep 10pt
+\footskip 30pt
+\marginparwidth 0.5in
+
+\def\squareforqed{\hbox{\rlap{$\sqcap$}$\sqcup$}}
+\def\qed{\ifmmode\squareforqed\else{\unskip\nobreak\hfil
+\penalty50\hskip1em\null\nobreak\hfil\squareforqed
+\parfillskip=0pt\finalhyphendemerits=0\endgraf}\fi}
+
+\reversemarginpar
+
+\newcommand{\article}[4][0]%
+{\bigskip
+  {\samepage
+  {\noindent\marginpar{\hfill%
+      {\Large$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}}
+    {\large\hspace*{-.7ex}\bf\emph{#2}}\par\smallskip\nopagebreak 
+    \noindent {\em #3}}}\par\bigskip\nopagebreak
+    \addcontentsline{loa}{subsection}{
+    \hspace*{-5em}\hbox to 5em{\hfill
+      {$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}\hspace*{1em}}{#2}}
+    \textsf{\textbf{Résumé~:} #4}\par\medskip\nopagebreak}
+\def\endarticle{\par\nopagebreak\centerline{\rule{5cm}{.1pt}}\par}
+
+\def\theme#1{
+    \newpage
+    \subsection{#1}
+    \addcontentsline{loa}{section}{#1}}
+
+\newcommand\listofarticles{
+  \@starttoc{loa}}
+%% Utilisation :
+%% -----------
+%% \begin{article}[note]{Titre}{Auteurs}{Résumé}
+%%   Barratin
+%% \end{article}
+\makeatother
+
+
+%%******************************************************************
+%%   Debut du Document
+%%******************************************************************
+
+\begin{document}
+
+\begin{center}
+{\Huge \sc Examen 2015} \\ [1em]
+{\Large (Cours : Cryptographie Avancée 2)} \\[1em]
+%{\large \bf Enseignant: Hieu Phan}
+\end{center}
+
+\bigskip
+\section*{Instructions}
+\begin{enumerate}
+	\item Les documents sont autorisés.
+	\item Les résultats déjà donnés en classe peuvent être réutilisés.
+	\item Les solutions doivent être détaillées et les preuves présentées de la manière la plus formelle possible. La clarté de la présentation des idées principales (et non pas les intuitions) dans les preuves et/ou constructions sera prise en compte dans la note.
+%	\item Chaque question est notée sur 6 points. 
+\end{enumerate}
+
+
+
+
+\section*{Problème 1 : Fonction à sens-unique  }
+\begin{enumerate} 
+\item Déterminer si la fonction $f: \mathbb{N} \to \mathbb{N}$ définie comme
+$f(x) = x^4 + x^2 + 1 $, où $x,y \in \mathbb{N}$,  est une fonction  à sens unique.
+\item (fonctions à longueur régulière) : Une fonction $f$ est dite à \emph{longueur régulière} si
+$\forall x,y \in \bits^\star$ tel que $|x| = |y|$, on a $|f(x)| =
+|f(y)|$. Montrer que s'il existe des fonctions à sens unique,
+alors il existe aussi des fonctions à sens unique de longueur
+régulière.
+\item (fonctions à longueur réservée) : Une fonction $f$ est dite à \emph{longueur réservé} si pour
+tout $x \in \bits^\star$ : $|f(x)| = |x|$. Montrer que s'il existe des fonctions à sens unique, alors il existe aussi des fonctions à sens unique de longueur réservée.
+\end{enumerate}
+
+\section*{Problème 2 : Générateur pseudo-aléatoire }
+ Etant donné un générateur pseudo-aléatoire $G$ ayant une facteur d'expansion $l(n) = 2n$.  On définit une fonction $G'$ comme suit:
+$$G'(x_1 || x_2||x_3) = G(x_1)||G(x_2) \oplus  x_2||x_3 $$
+où $|x_1| \leq |x_2| \leq |x_3| \leq |x_1| + 1 $ et $|x|$ dénote la longeur de $x$.  Déterminer si 
+\begin{enumerate} 
+\item$G'$ est une fonction à sens-unique
+\item $G'$ est un générateur pseudo-aléatoire.
+\end{enumerate}
+
+
+\section*{Problème 3 : Fonction pseudo-aléatoire - chiffrement}
+Supposons qu'il existe une famille de fonctions pseudo-aléatoires ${\cal F} = \{F_K: \{0,1\}^n \to \{0,1\}^n, K \in \{0,1\}^n \}$. 
+On définit un schéma de chiffrement symétrique $\pi = (\G,\E,\D)$ de la façon suivante :
+\begin{description}
+	\item[Générateur des clés :] $\G$$( 1^n )$ retourne une clé aléatoire $K \in \{0,1\}^n$
+	\item[Chiffrement :] Il s'agit d'un chiffrement de $\{0,1\}^{2n}$ à $\{0,1\}^{2n}$. 
+	Pour chiffrer $m \in \{0,1\}^{2n}$, écrire d'abord $m = m_1||m_2$ avec $|m_1| = |m_2| = n$, puis tirer aléatoirement $r \in \{0,1\}^n$, et finalement retourner $(r,F_K(r) \oplus m_1, F_K(r) \oplus m_2)$ :
+	$$E_K(m_1||m_2) :=  (r,F_K(r) \oplus m_1, F_K(r) \oplus m_1 \oplus m_2)$$
+	\item[Déchiffrement :] Pour déchiffrer $(r,c_1,c_2)$, calculer 
+$$m_1 = c_1 \oplus F_K(r), m_2 = c_2 \oplus F_K(r)  \oplus m_1 ,$$ puis retourner $m = m_1||m_2$
+\end{description}
+Répondre aux questions suivantes :
+\begin{enumerate}
+	\item Le schéma de chiffrement $\pi$ est-il IND-CPA sûr? 
+	\item Le schéma de chiffrement $\pi$ est-il IND-CCA sûr? 
+\end{enumerate}
+
+%
+%\section*{Problème 4 : Construction théorique d'un chiffrement asymétrique (4 points)}
+%Supposons qu'il existe un chiffrement asymétrique IND-CPA sûr $\pi = (\G,\E,\D)$. Montrer qu'il existe un chiffrement $\pi' = (\G',\E',\D')$ qui est IND-CPA sûr mais pas IND-CCA sûr.\\
+%{\em Indice :} Il peut être judicieux de modifier très légèrement le schéma $\pi$ pour obtenir $\pi'$ tel que $\pi'$ reste IND-CPA (comme $\pi$) mais qu'il existe un attaquant de type CCA qui peut exploiter quelques propriétés particulières introduites dans la construction de $\pi'$ pour casser le schéma $\pi'$.
+
+
+\end{document}

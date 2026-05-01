@@ -1,0 +1,178 @@
+%%******************************************************************
+%%
+%% Revision pour le cours Crypto Prouvable
+%%
+%%******************************************************************
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsfonts,newcent,epsfig}
+\usepackage[french]{babel}
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\def\mN{{\mathbb N}}
+\def\mR{{\mathbb R}}
+
+\newcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+%%******************************************************************
+%%   Definitions de macros
+%%******************************************************************
+\makeatletter
+\topmargin 6pt
+\advance \topmargin by -\headheight
+\advance \topmargin by -\headsep
+\textheight 23cm
+\textwidth 15.5cm
+\oddsidemargin .21cm
+\evensidemargin .21cm
+\marginparwidth 83pt
+\marginparsep 10pt
+\footskip 30pt
+\marginparwidth 0.5in
+
+\def\squareforqed{\hbox{\rlap{$\sqcap$}$\sqcup$}}
+\def\qed{\ifmmode\squareforqed\else{\unskip\nobreak\hfil
+\penalty50\hskip1em\null\nobreak\hfil\squareforqed
+\parfillskip=0pt\finalhyphendemerits=0\endgraf}\fi}
+
+\reversemarginpar
+
+\newcommand{\article}[4][0]%
+{\bigskip
+  {\samepage
+  {\noindent\marginpar{\hfill%
+      {\Large$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}}
+    {\large\hspace*{-.7ex}\bf\emph{#2}}\par\smallskip\nopagebreak 
+    \noindent {\em #3}}}\par\bigskip\nopagebreak
+    \addcontentsline{loa}{subsection}{
+    \hspace*{-5em}\hbox to 5em{\hfill
+      {$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}\hspace*{1em}}{#2}}
+    \textsf{\textbf{Résumé~:} #4}\par\medskip\nopagebreak}
+\def\endarticle{\par\nopagebreak\centerline{\rule{5cm}{.1pt}}\par}
+
+\def\theme#1{
+    \newpage
+    \subsection{#1}
+    \addcontentsline{loa}{section}{#1}}
+
+\newcommand\listofarticles{
+  \@starttoc{loa}}
+%% Utilisation :
+%% -----------
+%% \begin{article}[note]{Titre}{Auteurs}{Résumé}
+%%   Barratin
+%% \end{article}
+\makeatother
+
+
+%%******************************************************************
+%%   Debut du Document
+%%******************************************************************
+
+\begin{document}
+
+\begin{center}
+{\Huge \sc TD. IMG : Séance 4} \\ [1em]
+{\Large Enseignant : Hieu Phan } \\[1em]
+{\large Email : hieu.phan@univ-paris8.fr}
+\end{center}
+
+%\bigskip
+
+\section*{Exercice 1 : Calcul trigonométrique (cont.)}
+\begin{enumerate}
+	\item Exprimer $\sin(3x)$ (resp. $\cos(3x)$) à l'aide de $\sin(x)$ (resp. $\cos(x)$) uniquement.
+	\item Exprimer $\cos(x) + \cos(2x)$ (resp. $\sin(x) - \cos(2x)$) à l'aide de $\cos(x)$  (resp. $\sin(x)$) uniquement. En déduire des valeurs de $x$ pour lesquelles cette expression s'annule.
+\end{enumerate}
+
+
+\section*{Exercice 2 : Suites}
+\begin{enumerate}
+	\item Donner un exemple de suite strictement croissante et majorée par 1.
+	%\item Démontrer qu'une suite croissante est minorée.
+	\item Démontrer qu'une suite croissante à partir d'un certain rang est minorée.
+\end{enumerate}
+
+
+\section*{Exercice 3 : Suites arithmétiques-géométriques}
+On considère la suite définie par $u_0 = 2$ et $$u_{n+1} = 2u_n + 3 $$
+\begin{enumerate}
+	\item Calculer $u_1$ et $u_2$. En déduire que la suite n'est ni arithmétique ni géométrique.
+	\item Montrer que la suite de terme général $v_n = u_n + 3$ est géométrique.
+	\item En déduire l'expression de $v_n$ puis celle de un en fonction de $n$.
+\end{enumerate}
+
+\section*{Exercice 4 : Ensembles}
+On considere les ensembles suivantes :
+
+	$$E_1 = \{ a \} \quad \quad 	E_2 = \{ a,b \} \quad \quad E_3 = \{ a,b,c \}$$
+	
+%\begin{eqnarray*}
+%	E_1 & = & \{ a \}\\
+%	E_2 & = & \{ a,b \}\\
+%	E_3 & = & \{ a,b,c \}
+%\end{eqnarray*}
+Ecrire en extension puis déterminer le nombre d'éléments de $\mathcal{P}(E_1), \mathcal{P}(E_2)$ et $\mathcal{P}(E_3)$.
+Pouvez vous formuler une conjecture générale sur le nombre d'éléments de $\mathcal{P}(E_n)$ où $E_n$ contient $n$ éléments?
+
+\section*{Exercice 5 : Relation d'équivalence} 
+Sur l'ensemble $\mZ$ des entiers relatifs, on considère la relation ``est congru modulo 7'' défini par : $n$ et $m$ sont congru modulo 7 (note $n \equiv m (\mbox{ mod }7) $ ) si $n-m$ est un multiple entier de 7.
+\begin{enumerate}
+	\item Montrer que ``est congru modulo 7'' est une relation d'équivalence dans $\mZ$
+	\item Quelle est la classe d'équivalence de 7?
+	\item Combien a-t-il de classes d'équivalences?
+\end{enumerate}
+
+\end{document}

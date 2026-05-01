@@ -1,0 +1,56 @@
+"Paillier Cryptosystem "
+
+\\First step is Key Generation:
+we choose randomly two prime numbers p and q ( p is independant from q)
+
+p:=RandomPrime(256);
+q:=RandomPrime(256);
+
+\\ We compute the modulus N and λ (the Carmichael's function )
+N:=p*q;
+λ:=LCM(p-1,q-1);
+
+\\ We select a random integer g which is multiple of n (because g=(1+N) is easy to calculate) 
+
+g:=RAndom(N);
+
+\\Steps for Encryption :
+
+Steps for Encryption
+
+*Plaintext is m where we have  m < N.
+*Find a random r
+*Cipher then the text c=g^m*r^n mod N^2
+
+\\ For Decryption :   
+ let the cipher text be : c<N^2
+
+
+N := BlumBlumShubModulus(1024);
+> &+[IntegerRing()!b: b in BlumBlumShub (N, Random(N), 1000)];
+489
+
+
+
+
+
+
+s:=AssociativeArray();
+s[0]:=4;
+alea:=AssociativeArray();
+compteur_0 := 0;
+compteur_1 := 0;
+for i:=1 to 100 do
+	s[i]:=s[i-1]^2 mod n;
+	alea[i]:=s[i] mod 2;
+	if alea[i] eq 0 then
+		compteur_0 := compteur_0 +1 ;
+	end if;
+	if  alea[i] eq 1 then
+		compteur_1 := compteur_1 +1 ;
+	end if;
+end for;
+print " Nombre de 0 : ";
+compteur_0;
+print " Nombre de 1 : ";
+compteur_1;

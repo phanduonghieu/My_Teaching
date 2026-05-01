@@ -1,0 +1,55 @@
+
+/* Signature RSA */
+
+
+//Génération du module
+
+p := RandomPrime(512);
+q := RandomPrime(512);
+phi := (p-1)*(q-1);
+N := p*q;
+
+
+//Calcul de la clef privée
+
+e := 2;
+repeat										//tant que e n'est pas inversible mod phi, affecter à e le premier qui le
+	e := NextPrime(e);						//succède immédiatement
+	if IsUnit(IntegerRing(phi)!e) then
+		d := 1/IntegerRing(phi)!e;
+		break;
+	end if;
+until (false);
+
+
+//Oracle de hachage
+
+Hash := function(x)
+	return Modexp(x + 1, 2, N);
+end function;
+
+
+//Oracle de signature
+
+SignRSA := function(message)
+	return Modexp(Hash(message), d, N);
+end function;
+
+
+//Attaque
+
+//Sélection d'un message aléatoire
+
+message := Random(IntegerRing(N));
+
+/*
+Demander sign(M^2-2) = ((M+1)(M-1))^2d
+Demander sign(M) = (M-1)^2d
+diviser le premier par le second
+*/
+
+//Non testé
+m1 := SignRSA(Modexp(M, 2, N) - 2);
+m2 := SignRSA(M-1);
+print "Message: ", SignRSA(message);
+print "Signature?, ", m1/m2;

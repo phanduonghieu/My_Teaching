@@ -1,0 +1,221 @@
+\documentclass{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage[french]{babel}
+\usepackage{hyperref}
+\def\email#1{\mbox{\href{mailto:#1}{\tt #1}}}
+\def\url#1{\mbox{\href{#1}{\tt #1}}}
+
+\usepackage{url,bibunits}
+\usepackage{psfig,frbib}
+\usepackage{color,graphicx}
+
+
+\newenvironment{resume}{\begin{trivlist}\item[]{\bf L'essentiel. }\em }%
+{\samepage \hfill$\diamond$\end{trivlist}}
+
+%%%%%%%%%%%%%%%%%%%
+
+\setlength{\topmargin}{-1cm}
+\setlength{\textheight}{22cm}
+\setlength{\evensidemargin}{0mm}  
+\setlength{\oddsidemargin}{0cm}
+\setlength{\textwidth}{16cm}  
+
+%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\A}{{\cal A}}
+\newcommand{\C}{{\cal C}}
+\newcommand{\B}{{\cal B}}
+\newcommand{\Rc}{{\cal R}}
+\newcommand{\M}{{\cal M}}
+\newcommand{\Fc}{{\cal F}}
+\renewcommand{\P}{{\cal P}}
+\renewcommand{\H}{{\mathcal{H}}} 
+\renewcommand{\L}{{\mathcal{L}}} 
+
+%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\F}{{\mathbb{F}}}
+\newcommand{\N}{{\mathbb{N}}}
+\newcommand{\R}{{\mathbb{R}}}
+\newcommand{\Z}{{\mathbb{Z}}}
+\newcommand{\Q}{{\mathbb{Q}}}
+
+%%%%%%%%%%%%%%%%%%%
+
+\newtheorem{theo}{Th\' eor\`eme}
+\newtheorem{defi}{D\' efinition} 
+\newtheorem{cor}{Corollaire} 
+\newtheorem{lem}{Lemme} 
+\newtheorem{prop}{Proposition}
+\newtheorem{rem}{Remarque}
+\newtheorem{nota}{Notation}
+\newtheorem{ex}{Exemple}
+\newenvironment{proof}{\begin{trivlist}\item[]{\bf D\'emonstration~:\ 
+}}{\samepage\hfill$\Box$\end{trivlist}}
+\newenvironment{propri}{\begin{trivlist}\item[]{\bf Propri\'et\'es~:\ 
+}}{\samepage\hfill$\Box$\end{trivlist}}
+
+%%%%%%%%%%%%%%%%%%%
+
+\everymath{\displaystyle}
+
+%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%
+
+	      
+\begin{document}
+
+
+\section*{Un exemple de chiffrement par bloc: le DES}
+
+\subsection*{Description g\'en\'erale}
+
+Le DES (Data Encryption System) chiffre  des blocs de 64 bits en utilisant une cl\'e de longueur 56
+bits.  Les blocs chiffr\'es ont aussi une taille de 64 bits.
+
+L'algorithme en lui-m\^eme se compose en
+\begin{itemize}
+\item une permutation initiale IP, 
+
+\item 16 it\'erations d'une fonction \'etage f de $\F_2^{32}$ dans lui-m\^eme
+dans un sch\'ema de Feistel, 
+
+\item  une transformation finale compos\'ee de la permutation  qui \'echange les moiti\'es droite et
+gauche du mot de 64 bits et de la permutation initiale invers\'ee 
+IP${}^{-1}$.
+\end{itemize}
+Voir figure \ref{fig:DES}
+
+\begin{figure}[htbp]
+\begin{center}
+\scalebox{1}[1]{\includegraphics{Figures/DES.pdf}}
+\end{center}
+\caption{D.E.S. : Data Encryption System}
+\label{fig:DES}
+\end{figure}
+
+
+
+La permutation initiale $IP$ est une simple permutation bit \`a bit
+qui op\`ere de la mani\`ere suivante : le bit num\'ero $i$ du premier
+tableau est transform\'e en le bit correspondant.
+
+\begin{center}
+\begin{tabular}{ccc}
+bloc d'entr\'ee & & bloc de sortie \\
+\begin{tabular}{cccccccc}
+1& 	2&	3&  	4&  	5&  	6& 	7& 	8 \\
+9& 	10& 	11& 	12& 	13& 	14& 	15& 	16 \\
+17& 	18& 	19& 	20& 	21& 	22& 	23& 	24 \\
+25& 	26& 	27& 	28& 	29& 	30& 	31& 	32 \\
+33& 	34& 	35& 	36& 	37& 	38& 	39& 	40 \\
+41& 	42& 	43& 	44& 	45& 	46& 	47& 	48 \\
+49& 	50& 	51& 	52& 	53& 	54& 	55& 	56 \\
+57& 	58& 	59& 	60& 	61& 	62& 	63& 	64 \\
+\end{tabular}
+& $\stackrel{IP}{\rightarrow}$
+&
+\begin{tabular}{cccccccc}
+
+	
+58& 	50& 	42& 	34& 	26& 	18& 	10& 	2 \\
+60& 	52& 	44& 	36& 	28& 	20& 	12& 	4 \\ 
+62& 	54& 	46& 	38& 	30& 	22& 	14& 	6 \\
+64& 	56& 	48& 	40& 	32& 	24& 	16& 	8 \\
+57& 	49& 	41& 	33& 	25& 	17& 	9& 	1 \\
+59& 	51& 	43& 	35& 	27& 	19& 	11& 	3 \\
+61& 	53& 	45& 	37& 	29& 	21& 	13& 	5 \\
+63& 	55& 	47& 	39& 	31& 	23& 	15& 	7 \\
+\end{tabular}
+\end{tabular}
+\end{center}
+
+
+\subsection*{Fonction d'\'etage $f$}
+
+La fonction d'\'etage $f$ prends 32 bits en entr\'ee et retourne 32 bits. 
+Elle est compos\'ee de:
+
+\begin{itemize}
+\item une fonction d'expansion affine $E$ qui transforme un bloc 
+de 32 bits en bloc de 48 bits
+\item d'un x-or avec la sous-cl\'e $K_i$ (longue de 48 bits) de
+l'\'etage $i$ 
+\item d'une fonction $S$ constitu\'ee de 8 $S$-bo\^{\i}tes, chacune 
+transforme un mot de 6 bits en mot de 4 bits
+\item d'une permutation $P$ finale.
+\end{itemize}
+
+On a donc $L_{i+1} = L_i \oplus f(R_i) = L_i \oplus P(S(E(R_i) \oplus
+K_i))$.
+
+
+
+\begin{center}
+\includegraphics{Figures/DES-fonction-f.pdf}
+\end{center}
+
+
+
+\begin{center}
+\includegraphics{Figures/DES-expansion.pdf}
+\end{center}
+
+
+
+\begin{center}
+\includegraphics{Figures/DES-perm-finale.pdf}
+\end{center}
+
+
+
+\begin{center}
+\includegraphics{Figures/DES-boite-S.pdf}
+\end{center}
+
+\subsection*{G\'en\'eration des sous-cl\'es}
+ La cl\'e ma\^{\i}tre $K$ de 56 bits est utilis\'ee pour cr\'eer 16 sous-cl\'es de 
+tour $K_i$ de taille 48.
+
+Les \'etapes sont les suivantes:
+
+\begin{itemize}
+\item  on applique une permutation $PC1$ \`a $K$.
+
+\item  A chaque it\'eration, chaque moiti\'e de la cha\^{\i}ne de 56 bits 
+subit une permutation circulaire \`a gauche, d'un cran aux \'etapes 1, 
+2, 9 et 16, de 2 crans aux autres.
+
+\item  La cl\'e de tours $K_i$ de 48 bits est extraite par la r\`egle 
+d'extraction $PC2$.
+
+\end{itemize}
+
+Voir Figure \ref{fig:DES-cle}
+
+
+\begin{figure}[htbp]
+\begin{center}
+\scalebox{1}[1]{\includegraphics{Figures/DES-cle.pdf}}
+\end{center}
+\caption{G\'en\'eration des sous-cl\'es}
+\label{fig:DES-cle}
+\end{figure}
+
+
+\begin{center}
+\includegraphics{Figures/DES-extraction-cle.pdf}
+\end{center}
+
+
+
+\end{document}
+
+
+%%%%%%%%%%%%%%%%%%%
+
+

@@ -1,0 +1,43 @@
+%% Key exchange based on Ring-LWE
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+
+\usetikzlibrary{positioning,calc}
+
+\begin{document}
+  \begin{tikzpicture}
+    % Source: http://eprint.iacr.org/2014/599.pdf (Page 8, Figure 2)
+    % Author of image: Carl Richard Theodor Schneider
+
+
+    % Public parameter:
+    \node[draw=none,fill=none,align=center] (public) at (0,1) {Public Parameters:\\$q$, $n$, $\chi$ from Decision R-LWE\\$a \xleftarrow{s} \mathcal{U}(R_q)$};
+
+    % Alice
+    \node[draw] (Alice) at (-2,0) {Alice};
+    \draw[thick] (Alice) -- ++(0, -6);
+
+    % Calculations of Alice
+    \node[draw=none,fill=none,anchor=east] at ($(Alice) + (0,-1)$) {$s, e \xleftarrow{s} \chi$};
+    \node[draw=none,fill=none,anchor=east] at ($(Alice) + (0,-2)$) {$b \leftarrow as + e \in R_q$};
+    \node[draw=none,fill=none,anchor=east] at ($(Alice) + (0,-6)$) {$k_A \leftarrow \text{rec}(2b's, c) \in \{0,1\}^{n}$};
+
+    % Bob
+    \node[draw] (Bob) at (2,0) {Bob};
+    \draw[thick] (Bob) -- ++(0, -6);
+
+    % Calculations of Bob
+    \node[draw=none,fill=none,anchor=west] at ($(Bob) + (0,-1)$) {$s', e', e'' \xleftarrow{s} \chi $};
+    \node[draw=none,fill=none,anchor=west] at ($(Bob) + (0,-2)$) {$b' \leftarrow as' + e' \in R_q$};
+    \node[draw=none,fill=none,anchor=west] at ($(Bob) + (0,-3)$) {$v \leftarrow bs' + e'' \in R_q$};
+    \node[draw=none,fill=none,anchor=west] at ($(Bob) + (0,-4)$) {$\overline{v} \xleftarrow{s} \text{dbl}(v) \in R_{2q}$};
+    \node[draw=none,fill=none,anchor=west] at ($(Bob) + (0,-5)$) {$c \leftarrow \left\langle\overline{v}\right\rangle_{2q,2} \in \{0,1\}^n$};
+    \node[draw=none,fill=none,anchor=west] at ($(Bob) + (0,-6)$) {$k_b \leftarrow \left\lfloor \overline{v} \right\rceil_{2q,2} \in \{0,1\}^n$};
+
+    % Messages
+    \draw[->,thick] ($(Alice)+(0,-2)$) -- ($(Bob)+(0,-2.5)$) node [pos=0.5,above,font=\footnotesize] {$b$};
+    \draw[->,thick] ($(Bob)+(0,-5)$) -- ($(Alice)+(0,-5.5)$) node [pos=0.5,above,font=\footnotesize] {$b', c$};
+
+\end{tikzpicture}
+\end{document}

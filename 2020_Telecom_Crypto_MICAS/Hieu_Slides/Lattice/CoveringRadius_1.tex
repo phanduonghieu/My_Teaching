@@ -1,0 +1,28 @@
+\documentclass{standalone}
+\usepackage{tikz}
+
+\tikzstyle{point}=[circle,scale=1,fill=black]
+
+\newcommand{\cover}[2]{
+    \node at (#1,#2) [circle,scale=19.1,fill=blue!50!green,draw=black,opacity=.5] {};    
+    \node at (#1,#2) [point] {};
+}
+
+\newcommand{\minimum}[2]{
+    \node at (#1,#2) [circle,scale=13.5,fill=purple,draw=black,opacity=.5] {};    
+    \node at (#1,#2) [point] {};
+}
+
+\begin{document}
+\begin{tikzpicture}[>=stealth]
+    \clip (-5,-15) rectangle (28cm,6cm);
+
+    \node (c) at (2.8,2.7) {};
+      
+    \foreach \x in {-4,-2,0,2,4,6,8,10} {
+        \foreach \y in {-4,-2,0,2,4,6,8,10} {
+            \cover{3*\x+\y}{-2*\y};
+        }
+    }
+\end{tikzpicture}
+\end{document}

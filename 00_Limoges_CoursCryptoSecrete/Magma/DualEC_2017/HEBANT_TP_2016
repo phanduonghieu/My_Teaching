@@ -1,0 +1,70 @@
+"-"^80;
+"HEBANT Chloe", " "^50, "05/01/17";
+" "^30, "TP - Exam 2016";
+"";
+"";
+
+"-"^5, "Prog1", "-"^5;
+"";
+p := 115792089210356248762697446949407573530086143415290314195533631308867097853951;
+a := -3;
+b := 0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b;
+
+E := EllipticCurve([GF(p)| a,b]);
+E;
+"";
+
+n := Order(E);
+"n = ", n;
+"n is prime ? ", IsPrime(n);
+"";
+
+k := Random(1, n);
+"k = ", k;
+"";
+
+P := Random(E);
+Q := k*P;
+
+"P = ", P;
+"Q = ", Q;
+"";
+
+"-"^5, "Prog2", "-"^5;
+"";
+
+r := AssociativeArray();
+s := AssociativeArray();
+t := AssociativeArray();
+
+s[0] := Random(1, n);
+
+for i in [1..100 by 1] do
+	r[i] := ElementToSequence(IntegerRing()!s[i-1] *P)[1];
+	s[i] := ElementToSequence(IntegerRing()!r[i] *P)[1];
+	t[i] := ElementToSequence(IntegerRing()!r[i] *Q)[1];
+end for;
+
+for i in [1..100 by 1] do
+	"t_", i, " = ", t[i];
+end for;
+"";
+
+"-"^5, "Prog3", "-"^5;
+"";
+
+k1 := InverseMod(k,n);
+
+u := AssociativeArray();
+u[2] := ElementToSequence(IntegerRing()!ElementToSequence(IntegerRing()!ElementToSequence(IntegerRing()!k1*Points(E,t[1])[1])[1]*P)[1]*Q)[1];
+
+for i in [3..110 by 1] do
+	u[i] := ElementToSequence(IntegerRing()!ElementToSequence(IntegerRing()!ElementToSequence(IntegerRing()!k1*Points(E,u[i-1])[1])[1]*P)[1]*Q)[1];
+end for;
+
+for i in [2..100 by 1] do
+	"t_", i, " = ", t[i];
+	"u_", i, " = ", u[i];
+	"";
+end for;
+"";

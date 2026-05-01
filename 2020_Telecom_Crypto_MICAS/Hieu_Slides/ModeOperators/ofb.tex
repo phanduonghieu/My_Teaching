@@ -1,0 +1,55 @@
+\documentclass{standalone}
+\usepackage{tikz}
+
+%%% Custom TikZ addons
+\usetikzlibrary{crypto.symbols}
+\tikzset{shadows=no}        % Option: add shadows to XOR, ADD, etc.
+
+%% Document
+\begin{document}
+\begin{tikzpicture}[scale=1]
+
+  \begin{scope}[xshift=10cm]
+	\draw[edge] (0,1) node[above] {$\mathcal{E_{K}}^{(t-1)}(IV)$} -- ++(0,-1);
+  	\node[XOR,thick] (x3) at (0,-2.3) {};
+  	\draw (-0.5,-1) rectangle node(e3){$\mathcal E_{K}$} ++(1,1);
+	\draw[edge] (e3) ++(0,-0.5) -- (x3);
+	\draw[edge] (0,-2) -- ++(0,-1) node[below] {$c_{t-1}$};
+	\draw[Redge] (x3) -- ++(-1,0) node[left] {$m_{t-1}$};
+  \end{scope}
+
+  \begin{scope}[xshift=8cm]
+  	\node at (0,-1.5) {$\cdots\cdots$};
+  \end{scope}
+
+  \begin{scope}[xshift=6cm]
+  	\node[XOR,thick] (x2) at (0,-2.3) {};
+  	\draw (-0.5,-1) rectangle node(e2){$\mathcal E_{K}$} ++(1,1);
+	\draw[edge] (e2) ++(0,-0.5) -- (x2);
+	\draw[edge] (0,-2) -- ++(0,-1) node[below] {$c_{2}$};
+	\draw[Redge] (x2) -- ++(-1,0) node[left] {$m_{2}$};
+	\draw[edge] (0,-1.5) -- ++(1,0);
+  \end{scope}
+
+  \begin{scope}[xshift=3cm]
+  	\node[XOR,thick] (x1) at (0,-2.3) {};
+  	\draw (-0.5,-1) rectangle node(e1){$\mathcal E_{K}$} ++(1,1);
+	\draw[edge] (e1) ++(0,-0.5) -- (x1);
+	\draw[edge] (0,-2) -- ++(0,-1) node[below] {$c_{1}$};
+	\draw[Redge] (x1) -- ++(-1,0) node[left] {$m_{1}$};
+	\draw[edge] (0,-1.5) -- ++(1,0) -- ++(0,2.5) -| ($(e2)+(0,0.5)$);
+  \end{scope}
+
+  \begin{scope}
+  	\node[XOR,thick] (x0) at (0,-2.3) {};
+	\draw[edge] (0,1) node[above] {$IV$} -- ++(0,-1);
+  	\draw (-0.5,-1) rectangle node(e0){$\mathcal E_{K}$} ++(1,1);
+	\draw[edge] (e0) ++(0,-0.5) -- (x0);
+	\draw[edge] (0,-2) -- ++(0,-1) node[below] {$c_{0}$};
+	\draw[Redge] (x0) -- ++(-1,0) node[left] {$m_{0}$};
+	\draw[edge] (0,-1.5) -- ++(1,0) -- ++(0,2.5) -| ($(e1)+(0,0.5)$);
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}
+

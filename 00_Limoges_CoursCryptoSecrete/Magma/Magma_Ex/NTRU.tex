@@ -1,0 +1,86 @@
+ N := 11;
+ q := 128;
+ p := 3;
+ R<X> := PolynomialRing( Integers() );
+ Rp := PolynomialRing( GF(p) );
+ Rq := PolynomialRing( ResidueClassRing( q ) );
+ 
+function InverseModPrime( R, a, p, N )
+	X := R.1;
+	Rp := PolynomialRing( GF(p) );
+	k := 0; b := R!1; c := R!0;
+	f := a; g := X^N - 1;
+	while true do
+		f0 := Evaluate(f, 0);
+		while f0 eq 0 do
+			f := f div X; c := c * X; k +:= 1;
+			f0 := Evaluate(f, 0);
+		end while;
+		if Degree(f) eq 0 then
+			b := R!Rp!(b * Modinv( f0, p ));
+			ans := b*X^(-k mod N) mod (X^N-1);
+			break;
+		end if;
+
+		if Degree( f ) lt Degree( g ) then
+			t := f; f := g; g := t;
+			t := b; b := c; c := t;
+		end if;
+
+		f0 := Evaluate(f, 0);
+		g0 := Evaluate(g, 0);
+		u := (Modinv( g0, p ) * f0) mod p;
+		f := R!Rp!(f - u*g);
+		b := R!Rp!(b - u*c);
+	end while;
+	return ans;
+end function;
+
+function InverseModPrimePower( R, a, prime_power, N )
+	ok, p, r := IsPrimePower( prime_power );
+	if ok eq false then
+		print "ERROR: function requires prime power";
+		return 0;
+	end if;
+	b := InverseModPrime( R, a, p, N );
+	q := p;
+	X := R.1;
+	while q lt prime_power do
+		q := q*p;
+		Rq := PolynomialRing( ResidueClassRing( q ) );
+		b := R!Rq!( (b * (2 - a * b)) mod (X^N - 1) );
+	end while;
+	return b;
+end function;
+
+f := -1+X+X^2-X^4+X^6+X^9-X^10;
+g := -1+X^2+X^3+X^5+X^6-X^8-X^10;
+Fp := InverseModPrimePower( R, f, p, N );
+Fq := InverseModPrimePower( R, f, q, N );
+//h := R!Rq!(p*Fq*g mod (X^N - 1));
+h := R!Rq!(Fq*g mod (X^N - 1));
+
+m := -1+X^3-X^4-X^8+X^9+X^10;
+r := -1+X^2+X^3+X^4-X^5-X^7;
+e := R!Rq!((p*r*h + m) mod (X^N - 1));
+
+
+function AdjustPolynomial( R, a, q )
+	coeffs := Eltseq( a );
+	qdiv2 := q div 2;
+	for i in [1..#coeffs] do
+		if coeffs[i] gt qdiv2 then
+			coeffs[i] -:= q;
+		end if;
+	end for;
+	return R!coeffs;
+end function;
+
+
+a := R!Rq!((f*e) mod (X^N - 1));
+a := AdjustPolynomial( R, a, q );
+b := AdjustPolynomial( R, R!Rp!a, p);
+c := AdjustPolynomial( R, R!Rp!(Fp*b mod (X^N - 1)), p);
+c eq m;
+
+

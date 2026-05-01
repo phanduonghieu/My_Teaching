@@ -1,0 +1,192 @@
+
+%%******************************************************************
+%%
+%% Examen of MICAS Crypto's Course
+%%
+%%******************************************************************
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsfonts,newcent,epsfig}
+%\usepackage[french]{babel}
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\newcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+
+\def\Sig{{\mathsf{Sign}}}
+
+\def\Gen{{\mathsf{Gen}}}
+\def\rsa{{\mathsf{rsa}}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+\def\G{\cal G}
+\def\E{\cal E}
+\def\D{\cal D}
+
+%%******************************************************************
+%% Definitions de macros
+%%******************************************************************
+\makeatletter
+\topmargin 6pt
+\advance \topmargin by -\headheight
+\advance \topmargin by -\headsep
+\textheight 23cm
+\textwidth 15.5cm
+\oddsidemargin .21cm
+\evensidemargin .21cm
+\marginparwidth 83pt
+\marginparsep 10pt
+\footskip 30pt
+\marginparwidth 0.5in
+
+\def\squareforqed{\hbox{\rlap{$\sqcap$}$\sqcup$}}
+\def\qed{\ifmmode\squareforqed\else{\unskip\nobreak\hfil
+\penalty50\hskip1em\null\nobreak\hfil\squareforqed
+\parfillskip=0pt\finalhyphendemerits=0\endgraf}\fi}
+
+\reversemarginpar
+
+\newcommand{\article}[4][0]%
+{\bigskip
+{\samepage
+{\noindent\marginpar{\hfill%
+{\Large$\ifcase#1
+\or\star
+\or{\star\star}
+\or{\star\!\star\!\star}
+\or{\star\!\star\!\star\star}\fi$}}
+{\large\hspace*{-.7ex}\bf\emph{#2}}\par\smallskip\nopagebreak 
+\noindent {\em #3}}}\par\bigskip\nopagebreak
+\addcontentsline{loa}{subsection}{
+\hspace*{-5em}\hbox to 5em{\hfill
+{$\ifcase#1
+\or\star
+\or{\star\star}
+\or{\star\!\star\!\star}
+\or{\star\!\star\!\star\star}\fi$}\hspace*{1em}}{#2}}
+\textsf{\textbf{Resume~:} #4}\par\medskip\nopagebreak}
+\def\endarticle{\par\nopagebreak\centerline{\rule{5cm}{.1pt}}\par}
+
+\def\theme#1{
+\newpage
+\subsection{#1}
+\addcontentsline{loa}{section}{#1}}
+
+\newcommand\listofarticles{
+\@starttoc{loa}}
+%% Utilisation :
+%% -----------
+%% \begin{article}[note]{Titre}{Auteurs}{R�sum�}
+%% Barratin
+%% \end{article}
+\makeatother
+
+
+
+\newcommand{\Enc}{\mathsf{Enc}}
+\newcommand{\Dec}{\mathsf{Dec}}
+
+
+\newcommand {\ZZ} {\mathbb{Z}}
+\newcommand {\FF} {\mathbb{F}}
+\newcommand {\NN} {\mathbb{N}}
+\newcommand {\RR} {\mathbb{R}}
+
+\def \SD {\mathsf{SD}}
+\def \hinf {H_{\infty}}
+
+\def \poly {\mathsf{poly}}
+\def \negl {\mathsf{negl}}
+
+\def \GroupGen {\mathsf{GroupGen}}
+\def \G {\mathbb{G}}
+
+
+
+%%******************************************************************
+%%  Document
+%%******************************************************************
+
+\begin{document}
+
+\begin{center}
+{\Huge \sc Examen} \\ [1em]
+
+\end{center}
+
+
+
+\section*{Problem 1 (Digital Signature) }
+Given the RSA key generation which produces a pair of a public key $(N,e)$ and a secret key $(p,q,d)$ and given $H:\bits^* \to \ZZ_N$ a collision-resistant hash function. Consider the following signature scheme:
+\begin{description}
+\item[Key Generation $\Gen$ : ] %$$\cK_\rsa(1^\lambda) \to (N,p,q,e,d).$$ 
+Return $pk =(N,e,H)$ as the public key and $sk=(N,d)$ as the signing key.
+\item[Signing algorithm $\Sig((N,d),M)$ :]
+
+\begin{itemize}
+\item Rewrite $M$ as the concatenation of two parts of the same size (we suppose that the size of $M$ is even) : $$M=M_0||M_1$$
+\item Compute $$y = H(0||M_0)\times H(1||M_1)^2 \bmod N$$
+\item Return the signature $\sigma=y^d \bmod N$. 
+\end{itemize}
+\end{description}
+\begin{enumerate}
+\item Describe the verification algorithm.
+\item Determine if this scheme is EUF - CMA. 
+\end{enumerate}
+
+\section*{Problem 2 (Encryption \& Threshold Encryption) }
+
+Let $(\G, g, q) \gets \GroupGen(1^n)$ be a group generation algorithm that generates a cyclic group $\G = \langle g \rangle$ with generator $g$ of order $|\G|=q$ where $q$ is a prime.
+
+
+Let $\G = \langle g \rangle$ a cyclic group with generator $g$ of order $|\G|=q$ where $q$ is a prime. Recall that the ElGamal encryption scheme has public key $pk = (g, h = g^x)$ and $sk = x$. The encryption procedure computes $\Enc(pk,m) = (g^r, h^r \cdot m)$ where $r \gets \ZZ_q$. Consider the following variants of the ElGamal encryption.
+
+\begin{enumerate}
+\item {\bf Scheme 1.} A variant of ElGamal encryption in which the encryption is $\Enc(pk,m) = (g^r \cdot m, h^r)$ instead of $\Enc(pk,m) = (g^r, h^r \cdot m)$. Describe the decryption procedure and determine if this scheme is IND-CPA secure under the DDH assumption? 
+\item {\bf Scheme 2.} Another variant, the so-called double ElGamal scheme, with a double secret key $(x_1,x_2)$ and a public key $pk=(g,y_1=g^{x_1},y_2=g^{x_2})$ and the encryption is $\Enc(pk,m) = (g^{r_1+r_2}m, y_1^{r_1},y_2^{r_2})$. Describe the decryption procedure and show that, even if one of the two secret keys is known (ie. $x_1$ or $x_2$ is known), the scheme remains IND-CPA secure, under the DDH assumption. (Such a scheme is then called a 2-2 threshold encryption. Bonus: generalize this scheme and discuss its potential use in the multi-user setting). 
+
+\end{enumerate}
+
+\end{document}

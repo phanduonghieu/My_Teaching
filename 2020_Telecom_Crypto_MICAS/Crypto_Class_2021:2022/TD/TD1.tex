@@ -1,0 +1,118 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Diese Datei kann mit include in eine andere geladen werden, in welcher
+%% der Befehl \let\maybe=\relax steht.
+%%
+%% conditionals inserted by HP.Schmid, 20.9.95
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\let\maybe=\relax
+
+\documentclass[a4paper,11pt]{article}
+\usepackage{adit1_main}
+
+\newcommand{\titeltext}{Problem Set 1}
+
+\begin{document}
+
+  \kopf
+
+
+  \bigskip
+  \bigskip
+  
+
+
+  \renewcommand{\problemname}{Problem 1}
+  \renewcommand{\problemtitel}{PRGs with Non-Uniform Seeds}
+  \problemkopf
+  
+  Consider a secure PRG $\mathbf{G}\colon \{0,1\}^\lambda \to \{0,1\}^n$. 
+  \begin{enumerate}
+  \item Starting from $\mathbf{G}$ and splitting $k=(k_1,k_2)\in\{0,1\}^{\lambda}\times \{0,1\}^m$,  construct the new PRG $\mathbf{G}'\colon \{0,1\}^{\lambda+m}\to \{0,1\}^{n+m}$ as
+    \begin{equation*}
+  \mathbf{G}'(k=(k_1,k_2)) = \mathbf{G}(k_1) ||  k_2,
+      \end{equation*}
+      where $||$ denotes concatenation.
+      Show that the new PRG $\mathbf{G}'$ is also secure. 
+      \item Define yet another PRG  $\mathbf{G}''\colon \{0,1\}^\lambda \to \{0,1\}^m$ for $m >n$:
+          \begin{equation*}
+  \mathbf{G}''(k) = \mathbf{G}(k) \| \mathbf{0}^{m-n} .
+      \end{equation*}
+      Is this PRG secure?
+      \item Is the PRG $\mathbf{G}'$ secure if the key $k$ is chosen uniformly at random over all length-$\lambda$ bit-strings with last bit $0$?
+    % \item Is the   PRG ${\mathbf{G}}''$  secure when used with a seed $k$ that always consists of  an even number of $1$s?
+      
+      \end{enumerate}  \bigskip 
+ 
+  
+  \renewcommand{\problemname}{Problem 2}
+  \renewcommand{\problemtitel}{Encryption Chain}
+  \problemkopf
+  
+  Consider the perfectly secure cipher $(\mathbf{E},\mathbf{D})$ and construct the new cipher $(\mathbf{E}',\mathbf{D}')$ where 
+  \begin{equation*}
+  \mathbf{E}' (k=(k_1,k_2), m) = (\mathbf{E}(k_1,k_2), \mathbf{E}(k_2,m)).
+  \end{equation*}
+  Show that this new cipher is perfectly  secure. (See Shannon's definition of perfect secrecy.)
+  
+    \bigskip
+    \bigskip
+  \renewcommand{\problemname}{Problem 3}
+  \renewcommand{\problemtitel}{A Secure PRG from a Secure PRF}
+  \problemkopf
+  
+  Consider a secure PRF $\mathbf{F}\colon \mathcal{K} \times \{1,\ldots, t\} \to \{0,1\}^n$ and construct the  PRG $\mathbf{G}\colon \mathcal{K} \to \{0,1\}^{nt}$ as
+    \begin{equation*}
+  \mathbf{G}(k) = \mathbf{F}(k,1)\, || \,\mathbf{F}(k,2)\, || \, \mathbf{F}(k,3 )\, || \, \cdots \;||\, \mathbf{F}(k,t).
+    \end{equation*}
+  Show that the PRG $\mathbf{G}$ is  secure.
+  \bigskip
+\bigskip
+\clearpage
+    \renewcommand{\problemname}{Problem 4}
+    \renewcommand{\problemtitel}{Fragments of  Keys}
+    \problemkopf
+    
+\begin{enumerate}
+	\item Consider a situation where two users $A_1$ and $A_2$ should be able to decrypt a OTP ciphertext, but no single user on its own can learn any information about the key or the plaintext. How would you distribute the key $k$ among the two users? 
+	\item Consider now a situation with three users $A_1$, $A_2$ and $A_3$. We would like that any pair of users can decrypt the ciphertext but no single user can learn any information about the key or the plaintext. How do you distribute the key now? 
+	\item Consider finally a situation with $\tau$ users $A_{1}, \ldots, A_{\tau}$. As before, we would like  that any pair of users can decrypt the ciphertext, but no single user on its own can learn any information about the plaintext or the key. How do you distribute the key among the users? 
+	\end{enumerate}
+  \bigskip
+\bigskip
+
+    \renewcommand{\problemname}{Problem 5}
+    \renewcommand{\problemtitel}{Security of RC4}
+    \problemkopf
+    
+ Consider the PRG of the RC4 stream cipher introduced by Ron Rivest in 1987. It is based on a $256$ bytes array $S$ and two single-byte pointers $i$ and $j$. The seed (key) $k$ is used to initialize the array $S$ by means of a given Pseudo-Random Permutation on the set $\{0,1, \ldots, 255\}$. The outputs of the RC4 PRG are  obtained as described in the following algorithm: 
+
+
+
+\begin{algorithm}
+	\caption{Outputs of RC4 PRG}
+	\begin{algorithmic} 
+%		k
+	\STATE	$i \leftarrow 0$;  $j\leftarrow   0$
+\REPEAT
+\STATE$i \leftarrow  (i + 1) \mod 256$
+\STATE$j  \leftarrow (j + S[i]) \mod 256$
+\STATE swap$(\; S[i] \;; \;S[j]\; )$
+\STATE output $S \big( \; (S[i] + S[j]) \mod 256\; \big)$
+%%%\ENDREPEAT
+\UNTIL{forever}
+	\end{algorithmic}
+\end{algorithm}
+ 
+ \begin{enumerate}
+ 	\item What key size (seed length) would be required to start the array $S$ with a truly random permutation of the numbers $\{0, 1, \ldots, 255\}$? (The actual key size of RC4 is typically $40-128$ bits.)
+ 	\item Assume that after the initialization the second entry of  array $S$, called $S(2)$ equals $0$. Calculate the first and the second output bytes, $z_1$ and $z_2$, of the RC4 PRG.
+ 	\item Answer the following questions  assuming that the initialization of the array $S$ has been performed  by means of a truly random permutation. 
+ 	\begin{enumerate}
+ 		\item What is the joint probability that $S(2)=0$   after the initialization  and  $z_2=0$.
+	%	\item Find the joint probability that the second array $S$ is initialized to $1$ and that the PRG produces  the $0$ byte as the second output byte given that the second byte of array $S$ equals $0$. 
+ 		\item You can assume that when  $S(2)\neq 0$ after the initialization, then the RC4 PRG produces  $z_2=0$ with a probability  $\approx \frac{1}{n}$. Use  this result, to approximate  the probability $\textnormal{Pr}[z_2=0]$.
+ 		\item Is the RC4 PRG secure assuming that the initial permutation is truly random? If the PRG is not secure, describe an adversary and its (approximated) nonnegligible advantage.
+ 	\end{enumerate}
+ \end{enumerate}
+
+\end{document}

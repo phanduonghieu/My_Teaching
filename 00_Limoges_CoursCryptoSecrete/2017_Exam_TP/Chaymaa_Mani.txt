@@ -1,0 +1,64 @@
+Question 1:
+#Comme la fonction E est une surjection, et que le cardinal des éléments de l'ensemble de départ est égale au cardinal 
+# de l'ensemble d'arrivée alors la fonction E est une bijection. 
+
+Question2:
+# Installation du chiffrement pallier avec Magma:
+
+p := RandomPrime(256); #génération aléatoire d'un nombre premier de 256 bits
+q:= RandomPrime(256);
+N:=p*q;
+>chiffrement := function(m,r);
+function> Ncarre:= N^2; 
+function> var1:= Modexp(1+N,m,Ncarre);
+function> var2:=  Modexp(r,N,Ncarre);            
+function> resultat := (var1*var2) mod Ncarre ; #calcul de ((1+N)^m)*(r^N))
+function> return resultat;
+function> end function;
+
+
+Question3:
+
+# génération de la suite binaire de 1000 bits aléatoires
+#pour l'affichage de la suite, la suite est écrite sous forme d'une colonne qui contient 1000 bits, ce n'est pas pratique de la 
+#stocker en fichier, mais une fois le code exécutée sur Magma, on aura la suite
+# question 3.1 
+> T:=AssociativeArray();
+> for i:=1 to 1000 do
+for> s:= Random(0,1);
+for> T[i]:=s; # stockage de la suite dans un tableau T
+for> print T[i];#l'affichage de la suite binaire de 1000 bits
+for> end for;
+
+#question 3.2
+#chiffrement de chaque bit de la suite générée précedemment avec le chiffrement de pallier puis miltiplication des chiffrées
+
+> R :=1;
+> for i:=1 to 1000 do
+for> r:=Random(1,N-1);
+for> pallier:=chiffrement(T[i],r);
+for> R:= R*pallier;
+for> end for;
+print R;
+
+#fonction de déchiffremment:
+
+#on a le chiffré = ((1+N)^m)*(r^n) mod N^2 
+#alors en divisant le chiffré par l'aléatoire r à la puissance n on aura: (c / (r^n)) = ((1+N)^m) mod N^2
+#donc m qui est le message en clair sera calculé tel que: m = [(c*r^(-N)) mod (N^2) - 1]/N
+
+#déchiffrement de R:
+> temp:= (R*(Modexp(r,-N,N^2)));
+> temp:= temp-1;
+> temp:= temp / N;
+>message clair:=temp;
+>if(R eq 1) then
+if> print "le gagnant est A";
+>end if;
+>if(R eq 0) then
+if> print "le gagnant est A";
+>end if;
+
+
+
+

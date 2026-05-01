@@ -1,0 +1,76 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2015-2016}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Complexit\'e et calculabilit\'e} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+
+\begin{itemize}
+\item Dur\'ee 1h30.
+\item Manuscrits et documents autoris\'es. Les documents du voisin ne sont pas des documents autoris\'es. 
+\item La consultation d'un terminal  mobile (et notamment d'un t\'el\'ephone) est formellement interdite, pour quelque raison que ce soit. 
+\item Le bar\`eme est indicatif.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{exo}{{\bf Machine à registres} [6 points]} 
+\begin{enumerate}
+\item La fonction $x \to 4*x+1$ est-elle calculable par une machine à registres? Si oui, construire une machine à registres calculant cette fonction. 
+
+\item Supposons que $m > n$ soient deux entiers positifs. Construire une machine
+  {\`a} registres calculant le reste et le quotient de la division de $m$ par $n$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{{\bf Machine de Turing} [5 points]} Soit $A=\{a,b,c\}$ un alphabet et ${\cal L}=\{a^{2n}\cdot (bc)^{n} \mid n\in \N\}$ le langage des mots formés d'un nombre $2n$ de ``$a$'' suivis d'un nombre $n$ de ``$bc$''. Donner la table de transitions d'une machine de Turing à une bande qui termine dans un état acceptant si le mot d'entrée est dans $\cal L$ et dans un état rejetant sinon (on dit que cette machine {\em décide} le langage $\cal L$). La tête sera initialement positionnée sur le symbole le plus à gauche du mot si le mot est non vide et sur le symbole $\square$ si le mot est vide (cas $n=0$). On s'autorise à modifier le mot d'entrée.
+\end{exo}
+
+
+\begin{exo} {{\bf Problème de non-arrêt} [5 points]\\} 
+On a considéré dans le cours le langage~:
+$${\cal L}_{non-stop}=\{ <M,w> \mid M\;\mbox{ne s'arrête pas sur l'entrée}\;w\}.$$
+%et l'on souhaite montrer que ce langage est indécidable.
+%Pour cela, on montrer que si ${\cal L}_{stop}$ est décidable, alors ${\cal L}_{acc}$ l'est aussi, ce qui entraine une contradiction.
+\begin{enumerate}
+\item Le langage ${\cal L}_{non-stop}$ est-il dans $R$~? 
+\item Le langage ${\cal L}_{non-stop}$ est-il dans $RE$~?
+\end{enumerate}
+\end{exo} 
+
+\begin{exo} {{\bf Le 10ème problème de Hilbert} [4 points]\\} Le 10ème problème de Hilbert s'agit de décider si une équation diophantienne a une solution. Le problème est défini comme suit :
+\begin{description}
+\item [Entrée :] $n$ un nombre de variables, un polynôme $P (x_1, ..., x_n)$ à $n$ variables et à coefficients entiers\item [Sortie :] Oui si et seulement si le polynôme admet une racine entière, i.e. $\alpha_1, ..., \alpha_n$ entiers tels que $P (\alpha_1, ..., \alpha_n)$ soit nul.
+ \end{description}
+ Déterminer si le problème est dans $RE$. Pour simplifier, on se limite à chercher des solutions entières positives ou nulles.\\
+ (Pour info, Matiyasevich a résolu en 1970 la question sur la décidabilité de ce problème.)
+ %Bonnus:  en déduire une nouvelle preuve de l?indécidabilité de l?arrêt des programmes.
+\end{exo} 
+\end{document}

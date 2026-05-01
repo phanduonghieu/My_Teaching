@@ -1,0 +1,64 @@
+// Hash function with lattice
+m:=16;
+n:=64;
+p:=257;
+
+Zp:=GF(p);
+
+f<x>:=PolynomialRing(Zp);
+
+a := AssociativeArray();
+
+for k in [1..m] do
+	a[k] := f!0;	
+	for i in [0..n-1] do
+		a[k]:= a[k] + Random(Zp)*x^i;
+	end for;
+end for;
+
+mes := AssociativeArray();
+
+for k in [1..m] do
+	mes[k] := f!0;	
+	for i in [0..n-1] do
+		mes[k]:= mes[k] + Random(1)*x^i;
+	end for;
+end for;
+
+/*
+
+
+for i in [1.. n*m] do
+	Append(~M,Zp!Random(1));
+end for;
+
+
+f<x>:=PolynomialRing(Zp);
+f:=x^n+1;
+X := Matrix(Zp, m, n, [Random(1): i in [1..m], j in [1..n]]); 
+
+
+
+n:=100;
+m:=Round(n*Log(n));
+size:=100;
+q:=RandomPrime(100);
+Zq:=IntegerRing(q);
+
+A:=RandomMatrix(Zq,m,n);
+//M := MatrixRing(IntegerRing(), size);
+//A := M ! [Random(q): i,j in [1..size]];
+
+t:=Random(2^m);
+sm:=Intseq(t,2);
+while (#sm lt m) do
+	Append(~sm,0);
+end while;
+sm;
+V := RSpace(Zq, m); 
+vec_m:=V![sm[i]:i in [1..m]];
+hash:=vec_m*A;
+hash;
+
+
+*/

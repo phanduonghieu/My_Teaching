@@ -1,0 +1,171 @@
+%%******************************************************************
+%%
+%% Revision pour le cours Crypto Prouvable
+%%
+%%******************************************************************
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsfonts,newcent,epsfig}
+\usepackage[french]{babel}
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\def\mN{{\mathbb N}}
+\def\mR{{\mathbb R}}
+\def\mQ{{\mathbb Q}}
+\def\mC{{\mathbb C}}
+
+\newcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+
+
+%%******************************************************************
+%%   Definitions de macros
+%%******************************************************************
+\makeatletter
+\topmargin 6pt
+\advance \topmargin by -\headheight
+\advance \topmargin by -\headsep
+\textheight 23cm
+\textwidth 15.5cm
+\oddsidemargin .21cm
+\evensidemargin .21cm
+\marginparwidth 83pt
+\marginparsep 10pt
+\footskip 30pt
+\marginparwidth 0.5in
+
+\def\squareforqed{\hbox{\rlap{$\sqcap$}$\sqcup$}}
+\def\qed{\ifmmode\squareforqed\else{\unskip\nobreak\hfil
+\penalty50\hskip1em\null\nobreak\hfil\squareforqed
+\parfillskip=0pt\finalhyphendemerits=0\endgraf}\fi}
+
+\reversemarginpar
+
+\newcommand{\article}[4][0]%
+{\bigskip
+  {\samepage
+  {\noindent\marginpar{\hfill%
+      {\Large$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}}
+    {\large\hspace*{-.7ex}\bf\emph{#2}}\par\smallskip\nopagebreak 
+    \noindent {\em #3}}}\par\bigskip\nopagebreak
+    \addcontentsline{loa}{subsection}{
+    \hspace*{-5em}\hbox to 5em{\hfill
+      {$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}\hspace*{1em}}{#2}}
+    \textsf{\textbf{Résumé~:} #4}\par\medskip\nopagebreak}
+\def\endarticle{\par\nopagebreak\centerline{\rule{5cm}{.1pt}}\par}
+
+\def\theme#1{
+    \newpage
+    \subsection{#1}
+    \addcontentsline{loa}{section}{#1}}
+
+\newcommand\listofarticles{
+  \@starttoc{loa}}
+%% Utilisation :
+%% -----------
+%% \begin{article}[note]{Titre}{Auteurs}{Résumé}
+%%   Barratin
+%% \end{article}
+\makeatother
+
+%%******************************************************************
+%%   Debut du Document
+%%******************************************************************
+
+\begin{document}
+\pagestyle{empty}
+\begin{center}
+{\huge \sc Combinatoire 2013 : Contrôle Continu} \\ [1em]
+{\Large Enseignant : Hieu Phan } \\[1em]
+{\large Email : hieu.phan@univ-paris8.fr}
+\end{center}
+
+%\bigskip dfd
+
+\section*{Question 1 : }
+%D\'eterminer les nombres suivants. 
+\begin{enumerate}
+\item Combien de nombres de 6 chiffres peut-on former \`a partir des chiffres 0, 1, 3, 5, 6 et 7? (les r\'ep\'etitions sont permises)
+
+\item  Dans une course de $n$ participants, si on ne s'int\'eresse qu'aux $k$ premiers arriv\'es, combien d'arriv\'ees diff\?erentes sont possibles ?
+\item Avec les lettres du mot TRIANGLE, combien de mots de 8 lettres peut-on former (sans r\'ep\'etition) commen\c cant par une consonne, se terminant par une voyelle, la lettre G doit \^etre une des 5 premi\`eres lettres?
+%Le nombre de permutations possibles des lettres du mot ``document''.
+\item Trois personnes entrent dans une salle d'attente o\`u 7 si\`eges sont libres. De combien de fa\c cons peuvent-elles s'asseoir?
+%Le nombre de possibilit\'es pour les 4 gagnants, dans l'ordre, dans une course avec 11 participants.
+%\item 
+%Le nombre de tirages diff\'erentes possible au Loto (sans consid\'erer le num\'ero compl\'ementaire) : on tire 6 nombres diff\'erents parmi 49, et l'ordre de tirage est sans importance.
+%\item Le nombre de mani\`eres diff\'erentes de ranger 7 boules identiques dans 6 urnes. 
+%\item Le nombre de chemins de r\'eseau de (0, 0) vers (5, 9). 
+\end{enumerate}
+
+
+
+\section*{Questions 2 :}
+
+Dans un groupe de 15 \'etudiants qui r\'esident dans un chalet, on doit en choisir 4 pour faire la cuisine et 3 autres pour laver la vaisselle. De combien de fa\c cons peut-on faire ce choix si 5 des \'etudiants ne savent pas cuisiner?
+
+
+\section*{Questions 3 :}
+Déterminer le terme indiqué en utilisant la formule du binôme de Newton.
+\begin{enumerate}
+\item $(2a -b)^7$ (le 5ème terme)
+\item $(\frac{a}{b} - \frac{b}{a}){10}$ (le terme indépendant de $a$ et de $b$)
+\end{enumerate}
+
+\section*{Questions 4 :}
+Si les coefficients du 6ème et 16ème terme du développement de $(a-b)^n$ sont
+égaux, alors trouver le 3ème terme.
+
+\end{document}

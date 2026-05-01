@@ -1,0 +1,18 @@
+p := 115792089210356248762697446949407573530086143415290314195533631308867097853951 ;
+a := -3; 
+b := 0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b ;
+
+
+F := GF(p);  //géneration du corps fini F(p)
+E := EllipticCurve([F!a, F!b]); // courbe elliptique
+n:=Order(E);
+if (IsPrime(n)eq true) then         //    verifier si n est premier
+ print " E est un groupe d'ordre premier";
+end if;
+
+P:=Random(E);    // choisir aleatoirement P dans E
+k:=Random(n);   // choisir aleatoirement 1<=k<=n
+Q:=k*P;
+print "P=", P;    // aficher le P
+print "Q=", Q;        // aficher le Q
+

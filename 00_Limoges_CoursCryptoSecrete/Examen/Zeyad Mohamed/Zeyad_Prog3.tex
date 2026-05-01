@@ -1,0 +1,39 @@
+p :=115792089210356248762697446949407573530086143415290314195533631308867097853951;
+a := −3; 
+b := 0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b;
+Fp := GF(p);  
+E := EllipticCurve([Fp!-3,Fp!b]);
+//les Entres :
+P; k;         // recupérer du Programme1
+t1 := t[1];  //  recupérer du Programme2
+t2 := t[2];
+
+Q := k*P;
+
+// l'idéé  est d'ssayer de calculer le grain s en profitant du connaissance de t1 et t2 :
+
+// On commence par ceér un un ensemble E1(respectivement E2)fomé par les points dont les x_cordiante est t1(respectivement t2):
+E1 := Points(E,t1);
+E2 := Points(E,t2);
+E1;
+E2;
+ // on constate  que le cardinal de E1(respectivement E2) est trés petit  donc, il y a peut de possibilité pour r1*Q :
+repeat 
+  r1 := Random(n);
+  P1 := r1*Q;
+ until ElementToSequence(P1) in E1;
+    // une fois on a récuperer le r1, on peut calculer s1 :
+	r1P_seq := ElementToSequence(r1*P);
+	s1:=(IntegerRing()!r1P_seq[1]) mod n;
+
+	// on peut faire la méme idé pour r2
+	
+// On veut maitenant trouver le s (grain ) ,de la  méme maniére on ceér un un ensemble E3(respectivement E4)fomé par les points dont les x_cordiante est r1(respectivement r2):
+  
+E3 := Points(E,r1);
+E4 := Points(E,r2);
+
+repeat 
+  s:= Random(n);
+  P2 := s*P;
+ until ElementToSequence(P2) in E3;

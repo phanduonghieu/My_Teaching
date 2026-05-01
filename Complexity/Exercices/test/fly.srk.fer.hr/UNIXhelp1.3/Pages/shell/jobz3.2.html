@@ -1,0 +1,50 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN//2.0">
+<HTML>
+<!-- Copyright University of Edinburgh -->
+<!-- Version 1.3 -->
+<!-- shell/jobz3.2.html -->
+
+<HEAD>
+<TITLE>Placing a foreground process in the background</TITLE>
+</HEAD>
+
+<BODY>
+<H1>Placing a foreground process in the background</H1>
+
+<P>To run a foreground process as a background job:</P>
+
+<P><STRONG>1. </STRONG><A HREF="jobz1.2.html">Suspend</A>
+the foreground process.</P>
+
+<P><STRONG>2. </STRONG>Enter the <STRONG>bg</STRONG>
+(background) command to move the process
+into the background.</P>
+
+<P>For example:</P>
+
+<PRE WIDTH=80>   <STRONG>lpr -Pps23 part[1-8].ps</STRONG>
+   <STRONG>^Z</STRONG>
+   Stopped
+   <STRONG>bg</STRONG>
+   [1]    lpr -Pps23 interface.ps &
+   <STRONG>jobs</STRONG>
+   [1]    Running              lpr -Pps7 interface.ps
+</PRE>
+
+<P>This starts a foreground process to print several files.
+The process is then stopped and the job moved into the
+background. The state of this job is then checked.</P>
+
+<!--Footer-->
+<HR>
+<ADDRESS>
+<A HREF="../index.html"><IMG SRC="../Images/weetop.gif" ALT="[Home]"></A>
+<A HREF="http://fly.cc.etf.hr/cgi-bin/unixhelp_search"><IMG SRC="../Images/weesearch.gif" ALT="[Search]"></A>
+<A HREF="../index/index.html"><IMG SRC="../Images/weeindex.gif" ALT="[Index]"></A>
+ This site maintained by
+<A HREF="mailto:ivac@fly.cc.etf.hr">ivac@fly.cc.etf.hr</A>
+
+</ADDRESS>
+
+</BODY>
+</HTML>

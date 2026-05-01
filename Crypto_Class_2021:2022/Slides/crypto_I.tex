@@ -1,0 +1,2259 @@
+\documentclass[9pt]{beamer}
+
+\usepackage[retainorgcmds]{IEEEtrantools}
+ \usepackage{color}
+ \usepackage{psfrag}
+%\documentclass[10pt, handout]{beamer}
+%\usepackage[german]{LNTbeamer} % For German
+\usepackage[english]{LNTbeamer}
+\usepackage{amsmath, amsfonts, tikz, amssymb}
+\usepackage{bbm}
+\usepackage{bbold}
+\usepackage{pgfplots}
+\usepackage{verbatim}
+\usetikzlibrary{decorations.markings}
+%\usepackage[absolute,overlay]{textpos}
+%\usepackage{algorithmic}
+
+%\setbeamercovered{transparent}
+\usepackage{animate} 
+
+% don't show table of content between sections
+\AtBeginSection[]{}
+
+% Special math commands
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\newcommand{\set}[1]{\mathcal{#1}}
+\renewcommand{\sf}[1]{\mathsf{#1}}
+\renewcommand{\b}[1]{\mathbb{#1}}
+\newcommand{\bs}[1]{^{\hspace{-0.2mm}\scriptscriptstyle (\hspace{-0.2mm}#1\hspace{-0.2mm})}}
+\newcommand{\step}[2]{\stackrel{\textnormal{#1}}{#2}}
+\newcommand{\id}{\imath}
+\newcommand{\indicator}[1]{\mathbbm{1}{\left\{ {#1} \right\} }}
+\newcommand{\argmax}{\operatornamewithlimits{arg\ max}}
+\newcommand{\argmin}{\operatornamewithlimits{arg\ min}}
+\newcommand{\s}{\textnormal{s}}
+\newcommand{\w}{\textnormal{w}}
+\newcommand{\Ks}{K_\s}
+\newcommand{\Kw}{K_\2}
+\renewcommand{\Pr}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\C}{\sf{C}}
+\newcommand{\RCU}{{\tau}}
+\newcommand{\RCE}{\sf{E}_\text{r}}
+\newcommand{\Eo}{\sf{E}_\text{o}}
+\newcommand{\RC}{{\sf{R}_{\tex\RUt{0}}}}
+\newcommand{\RCR}{{\sf{R}_{\text{cr}}}}
+\newcommand{\RU}{{R^*}}
+\newcommand{\CS}{{\sf{C}}}
+\newcommand{\nD}{{n_\Delta}}
+\newcommand{\fan}[1]{\text{fan}\left(#1\right)}
+\newcommand{\AD}{{\langle\sf{D}_N\rangle}}
+\newcommand{\Adv}{\textnormal{Adv}}
+\newcommand{\mb}[1]{\mathbf{#1}}
+\newcommand{\centerblock}[2]{
+\begin{center}
+\begin{columns}
+\column{#2}
+\begin{block}{}
+\hspace{0.5cm}#1 \hspace{0.5cm}
+\end{block}
+\end{columns}
+\end{center}
+}
+
+\newcommand{\centerblockT}[3]{
+\begin{center}
+\begin{columns}
+\column{#3}
+\begin{block}{#1}
+\hspace{0.5cm} #2 \hspace{0.5cm}
+\end{block}
+\end{columns}
+\end{center}
+}
+
+\newcommand{\centerblocktitle}[3]{
+\begin{center}
+\begin{columns}
+\column{#3}
+\begin{block}{#1}
+\hspace{0.5cm}#2 \hspace{0.5cm}
+\end{block}
+\end{columns}
+\end{center}
+}
+% Colours
+\definecolor{roygreen}{rgb}{0.12, 0.3, 0.17}
+
+% Path to graphics 
+\graphicspath{{.}{./Figures/}}
+
+%%%%
+%%%%
+%%%%
+%%%%
+
+% Slides
+
+\title{Cryptography, Master MICAS, Part I}
+\author[Wigger]{Mich\`{e}le Wigger}
+
+%\vspace{10mm}
+\institute{\footnotesize}
+\date{Telecom Paris, \today}
+
+\begin{document}
+
+\begin{frame}
+\begin{center} 
+
+\vspace{-1.1cm}
+
+\titlepage	
+
+\includegraphics[height=1.2cm]{logo-Telecom-RGB}
+\end{center}
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Outline of the Course: Part I} 
+	
+	
+	\vspace{4mm}
+	
+Mich\`ele Wigger (3C58)  and Natasha Alkhatib
+
+\vspace{5mm}
+
+\begin{itemize}
+
+
+		\item Use Cases of Cryptography;    \\[3ex]
+		
+		\item Historical Cyphers, Stream Ciphers and Block Ciphers;  \\[3ex]
+		\item Perfect and Semantic Security against Chosen Plaintext Attacks; Active Attacks: Tempering and Chosen Ciphertext Attacks;  \\[3ex]
+		
+		\item Message Authentication Codes (MAC) and Hash Functions; \\[3ex]
+		\item Authenticated Encryption; \\[3ex]
+
+\item Pseudo Random Number Generators, Pseudo Random Functions, Pseudo Random Permutations, The Random Oracle Model;\\[3ex]
+	
+	\item Basics in Number Theory and Algebra;\\[3ex]
+		\end{itemize}
+
+		
+	
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Outline of the Course: Part II} 
+	\vspace{-7mm}
+	
+	
+Hieu Phan 
+
+\vspace{5mm}
+
+\begin{itemize}
+		\item Public Key Encryption Systems   \\[3ex]
+		\item Digital Signatures  \\[3ex]
+		\item Zero-Knowledge Proofs\\[3ex]
+		\item Decentralized Cryptosystems
+ 
+		\end{itemize}
+
+		
+	
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+\begin{center}
+
+
+\textbf{\LARGE{Use Cases of Cryptography}}
+
+\end{center}
+	
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Establishing a Common Secret  Key} 
+	
+	
+			\vspace{-1.2cm}	
+			\begin{figure}
+				
+				\includegraphics[width=10cm]{Key_Agreement.pdf}
+			\end{figure}
+			\vspace{-2.8cm}
+		
+		\begin{itemize}
+			\item $k$: secret key
+			\end{itemize}
+	
+	\centerblock{The two parties wish to create a common key $k$ that looks completely\\ \hspace{5mm} random to other users.}{\textwidth}
+
+		
+	
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{frame}
+	\frametitle{Encryption} 
+	
+	
+
+			\vspace{-.4cm}	
+			\begin{figure}
+				
+				\includegraphics[width=10cm]{Symmetric_Encryption.pdf}
+			\end{figure}
+			\vspace{-3cm}
+		
+		\begin{itemize}
+			\item $m$: plaintext (message)
+			\item $k$: secret key
+			\item $c$: cipher text
+			\item ($\mb{E}$,$\mb{D}$) is called a cipher
+		\end{itemize}
+	
+	\centerblock{Ciphertext $c$ should leak ``no" information about plaintext $m$ even after\\ \hspace{5mm}observing $c$ or different $(m_i,c_i)$ pairs.}{\textwidth}
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{frame}
+	\frametitle{Authentication} 
+	
+			\vspace{-.3cm}	
+		\begin{figure}
+
+			\includegraphics[width=8cm]{MAC.pdf}
+		\end{figure}
+					\vspace{-.5cm}
+			
+					\begin{itemize}
+		%	\item $m$: plaintext (message)
+		%	\item $k$: secret key
+			\item $t$: tag
+			\item ($\mb{S}$,$\mb{V}$) is called an authentication code
+		\end{itemize}			
+
+	\centerblock{For an adversary it should be hard to forge a message-tag pair $(m,\textnormal{tag})$\\\hspace{5mm}without knowing the secret key $k$.}{\textwidth}	
+
+		
+	
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{frame}
+	\frametitle{Digital Signatures} 
+	
+				\vspace{-.3cm}	
+		\begin{figure}
+
+			\includegraphics[width=3.4cm]{signature.jpg}
+		\end{figure}
+					\vspace{-.5cm}
+			
+					\begin{itemize}
+		%	\item $m$: plaintext (message)
+			\item $sk$: secret key
+			\item $pk$: public key
+			\item $\boldsymbol{\sigma}(sk,m)$: signature on a message $m$
+			\item $\mb{v}(pk,m, \sigma) \in\{\textnormal{valid, false}\}$: verification of an algorithm
+			\item ($\boldsymbol{\sigma}$,$\mb{v}$) is called a digital signature algorithm
+		\end{itemize}			
+
+	\centerblock{For an adversary it should be hard to forge a \emph{valid} signature $\boldsymbol{\sigma}(m,sk)$ \\\hspace{5mm}on a document $m$ without knowing the secret key $sk$.}{\textwidth}	
+
+		
+
+
+		
+	
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Multi-Party Protocols} 
+	
+	
+
+\begin{itemize}
+\item For example blockchains\\[3ex]
+\item Perform distributed agreements/computations based on distributed data and in the  presence of malicious users
+\end{itemize}
+		
+	
+\end{frame}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+\begin{center}
+
+
+\textbf{\LARGE{Historical Ciphers}}
+
+\end{center}
+	
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Symmetric Ciphers} 
+	
+			\vspace{-.4cm}	
+			\begin{figure}
+				
+				\includegraphics[width=10cm]{Symmetric_Encryption2.pdf}
+			\end{figure}
+			\vspace{-3cm}
+		
+		\begin{itemize}
+			\item $m$: plaintext (message)
+			\item $k$: secret key known at the encoder and the decoder
+			\item $c$: cipher text
+			\item ($\mb{E}$,$\mb{D}$) is called a cipher
+		\end{itemize}
+
+		
+	
+\end{frame}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Substitution Cipher} 
+
+
+
+
+	\begin{itemize}
+	\item  Key $k$ is a substitution table
+	\end{itemize}
+\vspace{5mm}
+
+\begin{tabular}{l | c | c| c| c| c| c | c| c| c| c| c| c| c| c}
+Plaintext &  $\cdots$ &d  &e & $\cdots$  & h & $\cdots$ & l & m & n & o & $\cdots$ & r& w &$ \cdots$ \\\hline 
+Ciphertext & $\cdots$ & u& t  & $\cdots$ & q &  $\cdots$ & j & k & m & l & $\cdots$ &  a& b &  $\cdots $
+\end{tabular}
+	
+\vspace{15mm}
+\begin{itemize}
+\item Encryption: Apply the substitution character by character \\[3ex]
+$m=$ hello world \hspace{2cm} $\Longrightarrow$ \hspace{2cm} $c=$ qtkkl  blaju\\[4ex]
+\item Decryption: Reverse the substitution character by character
+\end{itemize}
+	
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Caesar Cipher} 
+
+
+
+
+	\begin{itemize}
+	\item  Key $k$  determines the shift of the substitution:
+	\end{itemize}
+\vspace{5mm}
+E.g., $k=3$: \\[3ex]
+
+\begin{tabular}{l | c | c| c| c| c| c | c| c| c| c| c| c| c|c}
+Plaintext &  $\cdots$ &d  &e & $\cdots$  & h & $\cdots$ & l & m & n & o & $\cdots$ & r& w &$ \cdots$ \\\hline 
+Ciphertext & $\cdots$ & g& h  & $\cdots$ & k &  $\cdots$ & o & p & q & r & $\cdots$ &  u& z &  $\cdots $
+\end{tabular}
+	
+\vspace{15mm}
+\begin{itemize}
+\item Encryption for $K=3$: \\[3ex]
+$m=$ hello world \hspace{2cm} $\Longrightarrow$ \hspace{2cm} $c=$ khoor  zruog
+\\[4ex]
+\item Decryption: Reverse the shift character by character
+
+\end{itemize}
+	
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{How to Break the Substitution or Caesar  Cipher} 
+
+
+
+
+	\begin{itemize}
+	\item  Frequency of letters in a given language. E.g., $e$ is the most frequent letter, then $t$ and $a$ \\[4ex]
+	\item Use frequency of pairs 
+	\end{itemize}
+
+\vspace{1cm} 
+We call this a cypher-text (CT) only attack. 
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Vigen\`ere Cipher (16th--19th century)} 
+
+\begin{itemize}
+\item Key:  $k=$``bonbon" \\[3ex]
+\item Encryption: Repeat the key, and then sum ($a=0$) this repeated key with the plaintext modulo 26 \\[4ex] 
+\end{itemize}
+
+
+\begin{tabular}{l | c | c| c| c| c| c | c| c| c| c| c| c| c| c|c}
+Keytext & b & o & n  &b &o &n & b & o & n & b & o & n  & b &o  &n \\
+Plaintext &  h &e  &l & l  & o  & w & o & r & l & d & c & h & u &  c & k  \\
+\hline \hline 
+Ciphertext & i & s&y& m &c &j& p &f& y&e & q &  u & v &q&x\\
+& {\color{red}$\uparrow$} & & & & & & {\color{red}$\uparrow$} & & & & && {\color{red}$\uparrow$} &
+\end{tabular}
+	
+\vspace{.8cm}
+
+	\begin{itemize}
+	\item Assuming one knows the key length, one can do the same attack as above, simply by considering periodic sequences of letters
+	\end{itemize}
+
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Rotor Machines: The Hebern Machine} 
+
+\begin{itemize}
+\item Rotor Machines from 1870--1943\\[3ex]
+\item The key determines the initial substitution table, afterwards the machine shifts  the substitution table by  one symbol after each letter. 
+
+
+	\begin{figure}
+			\includegraphics[width=7cm]{Hebern.jpg}
+		\end{figure}
+
+\item Easy to break
+\end{itemize}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Rotor Machines: The Enigma Machine} 
+
+\begin{columns}
+\column{0.5\textwidth}
+\begin{itemize}
+\item First part of the last century\\[4ex]
+\item Multiple rotors changing with different frequencies\\[4ex]
+\item Handy and portable $\to$ used in wars \\[4ex]
+\item Books used to determine the initial keys and the wirings\\[4ex]
+\item Encrypted ciphertext/decrypted plaintext shown with lamps 
+\end{itemize}
+\column{0.5\textwidth}
+	\begin{figure}
+			\includegraphics[width=4cm]{Enigma.jpg}
+		\end{figure}
+\end{columns}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+\begin{center}
+
+
+\textbf{\LARGE{Stream Ciphers,  Pseudo Random Number Generators, Semantic Security}}
+
+\end{center}
+	
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Symmetric Ciphers} 
+				
+			\begin{figure}
+				
+				\includegraphics[width=10cm]{Symmetric_Encryption2.pdf}
+			\end{figure}
+			\vspace{-4cm}
+
+	\begin{definition}
+	A symmtric cipher of a key alphabet $\mathcal{K}$, a message space $\mathcal{M}$, and a cipher space $\mathcal{C}$ is a pair of ``efficient" algorithms 
+	\begin{eqnarray*}
+	\mathbf{E}   \colon && \mathcal{K} \times \mathcal{M} \to \mathcal{C} \\
+	\mathbf{D}   \colon& & \mathcal{K} \times \mathcal{C} \to \mathcal{M}
+	\end{eqnarray*}
+	such that for all $k\in\mathcal{K}, m \in \mathcal{M}$: 
+	\begin{equation*} 
+	\mathbf{D}(k, \mathbf{E}(k,m))=m
+	\end{equation*}
+		\end{definition}
+		Many modern ciphers have  key size  $|\mathcal{K}|=2^{128}\approx 10^{38,4}$
+\end{frame}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{OneTime Pad (OTP)} 
+
+\begin{itemize}
+\item Key $k$ is as long as the plaintext (used only once!)\\[3ex]
+\item Ciphertext obtained by XORing the plaintext and the key\\[3ex]
+\end{itemize}
+
+
+\begin{tabular}{l | c | c| c| c| c| c | c| c| c| c| c| c| c| c|c}
+Plaintext &  1 &0  &1 & 1  & 0  & 1 & 1 & 0 & 0 & 0 & 1 & 1 & 0 &  1 & 0  \\
+Keytext & 1 & 1 & 0  &0 &0 &1 & 0 & 1 & 0 & 0 & 1 & 0  & 0 &0  &1 \\\hline \hline 
+Ciphertext & 0 & 1&1& 1 &0 &0& 1 &1& 0&0 & 0 &  1 & 0 &1&1\\
+\end{tabular}
+
+\vspace{1cm} 
+
+
+\begin{itemize}
+\item Decryption performs the XOR in the reverse direction\\[3ex]
+\item Very fast encryption/decryption\\[3ex]
+\item Requires a very long key
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Information-Theoretic Security} 
+
+\begin{definition}[Shannon 1949]
+A cipher $(\mathbf{E}, \mathbf{D})$ is \emph{perfectly secure} if for $K \stackrel{\mathcal{U}}{\sim} \mathcal{K}$ independent of $M\sim \mathcal{M}$:
+\begin{equation*}
+I(M \; ; \;  \mathbf{E}(K,M))) =0  \qquad \Leftrightarrow \qquad C=\mathbf{E}(K,M) \textnormal{ independent  of } M.
+\end{equation*}
+Here, $I(\cdot ; \cdot)$ denotes mutual information. 
+\end{definition}
+
+\vspace{1cm}
+
+\begin{itemize}
+\item Even the most powerful adversary learns nothing from a cyphertext (CT) only attack!\\[3ex]
+\item The OTP is the only information-theoretic secure cipher! \\\uncover<2>{\color{red}$\to$ Problem: key length too large!}
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Stream Ciphers} 
+
+\begin{itemize}
+\item Idea: Replace the secret key by a \emph{Pseudo Random Sequence}\\[2ex]
+\begin{tabular}{l | c | c| c| c| c| c | c| c| c| c| c| c| c| c|c}
+PR Seq. & 1 & 1 & 0  &0 &1 &1 & 0 & 1 & 0 & 0 & 1 & 0  & 0 &0  &1 \\
+Plaintext &  1 &0  &1 & 1  & 0  & 1 & 1 & 0 & 0 & 0 & 1 & 1 & 0 &  1 & 0  \\
+\hline \hline 
+Ciphertext & 0 & 1&1& 1 &0 &0& 0 &1& 0&0 & 0 &  1 & 0 &1&1\\
+\end{tabular}
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Stream Ciphers and  Pseudo Random Number Generators (PRG)} 
+
+\begin{itemize}
+\item Idea: Replace the secret key by a \emph{Pseudo Random Sequence}\\[3ex]
+\begin{tabular}{l | c | c| c| c| c| c | c| c| c| c| c| c| c| c|c}
+PR Seq. & 1 & 1 & 0  &0 &1 &1 & 0 & 1 & 0 & 0 & 1 & 0  & 0 &0  &1 \\
+Plaintext &  1 &0  &1 & 1  & 0  & 1 & 1 & 0 & 0 & 0 & 1 & 1 & 0 &  1 & 0  \\
+\hline \hline 
+Ciphertext & 0 & 1&1& 1 &0 &0& 0 &1& 0&0 & 0 &  1 & 0 &1&1\\
+\end{tabular}
+\end{itemize}
+\vspace{8mm}
+\begin{definition}
+A \emph{Pseudo Random Number Generator (PRG)} is a function 
+\begin{equation*}
+\mathbf{G}_{\lambda}\colon \mathcal{K_{\lambda}} \to \{0,1\}^{n(\lambda)}
+\end{equation*} where $\lambda$ is a security parameter; $n(\lambda)$ is an increasing function in $\lambda$; and $\mathcal{K}_\lambda$ denotes the key space, which also grows with $\lambda$ but   typically $|\mathcal{K}_{\lambda}|\ll 2^{n(\lambda)}$.
+\end{definition}
+Stream ciphers are not perfectly secure!
+
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Unpredictable PRGs} 
+
+
+\begin{definition}[Unpredictable PRGs]
+A PRG $\mathbf{G}_{\lambda}\colon \mathcal{K}\to \{0,1\}^n$ is \emph{unpredictable} if,  given a uniform key $K\stackrel{\mathcal{U}}{\sim} \mathcal{K}$,  for any index $i\in\{1,\ldots, n\}$ and  any ``efficient" adversary $\mb{A}_i\colon \{0,1\}^{i-1} \to \{0,1\}$, the adversary's   \emph{advantage $\Adv_{\textnormal{Pred}}(\mathbf{A}_i,\mb{G}_{\lambda})$} of \emph{predicting} the $i$-th bit from the previous $i-1$ bits, 
+\begin{equation*}
+\Adv_{\textnormal{Pred}}(\mb{A}_i,\mb{G}_{\lambda}) :=\textnormal{Pr}\big[\mb{A}_i( \mb{G}_{\lambda}(K)[1:i-1]) = \mb{G}_{\lambda}(K)[i]\big] 
+\end{equation*}
+satisfies
+\begin{equation*}
+\Adv_{\textnormal{Pred}}(\mb{A}_i,\mb{G}_{\lambda})  \leq \frac{1}{2} +\epsilon(\lambda), \quad  \textnormal{for a negligible function }\epsilon(\lambda). 
+\end{equation*}
+\end{definition}
+\vspace{1cm}
+If $\mb{G}_{\lambda}$ produced an independent and identically distributed (i.i.d.) Bernoulli-$1/2$ sequence $\mb{B}_R$, the advantage of any adversary is exactly $1/2$. 
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Negligible Terms and Efficient Algorithms} 
+
+
+Negligible $\epsilon(\lambda)>0$: 
+\begin{itemize}
+\item In theory: The function $\epsilon(\lambda)$  vanishes faster in the security parameter $\lambda$ than any polynomial function:
+\begin{equation*}
+\forall d>0: \quad \epsilon(\lambda) \leq \lambda^{-d}, \qquad \textnormal{whenever } \lambda > \lambda_{0,d}.
+\end{equation*}
+\item In practice: $\epsilon \leq \frac{1}{2^{80}}$ $\to$ is not more likely than correctly guessing the key if $|\mathcal{K}|\approx 2^{80}$\\[3ex]
+\end{itemize}
+Efficient algorithms $\mb{A}(\cdot)$: 
+\begin{itemize}
+\item In theory: except for  negligible probability it runs in \emph{polynomial time} $t(\lambda)$:
+\begin{equation*}
+\exists c, d, \lambda_0>0 \colon \quad  t(\lambda) \leq c^\lambda + d, \quad \forall \lambda > \lambda_0
+\end{equation*}
+\item In practice: an honest user can run an algorithm in a few minutes on a computer; an attacker can run an algorithm in less than a few years on 10000 parallel computers 
+\end{itemize}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Security Definition of PRGs} 
+
+
+\begin{definition}[Secure PRGs]
+A PRG $\mb{G}$ is \emph{secure} if for  any ``efficient" adversary $\mb{A}\colon \{0,1\}^n \to \{0,1\}$, the adversary's advantage compared to observing a truly random Bernoulli-$1/2$ sequence $\mb{B}_{R}$,
+\begin{equation*}
+\Adv_{\textnormal{PRG}}(\mb{A},\mb{G}) := \left| \textnormal{Pr}\big[\mb{A}( \mb{G}(K))=1] - \textnormal{Pr}\big[ \mb{A}(\mb{B}_R)=1\big] \right| ,
+\end{equation*}
+is negligible: 
+\begin{equation*}
+\Adv_{\textnormal{PRG}}(\mb{A},\mb{G})  \leq\epsilon, \quad  \textnormal{ for a negligible }\epsilon. 
+\end{equation*}
+\end{definition}
+\vspace{5mm}
+
+\begin{itemize}
+\item A secure PRG is \emph{computationally indistinguishable} from a purely random number sequence.\\[4ex]
+\item No  provably secure PRGs are known. However, some PRGs are believed to be "secure", i.e., no  better attack  than exhaustive search is known.
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{An Unpredictable PRG is Secure and Vice Versa} 
+\begin{itemize}
+\item 
+For a predictable PRG we can construct an adversary that has non-negligible advantage. Simply use the predictor $\mb{A}_i$ of the predictable bit $i$ as the output of the adversary: 
+\begin{equation*}
+\Adv_{\textnormal{PRG}}(\mb{A}_i,\mb{G}) = \bigg| \underbrace{\textnormal{Pr}\big[\mb{A}( \mb{G}(K))=1] }_{\geq 1/2+\epsilon}- \underbrace{\textnormal{Pr}\big[ \mb{A}(\mb{B}_R)=1\big] }_{=1/2}\bigg| \geq |1/2 +\epsilon - 1/2 |= \epsilon.
+\end{equation*}
+\vspace{5mm}
+
+\item It can also be shown that an unpredictable PRG is secure.
+\end{itemize}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Some Real-World Stream Ciphers} 
+\begin{itemize}
+\item RC4: Used to secure web-traffic. Fast when implemented in software. But can be broken by exploiting some biases $\to$ second byte is more likely to be $\mb{0}$ and the probability of having $(\mb{0},\mb{0})$ is also larger\\[4ex] 
+\item CSS: is also broken \\[4ex]
+\item Salsa 20/12\\[4ex]
+\item Sosemanuk
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Linear Feedback Shift Registers (LFSR)} 
+
+\begin{itemize}
+\item The initial values are called \emph{seed (key)} and can be padded with zeros \\[3ex]
+ 	\begin{figure}
+			\only<1>{\includegraphics[width=8cm]{LFSR.pdf}}\only<2>{\includegraphics[width=8cm]{LFSR_step2.pdf}}
+		\end{figure}
+		
+		\vspace{10mm}
+		
+		\item Easy to implement in hardware
+\end{itemize}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Content Scramble System (CSS)} 
+	\begin{figure}
+			\includegraphics[width=8cm]{CSS.pdf}		
+			\end{figure}
+			
+			\begin{itemize}
+			\item Encryption/Decryption: XOR the PRG sequence  with the movie.\\[3ex]
+			\item Key size 5 bytes=40 bits: seed 1=[1\ $\|$\ 16 key bits]\\\hspace{3.5cm} seed 2=[1\ $\|$\  24 key bits]\\[3ex]
+			\item Security small by definition (40 bits), but actual security  only 16 bits. Here is the  attack:\\[2ex]
+			\begin{itemize}
+			\item The first 20 bytes of the movie are a known prefix. \\[2ex]
+			\item XORing this prefix with the encrypted file, yields the first 20 bytes of the PRG sequence.\\[2ex]
+			\item Run through all possibilities for seed 1, and  XOR the LFSR-1 outputs with the first 20 bytes of the PRG sequence.\\[2ex]
+			\item If the result is consistent with seed 2 $\to$  found seed 1 \emph{and} seed2; Otherwise try with the next seed 1.\\
+						\end{itemize}
+			\end{itemize}
+		\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{eStream: Salsa 20 (no better attack known than exhaustive search)} 
+
+\begin{itemize}
+\item Encryption: $(k,r) \mapsto s$ where $k$  denotes a $128$ or $256$ bits long seed, {\color{blue}$r$ a 64 bits nonce}, and $s$ a maximally $2^{73}$ bits long PRG output sequence \\[3ex]
+\item Each $(k,r)$ pair is used only once$\to$ the nonce allows to use a key for a longer time\\[3ex]
+\item $s=  H( k, r, 0) || H(k,r,1) || H(k,r,2) || \cdots$ where $H$ is defined as in the following figure: \\[1ex]
+	\begin{figure}
+			\includegraphics[width=8cm]{Salsa.pdf}		
+			\end{figure}
+			\vspace{2mm}
+			
+\item for $h$ an invertible function and $\tau_0, \tau_1,\tau_2, \tau_3$ given numbers
+\end{itemize}
+
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Semantic Security for Ciphertext (CT) Only Attack} 
+\begin{itemize}
+\item \emph{Ciphertext (CT) only Attack}: An adversary sees a ciphertext and wishes to determine the message, the key, or any other related information\\ $\to$ only one ciphertext is observed and key only used once
+\end{itemize}
+\vspace{1mm}
+
+\begin{definition}[Semantic Security against CT Attacks]
+A cipher $(\mb{E}, \mb{D})$ is \emph{semantically secure} against CT attacks if for all ``efficient" algorithms $\mb{A}$ and all $m_0,m_1 \in \mathcal{M}$ of same length, the advantage
+\begin{equation*}
+\textnormal{Adv}_{SS-CT} (\mb{A}):= \Big | \textnormal{Pr} \big[  \mb{A}(m_0,m_1, \mb{E}(K, m_{1})) =1   \big]  -  \textnormal{Pr} \big[  \mb{A}(m_0,m_1, \mb{E}(K, m_{0})) =1  \big] \Big| 
+\end{equation*}
+is negligible: 
+\begin{equation*}
+\textnormal{Adv}_{SS-CT}(\mb{A}) \leq \epsilon. 
+\end{equation*}
+\end{definition}
+\vspace{1mm}
+	\begin{figure}
+			\includegraphics[width=8cm]{SS_CT.pdf}		
+			\end{figure}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Question:} 
+
+\begin{enumerate}
+\item Is the One Time Pad semantically secure under a ciphertext attack? \\[8ex]
+\item Consider a Cipher $(\mb{E},\mb{D})$ for which there exists an efficient algorithm $\mb{A}$ that based on a ciphertext always finds the XOR of all bits of the plaintext. Is this cipher semantically secure under a ciphertext attack? 
+\end{enumerate}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{A Stream Cipher with a  Secure PRG is Semantically Secure} 
+
+\begin{theorem}
+A stream cipher  with a secure PRG $\mb{G}$ is semantically secure under a CT attack. 
+\end{theorem}
+\vspace{.1cm}
+
+Proof: For any Stream Cipher attacker $\mb{A}$ there exists  PRG attackers $\mb{F}_0$  and $\mb{F}_1$ s.t.: 
+\begin{equation*}
+\textnormal{Adv}_{SS-CT}(\mb{A}) \leq  \textnormal{Adv}_{PRG}(\mb{F}_0,\mb{G}) +  \textnormal{Adv}_{PRG}(\mb{F}_1,\mb{G}).
+\end{equation*}
+The inequality is proved using the triangle Inequality. 
+\begin{eqnarray*}
+\hspace{-4mm} \big| \textnormal{Pr}_1[\mb{A}=1] -  \textnormal{Pr}_0[\mb{A}=1] \big| \leq \underbrace{ \big| \textnormal{Pr}_1[\mb{A}=1]  - \textnormal{Pr}_{S1}[\mb{A}=1] \big| }_{\leq  \textnormal{Adv}_{PRG}(\mb{F}_1,\mb{G}) }+ \underbrace{\big |  \textnormal{Pr}_0[\mb{A}=1]  -  \textnormal{Pr}_{S0}[\mb{A}=1] \big|}_{\leq  \textnormal{Adv}_{PRG}(\mb{F}_0,\mb{G}) } %\\
+%\leq  2 \textnormal{Adv}_{PRG}(\mb{F},\mb{G}) %\qquad \textnormal{where } \mb{F}  is a PRG attacker 
+\end{eqnarray*} 
+%then choose $\mb{F}$ as the 
+	\begin{figure}
+%		\only<1>{\includegraphics[width=10cm]{Stream_Cipher_Security_Proof_1.pdf}}
+%					\only<2>{\includegraphics[width=10cm]{Stream_Cipher_Security_Proof_2.pdf}}
+		\only<1>{\includegraphics[width=10cm]{Stream_Cipher_Security_Proof_3.pdf}}
+
+			\end{figure}
+
+
+\end{frame}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{The PRG Attackers $\mb{F}_0$ and $\mb{F}_1$} 
+	\begin{figure}
+\includegraphics[width=6cm]{PRG_sec.pdf}
+	\end{figure}
+	\begin{itemize}
+	\item Notice that for each $b\in\{0,1\}$:
+	\begin{equation*}
+	\textnormal{Pr}_b[\mb{A}=1] = \textnormal{Pr}[\mb{F}_b(\mb{G}(K))=1]
+	\end{equation*}
+	and 
+		\begin{equation*}
+		\textnormal{Pr}_{Sb}[\mb{A}=1] = \textnormal{Pr}[\mb{F}_b(\mb{B}_R)=1] 			\end{equation*}
+	\end{itemize}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+\begin{center}
+
+
+\textbf{\LARGE{Block Ciphers}}
+
+\end{center}
+	
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Block Ciphers} 
+	\begin{figure}
+\includegraphics[width=10cm]{Block_Cipher.pdf}
+	\end{figure}
+	\vspace{-3.2cm}
+	
+	\begin{itemize}
+	\item Encryption/Decryption in blocks not in streams\\[3ex]
+	\item Examples: DES, 3DES, AES\\[3ex]
+	\item Slowlier than stream ciphers but more secure\\[3ex]
+	\item Abstraction: A block cipher is a \emph{Pseudorandom Function/Permutation (PRF/PRP)}
+	\end{itemize}
+
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Pseudo Random Function/Pseudorandom Permutations (PRF/PRP)} 
+	\begin{definition}
+	A \emph{Pseudo Random Function (PRF)} over a key space $\mathcal{K}$ and a domain $\mathcal{X}$ is a function 
+	\begin{equation*}
+	\mb{F}\colon \mathcal{K} \times \mathcal{X} \to \mathcal{Y}
+	\end{equation*}
+	 that  can  ``efficiently" be evaluated by a practical algorithm.
+	\end{definition}
+	\vspace{5mm}
+	
+	\begin{definition}
+	A \emph{Pseudo Random Permuation  (PRP)} over a key space $\mathcal{K}$ and a domain $\mathcal{X}$ is a function 
+	\begin{equation*}
+	\mb{P}\colon \mathcal{K} \times \mathcal{X} \to \mathcal{X}
+	\end{equation*}
+	 that  can  ``efficiently" be evaluated and for each $k\in\mathcal{K}$ the function $\mathbf{P}(k, \cdot)$ is one-to-one and can  efficiently be \emph{inverted}.
+	\end{definition}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Security Definitions of PRFs and PRPs} 
+	\begin{definition}
+	A \emph{PRF} $\mb{F}\colon \mathcal{K} \times \mathcal{X} \to \mathcal{Y}$ or a \emph{PRP} $\mb{F}\colon \mathcal{K} \times \mathcal{X} \to \mathcal{X}$ is called \emph{secure} if it is \emph{computationally indistinguishable} from a random function/permutation that is picked uniformly  at random from the set of \emph{all possible} functions/permutations on the given alphabets.
+	\end{definition}
+
+	
+	\begin{figure}
+\includegraphics[width=6cm]{Secure_PRF.pdf}
+	\end{figure}
+	\vspace{0mm}
+
+Secure PRF $\mathbf{F}$:
+\begin{eqnarray*}
+\textnormal{Adv}_{PRF}( \mb{A}, \mb{F})&: = &\big| \textnormal{Pr}\big[ \mb{A}\big(x_1,\mb{F}(K,x_1),\ldots, x_{q}, \mb{F}(K,x_q)\big) =1 \big] \nonumber \\
+ && \hspace{4mm}- \textnormal{Pr}\big[ \mb{A}\big(x_1,\mb{F}_R(x_1),\ldots, x_{q}, \mb{F}_R(x_q)\big) =1 \big] \big| \leq \epsilon, \quad\textnormal{ negligible}
+\end{eqnarray*}
+
+	\vspace{3mm}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Generating a Secure PRG from a Secure PRF} 
+	\begin{itemize}
+	\item Let $\mb{F} \colon \mathcal{K}\times \{0,1\}^n \to \{0,1\}^n$ be a secure PRF.\\[4ex]
+	\item From $\mb{F}$ one  can construct the secure PRG $\mb{G}\colon \mathcal{K} \to \{0,1\}^{tn}$ 
+	\begin{equation*}
+	\mb{G}(k) = \mb{F}(k,0) \; || \; \mb{F}(k,1) \; || \; \mb{F}(k,2) \; || \; \mb{F}(k,3) \cdots \; ||\; \mb{F}(k,t-1)
+	\end{equation*}
+	\end{itemize}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	
+	\frametitle{Generating a Secure PRF from a Secure PRG} 
+
+\begin{itemize}
+	\item Let $\mb{G}\colon \mathcal{K} \to \mathcal{K}^2$ be a secure PRG\\[2ex]
+	\item A secure PRF $\mb{G}\colon \mathcal{K}\times \{0,1\}^2 \to \mathcal{K}$ is  obtained by:
+\end{itemize}
+	\begin{figure}
+		\vspace{-2.2cm}
+		\includegraphics[width=5.2cm]{FromPRG_to_PRF.pdf}
+				\vspace{-2.2cm}
+	\end{figure}
+	\begin{itemize}
+		\item Applying $\mb{G}$ {\color{blue}$m$} times $\to$ arbitrary secure PRFs $\mathcal{K}\times \{0,1\}^{{\color{blue}m}} \to \mathcal{K}$  \\[2ex]
+		\item Too slow for practice\\[2ex]
+		\item A secure PRF can be transformed into a secure PRP (block cipher) by the Luby-Rackoff Theorem (which states that each secure PRF can be transformed into a secure PRP and is discussed shortly)
+		\end{itemize}
+	
+\end{frame}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	
+	\frametitle{Security Proof of PRG-to-PRF construction} 
+	\begin{figure}
+
+		\includegraphics[width=18cm]{Indistinguishable_PRG_to_PRF.pdf}
+
+	\end{figure}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{PRF Switching Lemma:  Secure PRPs that are also  Secure PRFs} 
+	\begin{itemize}
+	\item Recall that a PRP is also a PRF.
+	\end{itemize}
+	\begin{lemma}
+	Consider the PRP $\mb{P}\colon \mathcal{K} \times \mathcal{X} \to \mathcal{X}$. For any adversary $\mb{A}$ asking $q$ queries: 
+	\begin{equation*}
+	\big|  \textnormal{Adv}_{PRP}( \mb{A}, \mb{P}) -  \textnormal{Adv}_{PRF}( \mb{A}, \mb{P}) \big | < \frac{q^2}{2|\mathcal{X}|}
+	\end{equation*}
+	\end{lemma}
+	\bigskip
+	
+	So any secure PRP with  sufficiently large domain $|\mathcal{X}|$, is also a secure PRF. The intuitive reason is that for large domains, very likely the set of  function values that an efficient adversary can evaluate will all be different. For purely random functions, the probability that $q$ different function values are all different can be bounded by $\frac{q^2}{2 |\mathcal{X}|}$.
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	
+	\frametitle{Proof of the PRF Switching Lemma} 
+	
+	\begin{eqnarray*}
+\lefteqn{	\big|  \textnormal{Adv}_{PRP}( \mb{A}, \mb{P}) -  \textnormal{Adv}_{PRF}( \mb{A}, \mb{P}) \big |} \\
+& = &	\Big| \big|\underbrace{ \textnormal{Pr}\big[ \mb{A}\big(\{x_i,\mb{P}(K,x_i)\}_{i=1}^q\big) =1 \big]}_{p_0} - \underbrace{ \textnormal{Pr}\big[ \mb{A}\big(\{x_i,\mb{P}_R(x_i)\}_{i=1}^q\big) =1 \big]}_{p_1} \big|  \nonumber \\
+&& \qquad - 	\big| \underbrace{ \textnormal{Pr}\big[ \mb{A}\big(\{x_i,\mb{P}(K,x_i)\}_{i=1}^q\big) =1 \big]}_{p_0} - \underbrace{ \textnormal{Pr}\big[ \mb{A}\big(\{x_i,\mb{F}_R(x_i)\}_{i=1}^q\big) =1 \big]}_{p_2} \big| \Big|\\
+& \leq & | p_1 - p_2| \\[1.2ex]
+& = & \bigg| \underbrace{ \textnormal{Pr}\big[ \mb{A}\big(\{x_i,\mb{P}_R(K,x_i)\}\big) =1 \big| \mathcal{D}  \big] \textnormal{Pr}[\mathcal{D}] - \textnormal{Pr}\big[ \mb{A}\big(\{x_i,\mb{F}_R(K,x_i)\}\big) =1 \big| \mathcal{D}  \big] \textnormal{Pr}[\mathcal{D}]}_{=0}  \\[1.2ex]
+&  &\qquad  + \textnormal{Pr}\big[ \mb{A}\big(\{x_i,\mb{P}_R(K,x_i)\} \big) =1 \big| \mathcal{D}^{c}  \big] \textnormal{Pr}[\mathcal{D}^{c}]  \nonumber \\
+&& \hspace{4cm}   - \textnormal{Pr}\big[ \mb{A}\big(\{x_i,\mb{F}_R(K,x_i)\}\big) =1 \big| \mathcal{D}^{c}  \big] \textnormal{Pr}[\mathcal{D}^{c}] \bigg| \\[1.2ex]
+& = &  \bigg| \textnormal{Pr}\big[ \mb{A}\big(\{x_i,\mb{P}_R(K,x_i)\} \big) =1 \big| \mathcal{D}^{c}  \big] 
+  - \textnormal{Pr}\big[ \mb{A}\big(\{x_i,\mb{F}_R(K,x_i)\}\big) =1 \big| \mathcal{D}^{c}  \big] \bigg|\cdot  \textnormal{Pr}[\mathcal{D}^{c}] 
+\end{eqnarray*}
+where  $\mathcal{D}^{c}$ denotes the event that $\{\mb{F}_R(x_i)\}_{i=1}^q \textnormal{ are not all distinct}$.
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	
+	\frametitle{Proof of the PRF Switching Lemma continued} 
+\begin{eqnarray*}
+\lefteqn{ \underbrace{\bigg| \textnormal{Pr}\big[ \mb{A}\big(\{x_i,\mb{P}_R(K,x_i)\} \big) =1 \big| \mathcal{D}^{c}  \big] 
+  - \textnormal{Pr}\big[ \mb{A}\big(\{x_i,\mb{F}_R(K,x_i)\}\big) =1 \big| \mathcal{D}^{c}  \big] \bigg| }_{\leq 1}\cdot  \textnormal{Pr}[\mathcal{D}^{c}]  } \quad \nonumber \\
+   & \leq &
+   \textnormal{Pr}[\mathcal{D}^{c}] \\
+&= &    \textnormal{Pr}\big[ \{\mb{F}_R(x_i)\}_{i=1}^q \textnormal{ are not all distinct}\big] \\ 
+& \leq & \sum_{1\leq i < j\leq q}   \textnormal{Pr}\big[\mb{F}_R(x_i) = \mb{F}_R(x_j)\big]\\
+& \leq& \frac{q(q-1)}{2} \cdot \frac{1}{|\mathcal{X}|}\hspace{8cm}
+	\end{eqnarray*} 
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\begin{frame}
+%	
+%	\frametitle{The Difference Lemma} 
+%	
+%	\begin{lemma}
+%	Let $\epsilon_1, \epsilon_2, \epsilon_Z$ be events on the same probability space satisfying
+%	\begin{equation*}
+%	\epsilon_1 \cap \epsilon_z^{c} = \epsilon_2 \cap \epsilon_z^{c},
+%	\end{equation*} where $\epsilon_z^{c}$ denotes the complement of event $\epsilon_z$. 
+%	
+%	Then, 
+%	\begin{equation*}
+%	 \big | \Pr[\epsilon_1] - \Pr[\epsilon_2] \big| \leq \Pr[\epsilon_z] 
+%	\end{equation*}
+%	\end{lemma}
+%	\textit{Proof:}
+%	\begin{eqnarray*}
+%	\lefteqn{ \big | \Pr[\epsilon_1] - \Pr[\epsilon_2] \big| } \\
+%	& = & \big | \Pr[\epsilon_1 \cap \epsilon_z^{c}] - \Pr[\epsilon_2 \cap \epsilon_z^{c}]  + \Pr[\epsilon_1 \cap \epsilon_z] - \Pr[\epsilon_2 \cap \epsilon_z]  \big|  \\
+%	& = & \Pr[\epsilon_1 \cap \epsilon_z] - \Pr[\epsilon_2 \cap \epsilon_z]  \big|  \\
+%		& = & \big | \Pr[\epsilon_1 \cap \epsilon_z^{c} \cap \epsilon_{2}] - \Pr[\epsilon_2 \cap \epsilon_z^{c}\cap \epsilon_1]  + \Pr[\epsilon_1 \cap \epsilon_z\cap \epsilon_2^{c}] - \Pr[\epsilon_2 \cap \epsilon_z\cap \epsilon_1^c]  \big|  \\
+%		&= & \big | \Pr[\epsilon_1 \cap \epsilon_z\cap \epsilon_2^{c}] - \Pr[\epsilon_2 \cap \epsilon_z\cap \epsilon_1^c]  \big| \\
+%		&  \leq &  \Pr[\epsilon_1 \cap \epsilon_z\cap \epsilon_2^{c}] + \Pr[\epsilon_2 \cap \epsilon_z\cap \epsilon_1^c] \\
+%		& \leq &  \Pr[\epsilon_z] 
+%	\end{eqnarray*} 
+%\end{frame}
+
+%%%%%%%%%%%%%%%
+\begin{frame}
+	
+	\frametitle{Block Ciphers are Built by Iterations} 
+	
+	\begin{figure}
+		\includegraphics[width=10cm]{Block_cipher_rounds.pdf}
+	\end{figure}
+	\vspace{-1.6cm}
+	
+	Round function $R(\cdot, \cdot)$.
+\end{frame}
+
+%%%%%%%%%%%%%%%
+\begin{frame}
+	
+	\frametitle{Data Encryption Standard (DES)} 
+	
+\begin{itemize}
+	\item 1970: Invented at IBM with 128 keylength and blocklength ($n=k=128$) \\[5ex]
+	\item 1976: Adopted as a federal standard with 56 bits keylength and 64 bits blocklength ($n=64$ and $k=56$)\\[5ex]
+	\item 1997: DES broken by exhaustive search\\[5ex]
+	\item 2000 Replaced as a standard by AES
+	\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%
+\begin{frame}
+	
+	\frametitle{Feistel Network} 
+	\begin{itemize}
+		\item Arbitrary functions $f_1,\ldots, f_d\colon \{0,1\}^n \to \{0,1\}^n$\\[4ex]
+	\end{itemize}
+	\begin{figure}
+		\vspace{-2.9cm}
+		\includegraphics[width=10cm]{Feistel.pdf}
+				\vspace{-2.6cm}
+	\end{figure}
+	\begin{itemize}
+	\item Easy to invert: 
+	\end{itemize}
+	\begin{figure}
+		\vspace{-2.6cm}
+		\includegraphics[width=10cm]{Feistel_Invert.pdf}
+		\vspace{-2.6cm}
+	\end{figure}
+	\begin{itemize}
+		\item Method used in many block ciphers
+	\end{itemize}
+	\end{frame}
+	
+%%%%%%%%%%%%%%%
+\begin{frame}
+	
+	\frametitle{Theorem of Luby-Rackoff'85} 
+
+	\begin{theorem}Consider a Feistel network with $3$ rounds and  $f_1=f_2=f_3\colon \mathcal{K} \times \{0,1\}^n \to \{0,1\}^n$ a secure PRF. \\
+
+	If a different random key is used for each function $f_1$, $f_2$, $f_3$, the Feistel Network implements a secure PRP. 
+	\end{theorem}
+\vspace{3mm}
+
+$\to$ So from a secure PRF we can construct a secure PRP! 
+\end{frame}
+
+%%%%%%%%%%%%%%%
+\begin{frame}
+	
+	\frametitle{Back to DES} 
+\begin{itemize}
+	\item DES is a 16-round Feistel network with functions $f_i\colon \{0,1\}^{32}\to \{0,1\}^{32}$ 
+	\begin{equation*}
+	f_i(x) = \mathbf{F}({\color{blue}k_i},x) \qquad \mathbf{F}\textnormal{ described on next slide}
+	\end{equation*}
+	\end{itemize}
+	\begin{figure}
+		\vspace{-5.1cm}
+		\includegraphics[width=10cm]{Feistel_DES.pdf}
+		\vspace{-5.3cm}
+	\end{figure}
+	\begin{itemize}
+		\item To invert, use keys in reverse order
+	\end{itemize}
+
+
+	
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{The $\mathbf{F}$ function of DES} 
+	\begin{figure}
+		\vspace{-3.8cm}
+		\includegraphics[width=10cm]{F_DES.pdf}
+		\vspace{-3.8cm}
+	\end{figure}
+	
+	\begin{itemize}
+		\item Permutations $E$ and $P$ and $S$-boxes are carefully designed using lookup tables and were revealed only in 1994.
+	\end{itemize}
+\end{frame}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Design Criteria} 
+
+	
+	\begin{itemize}
+		\item Choosing $P$ and $S$-boxes at random would result in an insecure cipher.\\[4ex]
+		\item If $S$-boxes are linear, the whole cipher is linear.\\[4ex]
+		\item $S$-boxes should be 4-to-1.\\[4ex]
+	\end{itemize}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Exhaustive Search Attack on DES} 
+	\begin{itemize}
+			\item Exhaustive search attacks with only $3$ plaintext-ciphertext pairs is possible in few days (2007) because $56$ bits keys are too short!\\[4ex]
+			\item Hint: If DES was a purely random permutation, then the probability of two keys leading to the same three plaintext-ciphertext pairs is: 
+			\begin{eqnarray*}
+			\lefteqn{\textnormal{Pr}\big[ \exists k'\neq k:  DES(m_i, k)=DES(m_i,k'), \forall i=1,2,3\big]} \nonumber \\
+			&= &\sum_{k'\neq k} \prod_{i=1}^3 \textnormal{Pr}\big[  DES(k,m_i)=DES(k',m_i)\big]= 2^{56} \left( \frac{1}{2^{64}}\right)^3= 2^{-136}.  \hspace{6cm}
+			\end{eqnarray*}
+			$\to$ So most likely, $3$ plaintext-ciphertext pairs allow for an exhaustif search attack on the key. 
+\end{itemize}
+	
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Linear and Differential Attacks on DES} 
+	\begin{theorem}
+			 Assume that the probability (over random  message $m$ and  key $k$)
+			\begin{equation*}
+			\textnormal{Pr}\big[ m(i_1) \oplus \cdots \oplus m(i_r) \bigoplus c(j_1) \oplus \cdots \oplus c(j_v) =  k(l_1) \oplus \cdots \oplus k(l_u) \big] = \frac{1}{2} +\epsilon, 
+			\end{equation*}
+			then with $\epsilon^{-2}$ plaintext-ciphertext pairs  $\{(m_\xi, c_\xi= DES(k,m_\xi))\}_{\xi=1}^{\epsilon^{-2}}$: 
+				\begin{eqnarray*}
+			\lefteqn{\textnormal{Pr}\Big[ k(l_1) \oplus \cdots k(l_u)= \textnormal{MAJ}_{\xi=1,\ldots, \epsilon^{-2}} \big( m_\xi(i_1) \oplus \cdots m_\xi(i_r) \bigoplus c_\xi(j_1) \oplus \cdots c_\xi(j_v) \big) \Big] }\hspace{1cm}\\
+			& \geq& 0.977		\hspace{8cm}	\end{eqnarray*}
+			
+\end{theorem}
+\vspace{4mm}
+$\to$ can find $k(l_1) \oplus \cdots k(l_u)$ with high probability in $\epsilon^{-2}$ time\\
+
+\vspace{3mm}
+
+\begin{itemize}
+\item 	
+	For DES: \\[2ex]
+	\begin{itemize}
+	\item $\epsilon =2^{-21}$  \\[3ex]
+	\item  this way we can find $14$ key bits  in time $2^{42}$\\[3ex]
+	\item find the rest by brute force  in time $2^{42}$
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Triple DES (3DES)} 
+	\begin{itemize}
+			\item Split initial key into $3$: $k=(k^{(1)}, k^{(2)}, k^{(3)})$ \quad (all purely random keys)\\[5ex]
+			\item Use original DES cipher $(\mb{E}, \mb{D})$ to create the Triple-DES cipher  $(\mb{3E}, \mb{3D})$
+			\begin{eqnarray*}
+			\mb{3E}( k, m) & = & \mb{E}(k^{(1)}, \mb{D}(k^{(2)},  \mb{E}(k^{(3)}, m)))\\ 
+			\mb{3D}( k, m) & = &
+			\end{eqnarray*}
+			\vspace{3mm}
+			
+			\item Keylength is $3\cdot 56$ bits $= 168$bits \\
+	
+\end{itemize}
+	\vspace{1cm}
+	$\to$ 
+	Effective security seems to be $118$ bits of key, i.e., $\exists$ an attack in $2^{118}$ time
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Meet-in-the-Middle Attack on Double DES} 
+	\begin{itemize}
+			\item Split initial key into $2$: $k=(k^{(1)}, k^{(2)})L$ \quad (all purely random keys)\\[5ex]
+			\item Use original DES cipher $(\mb{E}, \mb{D})$ to create the Double-DES cipher  $(\mb{2E}, \mb{2D})$
+			\begin{eqnarray*}
+			\mb{2E}( k, m) & = & \mb{E}(k^{(1)}, \mb{E}(k^{(2)}, m))\\ 
+			\mb{2D}( k, c) & = &
+			\end{eqnarray*}
+			\vspace{3mm}
+			
+			\item Chosen plain-text attack in $2^{56}$ time with $2^{56}$ space: \\[2ex]
+			\begin{itemize}
+			\item {\color{blue}Precalculate} a table with $2^{56}$ entries $\mb{E}(k^{(2)}, m)$,  for each possible key $k^{(2)}$\\[3ex]
+			\item After receiving $c$, calculate $\mb{D}(k^{(1)},c)$ for all keys $k^{(1)}$ and search it in the table $\to$ gives $k^{(1)}$ and $k^{(2)}$\\[3ex]
+			\end{itemize}
+	 $\to$ same effective keylength as single DES! 
+\end{itemize}
+	
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{American Encryption Standard (AES)} 
+	\begin{figure}
+		\vspace{-1.3cm}
+		\includegraphics[width=10cm]{AES_Scheme.pdf}
+		\vspace{-0.9cm}
+	\end{figure}
+	\begin{itemize}
+	\item Byte Sub are simple lookup tables like the S-boxes: \\each byte is permuted according to this S-box\\[3ex]
+	\item Effective security $\approx$ 99 bits of keylength\\[3ex]
+	\item MixColumn  omitted from the last round \\(to make decryption algorithm more similar to encryption)
+	\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Using Block Ciphers: Electronic Code Book (ECB) Mode} 
+	
+	\begin{itemize}
+	\item Use same key $k$ and same block cipher to  encode multiple messages
+	\end{itemize}
+	
+	\begin{figure}
+		\vspace{-5.3cm}
+		\includegraphics[width=10cm]{ECB.pdf}
+		\vspace{-5.4cm}
+	\end{figure}
+	\begin{itemize}
+	\item If $m_1=m_2$ then $c_1=c_2$ \quad $\to$ cannot be semantically secure!
+	\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{ECB Mode is not Semantically Secure} 
+	
+		
+	\begin{figure}
+		\vspace{-4.3cm}
+		\includegraphics[width=10cm]{ECB_Not_SS.pdf}
+		\vspace{-4.7cm}
+	\end{figure}
+
+\begin{itemize}
+\item If $(\mb{E}, \mb{D})$ was a truly random permutation, the attacker's advantage $\textnormal{Adv}_{SS-CT}(\mb{A})= 1$
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Deterministic Counter Mode} 
+	
+	\vspace{5mm}
+	
+		\begin{itemize}
+	\item Build a stream cipher from a \emph{secure PRF} 
+	\begin{equation*} \mathbf{F}\colon \mathcal{K} \times \{0,1\}^n \to \{0,1\}^n
+	\end{equation*}
+	\end{itemize}	
+	
+	
+	\begin{figure}
+		\vspace{-2.6cm}
+		\includegraphics[width=6cm]{DTC.pdf}
+		\vspace{-2.7cm}
+	\end{figure}
+	\begin{theorem}
+ For any $L>0$  Determinstic Counter Mode produces a semantically secure cipher. 
+	\end{theorem}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Deterministic Counter Mode is Secure} 
+	
+
+	
+	\begin{figure}
+		\vspace{-4.7cm}
+		\includegraphics[width=10cm]{DTC_Proof.pdf}
+		\vspace{-4.6cm}
+	\end{figure}
+	
+			\begin{itemize}
+			\item $f$ is a purely random function\\[2ex]
+	\item  $\forall \mathbf{A}$ there  $\exists$ PRF-adversary $\mathbf{B}$ such that 
+	\begin{equation*}
+	 \textnormal{Adv}_{SS}(\mathbf{A}, \mathbf{F}) = 2 \textnormal{Adv}_{SS}(\mathbf{B}, \mathbf{F})
+	\end{equation*}
+	\item $\mathbf{B}(x, \mathbf{F}(x))= \mathbf{A}(x, \mathbf{F}(x) \oplus x)$
+	\end{itemize}	
+	
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Semantic Security against Chosen Ciphertext Attacks (CPA)} 
+	\vspace{1mm}
+	
+\begin{itemize}
+\item \emph{Chosen Ciphertext Attack (CPA)}: An adversary obtains  ciphertexts for $q$ different  plaintexts under the same encryption key
+\end{itemize}
+\vspace{1mm}
+
+\begin{definition}[Semantic Security against CPA Attacks]
+A cipher $(\mb{E}, \mb{D})$ is \emph{semantically secure} against CPA if $\forall$ ``efficient" algorithms $\mb{A}$ and  $\{m_{i,0},m_{i,1}\}_{i=1}^q$ of same length, the advantage
+\begin{equation*}
+\textnormal{Adv}_{SS-CPA} (\mb{A}):= \Big | \textnormal{Pr} \big[  \mb{A} =1 |b=1   \big]  -  \textnormal{Pr} \big[  \mb{A} =1 |b=0 \big] \Big| 
+\end{equation*}
+is negligible. 
+\end{definition}
+\vspace{1mm}
+	\begin{figure}
+			\includegraphics[width=5cm]{SS_CPA.pdf}		
+			\end{figure}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Semantic Security of Deterministic Ciphers} 
+	
+\begin{theorem}
+Any  deterministic cipher $(\mathbf{E}, \mathbf{D})$ that is a secure PRP is not semantically secure under a multiple CPA. 
+\end{theorem} 
+\textit{Proof:}
+\vspace{5cm}
+
+\begin{itemize}
+\item Randomize encryption, or add a \emph{nonce} to the message
+\end{itemize}
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame} 
+\frametitle{Randomized Encryption}
+
+\begin{itemize}
+\item Consider a deterministic standard block cipher $(\mathbf{E}, \mathbf{D})$ and let $r$ be an independent randomness \\[4ex]
+\item Add randomness to the plaintext: $c=\mathbf{E}_r(k, m) = (r \| \mathbf{E}(k, (m||r)))$\\[4ex]
+\item Decryption of ciphertext $c=(r || \tilde{c})$:   $(m\|r)= \mathbf{D}(k, \tilde{c})$\\[4ex]
+\item Drawback: for given blockcipher we reduce the message space $\mathcal{M}$ by the randomness space $\mathcal{R}$
+\end{itemize}
+
+\vspace{1cm}
+\textit{Question:} Let $\mathbf{F} \colon \mathcal{K} \times \mathcal{R}$ be a secure PRF. Is the randomized encryption 
+\begin{equation*}
+\mathbf{E}_{r}(k,m)= [r || \mathbf{F}(k,r) \oplus m]
+\end{equation*} semantically secure against a CPA if each randomness is used only once?
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame} 
+\frametitle{Nonce-Based Encryption}
+
+\begin{itemize}
+\item Similar to randomized encryption, but now we add a \emph{nonce}, for example an increasing counter or a random nonce that is public
+\begin{equation*}
+c= \mathbf{E}(k, m, n)
+\end{equation*}
+\end{itemize}
+\vspace{5mm}
+
+CPA  game for nonce-based encryption: 
+\vspace{1mm}
+	\begin{figure}
+			\includegraphics[width=5cm]{SS_CPA_nonce.pdf}		
+			\end{figure}
+			\begin{itemize}
+			\item All nonces must be different.
+			\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame} 
+\frametitle{CBC Mode: Chaining Block Ciphers}
+
+\begin{itemize}
+\item Block cipher $(\mathbf{E}, \mathbf{D})$ (PRP) and {\color{blue}{random}} initialization value (IV)\\[3ex] 
+\item Use same key $k$ in all $L$ blocks! 
+\end{itemize}
+\vspace{-35mm}
+
+	\begin{figure}
+			\includegraphics[width=8cm]{CBC.pdf}		
+			\end{figure}
+			\vspace{-3.3cm}
+			
+			\begin{itemize}
+			\item Decryption: $m(i) = \mathbf{D}(k, c(i)) \oplus c(i-1).$
+			\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame} 
+\frametitle{CBC Mode: CPA Analysis}
+
+\begin{theorem}
+ For any $L>0$, if $\mathbf{E}(\cdot,\cdot)$ is a secure PRP over $\mathcal{X}$, then CBC is  semantically secure against a $q$-query CPA if $\frac{q^2 L^2}{|\mathcal{X}|}$ is negligible
+\end{theorem}
+\vspace{3mm}
+
+\textit{Proof Idea:} If $\mathbf{A}$ is an attacker on the CBC, there exists an attacker $\mathbf{B}$ on the PRP such that:
+	\begin{equation*}
+	\textnormal{Adv}_{SS-CPA}(\mathbf{A}) \leq 2 \textnormal{Adv}_{PRP}(\mathbf{B}) + 2 \frac{q^2 L^2}{|\mathcal{X}|}.
+	\end{equation*}
+$\to$ See TD2.
+	\vspace{3cm}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame} 
+\frametitle{An Attack on CBC}
+
+\begin{theorem}
+ When the attacker can predict the next IV, then CBC is not secure even if $PRP$ is secure. 
+\end{theorem}
+
+\textit{Proof:}
+\vspace{4.5cm} 
+
+\begin{itemize}
+\item Bug in SSL/TLS 1.0: previous ciphertexts used for next IVs
+\end{itemize} 
+
+\end{frame} 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame} 
+\frametitle{Nonce-Based CBC Mode}
+
+			\vspace{-3.7cm}
+
+	\begin{figure}
+			\includegraphics[width=8cm]{CBC_Nonce.pdf}		
+			\end{figure}
+			
+						\vspace{-3.7cm}
+			\begin{itemize}
+			\item Nonce needs to be encrypted!!\\[3ex]
+						\item Each nonce/key pair only used once! 
+			\end{itemize}
+	
+\end{frame}
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame} 
+
+\frametitle{Random Counter Mode for Block Ciphers or Stream Ciphers}
+		\begin{itemize}
+			\item Let $\mathbf{F}\colon \mathcal{K} \times \{0,1\}^n\to \{0,1\}^n$ be a secure PRF and {\color{blue}IV random} over $\{0,1\}^n$
+			\end{itemize}
+			
+			\vspace{-3.7cm}
+
+	\begin{figure}
+			\includegraphics[width=8cm]{Random_CTR.pdf}		
+			\end{figure}
+					\vspace{-3.7cm}	
+	\begin{itemize}
+	\item Can also be used with a  nonce: IV = (nonce $||$ counter); \\ nonce typically does not have to be transmitted
+	\end{itemize}
+
+\end{frame} 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame} 
+\frametitle{Random Counter Mode: CPA Analysis}
+
+\begin{theorem}
+ For any $L>0$, if $\mathbf{F}(\cdot,\cdot)$ is a secure PRF over $\mathcal{X}$, then Random Counter Mode is  semantically secure against $q$-queries CPA whenever $\frac{q^2 L}{|\mathcal{X}|}$ is negligible
+\end{theorem}
+\vspace{3mm}
+
+
+	  \textit{Proof Idea:} If $\mathbf{A}$ is an attacker on the Random Counter Mode,  then there exists an attacker $\mathbf{B}$ on the PRF $\mathbf{F}$ such that
+	\begin{equation*}
+	\textnormal{Adv}_{SS-CPA}(\mathbf{A}) \leq 2 \textnormal{Adv}_{PRF}(\mathbf{B}) + 2 \frac{q^2 L}{|\mathcal{X}|}.
+	\end{equation*}
+$\to$ See TD2.
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame} 
+
+\frametitle{Comparison of CBC and Random Counter Mode}
+
+\begin{center}
+\begin{tabular}{c| c| c}
+& CBC & Random CTR\\ \hline \hline
+Based on & PRP & PRF or PRP \\ \hline
+Parallel Processing & no & yes \\ \hline
+Secure if & $q^2 L^2 \ll |\mathcal{X}|$ &  $q^2 L \ll |\mathcal{X}|$ 
+\end{tabular}
+\end{center}
+\vspace{.4cm}
+
+Key reuse in AES/DES when advantage should be $<2^{32}$:\\[2ex]
+\begin{itemize}
+\item  AES has $|\mathcal{X}|=2^{128}$ (16 bytes): 
+\begin{itemize} \item  In CBC mode,  the  key needs to be changed all $2^{48}$ AES blocks. If we chain $2^{16}$ blocks we have to change the key all $2^{32}$ chains.\\[2ex]
+\item In Random CTR Mode, the  key needs to be changed after   $2^{40}$ chains,  if each chain includes $2^{16}$ AES blocks \\[4ex]
+\end{itemize}
+\item For DES has $|\mathcal{X}|=2^{64}$ (8 bytes): 
+\begin{itemize} \item  In CBC mode we have to change the key all $2^{16}$ AES blocks. If we chain  $2^{8}$ blocks we have to change all $2^{8}$ chains. \\[2ex]
+\item In Random CTR Mode, the  key needs to be changed after   $2^{12}$ chains,  if each chain includes $2^{8}$ AES blocks
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+\begin{center}
+
+
+\textbf{\LARGE{Message Authentication Codes (MAC)}}
+		\begin{figure}
+
+			\includegraphics[width=8cm]{MAC.pdf}
+		\end{figure}
+\end{center}
+	
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Message Authentication Codes} 
+
+		\vspace{-1.3cm}
+
+	\begin{figure}
+			\includegraphics[width=8cm]{Message_Authentication.pdf}		
+			\end{figure}
+					\vspace{-2.7cm}
+					
+					\begin{itemize}
+					\item Message Authentication Code (MAC) is a pair $(\mathbf{S},\mathbf{V})$: \\[2ex]
+					\begin{itemize}
+					\item $\mathbf{S}\colon \mathcal{K} \times \mathcal{M} \to \mathcal{T}$ produces tag $t$ \\[3ex]
+					\item $\mathbf{V} \colon \mathcal{K} \times \mathcal{M} \times \mathcal{T} \to \{`\textnormal{yes}', `\textnormal{no}'\}$ verifies the validity of a message-tag pair
+					\end{itemize}
+					\vspace{1cm}
+					
+					\item Existential forgery (active attack): produce an unseen $(m, t)$ pair such that $\mathbf{V}(k,m,t)=$'yes'.
+					\end{itemize}
+					
+					\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Security Definition of a MAC} 
+
+	\begin{figure}
+			\includegraphics[width=5cm]{MAC_Security.pdf}		
+			\end{figure}
+
+\begin{definition}[Security for Message Authentication Codes]
+A MAC $(\mb{S}, \mb{V})$ is \emph{secure against a chosen message attack (CMA)}  if $\forall$ ``efficient" algorithms $\mb{A}$ and  $\{m_{i}\}_{i=1}^q$, the advantage
+\begin{equation*}
+\textnormal{Adv}_{MAC} (\mb{A}):=  \textnormal{Pr} \big[  \mb{V}(K,m,t)=`yes'   \big] 
+\end{equation*}
+is negligible. (Here, $m_1, \ldots, m_q$ and $m$ can be of arbitrary lengths and {\color{red}$(m,t) \notin \{ (m_i,t_i)\}_{i=1}^q$})
+\end{definition}
+\vspace{3mm}
+
+			
+			\begin{itemize}
+			\item What if tag is always 3 bits, $\mathcal{T}=\{0,1\}^3$? Can such a MAC be secure?
+			\end{itemize}
+
+					\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Example: Authentication of a File System} 
+	
+	\vspace{-50mm}
+	\begin{figure}
+			\includegraphics[width=8cm]{File_System.pdf}		
+			\end{figure}
+			\vspace{-44mm}
+			
+			
+			
+	\begin{itemize}
+	\item Key obtained from user password\\[4ex]
+	\item Often used to detect hardware failures or viruses at startup\\[4ex]
+	\item Important to also authenticate the file number, otherwise the system is not  secure!
+	\end{itemize}
+
+\end{frame}
+
+				
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Building a (Short) MAC from a PRF} 
+	\begin{itemize}
+	\item Let $\mathbf{F}\colon \mathcal{K} \times \mathcal{X} \to \mathcal{Y}$ be a secure PRF \\[3ex]
+	\item Consider the MAC:\\
+	 $\mathbf{S}(k,m) = \mathbf{F}(k,m)$\qquad  and \qquad  $\mathbf{V}(k,m,t)= \begin{cases} `\textnormal{yes}' & \textnormal{ if }  t= \mathbf{F}(k,m)\\  `\textnormal{no}' & \textnormal{ else }\end{cases}$\\[1ex]
+	\end{itemize}
+	\begin{theorem}
+	If $|\mathcal{Y}|^{-1}$ is negligible, above MAC is secure. 
+	\end{theorem} 
+	\vspace{3mm}
+	
+	\textit{Proof idea:}  If $\mathbf{A}$ is an attacker on the MAC,  there exists an attacker $\mathbf{B}$ on the PRF $\mathbf{F}$ such that
+	\begin{equation*}
+	\textnormal{Adv}_{MAC}(\mathbf{A}) \leq   \textnormal{Adv}_{PRF}(\mathbf{B}) +  \frac{1}{|\mathcal{Y}|}.
+	\end{equation*}
+	
+	\vspace{.6cm}
+	\begin{itemize}
+\item Next: How to construct long MACs	
+	\end{itemize}
+\end{frame}
+
+
+
+				
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Encrypted CBC MAC} 
+	
+		\vspace{-30mm}
+	\begin{figure}
+			\includegraphics[width=8cm]{CBC_MAC.pdf}		
+			\end{figure}
+			\vspace{-38mm}
+	
+	\begin{itemize}
+	\item Key $(k,k_1)$\\[3ex]
+	\item PRP $\mathbf{F}\colon \mathcal{K} \times  \mathcal{X} \to \mathcal{X}$ used as often as needed (upper bound $L$)\\[3ex]
+	\item Not secure without final encryption step with key $k_1$!\\[3ex]
+	\item We constructed new (longer) PRF $\mathbf{F}_{\textnormal{ECBC}}\colon \mathcal{K} \times  \mathcal{X}^{\leq L} \to \mathcal{X}$ 
+	\end{itemize}
+	
+	\end{frame}
+	
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Padding for  CBC MACs} 
+	
+	\begin{itemize}
+	\item Padding only with 0s allows for a simple single-message attack\\[3ex]
+	\item Instead pad as follows
+	\end{itemize}
+		\vspace{-50mm}
+	\begin{figure}
+			\includegraphics[width=8cm]{CBC_MAC_Padding.pdf}		
+			\end{figure}
+			\vspace{-45mm}
+			
+						\begin{itemize}
+	\item Alternatively, the CMA pads as follows (keys $k_1$ and $k_2$ are derived from $k$)\\[3ex]
+	\end{itemize}
+		\vspace{-52mm}
+		
+	\begin{figure}
+			\includegraphics[width=9cm]{CMAC.pdf}		
+			\end{figure}
+			\vspace{-58mm}
+	
+%	\begin{itemize}
+%	\item Key $(k,k_1)$\\[3ex]
+%	\item PRF $\mathbf{F}\colon \mathcal{K} \times  \mathcal{X} \to \mathcal{X}$ used as often as needed (upper bound $L$)\\[3ex]
+%	\item Not secure without final encryption step with key $k_1$!\\[3ex]
+%	\item We constructed new (longer) PRF $\mathbf{F}_{\textnormal{ECBC}}\colon \mathcal{K} \times  \mathcal{X}^{\leq L} \to \mathcal{X}$ 
+%	\end{itemize}
+	
+	\end{frame}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Encrypted NMAC} 
+	
+		\vspace{-35mm}
+	\begin{figure}
+			\includegraphics[width=8cm]{NMAC.pdf}		
+			\end{figure}
+			\vspace{-42mm}
+	
+	\begin{itemize}
+	\item Key $(k,k_1)$\\[3ex]
+	\item PRF $\mathbf{F}\colon \mathcal{K} \times  \mathcal{X} \to \mathcal{K}$ used as often as needed (upper bound $L$)\\[3ex]
+	\item Not secure without final encryption step with key $k_1$!\\[3ex]
+		\item We constructed new (longer) PRF $\mathbf{F}_{\textnormal{NMAC}}\colon \mathcal{K} \times  \mathcal{X}^{\leq L} \to \mathcal{K}$ 
+	\end{itemize}
+	
+	\end{frame}
+
+
+
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Security Analysis of CBC MAC and NMAC} 
+	
+	\begin{itemize}
+	\item Given PRP $\mathbf{F}\colon \mathcal{K} \times  \mathcal{X} \to \mathcal{X}$ and PRF  $\mathbf{F}'\colon \mathcal{K} \times  \mathcal{X} \to \mathcal{K}$ \\
+	\end{itemize}
+
+	\begin{theorem}
+For any $q$-queries attacker $\mathbf{A}$ on the PRF $\mathbf{F}_{CBCMAC}$,  there exists an attacker $\mathbf{B}$ on the  PRP $\mathbf{F}$ such that
+	\begin{equation*}
+	\textnormal{Adv}_{PRF}(\mathbf{A}, \mathbf{F}_{\textnormal{CBCMAC}}) \leq   \textnormal{Adv}_{PRP}(\mathbf{B}, \mathbf{F}) +  \frac{2 q^2 }{{\color{blue}|\mathcal{X}|}}
+	\end{equation*}
+	For any $q$-queries attacker $\mathbf{A}'$ on the PRF  $\mathbf{F}_{NMAC}$,  there exists an attacker $\mathbf{B}'$ on the PRF $\mathbf{F}'$ such that 
+		\begin{equation*}
+	\textnormal{Adv}_{PRF}(\mathbf{A}', \mathbf{F}_{\textnormal{NMAC}}) \leq  q L \cdot   \textnormal{Adv}_{PRF}(\mathbf{B}', \mathbf{F}') +  \frac{q^2 }{2{\color{blue}|\mathcal{K}|}}
+	\end{equation*}
+	\end{theorem} 
+	\vspace{3mm} 
+	
+	\begin{itemize}
+	\item CBC MAC secure if $q \ll |\mathcal{X}|^{1/2}$\\[2ex]
+	\item NMAC secure if $q \ll |\mathcal{K}|^{1/2}$\\[2ex]
+	\end{itemize}
+		\end{frame}
+	
+		%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Security Bounds are Tight: The Attack} 
+	
+	\begin{itemize}
+	\item Consider a MAC $(\mb{S},\mb{V})$ with the extension property: 
+	\begin{equation*}
+	\mb{S}(k,m_u) = \mb{S}(k,m_v) \qquad \Longrightarrow \mb{S}(k,m_u|| w ) = \mb{S}(k,m_v|| w), \qquad \forall w
+	\end{equation*} 
+	\end{itemize}
+	\vspace{8mm}
+	
+	Any MAC $\mb{S}\colon \mathcal{K} \times \mathcal{X} \to \mathcal{Y}$ with this extension property can be forged with $q=|\mathcal{Y}|^{1/2}+1$ queries:\\[3ex]
+	\begin{itemize}
+	\item Query $q=|\mathcal{Y}|^{1/2}$   messages  uniformly at random over $\mathcal{X}$;\\[3ex]
+	\item With very high probability at least two messages $m_u \neq m_v$  have same tags: $\mb{S}(k,m_u) = \mb{S}(k,m_v)$;\\[3ex]
+	\item Query $m_u || w$ for arbitrary $w$ and obtain tag $t$; \\[3ex]
+	\item Forge the message-tag pair $(m_v || w, t)$
+	\end{itemize}
+		\end{frame}
+		
+				%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Birthday Paradox} 
+	
+	\begin{lemma}
+	Let $X_1, \ldots, X_n$ be i.i.d. $\sim P_X$ over a space $\mathcal{X}$ and $n \geq 1.2 |\mathcal{X}|^{1/2}$. Then
+	\begin{equation*}
+	\textnormal{Pr}[ \exists i\neq j\colon X_i =X_j] \geq 0.5. 
+	\end{equation*}
+		\end{lemma}
+		\textit{Proof for $P_X$ the uniform distribution over $\mathcal{X}$:}
+		\vspace{5cm}
+		
+		\textit{Hint:} Use $(1-x) \leq e^{-x}$
+		\end{frame}
+		
+				%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+					
+				
+\begin{frame}
+
+	\frametitle{A (Long) Parallel MAC} 
+	
+	\begin{itemize}
+	\item $P(k,i)$ easy to compute and PRF $\mathbf{F}\colon \mathcal{K}\times \mathcal{X} \to \mathcal{X}$\\[3ex]
+	\item key $(k,k_1)$ 
+		\end{itemize}
+		\vspace{-3.6cm}
+			\begin{figure}
+			\includegraphics[width=8cm]{PMAC.pdf}		
+			\end{figure}
+					\vspace{-3.6cm}
+			\begin{itemize}
+	\item Construct longer PRF  $\mathbf{F}_{PMAC}\colon \mathcal{K}^2\times \mathcal{X}^{\leq L} \to \mathcal{X}$ tagging at most $L$ messages \\[3ex]
+	%\item PMAC is incremental $\to$ can easily change $m[1]$ to $m'[1]$\\[3ex]
+		\item PMAC secure if constructed from a secure PRF $\mb{F}$ if $q L \ll |\mathcal{X}|^{1/2}$
+
+		\end{itemize}
+		\end{frame}
+		
+						%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+						\begin{frame}
+							
+							\frametitle{A  Secure One-Time MAC} 
+							
+							\begin{itemize}
+														\item Consider a large prime number $q$ and the random key $(a, b) \in \{1,\ldots, q\}^{2}$
+								\begin{equation*}
+								\mb{S}(k=(a,b), m=[m(1),\ldots, m(L)]) =a^{L+1}+m[L]a^{L} + \cdots + m[1]a +b \mod q.
+								\end{equation*}
+							
+								\item Prime $q$ typically $2^{128}+51$
+							\item message parts $m[1],\ldots, m[L]$ are 128 bits long \\[5ex]
+							
+						\end{itemize}
+							\vspace{-4mm}
+							
+							\begin{theorem}
+							This MAC is \emph{one-time secure against arbitrary attackers (information-theoretic security)}. %because 
+%							\begin{equation*}
+%							\Pr[ \mb{S}(k, m_1)=t_1|  \mb{S}(k, m_2) =t_2] \leq  \Pr[ \mb{S}(k, m_1)=t_1] \cdot L =\frac{L}{q}, \forall m_1,m_2, t_1,t_2.
+%							\end{equation*}
+							\end{theorem}
+%							\textit{Proof:} \vspace{2.5cm}
+						\begin{itemize}
+							\item This MAC is not many-times secure
+							\end{itemize}
+						\end{frame}
+				%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+	\frametitle{Secure Many-Times MACs from Secure One-Time MACs} 
+	
+	\textbf{Carter-Wegman MACs}\\[3ex]
+	\begin{itemize}
+	\item A secure \emph{one-time MAC} is secure against a single CMA ($q=1$)\\ $\to$ easier and faster to implement than MACs based on PRFs\\[3ex]
+	\item Let $(\mb{S},\mb{V})$ be a secure one-time MAC with tag size $\{0,1\}^n$  and $\mb{F}$  a secure PRF onto $\{0,1\}^n$. Then, the following is a secure many-time MAC:
+	\begin{equation*}
+	\mb{CW}((k_1,k_2),m) = (r, \mb{F}(k_1,r) \oplus \mb{S}(k_2,m)),
+	\end{equation*}
+	where $r$ is a randomness over $\{0,1\}^n$
+		\end{itemize}
+		\end{frame}
+		
+				%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+		
+	\begin{frame}
+
+	\frametitle{Collision Resistant Hash Functions} 
+	
+	\begin{itemize}
+	\item A hash function $h\colon \mathcal{M} \to \mathcal{T}$ maps a large domain $\mathcal{M}$ into a small tag space $\mathcal{T}$, i.e., 
+	\begin{equation*}
+	|\mathcal{M}| \gg |\mathcal{T}|.
+	\end{equation*}
+	\vspace{3mm}
+	\item 
+	A pair $(m_0,m_1)$ with $m_0\neq m_1$ and mapping to the same value under $h$, i.e., satisfying $h(m_0)=h(m_1)$, is called \emph{a collision} for $h$.
+	\vspace{.3cm}
+	\end{itemize}
+	\begin{definition}[Collision Resistance]
+	 A hash function $h$ is called \emph{collision resistant} (C.R.), if the probability for any ``efficient" algorithm $\mb{A}$ to produce a collision	\begin{equation*}
+	\textnormal{Adv}_{CR}(\mb{A}, h) := \Pr[ \mb{A}= (m_0,m_1) \qquad \textnormal{and} \qquad (m_0, m_1) \textnormal{ is a collision on $h$}]
+	\end{equation*}
+	is negligible
+		\end{definition}
+			\vspace{.3cm}
+			
+		\begin{itemize}
+			\item Example: SHA-256 (256 output bits)
+		\end{itemize}
+		\end{frame}
+		
+				%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+		
+	\begin{frame}
+
+	\frametitle{Obtaining a Large MAC from a C.R.   Hash Function} 
+	
+	\begin{itemize}
+	\item Let $h\colon \mathcal{M} \to \mathcal{T}'$ be a collision resistant hash function\\[3ex]
+	\item Let $(\mb{S}, \mb{V})$ be a MAC for short messages, $\mb{S}\colon \mathcal{K} \times \mathcal{T}' \to \mathcal{T}$
+		\end{itemize}
+		\begin{theorem}
+		The large MAC $(\mb{S}_{\textnormal{big}}, \mb{V}_{\textnormal{big}})$ given by 
+		\begin{eqnarray*}
+		\mb{S}_{\textnormal{big}}(k, m) &=& \mb{S}(k, h(m)) \\
+		 \mb{V}_{\textnormal{big}}(k, m, t) &= & \mb{V}(k, h(m),t)
+		\end{eqnarray*}
+		also is a secure MAC.
+		\end{theorem}
+		
+		\begin{itemize}
+		\item Example: Combine AES in $2$-block CBC mode with SHA-256. \\[2ex]
+		\item Certainly if $h$ is not collision resistant the construction is not secure
+		\end{itemize}
+		\end{frame}
+				%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+		
+	\begin{frame}
+
+	\frametitle{Protecting Files with a C.R.   Hash Function} 
+	
+	\begin{itemize}
+	\item Simply publish a hash of all the files at their generation onto a public read-only space \\[3ex]
+	\item A user can detect changes if the hash function is collision resistant\\[3ex]
+	\item Don't need a key but a publicly available read-only space that cannot be tempered
+		\end{itemize}
+		
+		\end{frame}
+	
+					%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+		
+	\begin{frame}
+
+	\frametitle{Generic Attack on C.R. Hash Functions} 
+	
+	Consider a hash function $h\colon \mathcal{M} \to \mathcal{T}$\\[3ex]
+		\begin{enumerate}
+	\item Evaluate the function $h$ on $q=|\mathcal{T}|^{1/2}$   messages  uniformly at random over $\mathcal{M}$;\\[3ex]
+	\item If a collision has occurred, produce this collision, otherwise repeat step 1.
+	\end{enumerate}
+		
+		\vspace{3mm}
+		Expected number of iterations until success is only $2$ \\$\to$ see the birthday paradox
+		\end{frame}
+	
+						%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+			\begin{frame}
+				
+				\frametitle{Compression Functions from Block Ciphers:  Davies-Meyer Construction} 
+				
+				\begin{itemize} 	
+					\item Let $\mathbf{E}\colon \mathcal{K}\times \{0,1\}^n \to \{0,1\}^n$ be  a block cipher. 			
+					
+					
+					\item Compression function for the Merkle-Damgard construction:
+					\begin{equation*}
+					h(H, m) = \mathbf{E}(m, H) \oplus H. 
+					\end{equation*}
+				\end{itemize}
+				
+				\vspace{-2.5cm}
+				
+				\begin{figure}
+					\includegraphics[width=5cm]{Davies_Meyer.pdf}		
+				\end{figure}
+				\vspace{-2.5cm}
+				
+				\begin{theorem}
+					If $\mathbf{E}(m, \cdot)$ is a purely random permutation it takes $O(2^{n/2})$ evaluations of $\mathbf{E}$ to find a collision for the	Davies-Meyer construction.
+				\end{theorem}
+				
+			\end{frame}
+			
+
+						%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+						
+	\begin{frame}					
+	\frametitle{Merkle-Damgard Iterated Construction to Obtain a Hash Function} 
+	
+
+	Goal: Construct a long hash function 
+	\begin{equation*}
+H\colon\mathcal{X}^{\leq L} \to \mathcal{T}
+	\end{equation*} from a small hash function 	$h\colon \mathcal{T}\times \mathcal{X} \to \mathcal{T}$\\[3ex]
+	
+				\vspace{-5.2cm}
+			\begin{figure}
+			\includegraphics[width=8cm]{DM.pdf}		
+			\end{figure}
+					\vspace{-4.6cm}
+		\begin{itemize}
+	\item Add padding block  to the message $(10...00 || \textnormal{msg\_len in 64 bits})$ $\to$ add an extra block if necessary
+		\end{itemize}
+		
+		\begin{theorem}
+			If $h$ is \emph{collision resistant}, so is the Merkle-Damgard construction $H$. 
+		\end{theorem}
+		\vspace{1mm}
+		
+		\begin{itemize}
+			\item However: MAC $S(k,m)=H(k \| m)$ is \emph{not} a secure MAC
+		\end{itemize}
+		
+		\end{frame}
+	
+								%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+	\begin{frame}
+													
+	\frametitle{SHA-256} 
+																		
+			\begin{itemize}
+				\item Merkle-Damgard construction \\[4ex]
+				\item  Davies-Meyer compression function but where XOR is replaced by addition modulo $2^{32}$\\[4ex]
+				\item Used block cipher is SHACAL-2 with $512$-bit  key and $256$-bit input/output
+			\end{itemize}
+										
+\end{frame}
+										
+							%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+							
+							
+	\begin{frame}
+		\frametitle{HMAC} 
+								
+				
+\vspace{-3.5cm}
+	\begin{figure}
+		\includegraphics[width=8cm]{HMAC.pdf}		
+\end{figure}
+		\vspace{-4cm}
+\begin{itemize}	
+	\item	$\mb{S}_{\textnormal{HMAC}}(k,m) = H( k \oplus\textnormal{opad} || H( k\oplus \textnormal{ipad} || m) )$\\[3ex]
+
+	\item opad and  ipad are 512 bits long  fixed values; IV is  a fixed 256 bit value\\[3ex]
+	\item Similar to NMAC PRF with dependent keys $k_1, k_2$ \\$\to$ HMAC is a secure PRF under some assumptions on $h$  when $\frac{q^2}{| \mathcal{T}|^{1/2}}$ is negligible
+	\end{itemize}
+	\end{frame}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+\begin{center}
+
+
+\textbf{\LARGE{Authenticated Encryption}}
+
+\end{center}
+	
+\end{frame}
+
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+
+	\frametitle{An Active Attack on CBC Encryption} 
+
+\vspace{-42mm}
+		\begin{figure}
+
+			\includegraphics[width=8cm]{Active_Attack.pdf}
+		\end{figure}
+\vspace{-34mm}
+
+\begin{itemize} 
+\item Exchange CBC initial value  IV with $IV' = $
+\end{itemize} 
+	
+\end{frame}
+
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+
+	\frametitle{Authenticated Encryption} 
+
+\vspace{-3mm}
+
+\begin{eqnarray*}
+\mb{E} \colon& \mathcal{K} \times \mathcal{M} \times \mathcal{N} & \to \;\; \mathcal{C}\\
+\mb{D} \colon& \mathcal{K} \times \mathcal{C} \times \mathcal{N} & \to\;\; \mathcal{M} \cup \{\perp\}
+\end{eqnarray*}
+\vspace{-7.5mm}
+
+\begin{definition}[Authenticated Encryption (AE)]
+Cipher $(\mb{E}, \mb{D})$ provides \emph{authenticated encryption (AE)} if it is 
+\begin{itemize}
+\item semantically secure under multi-CPA; and
+\item has ciphertext integrity
+\end{itemize}
+\end{definition}
+\vspace{-3mm}
+
+\begin{definition}[Ciphertext Integrity (CI)]
+Cipher $(\mb{E}, \mb{D})$ provides \emph{ciphertext integrity}, if for all ``efficient" $\mb{A}$: 
+\begin{equation*}
+\textnormal{Adv}(\mb{A},\mb{E}) = \Pr[ b=1] \qquad \textnormal{is negligible}
+\end{equation*}
+\end{definition}
+\vspace{-1mm}
+
+		\begin{figure}
+
+			\includegraphics[width=4.5cm]{CI.pdf}
+		\end{figure}
+
+\end{frame}
+
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+
+	\frametitle{Authenticated Encryption Implies Authenticity} 
+	\vspace{-20mm}
+	
+				\begin{figure}
+
+			\includegraphics[width=8cm]{Spoofing_attack.pdf}
+		\end{figure}
+
+	
+\end{frame}
+		
+			%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+
+	\frametitle{ Chosen Ciphertext Security (CCA)} 
+			\begin{figure}
+
+			\includegraphics[width=4.5cm]{CCA.pdf}
+		\end{figure}
+	\begin{definition}[Security against Chosen Ciphertext Attacks (CCA)]
+Cipher $(\mb{E}, \mb{D})$ provides \emph{security under chosen ciphertext attacks}, if for all ``efficient" $\mb{A}$: 
+\begin{equation*}
+\textnormal{Adv}(\mb{A},\mb{E}) =| \Pr[ \mb{A}=1| b=1] - \Pr[\mb{A}=1| b=0]| \qquad \textnormal{is negligible}
+\end{equation*}
+\end{definition}
+\vspace{3mm}
+
+	\begin{itemize}
+	\item CBC with random IV is not CCA secure
+	\end{itemize}
+	
+
+\end{frame}		
+		%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+
+	\frametitle{Authenticated Encryption Implies Chosen Ciphertext Security} 
+\vspace{0.5cm}	
+	\begin{theorem}
+	If a cipher $(\mb{E},\mb{D})$ provides authenticated encryption, then it also implies security against chosen ciphertext attacks (CCA).
+	\end{theorem} 
+	\textit{Proof:} Based on CI-Adv and CPA-Adv
+			\begin{figure}
+\vspace{-4.5cm}
+			\includegraphics[width=10cm]{AE_CCA.pdf}
+			\vspace{-4.2cm}
+		\end{figure}
+		
+\end{frame}	
+
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+
+	\frametitle{Encrypt-Then-MAC provides AE} 
+	
+\begin{itemize}
+\item Let $(\mb{E},\mb{D})$ be a CPA secure cipher and $(\mb{S},\mb{V})$ a secure MAC
+\item Independent key pair $(k_E, k_M)$
+\end{itemize}
+
+\begin{theorem}
+$\mb{S}(k_M,\mb{E}(k_E,m))$  provides authenticated encryption. 
+\end{theorem}
+		
+\end{frame}
+
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+
+
+	\frametitle{Standards for Authenticated Encryption}
+	
+	
+			\begin{itemize}
+\item[GCM:] Apply first a CTR mode encryption then the CW-MAC\\[3ex]
+\item[CCM:] Apply the CBC-MAC then CTR mode encryption\\[3ex]
+\item[EAX:] CTR mode encryption then CMAC
+		\end{itemize}
+		
+\end{frame}
+
+%	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\begin{frame}
+%
+%
+%	\frametitle{OCB from a PRP}
+%	
+%
+%			\begin{figure}
+%\vspace{-4.5cm}
+%			\includegraphics[width=10cm]{OCB.pdf}
+%			\vspace{-4.2cm}
+%		\end{figure}
+%		
+%\end{frame}
+			
+\end{document}

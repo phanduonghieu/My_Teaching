@@ -1,0 +1,105 @@
+clear;
+p := 115792089210356248762697446949407573530086143415290314195533631308867097853951;
+a := -3;
+b := 0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b;
+Fp:=GF(p);
+E:=EllipticCurve([Fp|a,b]);
+n:=#E;
+IsPrime(n);
+P:=Random(E);
+k:=Random(1,n);
+Q:=k*P;
+printf "P="; print P;
+printf "Q="; print Q;
+
+
+
+Suite := function(E,P,Q,long)
+	s:=Random(1,n);
+	T:=AssociativeArray();
+	for i:=1 to long do
+		Temp:=s*P;
+		Ele:=ElementToSequence(Temp);
+		r:=Ele[1];
+		r:=IntegerRing()!r;
+		Temp:=r*P;
+		Ele:=ElementToSequence(Temp);
+		s:=Ele[1];
+		s:=IntegerRing()!s;
+		Temp:=r*Q;
+		Ele:=ElementToSequence(Temp);
+		t:=Ele[1];
+		T[i]:=t;
+	end for;
+	return T;
+	
+end function;
+
+
+SuiteAvecGrain := function(E,P,Q,long,GrainChoisi)
+	s:=GrainChoisi;
+	T:=AssociativeArray();
+	for i:=1 to long do
+		Temp:=s*P;
+		Ele:=ElementToSequence(Temp);
+		r:=Ele[1];
+		r:=IntegerRing()!r;
+		Temp:=r*P;
+		Ele:=ElementToSequence(Temp);
+		s:=Ele[1];
+		s:=IntegerRing()!s;
+		Temp:=r*Q;
+		Ele:=ElementToSequence(Temp);
+		t:=Ele[1];
+		T[i]:=t;
+	end for;
+	return T;
+	
+end function;
+
+
+ChercherGrain := function(E,P,k,t1,t2)
+	n:=#E;
+	inv:=InverseMod(k, n);
+	inv:=IntegerRing()!inv;
+	Candidats:=Points(E,t1);
+	for i:=1 to #Candidats do
+		TEMP:=inv*Candidats[i];
+		Ele:=ElementToSequence(TEMP);
+		s:=Ele[1];
+		s:=IntegerRing()!s;
+		TEMP:=s*P;
+		Ele:=ElementToSequence(TEMP);
+		r:=Ele[1];
+		r:=IntegerRing()!r;
+		TEMP:=k*P;
+		TEMP:=r*TEMP;
+		Ele:=ElementToSequence(TEMP);
+		temp:=Ele[1];
+		if (temp eq t2) then
+			return s;
+		end if;
+	end for; 
+end function;		
+
+
+		
+
+A:=Suite(E,P,Q,100);
+t1:=A[1];
+t2:=A[2];
+printf("suite generee\n");
+for i:=1 to 10 do
+	print A[i];
+end for;	
+GrainTrouve:=ChercherGrain(E,P,k,t1,t2);
+B:=SuiteAvecGrain(E,P,Q,110,GrainTrouve);
+printf("suite trouvee\n");
+print t1;
+for i:=1 to 9 do
+	print B[i];
+end for;
+	
+
+
+

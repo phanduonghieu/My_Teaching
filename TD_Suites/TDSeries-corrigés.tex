@@ -1,0 +1,157 @@
+
+\newcommand{\binomial}[2]{\left(\begin{array}{c}#1\\#2\end{array}\right)}
+
+
+
+\pagestyle{plain} 
+
+\def\trice#1{\left(\matrix{#1}\right)}
+
+
+
+\begin{document}
+
+\begin{center}{\bf Suites et S\'eries de fonctions - TD 1\\
+
+
+Suites-S\'eries}\end{center}
+
+Exercice 1.\\
+Soit la suite de terme g\'en\'eral $u_{n}=\frac{\sqrt{n}}{n+2}$. Calculer sa limite $l$ et d\'eterminer, pour tout $\epsilon >0$, le nombre r\'eel $N_{\epsilon}\geq 0$ minimal tel que $n\geq N_{\epsilon}\Rightarrow |u_{n}-l|\leq \epsilon$.\\
+
+
+Exercice 2.\\
+Un menuisier veut empiler successivement: \\
+ un cube de $\frac{1}{\sqrt{2}}$ m\`etres de c\^{o}t\'e, puis un cube de $\frac{1}{\sqrt{3}}$ m\`etres de c\^{o}t\'e, et ainsi de suite jusqu'\`a l'infini (la longueur du c\^{o}t\'e du $(n-1)$-i\`eme cube \'etant donc de $\frac{1}{\sqrt{n}}$ m\`etres).\\
+1. Il dispose d'une hauteur sous-plafond de 20 m\`etres. Cette hauteur suffira-t-elle?\\
+2. Il dispose de peinture pour peindre 20 m\`etres carr\'es. Cette quantit\'e suffira-t-elle \`a peindre les 6 faces de chaque cube?\\
+3. Il dispose d'une quantit\'e de mati\`ere pour 10 m\`etres cubes. Cette quantit\'e suffira-t-elle \`a fabriquer tous les cubes (en supposant qu'il n'y a aucune perte)?\\
+{\em Indication}: pour la question 3, on pourra faire une comparaison avec une int\'egrale.\\
+
+
+Exercice 3.\\
+Etudier la nature des s\'eries de termes g\'en\'eraux $\frac{1}{n\sqrt{n+1}}$, $\frac{(-1)^{n}}{\sqrt{n+2}}$, $\frac{1}{e^{n}}-\frac{1}{\sqrt{n}}$, $\frac{(n+1)^{n}}{(2n+5)^{n}}$ et de la s\'erie dont le terme g\'en\'eral est d\'efini par $u_{1}=1$ et $u_{n+1}=\frac{nu_{n}}{2n-1}$ pour tout $n\geq 1$.\\
+
+Exercice 4.\\
+1. Soit $f(x)=\frac{x}{\ln x}$. Montrer que $f$ est croissante sur  $]e,+\infty[$. Montrer que la suite r\'ecurrente d\'efinie par $a_{0}=3$ et $a_{n}=f(a_{n-1})$ pour $n\geq 1$ est \`a termes sup\'erieurs \`a $e$. Etudier le sens de variation de cette suite et montrer qu'elle converge. Montrer que sa limite est $e$. \\
+2. Montrer que la s\'erie de terme g\'en\'eral $(-1)^{n}(a_{n}-e)$ converge (on ne demande pas si elle est absolument convergente).\\
+
+
+Exercice 5.\\
+Soit une suite finie $(u_{i})_{1\leq i\leq n}$ de nombres positifs.  On veut montrer que le rapport $\frac{\sum_{i=1}^{n}u_{i}^{k+1}}{\sum_{i=1}^{n}u_{i}^{k}}$ tend vers $\max \{u_{i},\; i=1,\dots ,n\}$ quand $k$ tend vers $+\infty$.\\
+1. Supposons avoir d\'emontr\'e le r\'esultat pour toute suite telle que $\max \{u_{i},\; i=1,\dots ,n\}=1$. En d\'eduire le r\'esultat quelle que soit la valeur de  $\max \{u_{i},\; i=1,\dots ,n\}$.\\
+2. Soit une suite telle que $\max \{u_{i},\; i=1,\dots ,n\}=1$. Soit $I$ l'ensemble des indices $i$ tels que $u_{i}=1$. Montrer que les suites de termes g\'en\'eraux respectifs $\sum_{i=1}^{n}u_{i}^{k+1}$ et $\sum_{i=1}^{n}u_{i}^{k}$ tendent vers le cardinal $|I|$ de $I$. En d\'eduire le r\'esultat.\\
+
+
+Exercice 6.\\
+Soient $a$ et $b$ deux nombres positifs. On consid\`ere la s\'erie $$a+ab+a^2b+a^2b^2+\cdots +a^pb^p+a^{p+1}b^p+\cdots$$c'est \`a dire la s\'erie de terme g\'en\'eral $u_n$ tel que $u_{2p}=(ab)^p$ et $u_{2p+1}=a(ab)^p$.
+On passe donc d'un terme au suivant en le multipliant alternativement par $a$ et $b$.\\
+1. Montrer que si $a$ et $b$ sont tous les deux strictement inf\'erieurs \`a 1, alors la s\'erie converge (on pourra comparer la s\'erie avec la s\'erie g\'eom\'etrique de premier terme $a$ et de raison $q=\max(a,b)$).
+Montrer que si $a$ et $b$ sont tous les deux strictement sup\'erieurs \`a 1, alors la s\'erie diverge (on pourra comparer la s\'erie avec la s\'erie g\'eom\'etrique de raison $q=\min(a,b)$).\\
+2. Si l'un des deux nombres est inf\'erieur \`a 1 et l'autre sup\'erieur \`a 1, on ne peut pas conclure avec la m\^eme m\'ethode.\\ Montrer que $(u_n)^{1/n}$ tend vers $\sqrt{ab}$. Que se passe-t-il si l'un des deux nombres est \'egal \`a 1 et l'autre strictement inf\'erieur \`a 1? Si l'un des deux est \'egal \`a 1 et l'autre strictement sup\'erieur \`a 1? Donner un autre exemple o\`u la s\'erie converge et un autre exemple o\`u la s\'erie diverge.\\
+
+\newpage
+\setcounter{page}{1}
+\begin{center}{\bf Suites et S\'eries de fonctions - TD 1: corrig\'e }\end{center}
+
+Exercice 1.\\
+On a $0\leq u_{n}\leq \frac{1}{\sqrt{n}}$ et $\lim \sqrt{n}=+\infty$. Donc $l=0$. \\
+On a $|u_{n}|\leq \epsilon \Leftrightarrow \sqrt{n}\leq \epsilon (n+2)$. Posons $x=\sqrt{n}$. On obtient l'in\'equation $x\leq \epsilon (x^{2}+2)$, soit $\epsilon x^{2}-x+2\epsilon \geq 0$, dont le discriminant est $\Delta =1-8\epsilon^{2}$. Si $\epsilon >\frac{1}{\sqrt{8}}$, l'ensemble des solutions  est $]-\infty ,+\infty[$ et si $\epsilon \leq \frac{1}{\sqrt{8}}$ il est \'egal \`a $]-\infty ,\frac{1-\sqrt{\Delta}}{2\epsilon}]\cup [\frac{1+\sqrt{\Delta}}{2\epsilon},+\infty[$. On peut donc prendre $N_{\epsilon}=0$ si $\epsilon >\frac{1}{\sqrt{8}}$ et $N_{\epsilon}=\left(\frac{1+\sqrt{\Delta}}{2\epsilon}\right)^{2}=\left(\frac{1+\sqrt{1-8\epsilon^{2}}}{2\epsilon}\right)^{2}$ si $\epsilon \leq \frac{1}{\sqrt{8}}$. \\
+
+
+Exercice 2.\\
+1. La s\'erie de terme g\'en\'eral $\frac{1}{\sqrt{n}}$ est une s\'erie de Riemann $\sum \frac{1}{n^{\alpha}}$, avec $\alpha=1/2\leq 1$. Donc elle diverge et la hauteur sous plafond ne suffira pas.\\
+2. La s\'erie de terme g\'en\'eral $\left(\frac{1}{\sqrt{n}}\right)^{2}=\frac{1}{n}$ est une s\'erie harmonique. Donc elle diverge et la quantit\'e de peinture ne suffira pas.\\
+3. La s\'erie de terme g\'en\'eral $\left(\frac{1}{\sqrt{n}}\right)^{3}=\frac{1}{n\sqrt{n}}$ est une s\'erie  de Riemann $\sum \frac{1}{n^{\alpha}}$, avec $\alpha=3/2> 1$. Donc elle converge. Il nous faut comparer sa somme au nombre 10.\\
+On a, pour tout entier $n\geq 2$: $\frac{1}{n^{3/2}}\leq \int_{n-1}^n \frac{1}{t^{3/2}} dt$, puisque la fonction $\frac{1}{t^{3/2}}$ \'etant d\'ecroissante sur $]0,+\infty [$, elle est minor\'ee par $\frac{1}{n^{3/2}}$ sur l'intervalle $[n-1,n]$ et que cet intervalle est de longueur 1. On en d\'eduit $\sum_{i=2}^n \frac{1}{i^{3/2}}\leq  \int_1^n \frac{1}{t^{3/2}} dt= \int_1^n t^{-3/2} dt=[-2\, t^{-1/2}]_1^n=-2\, n^{-1/2}+2\leq 2$. Donc la quantit\'e de mati\`ere suffira.\\
+
+
+Exercice 3.\\
+- pour $u_{n}=\frac{1}{n\sqrt{n+1}}$, on a $n^{3/2}u_{n}\rightarrow 1$, donc la s\'erie converge, d'apr\`es les r\'esultats du cours sur la comparaison avec les s\'eries de Riemann.\\
+- pour  $u_{n}=\frac{(-1)^{n}}{\sqrt{n+2}}$, on a $n^{1/2}|u_{n}|\rightarrow 1$, donc la s\'erie n'est pas absolument convergente, d'apr\`es les r\'esultats du cours sur la comparaison avec les s\'eries de Riemann. De plus, la suite $\frac{1}{\sqrt{n+2}}$ est d\'ecroissante, donc cette s\'erie altern\'ee est simplement convergente.\\
+- la s\'erie de terme g\'en\'eral  $\frac{1}{e^{n}}$  (s\'erie g\'eom\'etrique de raison $\frac{1}{e}<1$) converge et la s\'erie de terme g\'en\'eral  $\frac{1}{\sqrt{n}}$ (s\'erie de Riemann $\sum \frac{1}{n^{\alpha}}$, avec $\alpha=1/2\leq 1$) diverge, donc la s\'erie de terme g\'en\'eral  $u_{n}=\frac{1}{e^{n}}-\frac{1}{\sqrt{n}}$ diverge, en vertu des r\'esultats du cours sur les op\'erations sur les s\'eries. \\
+- pour $u_{n}=\frac{(n+1)^{n}}{(2n+5)^{n}}$, on a $(u_{n})^{1/n}=\frac{n+1}{2n+5}\rightarrow 1/2<1$, donc la s\'erie de terme g\'en\'eral $u_{n}$ converge, d'apr\`es la r\`egle de Cauchy.\\
+- pour la s\'erie de terme g\'en\'eral satisfaisant $u_{1}=1$ et $u_{n+1}=\frac{nu_{n}}{2n-1}$, on a $\frac{u_{n+1}}{u_{n}}=\frac{n}{2n-1}\rightarrow 1/2<1$, donc la s\'erie converge, d'apr\`es la r\`egle de D'Alembert.\\
+
+
+Exercice 4.\\
+1.  On a $f'(x)=\frac{\ln x-1}{\ln^{2} x}$, donc $f$ est croissante sur  $]e,+\infty[$. Montrons par r\'ecurrence que $u_{n}>e$. Cette propri\'et\'e est v\'erifi\'ee pour $n=0$. Admettons la pour $n\geq 0$ quelconque. On a alors $u_{n}>e\Rightarrow u_{n+1}>f(e)=e$ ($f$ \'etant croissante sur  $]e,+\infty[$), donc la propri\'et\'e est vraie pour $n+1$ et donc pour tout $n$.  On en d\'eduit que la suite est monotone. Puisque $u_{1}=\frac{3}{\ln 3}<3$, la suite est d\'ecroissante. Comme elle est minor\'ee, elle converge.
+La fonction $f$ \'etant continue, la limite de la suite v\'erifie $l=f(l)$. C'est donc le nombre $e$.\\
+2. La s\'erie de terme g\'en\'eral $(-1)^{n}(u_{n}-e)$ est altern\'ee et la suite de terme g\'en\'eral $u_{n}-e$ \'etant d\'ecroissante vers 0, la s\'erie converge donc.\\
+
+Exercice 5.\\
+1. Soit $M=\max \{u_{i},\; i=1,\dots ,n\}$ et soit $v_{i}=\frac{u_{i}}{M}$. On a $\max \{v_{i},\; i=1,\dots ,n\}=1$. Admettons que le r\'esultat est vrai pour toute suite dont le maximum vaut 1. On en d\'eduit que $\frac{\sum_{i=1}^{n}v_{i}^{k+1}}{\sum_{i=1}^{n}v_{i}^{k}}$ tend vers 1 et donc que $\frac{\sum_{i=1}^{n}u_{i}^{k+1}}{\sum_{i=1}^{n}u_{i}^{k}}$ tend vers $\frac{M^{k+1}}{M^{k}}=M$. On peut donc supposer, sans perte de g\'en\'eralit\'e, que $\max \{u_{i},\; i=1,\dots ,n\}=1$.\\
+2. On a: \\
+- pour tout $i\in I$, $u_{i}^{k+1}=u_{i}^{k}=1$;\\
+- pour tout $i\not\in I$, $\lim u_{i}^{k+1}=\lim u_{i}^{k}=0$, puisque $0<u_{i}<1$. Donc les suites de termes g\'en\'eraux respectifs $\sum_{i=1}^{n}u_{i}^{k+1}$ et $\sum_{i=1}^{n}u_{i}^{k}$ tendent vers  $|I|$.\\
+On en d\'eduit que $\frac{\sum_{i=1}^{n}u_{i}^{k+1}}{\sum_{i=1}^{n}u_{i}^{k}}$ tend vers $\frac{|I|}{|I|}=1$ ($|I|$ d\'esignant le cardinal de $I$).\\
+
+Exercice 6.\\
+1. Si $a$ et $b$ sont tous les deux strictement inf\'erieurs \`a 1, alors la s\'erie g\'eom\'etrique  de premier terme $a$ et de raison $q=\max(a,b)<1$ converge, et comme on a $u_n\leq aq^n$, on en d\'eduit que la s\'erie converge.
+Si $a$ et $b$ sont tous les deux strictement sup\'erieurs \`a 1, alors la s\'erie g\'eom\'etrique  de premier terme $a$ et de raison $q=\min(a,b)>1$ diverge, et comme on a $u_n\geq aq^n$, on en d\'eduit que la s\'erie diverge.\\ 
+2. $(u_n)^{1/n}$ est \'egal \`a $\sqrt{ab}$ si $n=2p$ et \`a $a^{\frac{1}{2p+1}}(ab)^{\frac{p}{2p+1}}$ si $n=2p+1$. \\
+Quand $p$ tend vers $+\infty$:\\
+ $\frac{1}{2p+1}$ tend vers 0 et donc $a^{\frac{1}{2p+1}}$ tend vers 1;\\
+ $\frac{p}{2p+1}$ tend vers $1/2$ et donc $(ab)^{\frac{p}{2p+1}}$ tend vers $\sqrt{ab}$. \\
+ Chacune des deux sous-suites $(u_n)^{1/n}$ ($n$ pair) et $(u_n)^{1/n}$ ($n$ impair) tendant vers $\sqrt{ab}$, la suite $(u_n)^{1/n}$ tend vers $\sqrt{ab}$.
+ On en d\'eduit, d'apr\`es la r\`egle de Cauchy, que si $ab<1$ alors la s\'erie converge. En particulier si $a<1$ et $b=1$; si $a=1$ et $b<1$ et si $a=2$ et $b=1/3$. Si $a>1$ et $b=1$.\\
+ Si $a=1$ et $b>1$ et si $a=3$ et $b=1/2$ alors la s\'erie diverge.\\
+
+
+\newpage
+\setcounter{page}{1}
+\begin{center}{\bf Suites et S\'eries de fonctions - TD 2\\
+
+
+S\'eries de fonctions, s\'eries enti\`eres }\end{center}
+Exercice 1.\\
+On consid\`ere la s\'erie enti\`ere \`a variable r\'eelle :$$\frac{x}{1\cdot 2}+\frac{x^2}{2\cdot 2^2}+\cdots +\frac{x^n}{n\cdot 2^n}+\cdots$$
+1. D\'eterminer son rayon de convergence.\\
+2. Etudier la convergence de la s\'erie aux bornes du disque de convergence.\\
+3. En d\'eduire le domaine de convergence de la s\'erie.\\
+4. Calculer la somme de la s\'erie d\'eriv\'ee et en d\'eduire la somme $f(x)$ de la s\'erie elle-m\^eme.\\
+
+
+Exercice 2.\\
+
+D\'evelopper en s\'erie enti\`ere la fonction $f(x)=\frac{1}{\sqrt{2+x}}$.\\
+
+Exercice 3.\\
+1. D\'eterminer le domaine de convergence de la s\'erie de fonctions \`a variable r\'eelle suivante:
+$$\sum {n^x}.$$ On note $f$ la somme de la s\'erie (qu'on ne demande pas de calculer).\\
+2. Calculer la d\'eriv\'ee de $n^x$ (on pourra \'ecrire $n^x=e^{x\ln(n)}$).\\
+3. $x$ \'etant suppos\'e appartenir au domaine de convergence d\'etermin\'e en 1, comparer la s\'erie d\'eriv\'ee avec les s\'eries de Riemann et en d\'eduire sa convergence. \\
+4. Montrer que la s\'erie d\'eriv\'ee converge uniform\'ement sur tout intervalle de la forme $]-\infty ,a]$, o\`u $a<-1$ et en d\'eduire la d\'erivabilit\'e de $f$.\\
+
+
+\newpage
+\setcounter{page}{1}
+\begin{center}{\bf Suites et S\'eries de fonctions - TD 2: corrig\'e }\end{center}
+
+
+Exercice 1.\\
+1. Soit $u_n=\frac{1}{n\cdot 2^n}$. On a: $\frac{u_{n+1}}{u_n}=\frac{n\cdot 2^n}{(n+1)2^{n+1}}=\frac{1}{2}\cdot \frac{n}{n+1}\rightarrow \frac{1}{2}$. Donc d'apr\`es la r\`egle de d'Alembert, le rayon de convergence est \'egal \`a 2.\\
+2. Pour $x=2$ on a $\frac{x^n}{n\cdot 2^n}=\frac{1}{n}$ et la s\'erie diverge (s\'erie harmonique). Pour $x=-2$, on a $\frac{x^n}{n\cdot 2^n}=\frac{(-1)^n}{n}$ et la s\'erie converge puisque $\frac{1}{n}$ d\'ecroit vers 0.\\
+3. Comme la s\'erie diverge n\'ecessairement en dehors du disque ferm\'e de rayon $R=2$, le domaine de convergence de la s\'erie est $[-2,2[$.\\
+4. La s\'erie d\'eriv\'ee est $\frac{1}{2}+\frac{x}{2^2}+\cdots +\frac{x^{n-1}}{2^n}+\cdots$. Si on la multiplie par 2, on obtient la s\'erie g\'eom\'etrique de raison $\frac{x}{2}$. On en d\'eduit, d'apr\`es le th\'eor\`eme sur la s\'erie d\'eriv\'ee d'une s\'erie enti\`ere, que $2f'(x)=\frac{1}{1-x/2}$ et donc que $f'(x)=\frac{1}{2-x}$. Pour $x=0$, on a $f(x)=0$. Donc $f(x)=\int_{0}^{x}\frac{1}{2-t}dt=[-\ln(2-t)]_{0}^{x}=\ln(2)-\ln (2-x)$.\\
+
+
+Exercice 2.\\
+{\em 1\`ere m\'ethode:} on remarque que $f(x)=(2+x)^{-1/2}=\frac{(1+x/2)^{-1/2}}{\sqrt{2}}$ et on utilise le d\'eveloppement en s\'erie enti\`ere de $(1+x)^{\alpha}$ avec $\alpha=-1/2$. 
+On obtient: \\$f(x)=\frac{1}{\sqrt{2}}\left(\sum_{n \geq 0} \,  \frac{(-1/2) (-1/2 -1)\dots (-1/2 -n+1)}{n!}\left(\frac{x}{2}\right)^n\right)=\sum_{n \geq 0} \, \frac{(-1)^n}{\sqrt{2}} \frac{(1/2) (3/2)\dots ((2n-1)/2)}{n!}\left(\frac{x}{2}\right)^n=\sum_{n \geq 0} \,  \frac{(-1)^n}{2^{2n}\sqrt{2}}\frac{1\cdot 3\cdots (2n-1)}{n!}x^n$.\\
+
+{\em 2\`eme m\'ethode:} on calcule la d\'eriv\'ee $n$-i\`eme de $f$: 
+$$f^{(n)}(x)=-\frac{1}{2}\left(-\frac{3}{2}\right)\cdots \left(-\frac{1}{2}-n+1\right)\, (2+x)^{-\frac{1}{2}-n}.$$
+On en d\'eduit:
+$$f^{(n)}(0)=-\frac{1}{2}\left(-\frac{3}{2}\right)\cdots \left(-\frac{1}{2}-n+1\right)\, 2^{-\frac{1}{2}-n}=\frac{(-1)^n}{2^{\frac{1}{2}+2n}}1\cdot 3\cdots (2n-1).$$
+Cela donne le m\^eme r\'esultat.\\
+
+Exercice 3.\\
+1. Pour chaque valeur de $x$, la s\'erie
+$\sum {n^x}$ est une s\'erie de Riemann. Elle est convergente si et seulement si $x<-1$. \\
+2. La d\'eriv\'ee de $n^x=e^{x\ln(n)}$ est \'egale \`a $\ln(n)\, e^{x\ln(n)}=\ln(n)\, n^x$.\\
+3. Notons que, puisque $x<-1$, le terme g\'en\'eral de la s\'erie d\'eriv\'ee tend vers 0. Comparons le avec celui d'une s\'erie de Riemann. Pour tout $\alpha$, $n^{\alpha} \ln(n)\, n^x=\ln(n)\, n^{x+\alpha}$ tend vers 0 si $x+\alpha <0$ et vers $+\infty$ si $x+\alpha \geq 0$. On a $x<-1$. Donc il existe $\alpha$ tel que $x+\alpha <0$ et $\alpha>1$. On en d\'eduit que la s\'erie d\'eriv\'ee converge.\\
+4. Soit $a<-1$. Pour tout $x\leq a$, on a $\ln(n)\, n^x\leq \ln(n)\, n^a$. Il y a donc convergence uniforme sur $]-\infty ,a]$. D'apr\`es le th\'eor\`eme sur la d\'erivabilit\'e de la somme d'une s\'erie de fonctions, on en d\'eduit que $f$ est d\'erivable sur $\displaystyle \bigcup_{a<-1}]-\infty ,a]=]-\infty ,-1[$.\\
+
+
+\end{document}

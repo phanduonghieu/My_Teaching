@@ -1,0 +1,26 @@
+e:=17;
+p:= RandomPrime(512);
+q:= RandomPrime(512);
+while (GCD(p-1,e) ne 1) or (GCD(q-1,e) ne 1) do
+  p:= RandomPrime(512);
+  q:= RandomPrime(512);
+end while;
+N:=p*q;
+phi:=(p-1)*(q-1);
+
+d:=InverseMod(e,phi);
+
+H:=func< x | (x+1)^2 mod N>;
+
+FDHRSA:=function(x,n,l,k)
+  HH:=0;
+  for i in [1..k] do
+    b:=H(x+i);
+    print b;
+    HH:=HH+b mod n;
+  end for;
+  a:=HH^l mod n;
+  return a;
+end function;
+
+

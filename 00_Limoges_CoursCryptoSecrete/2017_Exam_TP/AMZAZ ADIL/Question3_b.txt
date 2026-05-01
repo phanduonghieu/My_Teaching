@@ -1,0 +1,64 @@
+SuiteBinaireChiffrement := function(taille)
+	R:= AssociativeArray();
+
+	p := RandomPrime(256);
+	q := NextPrime(p);
+
+	while(p mod 4 ne 3) or (q mod 4 ne 3) do
+		p := RandomPrime(100);
+		q := NextPrime(p);
+	end while;
+
+	n := p*q;
+
+	a:=Random(3,n-1) ;
+	G := GCD(a,n);
+	symb_jacobi := JacobiSymbol(a,n);
+
+	while (G ne 1) or (symb_jacobi ne 1)  do
+		a:=Random(n) ;
+		G := GCD(a,n);
+		symb_jacobi := JacobiSymbol(a,n);
+	end while;
+
+	for i:= 1 to taille do
+		a := Modexp(a,2,n);
+		R[i] := a mod 2;
+		print R[i];
+	end for;
+			
+
+	return R;
+
+	Chiffrement := function(m,N)
+		r := Random(3,N-1);
+		N_carre := N*N;
+		tmp := 1+N;
+		tmp := Modexp(tmp,m,N_carre);
+		r_tmp := Modexp(r,N,N_carre);
+		resultat := tmp*r_tmp;
+		return resultat;
+	
+	end function;
+ 
+
+	p := RandomPrime(256);
+	q := NextPrime(p);
+
+	N := p*q;
+	C:= AssociativeArray();
+	for i:=1 to taille do
+		C[i] := Chiffrement(R[i],N);
+		printf "vote "; print i; printf "   "; print C[i];
+	end for;
+	
+
+
+
+
+
+
+
+
+
+end function;

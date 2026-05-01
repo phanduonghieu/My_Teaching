@@ -1,0 +1,86 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2017-2018}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Examen : Complexit\'e et calculabilit\'e} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+
+\begin{itemize}
+\item Dur\'ee 1h30.
+\item Manuscrits et documents autoris\'es. Les documents du voisin ne sont pas des documents autoris\'es. 
+\item La consultation d'un terminal  mobile (et notamment d'un t\'el\'ephone) est formellement interdite, quelle qu'en
+soit la raison.
+\item Le bar\`eme est indicatif.
+\end{itemize}
+
+\begin{exo}{{\bf Machines} [5 points]}
+La fonction $x \mapsto 2 \times (x + 3)$ de $\mathbb{N} \to \mathbb{N}$ est-elle calculable par une machine à registres? L'est-elle par une machine de Turing binaire ? Si les réponses sont positives, justifiez les bien par la construction des machines.   
+\end{exo}
+
+\begin{exo}{{\bf Langages} [6 points]}
+Soit $L$ un langage, on note $\bar{L}$ son complément. On définit co-NP comme la classe des langages $L$ tels que $\bar{L}$ est dans NP.
+\begin{enumerate}
+\item Montrer que le problème de décider si une formule booléenne est toujours vraie est dans co-NP.
+\item Montrer que si NP $\subseteq$ co-NP, alors NP $=$ co-NP.
+%\item Montrer que P est contenu dans co-NP
+\item Montrer que s'il existe un langage NP-complet $L$ que $L$ soit dans co-NP, alors NP = co-NP.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{{\bf NP-complet} [9 points]} 
+Soit $G = (V, E)$ un graphe.
+\begin{enumerate}
+\item Rappel: Une couverture de sommets $S$ du graphe $G$ est un sous-ensemble de sommets tel
+que toutes les arêtes de $G$ sont incidentes à au moins un sommet de $S$. Etant donné un graphe $G = (V, E)$ et un entier $k$, le problème de décider si $G$ admet une couverture de sommets $S$ d'au plus $k$ sommets de $G$ est un problème NP-complet.   
+\item Un ensemble dominant $C$ du graphe $G$ est un sous-ensemble de sommets tel que
+tout sommet est soit dans $C$ soit voisin d'un sommet de $C$.
+\end{enumerate}
+Soit $G = (V, E)$ un graphe connexe. Nous allons construire un graphe $G^\star =(V^\star, E^\star)$ à partir de $G$ tel que:
+\begin{itemize}
+\item $V^\star = V \cup E$ ;
+\item $E^\star = E \cup \{(v, a) | v \in V, a \in E$, $v$ est extremité de l'arête $a$ dans $G$\}
+\end{itemize}
+Montrer que:
+\begin{enumerate}
+\item Si $S$ est une couverture de sommets du graphe $G$, alors $S$ est un ensemble dominant de $G^\star$.
+\item Si $S^\star$ est un ensemble dominant de $G^\star$, alors il existe une couverture $S\subseteq V$ du graphe $G$ et de cardinalité inférieure ou égale à celle de $S^\star$.
+\item Montrer que le problème de décision suivant est NP-complet:
+\begin{itemize}
+\item Etant donné un graphe $G = (V, E)$ et un entier $k$
+\item Décider s'il y a un ensemble dominant de $G$ de cardinal $k$. 
+\end{itemize}
+\end{enumerate}
+\end{exo}
+\newpage
+
+\end{document}

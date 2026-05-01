@@ -1,0 +1,561 @@
+%-------------------------------------------------------------------------------%
+%		          	PARTIE 1 - CHAP 5 				      %
+% 			            	     LFSR				               %
+%-------------------------------------------------------------------------------%
+
+
+%================================================%
+%%%%%%%%%%%%...  Section 1  ...%%%%%%%%%%%%%
+%================================================%
+\section{\textit{Linear Feedback Shift Register: } Registre à décalage à rétroaction linéaire}
+%%%%% SCHEMA  %%%%%
+\begin{center}
+\begin{tikzpicture}
+  \path[blue] 
+            (1,0)  node(r1) [inner sep=8pt,rectangle,draw] {  }
+            (2.5,0) node(r2) [inner sep=8pt,rectangle,draw] {  }
+            (4,0) node(r3) [inner sep=8pt,rectangle,draw] {  }
+            (5.5,0) node(r4) [inner sep=8pt,rectangle,draw] {  }
+            (6.7,0)node(d){$\dots$}
+            (8,0) node(r5) [inner sep=8pt,rectangle,draw] {  };
+    \path[red]  
+    	   (0,0) node[red] (o1) {$\oplus$}      
+            (1.75,1) node(o2){$\oplus$}
+            (3.25,1) node(o3){$\oplus$};
+   \draw[->][red]  (3.25,0)--(o3);
+   \draw[->][red]  (1.75,0)--(o2);
+   \draw[->][red]  (8.6,0)--(8.6,-1)--(0,-1)--(o1);
+   \draw[->][red] (o3)--(0,1)--(o1);
+   \draw[->][blue] (o1)--(r1)--(r2)--(r3)--(r4)--(d)--(r5)--(9,0);   
+\end{tikzpicture}
+\\
+\textsc{Mode Fibonacci}
+\end{center}
+%%%%% FIN SCHEMA   %%%%%
+Un LFSR est avant tout un \textit{automate linéaire}.
+
+$T$: linéaire de préférence inversible.\\
+On dispose d'un état interne $m=(m_{0},\dots,m_{n-1}) \vg m(t)=(m_{0}(t),\dots,m_{n-1}(t)) $ et d'une fonction $T$ donnée par une matrice $n\times n$ $T$ binaire: $m(t+1)=m(t)T$. \\
+\\
+
+\textcolor{brown}{\textbf{Exemple :}}
+\[T=\left(\begin{array}{ccc}
+ 0 & 0  & 1  \\
+ 1 & 0  & 0  \\
+ 1 & 1  & 0  
+\end{array}\right)\]
+Etat initial: $m(0)=(100)  \leftarrow \begin{array}{c}
+010\\
+100
+\end{array}$\\
+$m(1) = m(0)T = (011)$\\
+$m(2)=(110) \vg m(3)=(101) \vg  m(4)=(111) \vg  m(5)=(011) $\\
+\\
+$\big( m_{0}(t), m_{1}(t),m_{2}(t)\big)T = (m_{1}+m_{2},m_{2},m_{0}) = \big( m_{0}(t+1), m_{1}(t+1),m_{2}(t+1)\big)$
+
+%%%%% SCHEMA  %%%%%
+\begin{center}
+\begin{tikzpicture}
+  \path (0,0)  node(r1) [inner sep=8pt,rectangle,draw] { $m_{2}$ }
+            (2,0) node(r2) [inner sep=8pt,rectangle,draw] {  $m_{1}$}
+            (3.5,0)node(o){$\bigoplus$}
+            (5,0) node(r3) [inner sep=8pt,rectangle,draw] { $m_{0}$ };
+\draw[->] (r1)--(r2)--(r3)--(6,0)--(6,-1)--(-1,-1)--(-1,0) -- (r1);
+\draw[->](3.5,0)--(3.5,1)--(1,1)--(1,0);
+\end{tikzpicture}
+\end{center}
+%%%%% FIN SCHEMA   %%%%%
+
+Les FSR classiques correspondent à une matrice compagnon.
+\[T=\left(\begin{array}{cccc}
+1          &0           & \dots & 0  \\
+ 0         &  \ddots &           & \vdots   \\
+ \vdots &             &\ddots& 0\\
+ 0         & \dots    &0          &   1 \\
+ 1         & \epsilon_{1} & \dots & \epsilon_{n} 
+\end{array}\right) \qquad,\qquad T\left(\begin{array}{c}
+m_{0}\\
+\vdots\\
+m_{n-1}
+\end{array}\right) = \left(\begin{array}{c}
+m_{1}\\
+\vdots\\
+m_{n-1}\\
+m_{0}+\sum\epsilon_{i}m_{i}
+\end{array}\right) \]
+
+%%%%%%%%%%%%%%%%  1T  %%%%%%%%%%%%%%%%%%%
+\textcolor{cyan}{\textbf{Théorème 1}}\\
+Si $T$ est la matrice de transition d'un automate linéaire, alors les suites observées dans les cellules $m_{0},\dots,m_{n-1}$, à partir d'un état initial donné, sont de la forme:
+\[ \frac{P_{i}(X)}{Q(X)} \qquad \textrm{où} \qquad
+\left\{\begin{array}{ll}
+Q(X) = \textrm{Det}(I-XT)\\
+\deg P_{i}(X) < n \textrm{ \s entièrement défini par l'état initial }
+\end{array}
+ \qquad  \]
+
+\textcolor{brown}{\textbf{Exemple :}}
+\[T=\left(\begin{array}{cccc}
+0 & 1 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+1 & 1 & 0 & 0 
+\end{array}\right)\]
+%%%%% SCHEMA  %%%%%
+\begin{center}
+\begin{tikzpicture}
+  \path 
+            (1,0)  node(r1) [inner sep=8pt,rectangle,draw] {  }
+            (2.5,0) node(r2) [inner sep=8pt,rectangle,draw] {  }
+            (4,0) node(r3) [inner sep=8pt,rectangle,draw] {  }
+            (5.5,0) node(r4) [inner sep=8pt,rectangle,draw] {  }
+    	   (4.75,1) node (o) {$\oplus$}   ;
+   \draw[->] (4.75,0)--(o);
+   \draw[->](r1)--(r2)--(r3)--(r4)--(6.4,0)--(6.4,1) --(0,1)-- (0,0)--(r1);   
+\end{tikzpicture}\\
+$u_{n+4} = u_{n+1}+u_{n} $\\
+\end{center}
+%%%%% FIN SCHEMA   %%%%%
+Polynôme minimal: $X^4 + X + 1$\\
+Det$(I-XT) = 1+ X^{3} + X^{4} = Q(X)$\\
+$P(X) = 1+X^{2} \qquad $\textcolor{gray}{(par exemple)}
+\[ \frac{1+X^{2}}{1+ X^{3} + X^{4} } = 1+X^{2}+X^{3}+X^{4}+X^{5}+X^{9}+X^{12}+X^{13} \qquad \textcolor{violet}{[X^{15}(1+X^{2})  = reste]}  \] 
+$\Rightarrow 101111000100110$: période 15\\
+
+
+%%%%%%%%%%%%%%%%  2T  %%%%%%%%%%%%%%%%%%%
+\textcolor{cyan}{\textbf{Théorème 2}}\\
+Soit $S(X)=\frac{P(X)}{Q(X)} \vg Q(0) = 1 \vg $ pgcd$(P,Q)=1$, alors $\deg(P) < \deg(R)$, alors $S(X)$ est une suite périodique de période $N$ égale à l'ordre de $X$ modulo $Q(X)$.\\
+$N$ est le plus petit entier tel que $Q(X) | X^{N}-1$.\\
+\\
+
+
+%%%%%%%%%%%%%%%%  3D  %%%%%%%%%%%%%%%%%%%
+\textcolor{magenta}{\textbf{Définition 3}}\\
+$Q(X)$ \textbf{primitif} si:
+
+\textcolor{magenta}{1)} $Q(X) $ est irréductible.\\
+Soit $n=\deg Q(X) \vg F_{2^{n}} \simeq \F[X]/Q(X)$
+
+\textcolor{magenta}{2)} Si $\alpha$ est une racine de $Q(X)$, alors $\alpha$ engendre multiplicativement $\F_{2^{n}}^{*} = \big\{ \alpha , \alpha^{2},\dots,\alpha^{2^{n}-1}=1 \big\}$
+Dans ce cas, $N=2^{n}-1$ maximal, $S(X)$ est une $\boldsymbol{m}$\textbf{-séquence}.
+\[ S(X) = \frac{P(X)}{Q(X)} \qquad Q(X)S(X)=P(X) \]
+\[ \textrm{Equation clé du décodage des codes BCH et RS.} \]
+
+Si on donne $S(X)$ ($2^{n}$ premiers termes de $S(X)$, on peut retrouver $P(X)$ et $Q(X)$ en $\mathcal{O}(n^{3})$ en utilisant soit Euclide étendu sur les polynômes, soit l'algorithme de Berlekamp-Massey.\\
+
+Soit $S(X) =\frac{P(X)}{Q(X)} \qquad \deg P(X) < deg Q(X) =n$\\
+
+\textbf{\textsc{Problème de la reconstruction du LFSR:}}\\
+On dispose d'un certain nombre de bit de $S(X)$, on veut retrouver $P(X)$ et $Q(X)$.\\
+
+$\bullet$ \textbf{Méthode basique:} 
+\begin{align*}
+\textrm{On a : \s} Q(X)S(X) &= P(X) \vg \textrm{ on pose } k=2n\\
+			  Q(X)S(X) &= P(X) \mod X^{k}\\
+			  Q(X)S_{k}(X) &= P(X) \mod X^{k} \qquad\textrm{où \s } S_{k}(X)= \sum_{i=0}^{k-1} s_{i}X^{i} \vg  P(X)= \sum_{i=0}^{n-1}p_{i}X^{i} \vg Q(X)= 1+\sum_{i=1}^{n}q_{i}X^{i}
+\end{align*}
+Si on connait $s_{0},\dots,s_{k-1}$, on a $k$ inconnues $p_{0},\dots,p_{n-1} \vg q_{1},\dots,q_{n}$.\\
+L'égalité $Q(X)S(X)=P(X) \mod X^{k}$ nous donne $k$ équations linéaires.
+\begin{align*}
+1\s :& \qquad q_{0}s_{0} = p_{0} \qquad \textrm{et}\qquad q_{0}=1\\
+X:&  \qquad q_{1}s_{0} +q_{0}s_{1}= p_{1}\\
+X^{2}:& \qquad q_{2}s_{0}+q_{1}s_{1}+q_{0}s_{2}=p_{2}\\
+&\qquad \vdots \\
+X^{k-1}:&  \qquad q_{n}s_{n-1}+q_{n-1}s_{n}+\dots+q_{0}s_{k-1}=0
+\end{align*}
+
+\textbf{Conséquence:} Si on connait les $2n$ premiers termes de $S(X)$, on retrouve $P(X)$ et $Q(X)$.\\
+\\
+
+$\bullet$ \textbf{Algorithme de Berlekamp-Massey} qui construit itérativement la meilleure approximation du rang $k$ de $S(X)$.\\
+
+$\bullet$ \textbf{ Algorithme\, d'Euclide\, étendu} appliqué à $S_{2n}(X)$ et $X^{2n}$, analogue du décodage des Reed-Solomons.\\
+\\
+\\
+Soit $S(X)$ une suite périodique, il existe $P(X)$ et $Q(X)$ tels que:
+\[ S(X)=\frac{P(X)}{Q(X)} \qquad,\qquad \left\{\begin{array}{l}
+Q(0)=1\\
+pgcd(P,Q)=1
+\end{array}  \]
+La \textit{complexité linéaire} de $S(X)$ est :
+\[  \Lambda(S) = \max\big\{ \deg\big(P(X)\big)+1\vg \deg Q(X)  \big\} \qquad \textcolor{gray}{\big(=\deg Q(X)\big)}\]
+C'est le nombre de cellules minimales pour construire le LFSR qui engendre $S(X)$.\\
+\\
+Si $S(X)$ est une suite périodique de période $N$, aléatoire \[S(X) = S_{N}(X)\big( 1+X^N + X^{2N} + \dots \big) = \frac{S_{N}(X)}{X^{N}-1}\]
+Si $S_{N}(X)$ est aléatoire,
+\begin{align*}
+& pgcd\big(  S_{N}(X) \vg  X^{N}-1  \big) =1\qquad \textrm{avec probabilité: } p=\frac{1}{2}+\epsilon \\
+& pgcd\big(  S_{N}(X) \vg  X^{N}-1  \big) =X+1\qquad \textrm{avec probabilité: } p=\frac{1}{2}+\epsilon' \\
+& \deg\Big(pgcd\big(  S_{N}(X) \vg  X^{N}-1  \big) \Big)>1\qquad \textrm{avec probabilité: } p=\epsilon'' =\epsilon+\epsilon'  
+\end{align*}
+La complexité attendue d'une suite périodique de période $N$ aléatoire est : \[ \Lambda(S)=N-1 \]
+\\
+Si $S(X)$ est générée par un LFSR avec $(X)$ primitif:
+\[  \Lambda(S)=n \qquad \textrm{et} \qquad N=2^{n}-1 \qquad,\qquad  \Lambda(S)\simeq \log_{2}N\]
+
+
+
+
+
+%================================================%
+%%%%%%%%%%%%...  Section 2  ...%%%%%%%%%%%%%
+%================================================%
+\section{Générateur pseudo aléatoire de type LFSR combiné}\noindent
+On dispose de $r$ LFSR (en mode Fibonacci) dont les $r$ sorties sont combinées par une fonction booléenne en $n$ variables.\\
+
+\textbf{Exemple du générateur de Geffe} (1973) \textcolor{gray}{s'attaque en exhaustif en $2^{38}$}
+%% GEFFE %%
+\begin{center}
+\begin{tikzpicture}
+\path 
+         (0,1) node (r7)  {\begin{array}{|c|c|c|c|c|c|c|}\hline& & & & & & \\\hline\end{array}}
+         (-1.05,0) node (r13)  {\begin{array}{|c|c|c|c|c|c|c|c|c|c|c|c|c|}\hline& & & & & &&&&&&& \\\hline\end{array}}
+         (-0.85,-1) node (r12)  {\begin{array}{|c|c|c|c|c|c|c|c|c|c|c|c|}\hline & & & & &&&&&&& \\\hline\end{array}}
+         (-2,1)node{LFSR1}  (-4.1,0)node{LFSR2}  (-3.8,-1)node{LFSR3}
+         (2,1)node(x1){$x_{1}$}  (2,0)node(x2){$x_{2}$}  (2,-1)node(x3){$x_{3}$}
+          (5,0)  node(e) [inner sep=4pt,ellipse,draw,] {$f(X_{1},X_{2},X_{3})$} ;
+\draw (r7)--(x1)--(e);
+\draw[->] (r13)--(x2)--(e)--+(3,0);
+\draw (r12)--(x3)--(e);
+\end{tikzpicture}
+$f(X_{1},X_{2},X_{3}) = x_{1}x_{2} + x_{2}x_{3} + x_{3}$
+\end{center}
+%% FIN GEFFE %%
+
+
+\textbf{Attaque par corrélation:}\\
+On cherche les corrélations entre $x_{1}$ et $f(x_{1},x_{2},x_{3})$. On fait une recherche exhaustive sur l'initialisation du premier LFSR et on vérifie la valeur par la corrélation.\\
+
+Corrélation entre $x_{1}$ et $x_{1}x_{2} + x_{2}x_{3} + x_{3}$:
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}\hline
+$x_{1}$ &$ x_{2}$ &$ x_{3} $&$f(x_{1},x_{2},x_{3})$& $f(x_{1},x_{2},x_{3}) + x_{1}$ \\\hline
+0 & 0 & 0 & 0 & 0 \\
+0&0&1&1&1\\
+0&1&0&0&0\\
+0&1&1&0&0\\
+1&0&0&0&1\\
+1&0&1&1&0\\
+1&1&0&1&0\\
+1&1&1&1&0\\\hline
+\end{tabular}
+\end{center}
+$f(x_{1},x_{2},x_{3})=x_{1}$ avec une probe de $3/4$.\\
+On peut fabriquer un distinguer sur l'initialisation du premier LFSR.\\
+
+\textsc{\textbf{Algorithme:}}\\
+On dispose de $N$ bits de la sortie $S$ ($s_{0},\dots,s_{N}$) (par exemple $N=100$).\\
+On calcule la suite $\big(x_{1}(0),\dots,x_{1}(N)\big)$ pour toutes les initialisations du premier LFSR.\\
+On calcule le coefficient de corrélation entre $S$ et $x_{1}$ 
+\[ Cor(S,x_{1}) = \sum_{i=0}^{N} (-1)^{s_{i} + x_{1}(i)} \]
+Le nombre obtenu est la différence entre le nombre de fois où $s_{i}=x_{1}(i)$ et le nombre de fois où $s_{i}\neq x_{1}(i)$.\\
+Si l'initalisation de LFSR1 est bonne, la valeur attendue est : 
+\[ E\big(Cor(S,x_{1})\big) =  75-25=50 \qquad\qquad \textcolor{violet}{//\textrm{ variance:} \sqrt{\frac{\sqrt{N}}{4^{2}}\times 3 } =  \frac{\sqrt{3}}{4}\times 10     }\]
+Sinon, $x_{1}$ peut être considérée comme aléatoire:
+\[ E\big(Cor(S,x_{1})\big) =0 \qquad\qquad \textcolor{violet}{//\textrm{ variance:}  \sqrt{Np(1-p) } =   \frac{\sqrt{N}}{2}=5 }\]
+
+
+
+
+%================================================%
+%%%%%%%%%%%%...  Section 3  ...%%%%%%%%%%%%%
+%================================================%
+\section{LFSR filtré}\noindent
+\textcolor{gray}{sensible aux attaques algébriques}\\
+On a un seul LFSR, on applique la fonction booléenne à $k$ cellules. \textcolor{gray}{(toute la sécurité repose sur $f$)}
+\begin{center}LFSR (256 bits)\end{center}
+%% LFSR filtré %%
+\begin{center}
+\begin{tikzpicture}
+\path 
+         (0,1) node (r7)  {\begin{array}{|c|c|c|c|c|c|c|c|c|c|}
+         \hline $m_{n-1}$&\qquad & \qquad&\qquad &\qquad &\qquad &\qquad & \qquad& \qquad &$\, m_{0} \,$  \\\hline\end{array}}
+          (0,-1)  node(e) [inner sep=4pt,ellipse,draw,] {$\qquad f \qquad$} ;
+          
+ \draw (-0.6,0.75)--(e);     \draw (-1.6,0.75)--(e);  \draw (-5.2,0.75)--(e);    
+ \draw (0.6,0.75)--(e);     \draw (1.6,0.75)--(e);  \draw (5.2,0.75)--(e); 
+ \draw[->] (e)--(0,-2);
+\end{tikzpicture}
+\end{center}
+%% FIN LFSR filtré %%
+
+Etat initial inconnu $^{t}(x_{0},\dots,x_{n-1})=m(t=0) \in \F_{2}^{n}$\\
+$m(1) = T.m(0)$\\
+$m(2) = T.m(1)= T^2.m(0)$\\
+$\indent \qquad \vdots$\\
+$m(t+1) = T^{t+1}.m(0)=T^{t+1}
+\left(
+\begin{array}{c}
+x_{n}\\
+\vdots \\
+x_{n-1}
+\end{array}
+\right)$\\
+$m(t)$ s'écrit comme combinaison linéaire de $x_{0},\dots,x_{n-1}$.\\
+
+Sorties: \\
+$s(0) = f\big( m(0) \big)$\\
+$s(1) = f\big( m(1) \big)$\\
+$s( t ) = f\big( m(t) \big) = f\Big(T\, ^t
+\left(
+\begin{array}{c}
+x_{0}\\
+\vdots \\
+x_{n-1}
+\end{array}
+\right)\Big)$\\
+Si on connait $s(0),\dots,s(k)$, on peut les exprimer en fonction de l'état initial $x_{0},\dots,x_{n-1}$.\\
+On a un système de $k$ équations à $k$ inconnues.\\
+Une attaque algébrique consiste à résoudre ce système.\\
+
+
+\textbf{Exemple:} $X^{5} + X^{2} + 1$ 
+
+%%%%% SCHEMA  %%%%%
+\begin{center}
+\begin{tikzpicture}
+  \path 
+            (1,0)  node(r1) [inner sep=8pt,rectangle,draw] {  }
+            (2.5,0) node(r2) [inner sep=8pt,rectangle,draw] {  }
+            (4,0) node(r3) [inner sep=8pt,rectangle,draw] {  }
+            (5.5,0) node(r4) [inner sep=8pt,rectangle,draw] {  }
+            (7,0) node(r5) [inner sep=8pt,rectangle,draw] {  }
+            (0,-1.2) node{$X^{5}$}
+             (8,-1.2) node{$1$}
+    	   (4.75,-1) node (o) {$\oplus$}  
+	   (2.5,-2)node(m3){$m_{3}$}
+	   (4,-2)node(m2){$m_{2}$}
+	   (5.5,-2)node(m1){$m_{1}$}
+	   (4,-2.5)node (f) [inner sep=8pt,trapezium,rotate=180,draw] {$\qquad\qquad\qquad$}
+	    (4,-2.5)node{$f$}
+	    (7,-3.5)node{$m_{1}m_{2} + m_{2}m_{3} + m_{3}$}
+	    (4.75,-1.3)node{$X^{3}$};
+   \draw[->] (4.75,0)--(o);
+   \draw[->](r1)--(r2)--(r3)--(r4)--(r5)--(8,0)--(8,-1) --(0,-1)-- (0,0)--(r1);   
+   \draw[blue] (r2)--(m3);\draw[blue] (r3)--(m2);\draw[blue] (r4)--(m1);
+   \draw[->] (f)--(4,-3.5)--+(1,0);
+\end{tikzpicture}\\
+\end{center}
+%%%%% FIN SCHEMA   %%%%%
+
+\[ (x_{4},x_{3},x_{2},x_{1},x_{0}) = (1,0,1,1,0) \]
+
+$t=0$:
+%%%%% t=0  %%%%%
+\begin{center}
+\begin{tikzpicture}
+  \path 
+            (1,0)  node(r1) [inner sep=8pt,rectangle,draw] {1  } (1,0.6)node{$x_{4}$}
+            (2.5,0) node(r2) [inner sep=8pt,rectangle,draw] { 0 }(2.5,0.6)node{$x_{3}$}
+            (4,0) node(r3) [inner sep=8pt,rectangle,draw] { 1 }(4,0.6)node{$x_{2}$}
+            (5.5,0) node(r4) [inner sep=8pt,rectangle,draw] { 1 }(5.5,0.6)node{$x_{1}$}
+            (7,0) node(r5) [inner sep=8pt,rectangle,draw] { 0 }(7,0.6)node{$x_{0}$}
+    	   (4.75,-1) node (o) {$\oplus$}  
+	   (4,-2)node (f) [inner sep=8pt,trapezium,rotate=180,draw] {$\qquad\qquad\qquad$}
+	    (4,-2)node{$f$}
+	    (7.3,-3)node{$s(0)=1=1\times1+1\times0+0$};
+   \draw[->] (4.75,0)--(o);
+   \draw[->](r1)--(r2)--(r3)--(r4)--(r5)--(8,0)--(8,-1) --(0,-1)-- (0,0)--(r1);   
+   \draw[blue] (r2)--(2.5,-1.7);\draw[blue] (r3)--(4,-1.7);\draw[blue] (r4)--(5.5,-1.7);
+   \draw[->] (f)--(4,-3)--+(1,0);
+\end{tikzpicture}\\
+\end{center}
+%%%%% FIN t=0   %%%%%
+
+
+
+$t=1$:
+%%%%% t=1  %%%%%
+\begin{center}
+\begin{tikzpicture}
+  \path 
+            (1,0)  node(r1) [inner sep=8pt,rectangle,draw] {1  } (1,0.6)node{$x_{0}+x_{1}$}
+            (2.5,0) node(r2) [inner sep=8pt,rectangle,draw] { 1 }(2.5,0.6)node{$x_{4}$}
+            (4,0) node(r3) [inner sep=8pt,rectangle,draw] { 0 }(4,0.6)node{$x_{3}$}
+            (5.5,0) node(r4) [inner sep=8pt,rectangle,draw] { 1 }(5.5,0.6)node{$x_{2}$}
+            (7,0) node(r5) [inner sep=8pt,rectangle,draw] { 1 }(7,0.6)node{$x_{1}$}
+    	   (4.75,-1) node (o) {$\oplus$}  
+	   (4,-2)node (f) [inner sep=8pt,trapezium,rotate=180,draw] {$\qquad\qquad\qquad$}
+	    (4,-2)node{$f$}
+	    (6,-3)node{$s(1)=1$};
+   \draw[->] (4.75,0)--(o);
+   \draw[->](r1)--(r2)--(r3)--(r4)--(r5)--(8,0)--(8,-1) --(0,-1)-- (0,0)--(r1);   
+   \draw[blue] (r2)--(2.5,-1.7);\draw[blue] (r3)--(4,-1.7);\draw[blue] (r4)--(5.5,-1.7);
+   \draw[->] (f)--(4,-3)--+(1,0);
+\end{tikzpicture}\\
+\end{center}
+%%%%% FIN t=1   %%%%%
+
+
+$t=2$:
+%%%%% t=2  %%%%%
+\begin{center}
+\begin{tikzpicture}
+  \path 
+            (1,0)  node(r1) [inner sep=8pt,rectangle,draw] {1  } (1,0.6)node{$x_{1}+x_{3}$}
+            (2.5,0) node(r2) [inner sep=8pt,rectangle,draw] { 1 }(2.5,0.6)node{$x_{0}+x_{1}$}
+            (4,0) node(r3) [inner sep=8pt,rectangle,draw] { 1 }(4,0.6)node{$x_{4}$}
+            (5.5,0) node(r4) [inner sep=8pt,rectangle,draw] { 0 }(5.5,0.6)node{$x_{3}$}
+            (7,0) node(r5) [inner sep=8pt,rectangle,draw] { 1 }(7,0.6)node{$x_{2}$}
+    	   (4.75,-1) node (o) {$\oplus$}  
+	   (4,-2)node (f) [inner sep=8pt,trapezium,rotate=180,draw] {$\qquad\qquad\qquad$}
+	    (4,-2)node{$f$}
+	    (6,-3)node{$s(2)=0$};
+   \draw[->] (4.75,0)--(o);
+   \draw[->](r1)--(r2)--(r3)--(r4)--(r5)--(8,0)--(8,-1) --(0,-1)-- (0,0)--(r1);   
+   \draw[blue] (r2)--(2.5,-1.7);\draw[blue] (r3)--(4,-1.7);\draw[blue] (r4)--(5.5,-1.7);
+   \draw[->] (f)--(4,-3)--+(1,0);
+\end{tikzpicture}\\
+\end{center}
+%%%%% FIN t=2   %%%%%
+
+
+
+$t=3$:
+%%%%% t=3  %%%%%
+\begin{center}
+\begin{tikzpicture}
+  \path 
+            (1,0)  node(r1) [inner sep=8pt,rectangle,draw] {0  } (1,0.6)node{$x_{2}+x_{4}$}
+            (2.5,0) node(r2) [inner sep=8pt,rectangle,draw] { 1 }(2.5,0.6)node{$x_{1}+x_{3}$}
+            (4,0) node(r3) [inner sep=8pt,rectangle,draw] { 1 }(4,0.6)node{$x_{0}+x_{1}$}
+            (5.5,0) node(r4) [inner sep=8pt,rectangle,draw] { 1 }(5.5,0.6)node{$x_{4}$}
+            (7,0) node(r5) [inner sep=8pt,rectangle,draw] { 0 }(7,0.6)node{$x_{3}$}
+    	   (4.75,-1) node (o) {$\oplus$}  
+	   (4,-2)node (f) [inner sep=8pt,trapezium,rotate=180,draw] {$\qquad\qquad\qquad$}
+	    (4,-2)node{$f$}
+	    (6,-3)node{$s(3)=1$};
+   \draw[->] (4.75,0)--(o);
+   \draw[->](r1)--(r2)--(r3)--(r4)--(r5)--(8,0)--(8,-1) --(0,-1)-- (0,0)--(r1);   
+   \draw[blue] (r2)--(2.5,-1.7);\draw[blue] (r3)--(4,-1.7);\draw[blue] (r4)--(5.5,-1.7);
+   \draw[->] (f)--(4,-3)--+(1,0);
+\end{tikzpicture}\\
+\end{center}
+%%%%% FIN t=3   %%%%%
+
+
+
+$t=4$:
+%%%%% t=4  %%%%%
+\begin{center}
+\begin{tikzpicture}
+  \path 
+            (1,0)  node(r1) [inner sep=8pt,rectangle,draw] {1  } (1,0.6)node{$x_{3}+x_{0}+x_{2}\qquad$}
+            (2.5,0) node(r2) [inner sep=8pt,rectangle,draw] { 0 }(2.5,0.6)node{$x_{2}+x_{4}$}
+            (4,0) node(r3) [inner sep=8pt,rectangle,draw] { 1 }(4,0.6)node{$x_{1}+x_{3}$}
+            (5.5,0) node(r4) [inner sep=8pt,rectangle,draw] { 1 }(5.5,0.6)node{$x_{0}+x_{1}$}
+            (7,0) node(r5) [inner sep=8pt,rectangle,draw] { 1 }(7,0.6)node{$x_{4}$}
+    	   (4.75,-1) node (o) {$\oplus$}  
+	   (4,-2)node (f) [inner sep=8pt,trapezium,rotate=180,draw] {$\qquad\qquad\qquad$}
+	    (4,-2)node{$f$}
+	    (6,-3)node{$s(4)=1$};
+   \draw[->] (4.75,0)--(o);
+   \draw[->](r1)--(r2)--(r3)--(r4)--(r5)--(8,0)--(8,-1) --(0,-1)-- (0,0)--(r1);   
+   \draw[blue] (r2)--(2.5,-1.7);\draw[blue] (r3)--(4,-1.7);\draw[blue] (r4)--(5.5,-1.7);
+   \draw[->] (f)--(4,-3)--+(1,0);
+\end{tikzpicture}\\
+\end{center}
+%%%%% FIN t=4   %%%%%
+
+
+$t=5$:
+%%%%% t=5  %%%%%
+\begin{center}
+\begin{tikzpicture}
+  \path 
+            (1,0)  node(r1) [inner sep=8pt,rectangle,draw] {1  } (1,0.6)node{$x_{1}+x_{3}+x_{4}$}
+            (2.5,0) node(r2) [inner sep=8pt,rectangle,draw] { 1 } (2.5,1)node{$x_{3}+x_{0}+x_{2}$}
+            (4,0) node(r3) [inner sep=8pt,rectangle,draw] { 0 }(4,0.6)node{$x_{2}+x_{4}$}
+            (5.5,0) node(r4) [inner sep=8pt,rectangle,draw] { 1 }(5.5,0.6)node{$x_{1}+x_{3}$}
+            (7,0) node(r5) [inner sep=8pt,rectangle,draw] { 1 }(7,0.6)node{$x_{0}+x_{1}$}
+    	   (4.75,-1) node (o) {$\oplus$}  
+	   (4,-2)node (f) [inner sep=8pt,trapezium,rotate=180,draw] {$\qquad\qquad\qquad$}
+	    (4,-2)node{$f$}
+	    (6,-3)node{$s(5)=1$};
+   \draw[->] (4.75,0)--(o);
+   \draw[->](r1)--(r2)--(r3)--(r4)--(r5)--(8,0)--(8,-1) --(0,-1)-- (0,0)--(r1);   
+   \draw[blue] (r2)--(2.5,-1.7);\draw[blue] (r3)--(4,-1.7);\draw[blue] (r4)--(5.5,-1.7);
+   \draw[->] (f)--(4,-3)--+(1,0);
+\end{tikzpicture}\\
+\end{center}
+%%%%% FIN t=5   %%%%%
+
+
+$t=6$:
+%%%%% t=6  %%%%%
+\begin{center}
+\begin{tikzpicture}
+  \path 
+            (1,0)  node(r1) [inner sep=8pt,rectangle,draw] {1  } (1,0.6)node{$x_{2}+x_{4}+x_{0}+x_{1}\qquad$}
+            (2.5,0) node(r2) [inner sep=8pt,rectangle,draw] { 1 } (2.5,1)node{$x_{3}+x_{0}+x_{2}$}
+            (4,0) node(r3) [inner sep=8pt,rectangle,draw] { 1 }(4,0.6)node{$x_{3}+x_{0}+x_{2}$}
+            (5.5,0) node(r4) [inner sep=8pt,rectangle,draw] { 0 }(5.5,1)node{$x_{2}+x_{4}$}
+            (7,0) node(r5) [inner sep=8pt,rectangle,draw] { 1 }(7,0.6)node{$x_{1}+x_{3}$}
+    	   (4.75,-1) node (o) {$\oplus$}  
+	   (4,-2)node (f) [inner sep=8pt,trapezium,rotate=180,draw] {$\qquad\qquad\qquad$}
+	    (4,-2)node{$f$}
+	    (6,-3)node{$s(6)=0$};
+   \draw[->] (4.75,0)--(o);
+   \draw[->](r1)--(r2)--(r3)--(r4)--(r5)--(8,0)--(8,-1) --(0,-1)-- (0,0)--(r1);   
+   \draw[blue] (r2)--(2.5,-1.7);\draw[blue] (r3)--(4,-1.7);\draw[blue] (r4)--(5.5,-1.7);
+   \draw[->] (f)--(4,-3)--+(1,0);
+\end{tikzpicture}\\
+\end{center}
+%%%%% FIN t=6   %%%%%
+
+
+\[
+\left\{
+\begin{array}{lcc}
+x_{1}x_{2}+x_{2}x_{3}+x_{3} & = & 1\\
+x_{2}x_{3} + x_{3}x_{4} + x_{4} & = & 1\\
+x_{3}x_{4} + x_{4}(x_{0}+x_{2})+x_{0}+x_{2} &=&0\\
+x_{4}(x_{0}+x_{2}) + (x_{0}+x_{2})(x_{1}x_{4}) + x_{1}+x_{3} &=&1\\
+(x_{0}+x_{2})(x_{1}+x_{3}) + (x_{1}+x_{3})(x_{2}+x_{4}) &=&1\\
+(x_{1}+x_{3})(x_{2}+x_{4})+(x_{2}+x_{4})(x_{0}+x_{2}+x_{3}) + x_{0}+x_{2}+x_{3}&=&1
+\end{array}
+\]
+
+\[
+\left\{
+\begin{array}{lcc}
+x_{3}+x_{1}x_{2}+x_{2}x_{3} & = & 1\\
+ x_{4}+x_{2}x_{3} + x_{3}x_{4} & = & 1\\
+x_{0}+x_{2}+x_{3}x_{4} + x_{4}x_{0}+x_{2}x_{4} &=&0\\
+x_{1}+x_{3} + x_{4}x_{0}+x_{4}x_{2} + x_{0}x_{1}+x_{0}x_{3}+x_{1}x_{2}+x_{2}x_{3}&=&1\\
+x_{2}+x_{4}+x_{0}x_{1} + x_{0}x_{3} + x_{1}x_{4} +x_{3}x_{4} &=&1\\
+ x_{0}+x_{3}+ x_{1}x_{2}+x_{0}x_{2}+x_{0}x_{4}+x_{2}x_{4}&=&1
+\end{array}
+\]
+
+$ $\\
+
+$y_{1}=x_{1}x_{2} \vg y_{2}=x_{2}x_{3} \vg y_{3}=x_{3}x_{4} \vg y_{4}=x_{0}x_{4} \vg y_{5}=x_{2}x_{4}$\\
+
+
+
+\[
+\left\{
+\begin{array}{lcc}
+x_{3}+y_{1}+ y_{2} & = & 1\\
+ x_{4}+y_{2}+y_{3} & = & 1\\
+x_{0}+x_{2}+y_{4}+y_{5} + y_{3} &=&0
+\end{array}
+\]
+
+
+Hypothèse: $x_{1}=0$\\
+\textcolor{gray}{(Ligne 1) }$\Rightarrow x_{3}+x_{2}x_{3}=1 \Rightarrow x_{3}(1+x_{2})=1 \Rightarrow $\left\{
+\begin{array}{lcc}
+x_{3} & = & 1\\
+x_{2} & = & 0
+\end{array}
+
+\noindent
+\textcolor{gray}{(Ligne 2) }$\Rightarrow x_{4}(x_{3}+1)=1 \Rightarrow$ \left\{
+\begin{array}{lcc}
+x_{3} & = & 0\\
+x_{4} & = & 1
+\end{array} \qquad$ \textcolor{red}{impossible}$\qquad \Rightarrow x_{1}=1$

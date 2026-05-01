@@ -1,0 +1,276 @@
+% vim: set  =utf-8 ft=latex
+% !Mode:: "TeX:UTF-8"
+% !TEX encoding = UTF-8 Unicode 
+% -*- mode: latex -*-
+% -*- coding: UTF-8 -*-
+% kate: encoding utf-8;
+
+\documentclass[usenames,dvipsnames]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[francais]{babel}
+\usepackage{graphicx, verbatim, array, xspace, booktabs, tikz, url, etoolbox,multirow,tabularx,minibox,tikz-qtree, paralist}
+
+\usetikzlibrary{calc,backgrounds}
+\usetikzlibrary{shapes}
+\usetikzlibrary{arrows,shapes,snakes,automata,positioning}
+
+\usepackage{cancel}
+\usepackage{stmaryrd} 
+
+%\usepackage{minted}
+
+%\usepackage[sfdefault,light,semibold]{FiraSans}
+\usetheme{metropolis}
+\definecolor{beamer@blendedblue}{rgb}{1,0,0}
+\colorlet{darkgreen}{green!50!black}
+\newcommand{\imgp}[2]{
+  \begin{figure}
+  \begin{center}
+  \includegraphics[scale=#2]{#1.pdf}
+  \end{center}
+  \end{figure}
+}
+\setbeamersize{text margin left=12pt,text margin right=12pt}
+\definecolor{mygreen}{HTML}{4F7C00}
+\makeatletter
+\renewcommand{\metropolis@colors@light}{
+  \setbeamercolor{normal text}{%
+    fg=mDarkTeal,
+    bg=red
+  }
+}
+\setbeamercolor{background canvas}{bg=white}
+\makeatother
+\setbeamercolor{alerted text}{%
+  fg=mygreen,
+}
+\setbeamerfont{alerted text}{series=\fontseries{m}}
+\newcommand{\redalert}[1]{\textcolor{red}{\fontseries{m}\selectfont #1}}
+\setbeamertemplate{navigation symbols}{}
+\makeatletter
+\newcommand{\myitemarrow}{$\rightarrow$}
+\setbeamertemplate{footline}
+{%
+  \hfill \insertframenumber/\inserttotalframenumber \hspace{0.2cm}
+  \vspace{0.2cm}
+}%
+\makeatother
+\newenvironment{changemargin}[2]{%
+  \begin{list}{}{%
+    \setlength{\topsep}{apt}%
+    \setlength{\leftmargin}{#1}%
+    \setlength{\rightmargin}{#2}%
+    \setlength{\listparindent}{\parindent}%
+    \setlength{\itemindent}{\parindent}%
+    \setlength{\parsep}{\parskip}%
+  }%
+  \item[]}{\end{list}} 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHRM %%
+%%%%%%%%%%%%%%%%%
+\def\ra{{\mathrm{a}}} \def\rB{{\mathrm{B}}} \def\rC{{\mathrm{C}}}
+\def\rD{{\mathrm{D}}} \def\rE{{\mathrm{E}}} \def\rF{{\mathrm{F}}}
+\def\rG{{\mathrm{G}}} \def\rH{{\mathrm{H}}} \def\rI{{\mathrm{I}}}
+\def\rJ{{\mathrm{J}}} \def\rK{{\mathrm{K}}} \def\rL{{\mathrm{L}}}
+\def\rM{{\mathrm{M}}} \def\rN{{\mathrm{N}}} \def\rO{{\mathrm{O}}}
+\def\rP{{\mathrm{P}}} \def\rQ{{\mathrm{Q}}} \def\rR{{\mathrm{R}}}
+\def\rS{{\mathrm{S}}} \def\rT{{\mathrm{T}}} \def\rU{{\mathrm{U}}}
+\def\rV{{\mathrm{V}}} \def\rW{{\mathrm{W}}} \def\rX{{\mathrm{X}}}
+\def\rY{{\mathrm{Y}}} \def\rZ{{\mathrm{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHBB %%
+%%%%%%%%%%%%%%%%%
+\def\aa{{\mathbb{a}}} \def\BB{{\mathbb{B}}} \def\CC{{\mathbb{C}}}
+\def\DD{{\mathbb{D}}} \def\EE{{\mathbb{E}}} \def\FF{{\mathbb{F}}}
+\def\GG{{\mathbb{G}}} \def\HH{{\mathbb{H}}} \def\II{{\mathbb{I}}}
+\def\JJ{{\mathbb{J}}} \def\KK{{\mathbb{K}}} \def\LL{{\mathbb{L}}}
+\def\MM{{\mathbb{M}}} \def\NN{{\mathbb{N}}} \def\OO{{\mathbb{O}}}
+\def\PP{{\mathbb{P}}} \def\QQ{{\mathbb{Q}}} \def\RR{{\mathbb{R}}}
+\def\SS{{\mathbb{S}}} \def\TT{{\mathbb{T}}} \def\UU{{\mathbb{U}}}
+\def\VV{{\mathbb{V}}} \def\WW{{\mathbb{W}}} \def\XX{{\mathbb{X}}}
+\def\YY{{\mathbb{Y}}} \def\ZZ{{\mathbb{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHBF %%
+%%%%%%%%%%%%%%%%%
+\def\ba{{\mathbf{a}}} \def\bB{{\mathbf{B}}} \def\bC{{\mathbf{C}}}
+\def\bD{{\mathbf{D}}} \def\bE{{\mathbf{E}}} \def\bF{{\mathbf{F}}}
+\def\bG{{\mathbf{G}}} \def\bH{{\mathbf{H}}} \def\bI{{\mathbf{I}}}
+\def\bJ{{\mathbf{J}}} \def\bK{{\mathbf{K}}} \def\bL{{\mathbf{L}}}
+\def\bM{{\mathbf{M}}} \def\bN{{\mathbf{N}}} \def\bO{{\mathbf{O}}}
+\def\bP{{\mathbf{P}}} \def\bQ{{\mathbf{Q}}} \def\bR{{\mathbf{R}}}
+\def\bS{{\mathbf{S}}} \def\bT{{\mathbf{T}}} \def\bU{{\mathbf{U}}}
+\def\bV{{\mathbf{V}}} \def\bW{{\mathbf{W}}} \def\bX{{\mathbf{X}}}
+\def\bY{{\mathbf{Y}}} \def\bZ{{\mathbf{Z}}}
+
+\def\ba{{\mathbf{a}}} \def\bb{{\mathbf{b}}} \def\bc{{\mathbf{c}}}
+\def\bd{{\mathbf{d}}} \def\be{{\mathbf{e}}} \def\bf{{\mathbf{f}}}
+\def\bg{{\mathbf{g}}} \def\bh{{\mathbf{h}}} \def\bi{{\mathbf{i}}}
+\def\bj{{\mathbf{j}}} \def\bk{{\mathbf{k}}} \def\bl{{\mathbf{l}}}
+\def\bm{{\mathbf{m}}} \def\bn{{\mathbf{n}}} \def\bo{{\mathbf{o}}}
+\def\bp{{\mathbf{p}}} \def\bq{{\mathbf{q}}} \def\br{{\mathbf{r}}}
+\def\bs{{\mathbf{s}}} \def\bt{{\mathbf{t}}} \def\bu{{\mathbf{u}}}
+\def\bv{{\mathbf{v}}} \def\bw{{\mathbf{w}}} \def\bx{{\mathbf{x}}}
+\def\by{{\mathbf{y}}} \def\bz{{\mathbf{z}}}
+
+\def\bDelta{{\mathbf{\Delta}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHCaL %%
+%%%%%%%%%%%%%%%%%%
+\def\cA{{\mathcal{A}}} \def\cB{{\mathcal{B}}} \def\cC{{\mathcal{C}}}
+\def\cD{{\mathcal{D}}} \def\cE{{\mathcal{E}}} \def\cF{{\mathcal{F}}}
+\def\cG{{\mathcal{G}}} \def\cH{{\mathcal{H}}} \def\cI{{\mathcal{I}}}
+\def\cJ{{\mathcal{J}}} \def\cK{{\mathcal{K}}} \def\cL{{\mathcal{L}}}
+\def\cM{{\mathcal{M}}} \def\cN{{\mathcal{N}}} \def\cO{{\mathcal{O}}}
+\def\cP{{\mathcal{P}}} \def\cQ{{\mathcal{Q}}} \def\cR{{\mathcal{R}}}
+\def\cS{{\mathcal{S}}} \def\cT{{\mathcal{T}}} \def\cU{{\mathcal{U}}}
+\def\cV{{\mathcal{V}}} \def\cW{{\mathcal{W}}} \def\cX{{\mathcal{X}}}
+\def\cY{{\mathcal{Y}}} \def\cZ{{\mathcal{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHGOTH %%
+%%%%%%%%%%%%%%%%%%%
+\def\ga{{\mathfrak{a}}} \def\gB{{\mathfrak{B}}} \def\gC{{\mathfrak{C}}}
+\def\gD{{\mathfrak{D}}} \def\gE{{\mathfrak{E}}} \def\gF{{\mathfrak{F}}}
+\def\gG{{\mathfrak{G}}} \def\gH{{\mathfrak{H}}} \def\gI{{\mathfrak{I}}}
+\def\gJ{{\mathfrak{J}}} \def\gK{{\mathfrak{K}}} \def\gL{{\mathfrak{L}}}
+\def\gM{{\mathfrak{M}}} \def\gN{{\mathfrak{N}}} \def\gO{{\mathfrak{O}}}
+\def\gP{{\mathfrak{P}}} \def\gQ{{\mathfrak{Q}}} \def\gR{{\mathfrak{R}}}
+\def\gS{{\mathfrak{S}}} \def\gT{{\mathfrak{T}}} \def\gU{{\mathfrak{U}}}
+\def\gV{{\mathfrak{V}}} \def\gW{{\mathfrak{W}}} \def\gX{{\mathfrak{X}}}
+\def\gY{{\mathfrak{Y}}} \def\gZ{{\mathfrak{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ga{{\mathfrak{a}}}
+\def\gb{{\mathfrak{b}}}
+\def\gm{{\mathfrak{m}}}
+\def\gn{{\mathfrak{n}}}
+\def\gp{{\mathfrak{p}}}
+\def\gq{{\mathfrak{q}}}
+
+
+
+
+\DeclareMathOperator{\ppcm}{ppcm}       %identity
+\DeclareMathOperator{\pgcd}{pgcd}       %identity
+\DeclareMathOperator{\id}{id}       %identity
+\DeclareMathOperator{\aut}{aut}     %automorphisms
+\DeclareMathOperator{\supp}{supp}   %support
+\DeclareMathOperator{\im}{im}       %image
+\DeclareMathOperator{\vol}{vol}     %Volume
+\DeclareMathOperator{\diam}{diam}   %diameter
+\DeclareMathOperator{\Div}{div}     %divergence
+\DeclareMathOperator{\grad}{grad}   %gradient
+\DeclareMathOperator{\rot}{rot}     %rotationel
+\DeclareMathOperator{\curl}{curl}   %
+\DeclareMathOperator{\dist}{dist}   %distance
+\DeclareMathOperator{\ord}{ord}     %order
+\DeclareMathOperator{\End}{End}     %endomorphisms
+\DeclareMathOperator{\Hom}{Hom}     %homomorphisms
+\DeclareMathOperator{\Span}{span}   %spanned matrix space
+\DeclareMathOperator{\diag}{diag}   %diagonal
+\DeclareMathOperator{\spec}{Spec}   %spectra
+\DeclareMathOperator{\trace}{trace} %trace
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\res}{res}     %restriction or residue
+\DeclareMathOperator{\coker}{coker} %cokernel
+\DeclareMathOperator{\Char}{Char}   %characteristic
+\DeclareMathOperator{\ind}{ind}     %indices
+\DeclareMathOperator{\sgn}{sgn}     %sign
+\DeclareMathOperator{\Ric}{Ric}     %Ricci curvature
+\DeclareMathOperator{\scal}{scal}   %scalar curvature
+\DeclareMathOperator{\meas}{meas}   %measure, in English
+\DeclareMathOperator{\mes}{mes}     %mesure, in French
+\DeclareMathOperator{\dirlim}{dirlim}
+\DeclareMathOperator{\invlim}{invlim}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\disc}{disc}
+
+\DeclareMathOperator{\td}{td}
+\DeclareMathOperator{\rem}{rem}
+\DeclareMathOperator{\mdeg}{mdeg}
+
+
+\newcommand{\leg}[2]{\left( \frac{#1}{#2} \right)} %symbole legendre
+\newcommand{\ps}[2]{ \left\langle #1, #2 \right\rangle } % produit scalaire
+
+\newcommand{\SVP}{\textsf {SVP} }
+\newcommand{\CVP}{\textsf {CVP} }
+\newcommand{\LLL}{\textsf {LLL} }
+\newcommand{\RSa}{\textsf {RSa} }
+\newcommand{\TFD}{\textsf {TFD} }
+\newcommand{\LWE}{\textsf {LWE} }
+
+\newcommand{\TInv}{\textsc{TInv}{} }
+\newcommand{\LUP}{\textsc{LUP}{} }
+\newcommand{\Inv}{\textsc{Inv}{} }
+
+
+\newenvironment{tikzpic}{\shorthandoff{!} \shorthandoff{:}  \begin{tikzpicture}}{\end{tikzpicture}  \shorthandon{!} \shorthandon{:} }
+
+\newenvironment{ctikzpic}{ \begin{center} \shorthandoff{!} \shorthandoff{:} \begin{tikzpicture}}{\end{tikzpicture}   \end{center} \shorthandon{!} \shorthandon{:} }
+
+\newenvironment{proposition}{\begin{block}{Proposition}}{\end{block}}
+\newenvironment{remarque}{\begin{block}{Remarque}}{\end{block}}
+\newenvironment{lemme}{\begin{block}{Lemme}}{\end{block}}
+\newenvironment{corollaire}{\begin{block}{Corollaire}}{\end{block}}
+
+
+\newcommand{\faded}{normal text.fg!40}
+
+\uselanguage{French}
+\languagepath{French}
+
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=5mm, inner sep=1pt]
+
+
+\title{INF 105 : Théorie des langages}
+\subtitle{T.P. : Utilitaire \texttt{JavaCC}}
+\author{Bertrand Meyer}
+
+\date{Printemps 2021}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+
+\begin{frame}{Mise en place}
+
+{\scriptsize
+
+ \'Enoncé du sujet : \url{https://perso.telecom-paristech.fr/madore/inf105/tp2-nocorr.pdf}
+
+\begin{center}
+Deux manières de travailler : 
+\end{center}
+
+\begin{columns}
+\begin{column}{.48 \textwidth}
+\begin{itemize}
+\item Sur une \alert{machine des salles de TP} de l'école : depuis un terminal, connectez vous en ssh ou rdp sur une machine disponible ({\tiny vérifier sur \url{https://supervision.enst.fr/tp/}, accessible  via VPN })
+\item Créez un répertoire (\texttt{mkdir}) à un endroit approprié
+\item Récupérez le fichier (\texttt{cp \~{}madore/Calculatrice.jj .})
+\end{itemize}
+
+\end{column}
+\begin{column}{.48 \textwidth}
+\begin{itemize}
+\item Sur \alert{votre propre machine} (vérifiez que \texttt{javaCC} est installé, sinon \texttt{apt-get/brew install javac})
+\item Créez un répertoire (\texttt{mkdir}) à un endroit approprié
+\item Récupérez le fichier (\texttt{wget "https://perso.telecom-paristech.fr/madore/inf105/ Calculatrice.jj"})
+\end{itemize}
+\end{column}
+\end{columns}
+
+}
+
+\end{frame}
+
+
+\end{document}

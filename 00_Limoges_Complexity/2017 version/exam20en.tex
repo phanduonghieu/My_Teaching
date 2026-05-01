@@ -1,0 +1,124 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2019-2020}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Examen : Complexit\'e et calculabilit\'e} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+\begin{itemize}
+\item Duration 2h.
+\item Manuscripts and documents are authorized.  Neighbour's documents are not authorized. 
+\item The use of any mobile terminal (e.g. phone) is strictly forbidden.
+\end{itemize}
+
+
+
+\begin{exo}{{\bf Turing machine}} 
+
+Let $L$ be the language of words over the alphabet $A =\{ (,) \}$ corresponding to a correct parenthesing.
+
+As an example, the following word belongs to~$L$~:
+
+$$ w = ()(()((())()))$$
+\begin{enumerate}
+\item Build a Turing machine with two tapes which decides if a word $x\in A^*$ belongs to~$L$ or not.
+
+\item Give an estimation of the complexity of your machine, in time and in space.
+\end{enumerate}
+
+\end{exo}
+
+
+\begin{exo}{{\bf P, NP}}
+
+Do the following problems are in NP?  In P?  Justify your answer.
+\begin{enumerate}
+\item 
+\begin{description}
+\item[Input :] A graph $G = (V, E)$.
+\item [Question :] Is there a length 10 cycle in $G$~? 
+\end{description}
+\item
+\begin{description}
+\item[input :] A graph $G = (V, E)$, two distinct vertices $u$ and $v$ of $G$ and an integer $k$.
+\item [Question :] Is there a path between $u$ and $v$ with length less or equal to $k$ ?
+\end{description}
+\end{enumerate}
+\end{exo}
+
+
+
+\begin{exo}{{\bf NP-complete problem: the \emph{subset sum} problem} } 
+
+Let $G = (V, E)$ be a graph, where $V$ it the set of vertices and $E$ is the set of edges.
+\paragraph{Reminder.} A cover $S$ of the graph $G$ is a subset of $V$ such that all edges in $E$ are incident to at least one vertex in~$S$.
+Given a graph $G = (V, E)$ and an integer $k$, the problem to decide if there exists a cover $S$ with $k$ vertices in $G$ is NP-complete.   
+
+We consider the \emph{subset sum} problem:
+\begin{description}
+\item[Input :] A finite set of integers: $A = \{a_1,a_2,...,a_\ell\}$ and an integer $t\in\mathbb{N}$. 
+\item [Question :] Does exist a subset $X \subseteq A$ such that $\Sigma_{a \in X}\,a = t$ ?
+\end{description}
+
+Consider the following transformation:
+\begin{itemize}
+
+\item A graph $G = (V,E)$ and an integer $k$ are given.
+\item Vertices are numbered from $0$ to $n-1$ and edges from $0$ to $m-1$. 
+\item For each couple (edge, vertex): an integer $b_{i,j}$ is defined as $b_{i,j}=1$ if edge $i$ is incident to vertex $j$, and $b_{i,j}=0$ if not.
+\item The set $A$ is build in the following manner, with a constant $b \geq 4$:
+
+\begin{itemize}
+\item For each vertex $j$: define $$a_j =b^m+\Sigma_{i=0}^{m-1}b_{i,j}b^i$$.
+\item For each edge $j$ : let $b_j = b^j$. 
+\item The set $A$ contains $a_0,\dots,a_{n-1}$ and $b_0,\dots,b_{m-1}$. The integer $t$ is defined as: $$t = kb^m + 2\Sigma_{i=0}^{m-1} b^i$$.
+\end{itemize}
+\end{itemize}
+
+
+Questions:
+\begin{enumerate}
+\item Show that the \emph{subset sum} problem belongs to the NP class.
+\item Compute the subset sum instance obtained from the following graph:
+\begin{center}
+\includegraphics[scale=0.3]{graph.png}
+\end{center}
+\item Show that, if $G$ has a cover $S$ with cardinality $k$ then there exists a subset $X \subseteq A$ such that $\Sigma_{a \in X} a = t$.
+\item Show that if there exists a subset $X \subseteq A$ such that $\Sigma_{a \in X} a = t$ then $G$ admits a cover $S$ with cardinality $k$.
+\item What can be concluded?
+\end{enumerate}
+
+
+
+\end{exo}
+
+\end{document}

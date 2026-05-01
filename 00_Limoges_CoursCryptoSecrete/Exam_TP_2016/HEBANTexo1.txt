@@ -1,0 +1,52 @@
+"-"^80;
+"HEBANT Chloe", " "^50, "07/02/17";
+" "^30, "Exam 2017";
+"";
+"";
+
+
+//EXERCICE 1
+
+
+// premier generateur base sur RSA 
+// RSA est une fonction a sens unique dont le bit de poids le plus faible est sur. 
+//la fonction qui donne le bit de poids faible d'une sortie de RSA est un predicat hard core 
+
+//on definit les elements publiques de RSA:
+p := RandomPrime(512);
+q := RandomPrime(512);
+N := p*q;
+e := 2^16 + 1;
+
+//on definti la cle privee:
+phi := (p-1)*(q-1);
+d := InverseMod( e, phi);
+
+//on choisit un message aleatoire:
+m := Random(N);
+
+/*
+//on definit une liste qui va contenir toute la generation bits
+l := [];
+
+for i in [0..1000 by 1] do
+	m := Modexp( m, e, N);
+	Append(~l, m mod(2));
+end for;
+
+//on affiche la liste:
+l;
+&+l; //on fait la somme de tous les elements de l, c'est a dire qu'on compte le nombre de 1 dans la liste et on l'affiche
+"";*/
+
+// sous forme de fonction cela donne :
+gen1 := function(seed,e,N,nb_bits)
+	l := [];
+	for i in [0..nb_bits by 1] do
+		seed := Modexp( seed, e, N);
+		Append(~l, seed mod(2));
+	end for;
+	return l;
+end function;
+
+gen1(m,e,N,1000);

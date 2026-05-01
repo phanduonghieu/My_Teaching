@@ -1,0 +1,14 @@
+
+On recopie l'ensemble des informations dont on a besoin depuis les programmes précédents : E, P, k et les deux premières valeurs t1 et t2 du fichier suiteGeneree
+
+Pour commencer on calcule l'inverse de k modulo n (l'ordre de la courbe).
+
+On sait que t1 est la coordonnée x du point r1*k*P : on se sert de l'équation de la courbe pour retrouver le point entier.
+
+On multiplie ensuite ce point par l'inverse de k mod n, pour obtenir le point r1*P : sa coordonnée x est le secret s1.
+
+On peut alors se servir de ce secret pour calculer l'ensemble de la suite chiffrante.
+
+Un exemple de valeurs de t se trouve dans le fichier "suiteCalculee".
+
+En utilisant la commande "diff suiteGeneree suiteCalculee" on constate que les deux fichiers sont bien identiques !

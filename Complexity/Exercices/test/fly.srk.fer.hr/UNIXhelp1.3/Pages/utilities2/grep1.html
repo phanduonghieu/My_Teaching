@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN//2.0">
+<HTML>
+<!-- Copyright University of Edinburgh -->
+<!-- Version 1.3 -->
+<!-- utilities2/grep1.html -->
+
+<HEAD>
+<TITLE>Examples of using the grep command</TITLE>
+</HEAD>
+
+<BODY>
+<H1>Examples of using the grep command</H1>
+
+<P>To search a file for a simple text string:</P>
+
+<PRE WIDTH=80>   <STRONG>grep copying help</STRONG>
+</PRE>
+
+<P>This searches the file <SAMP>help</SAMP> for the string 
+<SAMP>copying</SAMP> and displays each line on your terminal.</P>
+
+<HR>
+
+<P>To search a file using regular expression:</P>
+
+<PRE WIDTH=80>   <STRONG>grep -n '[dD]on\'t' tasks</STRONG>
+</PRE>
+
+<P>This uses a regular expression to find and display each
+line in the file <SAMP>tasks</SAMP> that contains the pattern 
+<SAMP>don't</SAMP> or <SAMP>Don't</SAMP>. The line number for each line is
+also displayed.</P>
+
+<P>The expression is <A HREF="../commanz/cmd2.2.html">quoted</A>
+to prevent the shell expanding the metacharacters <SAMP>[</SAMP>, 
+<SAMP>]</SAMP> and <SAMP>'</SAMP>.  Double quotes are used to quote the
+single quote in dDon't.</P>
+
+<HR>
+
+<P>To use the output of another command as input to
+the grep command:</P>
+
+<PRE WIDTH=80>   <STRONG>ls -l | grep '^d........x'</STRONG>
+</PRE>
+
+<P>This lists all the directories in the current directory
+for which other users have execute permission.</P>
+
+<P>The expression is <A HREF="../commanz/cmd2.2.html">quoted</A>
+to prevent the shell interpreting the <SAMP>^</SAMP> metacharacter.</P>
+
+<HR>
+
+<P>To redirect the results of a search to a file:</P>
+
+<PRE WIDTH=80>   <STRONG>grep Smith /etc/passwd &gt smurffs</STRONG>
+</PRE>
+
+<P>This searches the <SAMP>passwd</SAMP> file for each occurrence
+of the name <SAMP>Smith</SAMP> and places the results of this search
+in the file <SAMP>smurffs</SAMP>. There being a lot of Smiths
+everywhere this is quite a large file.</P>
+
+<!--Footer-->
+<HR>
+<ADDRESS>
+<A HREF="../index.html"><IMG SRC="../Images/weetop.gif" ALT="[Home]"></A>
+<A HREF="http://fly.cc.etf.hr/cgi-bin/unixhelp_search"><IMG SRC="../Images/weesearch.gif" ALT="[Search]"></A>
+<A HREF="../index/index.html"><IMG SRC="../Images/weeindex.gif" ALT="[Index]"></A>
+ This site maintained by
+<A HREF="mailto:ivac@fly.cc.etf.hr">ivac@fly.cc.etf.hr</A>
+
+</ADDRESS>
+
+</BODY>
+</HTML>

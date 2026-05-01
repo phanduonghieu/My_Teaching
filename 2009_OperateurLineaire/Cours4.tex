@@ -1,0 +1,1125 @@
+%\documentclass[xcolor=table..]{beamer}
+%\usepackage[latin1]{inputenc}
+%\usetheme{CambridgeUS}
+\documentclass[xcolor=pdftex,dvipsnames,table]{beamer}
+\mode<presentation>
+{
+  %\usetheme{Warsaw}
+  %\usetheme{CambridgeUS}
+  \usetheme{Boadilla}
+\usecolortheme{beaver}
+  % or ...
+
+  %\setbeamercovered{transparent}
+  % or whatever (possibly just delete it)
+}
+
+
+\usepackage[english]{babel}
+% or whatever
+
+\usepackage[latin1]{inputenc}
+% or whatever
+
+\usepackage{times,xcolor,amsfonts}
+%\usepackage[T1]{fontenc}
+% Or whatever. Note that the encoding and the font should match. If T1
+% does not look nice, try deleting the line with the fontenc.
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calB}{\mathcal{B}}
+
+\newcommand{\Det}{\mathsf{Det}}
+
+
+
+\newcommand{\clA}{blue!50}
+\newcommand{\clB}{red!40}
+\newcommand{\clC}{green!40}
+
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+
+
+
+\title[Opérateurs linéaires]{Cours Opérateurs linéaires}
+\author{Duong Hieu Phan}\institute{University of Paris 8}
+
+%\subtitle{Include Only If Paper Has a Subtitle}
+
+\author[{Duong Hieu Phan}] % (optional, use only with lots of authors)
+{\structure{Duong Hieu Phan}\\}
+% - Give the names in the same order as the appear in the paper.
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+\institute[Paris 8] % (optional, but mostly needed)
+{
+  \url{hieu.phan@univ-paris8.fr} %Université Paris 8 %\logo{\includegraphics[height=0.5cm]{logo_p8.jpg}}
+}%
+% - Use the \inst command only if there are several affiliations.
+% - Keep it simple, no one is interested in your street address.
+
+\date[Cours de Licence] % (optional, should be abbreviation of conference name)
+{26 octobre 2009}
+% - Either use conference name or its abbreviation.
+% - Not really informative to the audience, more for people (including
+%   yourself) who are reading the slides online
+
+\subject{}
+% This is only inserted into the PDF information catalog. Can be left
+% out. 
+
+
+
+% If you have a file called "university-logo-filename.xxx", where xxx
+% is a graphic format that can be processed by latex or pdflatex,
+% resp., then you can add a logo as follows:
+
+% \pgfdeclareimage[height=0.5cm]{university-logo}{university-logo-filename}
+% \logo{\pgfuseimage{university-logo}}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>{Outline}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+% If you wish to uncover everything in a step-wise fashion, uncomment
+% the following command: 
+
+%\beamerdefaultoverlayspecification{<+->}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+%   You might wish to add the option [pausesections]
+\end{frame}
+
+%\section{Présentation des cours}
+
+
+
+\section{Révisions du cours ``Algèbre linéaire''}
+%\begin{frame}
+% \frametitle{Révisions du cours ``Algèbre linéaire''}
+%\begin{block}{Les sujets principaux}
+%\begin{itemize}
+%\item Espaces vectoriels, dimension
+%\item Résolution de systèmes d'équations linéaires.
+%\item Applications linéaires, noyau, image.
+%\end{itemize}
+%\end{block}
+%\end{frame}
+%
+%
+%\begin{frame}
+% \frametitle{Présentation du cours ``Opérateurs linéaires''}
+%\begin{block}{Les sujets principaux}
+%\begin{itemize}
+%\item Déterminants
+%\item Valeurs propres, sous-espaces propres,
+%\item Polynôme caractéristique, décomposition des endomorphismes, théorème de Cayley Hamilton
+%\end{itemize}
+%\end{block}
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Espace vectoriel: Intuitition}
+%\begin{block}{Intuitition}
+%un problème est linéaire si chaque fois que l'on a deux solutions $u$ et $v$ au problème, alors $u+v$ et $\lambda u$, où lambda est un nombre réel ou complexe, sont aussi solutions du problème. 
+%\end{block}
+%\begin{block}{}
+%En mathématiques, l'axiomatisation des problèmes linéaires se fait par la définition de la structure d'{\bf espace vectoriel}
+%\end{block}
+%\pause
+%\begin{block}{}
+%une situation usuelle dans la plupart des sciences : on remplace ainsi un phénomène complexe par un problème plus facile à résoudre\\
+%$\to$
+%modélisation par une approche linéaire
+%\end{block}
+%
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Espace vectoriel}
+%\begin{block}{langage géométrique, langage algébrique}
+%Soit $(O, \vec i, \vec j)$ un repère du plan ; $M$ et $M'$ deux points de coordonnées $(a,b)$ et $(a',b')$.\pause Alors les vecteurs $\overrightarrow{OM}$ et $\overrightarrow{OM'}$ s'écrivent :
+%$$\overrightarrow{OM}= a\vec i + b\vec j \quad\quad \text{et} \quad\quad \overrightarrow{OM'}= a'\vec i + b'\vec j $$
+%\pause
+%On sait faire : la somme de ces deux vecteurs ; les multiplier par un nombre réel $\lambda$ \\
+%Ces opérations géométriques sur les vecteurs se traduisent par des opérations algébriques sur leurs coodonnées :
+%\begin{tabular}{|c|c|c|c|c|}
+%\hline
+%Vecteurs &	$\overrightarrow{OM}$&	$\overrightarrow{OM'}$&	$\overrightarrow{OM}+\overrightarrow{OM'}$&	$\lambda \overrightarrow{OM}$\\
+%\hline
+%Coordonnées &	$(a,b)$&	$(a',b')$&	$(a+a',b+b')$&	$(\lambda a,\lambda b)$\\
+%\hline
+%\end{tabular}
+%\pause\\
+%\alert{Aspect algébrique :} Il est alors facile à considérer des vecteurs avec $n$ coordonnées de façon analogue.
+%\end{block} 
+%\end{frame}
+%
+%
+%
+%\begin{frame}
+% \frametitle{Espace vectoriel: Définition formelle}
+%\begin{block}{}
+%Soit $K$ un corps . Une structure d'espace vectoriel sur $K$ ( ou structure de $K$-espace vectorie ) est la donnée de: 
+%\begin{enumerate}
+%\item un ensemble non vide $E$ 
+%\item Une loi de composition interne
+%$$+: E\times E \longrightarrow E,$$ faisant de $(E,+)$ un groupe  commutatif 
+%\pause
+%\item Une loi de composition externe à domaine $K$
+%$$\bullet : K\times E \longrightarrow E,$$ vérifiant les propriés suivantes: 
+%\begin{itemize}
+%\item $\forall x\in E, 1\bullet x =x$
+%\item $ \forall \lambda, \mu \in K, \forall x\in E, (\lambda\mu)\bullet x = \lambda\bullet (\mu\bullet x)$
+%\item $  \forall \lambda, \mu \in K, \forall x\in E,
+%(\lambda+\mu)\bullet x = \lambda\bullet x + \mu\bullet x$
+%\item $ \forall \lambda \in K, \forall x, \ y \in E,
+%\lambda\bullet (x+y)=\lambda\bullet x +\lambda\bullet y$
+%\end{itemize}
+%\end{enumerate}
+%
+%\end{block}
+%\end{frame}
+%
+%
+%
+%
+%
+%%\begin{frame}
+%% \frametitle{Exercice}
+%%\begin{block}{}
+%%Soit $S$ l'ensemble d'applications $ f: \mathbb{R} \to \mathbb{R}$,
+%%avec les règles de l'addition et la multiplication par scalaire comme suit :
+%%\begin{itemize}
+%%\item Si $f_1$ et $f_2$ sont deux applications dans $S$, $f_1+f_2$ est une application $f:\mathbb{R} \to \mathbb{R}$ telle que $f(x)=f_1(x)+f_2(x)$ pour tout $x$ appartenant à $\mathbb{R}$. 
+%%\item Si $f$ est une application dans $S$ et si $a$ est un nombre réel, $af$ est une application de $\mathbb{R}$ à $\mathbb{R}$ telle que $(af)(x)=a f(x)$ pour tout $x$ appartenant à $\mathbb{R}$. 
+%%\end{itemize} 
+%%Est-ce que S muni des règles ci-dessus est un espace vectoriel sur $\mathbb{R}$?\\
+%%\pause
+%%Réponse : 
+%%%Entrez votre réponse :
+%%%\begin{enumerate}
+%%%\item Non. Certains éléments n'ont pas d'opposé
+%%%\item Non. La distributivité n'est pas vérifiée
+%%%\item Non. La multiplication par scalaire n'est pas bien définie
+%%%\item Oui. C'est bien un espace vectoriel
+%%%\end{enumerate}
+%%\end{block}
+%%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Espace vectoriel : examples importants}
+%\begin{block}{}
+%\begin{itemize}
+%\item  $E=K^n ( K=\RR ou K=\CC, n\in \NN^*)$ est un $K$-espace vectoriel.\pause
+%\item $E= \CC^n$ est un $\RR$-espace vectoriel.\pause
+%
+%\item $E=K[X]$ est un $K$-espace vectoriel.\pause
+%
+%\item L'ensemble $E=K^{\NN}$ des suites infinies d'éléments de $K$ est un $K$-espace vectoriel.\pause
+%
+%\item Soient $A$ et $E={\cal F}(A,K)$ l'ensemble des applications de $A$ dans $K$. Alors $E$ est un $K$-espace vectoriel. Cas particuliers : $A=\{1,2,\ldots, n\}, \NN, \RR ou \CC$. 
+%\end{itemize}
+%\end{block}
+%\end{frame}
+%
+%
+%\begin{frame}
+% \frametitle{Exercice:}
+%\begin{block}{Matrice}
+%Soit $S$ l'ensemble des matrices réelles $2\times 2$. Sur $S$, on définit la multiplication par scalaire comme suit. Si $M$ est une matrice dans S et si a est un nombre réel, la multiplication de $M$ par le scalaire a est définie comme étant la matrice $AM$, où $A=\left ( \begin{array}{cc} 0 & a\\ a&0\end{array}\right)$.
+%
+%Est-ce que $S$ muni de l'addition habituelle des matrices et cette multiplication par scalaire est un espace vectoriel sur $\RR$? \\
+%\pause
+%\alert{Réponse : NON. La multiplication par scalaire n'est pas associative}
+%\end{block}
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Exercice:}
+%\begin{block}{Multiplier/diviser}
+%Soit $S$ l'ensemble de couples $(x,y)$ de nombres réels. On définit l'addition et la multiplication par scalaire sur $S$ comme suit :
+%\begin{itemize}
+%\item Pour tous $(x_1,y_1)$ et $(x_2,y_2)$ appartenant à $S$, on définit $(x_1,y_1)+(x_2,y_2) = (x_1+x_2,y_1+y_2)$.
+%\item Pour tout $(x,y)$ appartenant à $S$ et tout nombre réel $a$, on définit $a(x,y) = (x/a , y/a)$ si $a$ n'est pas nul, et $0(x,y)=(0,0)$. 
+%\end{itemize}
+%Est-ce que $S$ muni des règles ci-dessus est un espace vectoriel sur $\RR$ ? \\
+%\pause
+%\alert{Réponse : NON. La distributivité n'est pas vérifiée.}
+%\end{block}
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Exercice:}
+%\begin{block}{Cercle}
+%Soit $S$ l'ensemble de cercles dans le plan (cartésien), avec des règles d'addition et de multiplication par scalaire comme suit.
+%\begin{itemize}
+%
+%\item Si $C_1$ (resp. $C_2$) est un cercle au centre $(x_1,y_1)$ (resp. $(x_2,y_2)$ ) et de rayon $r_1$ (resp. $r_2$), $C_1 + C_2$ sera le cercle au centre $(x_1+x_2,y_1+y_2)$ et de rayon $r_1+r_2$.
+%\item Si $C$ est un cercle au centre $(x,y)$ et de rayon $r$, et si $a$ est un nombre réel, alors $aC$ est un cercle au centre $(ax,ay)$ et de rayon $|ar|$. 
+%\end{itemize}
+%Est-ce que $S$ avec l'addition et la multiplication par scalaire définies ci-dessus est un espace vectoriel sur le corps de nombres réels ?\\
+%\pause
+%\alert{Réponse : NON. Certains éléments n'ont pas d'opposé}
+%\end{block}
+%\end{frame}
+%
+%
+%\begin{frame}
+% \frametitle{Sous-espaces vectoriels}
+%\begin{block}{Définition}
+%Soit $E$ un $K$-espace vectoriel. Une partie $F$ de $E$ est un sous-espace vectoriel de $E$ (en abregé sev) si :
+%\begin{enumerate}
+%\item $0_E\in F$ ;
+%\item Pour tous $u$ et $v$ dans $F$, $u+v\in F$ ;
+%\item Pour tous $\lambda\in K$ et $u\in F, \lambda u \in F$.
+%\end{enumerate}
+%\end{block}
+%
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Combinaisons linéaires }
+%\begin{block}{Définition}
+%  Soit $E$ un espace vectoriel, soient vecteurs $u_1,\ldots u_n$ de $E$
+%On appelle combinaison linéaire de $u_1,\ldots u_n$ tout vecteur = $x = a_1 u_1 + \ldots + a_n u_n$ avec $a_1 , \ldots a_n \in K$ ) 
+%
+%\end{block}
+%\pause
+%\begin{block}{Propriété}
+%Ensemble des combinaisons linéaires
+%$$F = \{ x = a_1 u_1 + \ldots + a_n u_n | a_1 , \ldots a_n \in K  \}$$
+%est un sous-espace vectoriel de $E$ 
+%\end{block}
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Familles génératrices - Familles libres  }
+%\begin{block}{Familles génératrices}
+%Le sous-espace vectoriel $$F = { x = a_1 u_1 + \ldots + a_n u_n/a_1 , \ldots a_n \in K  }$$
+%est engendré par $u_1,\ldots u_n$. On dit que $G = \{u_1,\ldots, u_n\}$ est une famille génératrice de $F$.
+%\end{block}\pause
+%\begin{block}{Relations libres}
+%On appelle relation linéaire entre les vecteurs $u_1,\ldots u_n$ toute relation de la forme $a_1 u_1 + \ldots + a_n u_n = 0$.\\
+%La relation triviale est $0 u_1 + \ldots + 0 u_n =0$.
+%\end{block}\pause	
+%\begin{exampleblock}{Familles libres}
+%On dit que $u_1,\ldots u_n$  une famille libre si et seulement si la seule relation linéaire entre $u_1,\ldots u_n$ est la relation triviale. Sinon la famille est liée. 
+%\end{exampleblock}
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Bases et dimensions}
+%\begin{block}{Base}
+%$A =\{u_1,\ldots, u_n\}$ est une base de $E$ si et seulement si $A$ est libre est génératrice. $n$ est donc la dimension de $E$.
+%\end{block}\pause
+%\begin{block}{Proposition}
+%Soit $E$ un espace vectoriel de dimension $n$
+%\begin{enumerate}
+%\item Si $\{u_1,\ldots, u_r\}$ est libre alors \pause $r\leq n$\pause
+%\item Si $\{u_1,\ldots, u_p\}$ est une famille génératrice de $E$ alors \pause $p\geq n$\pause
+%\item Si $\{u_1,\ldots, u_r\}$ est libre et si $r = n$ alors \pause $\{u_1,\ldots, u_r\}$ est une base de $E$\pause.
+%\item Si $\{u_1,\ldots, u_p\}$ est génératrice et si $p = n$ alors \pause $\{u_1,\ldots, u_p\}$ est une base de $E$.
+%\end{enumerate}
+%\end{block}
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Sous-espace supplémentaire}
+%\begin{block}{Sous-espace supplémentaire}
+%Considérons un espace vectoriel $E$ sur un corps $K$ et un sous-espace vectoriel $F$ de $E$.\\
+%\pause
+%On dit que:\\
+%$F'$ est un supplémentaire de $F$ dans $E$ si on peut trouver une base $\mathcal{B}$ de $F$, une base $\mathcal{B'} $ de $F'$ telles que $\mathcal{B} \cup \mathcal{B'}$ est une base de $E$.
+%\end{block}
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Sous-espace supplémentaire}
+%\begin{block}{Théorème}
+%
+%Les propriétés suivantes sont équivalentes :
+%\begin{enumerate}
+%\item $F$ et $F'$ sont deux sous-espaces vectoriels supplémentaires dans $E$.\pause
+%\item La réunion d'une base de $F$ et d'une base de $F'$ est une base de $E$.\pause
+%\item Tout vecteur de $E$ s'écrit de manière unique comme somme d'un vecteur de $F$ et d'un vecteur de $F'$.\pause
+%\item Tout vecteur de $E$ s'écrit comme somme d'un vecteur de $F$ et d'un vecteur de $F'$ et l'intersection $F \cap F'$ est réduite à $\{0\}$.\pause
+%\end{enumerate}
+%
+%Lorsque l'une de ces propriétés est vraie, on écrit $E = F \oplus F'$ et on dit que $E$ est la somme directe de $F$ et $F'$. Dans ce cas, si $E$ est de dimension finie, on a : $$dimE = \mbox{dim}F+\mbox{dim}F'$$.
+%\end{block}
+%\end{frame}
+%
+%
+%\begin{frame}
+% \frametitle{Exemples}
+%\begin{block}{}
+%\begin{itemize}
+%\item Soit $E$ un $K$-espace vectoriel. Alors $\{0\}$ et $E$ sont des sous-espaces vectoriels vectoriels de $E$, appelés les sous-espaces vectoriels triviaux de $E$.\pause
+%\item Soient$a, b$ et $c$ trois nombres réels et $F=\{(x,y)\in \RR^2 \vert ax+by=c\}$. Alors $F$ est un sous-espaces vectoriel de $\RR^2$ si et seulement si $c=0$.  \pause
+%\item L'ensemble des suites réelles convergentes est un sous-espaces vectoriel du espace de toutes les suites à valeurs dans $\RR$. 
+%\end{itemize}
+%\end{block}
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Exercice}
+%\begin{block}{}
+%Soit $E$ l'espace vectoriel sur $\RR$ des fonctions réelles
+%$$f: \RR -> \RR ,$$
+%et soit $F$ le sous-ensemble de $E$ composé des fonctions $f(x)$ telles que $f(-x)f(x)=0$ pour tout $x$.
+%
+%Est-ce que $F$ est un sous-espace vectoriel de $E$ ? 
+%\end{block}
+%\end{frame}
+%
+%
+%\begin{frame}
+% \frametitle{Résolution de systèmes d'équations linéaires}
+%\begin{block}{Systèmes d'équations linéaires}
+%Soient $p\geq 1$ et $n\geq 1$ deux nombres entiers. On appelle  système linéaire de $p$ équations  (scalaires)  à $n$ inconnues à coefficients dans un corps $K$  un ensemble d'équations de la forme $(S)$ :
+%$$
+%(S) \left\{\begin{array}{rcrcrcl} a_{1,1}x_1&+&\cdots&+&a_{1,n}x_n&=&b_1\\ a_{2,1}x_1&+&\cdots&+&a_{2,n}x_n&=&b_2\\ \vdots&&\vdots&&\vdots&&\vdots \\ a_{p,1}x_1&+&\cdots&+&a_{p,n}x_n&=&b_p \end{array} \right.
+%$$
+%\end{block}
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Systèmes d'équations linéaires}
+%La  matrice $p\times n$ à coefficients dans $K$  :
+%$$A=\left(\begin{array}{cccc} a_{1,1} & a_{1,2} & \ldots & a_{1,n} \\ a_{2,1} & a_{2,2} & \dots & a_{2,n} \\ \vdots & \vdots & \vdots & \vdots \\ a_{p,1} & a_{p,2} & \ldots & a_{p,n} \end{array} \right)$$
+%est appelée la matrice du système linéaire $(S)$. Soit $B=(b_i)_{1\leq i\leq p}$ le vecteur colonne second membre de $(S)$. L'écriture matricielle du système est $$AX=B$$
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Elimination de Gauss}
+%Soit le système d'équations suivant :
+%
+%$$\left\{\begin{array}{*{7}{c}} x &-& 2y &+& 3z &=& 12 \\ 3x &+& 2y &+&z &=& 12 \\ 2x &-& y &-& z &=& -1 \\ \end{array}\right.$$
+%Elimination de Gauss :
+%$
+%\left(\begin{array}{ccc|c} \alert{1} & -2 & 3 & 12 \\ 3 & 2 & 1 & 12 \\ 2 & -1 & -1 & -1 \end{array}\right)\pause
+%\Rightarrow \left(\begin{array}{ccc|c} 1 & -2 & 3 & 12 \\ 0 & \alert{8} & -8 & -24 \\ 0 & 3 & -7 & -25 \end{array}\right) \pause
+%$\\
+%$
+%\Rightarrow \left(\begin{array}{ccc|c} 1 & -2 & 3 & 12 \\ 0 & \alert{1} & -1 & -3 \\ 0 & 3 & -7 & -25 \end{array}\right) \pause
+%\Rightarrow \left(\begin{array}{ccc|c} 1 & -2 & 3 & 12 \\ 0 & 1 & -1 & -3 \\ 0 & 0 & -4 & -16 \end{array}\right) 
+%$\\
+%On obtient donc $z = 4$, puis $y=1$ et $x=2$.
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Exercice : élimination de Gauss}
+%Résoudre le système d'équations suivant :
+%$$\left\{\begin{array}{*{7}{c}} x &+& 2y &-& 3z &=& 1 \\ 4x &+& y &+&2z &=& 11 \\ 2x &-& y &+& z &=& 1 \\ \end{array}\right.$$\pause
+%Solution :
+%$
+%\left(\begin{array}{ccc|c} \alert{1} & 2 & -3 & 1 \\ 4 & 1 & 2 & 11 \\ 2 & -1 & 1 & 1 \end{array}\right)\pause
+%\Rightarrow 
+%\left(\begin{array}{ccc|c} 1 & 2 & -3 & 1 \\ 0 & \alert{-7} & 14 & 7 \\ 0 & -5 & 7 & -1 \end{array}\right)\pause
+%$\\
+%$
+%\Rightarrow \left(\begin{array}{ccc|c} 1 & 2 & -3 & 1 \\ 0 & \alert{1} & -2 & -1 \\ 0 & -5 & 7 & -1 \end{array}\right)\pause
+%\Rightarrow \left(\begin{array}{ccc|c} 1 & 2 & -3 & 1 \\ 0 & 1 & -2 & -1 \\ 0 & 0 & -3 & -6 \end{array}\right)
+%$\\
+%On obtient donc $z = 2$, puis $y=3$ et $z=2$.
+%\end{frame}
+%
+%
+%\begin{frame}
+% \frametitle{Applications linéaires}
+%\begin{block}{Définition}
+%Soient $E$ et $F$ deux espaces vectoriels sur le même corps $K$. Une application $f : E \to F$  est une  application linéaire si :
+%\begin{enumerate}
+%\item pour tous $u$ et $v$ dans $E$, $f(u+v) = f(u) + f(v)$ ;
+%\item pour tous $u$ dans $E$ et $\lambda \in K, f(\lambda u) = \lambda f(u)$.
+%\end{enumerate}
+%\end{block}
+%\pause
+%\begin{exampleblock}{Cas particuliers. }
+%Soit $f$  une application linéaire.
+%\begin{itemize}
+%\item Si $F$ est le corps $K$, on dit que f est une {\em forme linéaire} sur $E$.
+%\item Si $E = F$, on dit que $f$ est un {\em endomorphisme} de $E$.
+%\item Si $f$ est bijective, on dit que $f$ est un {\em isomorphisme} de $E$ dans (ou sur) $F$.
+%\item Si $f$ est bijective et $E = F$, on dit que $f$ est un {\em automorphisme} de $E$.
+%\end{itemize}
+%\end{exampleblock}
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Applications linéaires: propriétés}
+%\begin{block}{Proposition}
+%Soient $E$ et $F$ deux espaces vectoriels sur le même corps $K$ et $f : E \to F$ une  application linéaire. Alors :
+%\begin{enumerate}
+%\item $f(0) = 0$ et pour tout $u \in E, f(-u) = -f(u)$. 
+%\item Pour tous $\lambda_1, \lambda_2, \ldots \lambda_{n}$ dans $K$ et $u_1, u_2, \ldots u_n$ dans $E$, on a :
+%$$
+%f( \lambda_1 u_1 + \lambda_2 u_2 + \cdots + \lambda_n u_n) = \lambda_1f(u_1) + \lambda_2 f(u_2) + \cdots + \lambda_n f(u_n). 
+%$$
+%\item Si $G$ est un sous-espace vectoriel de $E$, alors $f(G)$ est un sous-espace vectoriel de $F$. 
+%\end{enumerate}
+%
+%\end{block}
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Exercice: Applications linéaires}
+%\begin{block}{}
+%Considérons l'application linéaire $f : \mathbb{R}^3 \to \mathbb{R}^3$, telle que :
+%\begin{eqnarray*}
+%f (2,-1,-3)	&=&	(1,17,13)\\
+%f (-8,6,5)	&=&	(-61,-105,-42)\\
+%f (6,-3,-1)	&=&	(59,75,39)
+%\end{eqnarray*}
+%\end{block}
+%Calculez l'image par $f$  du vecteur $v=(5,-8,6)$. 
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Image et Noyau des Applications linéaires}
+%\begin{block}{Proposition et définition }
+%Soient $E$ et $F$ deux espaces vectoriels sur le même corps $K$ et $f : E \to F$ une  application linéaire.
+%\begin{enumerate}
+%\item L'ensemble $Ker \ f= \{u\in E, f(u)=0\}$ est un sous-espace vectoriel de $E$, appelé le noyau de $f$.\pause
+%\item L'ensemble $Im \ f = f(E)=\{f(u), u\in E\}$ est un sous-espace vectoriel de $F$, appelé l'image de $f$. 
+%\end{enumerate}
+%\end{block}
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Applications linéaires : Injectivité, surjectivité}
+%\begin{block}{Proposition}
+%Soient $E$ et $F$ deux espaces vectoriels sur le même corps $K$ et $f : E \to F$ une  application linéaire.
+%\begin{enumerate}
+%\item $f$ est injective si et seulement si $Ker \ f = \{0\}$.\pause
+%\item $f$ est surjective si et seulement si $Im \ f = F$.  \pause
+%\item $f$ est un isomorphisme si et seulement si $Ker \ f=\{0\}$ et $Im \ f=F$. 
+%\end{enumerate}
+%
+%\end{block}
+%\end{frame}
+%
+%
+%%\begin{frame}
+%% \frametitle{Matrice associée à une application linéaire}
+%%\begin{block}{Définition}
+%%\begin{itemize}
+%%\item Soient $E$ et $F$ deux espaces vectoriels de dimension finie $n \in \NN^*$ et $p \in \NN^*$, respectivement. 
+%%\item Soit $f$  une application linéaire. 
+%%\item Choisissons une base $\calB= (u_1, u_2,\ldots, u_n)$ de $E$ et une base $\calB' = (u'_1, u'_2, \ldots, u'_p)$ de $F$. \pause
+%%
+%%\item On appelle  matrice  de $f$ dans les bases $\calB$ et $\calB'$ la matrice $A\in M_{p,n}(K)$, notée $M_{\cal B}^{\cal B'}(f )$ (ou parfois $M(f, {\calB},{\calB'})$), dont la $j$ -ième colonne est constituée par les coordonnées du vecteur $f(u_j)$ dans la base $\calB', 1 \leq j \leq n$. \pause
+%%
+%%\item Lorsque $E = F$ et $\calB = \calB'$, on note $M_{\cal B}^{\cal B'}(f )=M_{\cal B}(f)$.
+%%%\item Propriété: $x\in E$ représenté comme $(x_1,x_2, \ldots, \x_n$ dans la base $\calB$. L'image $f(x)$ dans la base $\calB'$ est:
+%%%$f(x) = f(\sum_1^n x_iu_i) = \sum f(u_i)x_i  = $
+%%\end{itemize}
+%%\end{block}
+%%\end{frame}
+%
+%
+%\begin{frame}
+% \frametitle{Matrice associée à une application linéaire}
+%\begin{block}{}
+%\begin{itemize}
+%\item Soient $E$ et $F$ deux espaces vectoriels (sur $K$) de dimension finie $n \in \NN^*$ et $p \in \NN^*$, respectivement. \pause
+%\item Soit $f : E \to F $  une application linéaire. 
+%\item Choisissons une base $\calB= (u_1, u_2,\ldots, u_n)$ de $E$ et une base $\calB' = (u'_1, u'_2, \ldots, u'_p)$ de $F$. \pause
+%\item Pour $1 \leq j \leq n$, on écrit $f(u_j)$ en base $\calB' $  :
+%$$f(u_j)=a_{1j}u'_1 + a_{2j} u'_2 + \cdots + a_{pj} u'_p,$$
+%c'est-à-dire, si $a_{1j}, a_{2j}, \ldots, a_{pj}$ sont les coordonnées du vecteur $f(u_j)$ dans la base $\calB'$.
+%\pause
+%\item Pour tout $v \in E$, on peut exprimer $v$ de façon unique :
+%$$ v = x_1 u_1 + x_2 u_2 +\cdots + x_n u_n$$
+%\pause
+%%\item Propriété: $x\in E$ représenté comme $(x_1,x_2, \ldots, \x_n$ dans la base $\calB$. L'image $f(x)$ dans la base $\calB'$ est:
+%%$f(x) = f(\sum_1^n x_iu_i) = \sum f(u_i)x_i  = $
+%\end{itemize}
+%\end{block}
+%\end{frame}
+%
+%
+%\begin{frame}
+% \frametitle{Matrice associée à une application linéaire}
+%$v = (x_1,x_2,\ldots,x_n)$ en base $\calB$ :
+%$$ v = x_1 u_1 +x_2 u_2 + \cdots + x_n u_n$$\pause
+%L'objectif est d'exprimer $f(v)$ en base $\calB'$.\pause
+%\begin{eqnarray*}
+%f(v) &=& f(x_1 u_1 +x_2 u_2 + \cdots + x_n u_n) \\
+%&=& x_1f(u_1)+ +x_2 f(u_2) + \cdots + x_nf(u_n)\\ \pause
+%&=& x_1 (a_{11}u'_1 + a_{21} u'_2 + \cdots + a_{p1} u'_p) +\\
+%&& x_2 (a_{12}u'_1 + a_{22} u'_2 + \cdots + a_{p2} u'_p)+\\
+%&& \cdots +\\
+%&& x_n (a_{1n}u'_1 + a_{2n} u'_2 + \cdots + a_{pn} u'_p)\\ \pause
+%&=&  (a_{11}x_1 + a_{12} x_2 + \cdots + a_{1n} x_n)u'_1 +\\
+%&&   (a_{21}x_1 + a_{22} x_2 + \cdots + a_{2n} x_n)u'_2 +\\
+% && \cdots +\\
+%&&  (a_{p1}x_1 + a_{p2} x_2 + \cdots + a_{pn} x_n)u'_p 
+%\end{eqnarray*}
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Matrice associée à une application linéaire}
+%$v = (x_1,x_2,\ldots,x_n)$ en base $\calB$, 
+%l'image $f(v)$ en base $\calB'$ est donc : 
+%\begin{eqnarray*}
+%f(v) &= (& a_{11}x_1 + a_{12} x_2 + \cdots + a_{1n} x_n,\\
+% &&  a_{21}x_1 + a_{22} x_2 + \cdots + a_{2n} x_n\\
+% && \cdots, \\
+%&&  a_{p1}x_1 + a_{p2} x_2 + \cdots + a_{pn} x_n, \\ \pause
+%&=& \left ( \begin{array}{cccc} 
+%a_{11} & a_{12} & \ldots & a_{1n}\\
+%a_{21} & a_{22} & \ldots & a_{2n}\\
+%\vdots & \vdots & \vdots & \vdots\\
+%a_{p1} & a_{p2} & \ldots & a_{pn}
+%\end{array}
+%\right) \times 
+%\left ( \begin{array}{c} 
+%x_1\\
+%x_2\\
+%\cdots\\
+%x_n
+%\end{array}
+%\right) 
+%\end{eqnarray*}
+%
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Matrice associée à une application linéaire}
+%La matrice associée à l'application linéaire $f: E \to F$ est donc :
+%
+%$$
+%M_{\calB}^{\calB'}(f )= A = 
+%\left ( \begin{array}{cccc} 
+%a_{11} & a_{12} & \ldots & a_{1n}\\
+%a_{21} & a_{22} & \ldots & a_{2n}\\
+%\vdots & \vdots & \vdots & \vdots\\
+%a_{p1} & a_{p2} & \ldots & a_{pn}
+%\end{array}
+%\right)
+%$$
+%
+%\end{frame}
+%
+%
+%
+%\begin{frame}
+% \frametitle{Example}
+%\begin{block}{}
+%Prenons $n=2$ et $p=5$. Si on a
+%\begin{eqnarray*}
+%f(u_1) &= &a_{11}u'_1 +a_{2 1} u'_2 +a_{3 1} u'_3 +a_{4 1} u'_4 +a_{5 1} u'_5\\
+%f(u_2)&=&a_{12}u'_1 +a_{2 2} u'_2 +a_{3 2} u'_3 +a_{4 2} u'_4 +a_{5 2} u'_5
+%\end{eqnarray*}
+%c'est-à-dire, si $a_{1 j}, a_{2 j}, a_{3 j}, a_{4 j}, a_{5 j}$ sont les coordonnées du vecteur $f(u_j)$ dans la base $\calB'$, alors :\pause
+%$$
+%M_{\cal B}^{\cal B'}(f )=
+%\left ( \begin{array}{cc} 
+%a_{1 1} &a_{1 2} \\ a_{2 1} &a_{2 2}\\
+%a_{2 1} &a_{2 2} \\ a_{3 1} &a_{3 2} \\ a_{4 1} &a_{4 2} \\ a_{5 1} &a_{5 2} 
+%\end{array}
+%\right)
+%$$
+%\end{block}
+%\end{frame}
+%
+%\begin{frame}
+% \frametitle{Exercice}
+%\begin{block}{Déterminer la matrice associé à une application linéaire}
+%Soient $\{v_1,v_2 \} $ une base de $E$ et $\{w_1,w_2,w_3 \} $ une base de $F$. 
+%\begin{eqnarray*}
+%f(v_1) &=& 3w_1 - 4w_2 +7 w_3 \\
+%f(v_2) &=& 2w_1 - 6w_2 +5 w_3
+%\end{eqnarray*}
+%Déterminer la matrice associé à $f$. Calculer l'image du point $(2,3)$.
+%\end{block}
+%\end{frame}
+%
+%
+%\begin{frame}
+% \frametitle{Exercice: Rotation}
+%\begin{block}{Déterminer la matrice associé à une application linéaire}
+%Consiérons les coordonnées habituelles dans le plan $E$, avec $e_1 =(1,0)$ et $e_2 = (0,1)$ les vecteurs de la base canonique. \\
+%Consiérons $e_1',e_2'$ les vecteurs d'une autre base (rotation à gauche d'un angle $\theta$):
+%\begin{eqnarray*}
+%e_1' &=& (\cos \theta)e_1 + (\sin \theta)e_2 \\
+%e_2' &=& (-\sin \theta)e_1 + (\cos \theta)e_2 
+%\end{eqnarray*}
+%
+%Déterminer la matrice associé à l'application $f : \RR^2 \to \RR^2 $ obtenue en faisant tourner d'un angle $\theta$ :
+%\begin{eqnarray*}
+%f(e_1) &=& e_1' \\
+%f(e_2) &=& e_2' 
+%\end{eqnarray*}
+%Calculer l'image des points $(0,0),(0,1),(1,1),(1,0) $.
+%\end{block}
+%\end{frame}
+
+
+\section{Formes trilinéaires antisymétrique - Déterminants d'ordre 2 et 3}
+
+\begin{frame}
+ \frametitle{Etude de déterminant}
+\begin{block}{Objectif}
+\begin{itemize}
+\item Résoudre un système d'équations linéaires
+\item Rechercher des valeurs propres
+\item Etudier des endomorphismes
+\item ...
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Système d'équations linéaires de Cramer}
+\begin{block}{Définition}
+Un système d'équations linéaires est dit de Cramer ssi 
+\begin{itemize}
+\item le nombre d'équations
+\item le nombre d'inconnues
+\item le rang du système
+\end{itemize}
+sont égaux\\
+\pause
+\alert{Intérêt d'un système de Cramer : il a une solution unique}
+\end{block}
+\pause
+\begin{alertblock}{L'étude de déterminant}
+reconnaître si un systèeme de $n$ équations à $n$ inconnues est de Cramer
+\end{alertblock}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Forme Trilinéaire}
+\begin{block}{Définition}
+Soit $E$ un espace vectoriel sur un corps $K$\\
+Une fonction $f : E \times E \times E \to K$ est une forme trilinéaire ssi elle est linéaire par rapport à chaque variable \\ \pause
+
+\end{block}
+\begin{exampleblock}{Fonction alternée (ou antisymétrique)}
+Une fonction $f : E \times E \times E \to K$ est dite alternée (ou antisymétrique) si elle vérifie $f(x,y,z) = 0$ quand deux des vecteurs $x,y,z$ sont égaux
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Foction trilinéaire et alternée}
+\begin{block}{Proposition}
+Etant donné une fonction $f : E \times E \times E \to K$ trilinéaire et alternée, alors:\\
+$f$ change de signe quand on permute deux vecteurs sans changer les autres:
+$$ \forall x,y,z : f(x,y,z) = - f(y,x,z)$$
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Fonctions multilinéaires}
+\begin{block}{Généralisation de la précédente définition}
+Une fonction $f : E \times \cdots \times E \to K$ est une forme multilinéaire ssi elle est linéaire par rapport à chaque variable. \\ \pause
+
+Une fonction $f : E \times \cdots \times E \to K$ est dite alternée (ou antisymétrique) si elle vérifie $f(x_1,x_2,\dots , x_n) = 0$ quand deux des vecteurs $x_1,x_2,\dots , x_n$ sont égaux.
+
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Examples}
+\begin{block}{Produit scalaire$ f : \RR^n \times \RR^n \to \RR$}
+$$((x_1,x_2,\dots , x_n),(y_1,y_2,\dots , y_n)) \mapsto \sum_{i=1}^n x_iy_i$$
+\pause est bilinéaire et symétrique.
+\end{block}
+\pause
+\begin{block}{Espace dual}
+\begin{itemize}
+\item $E^* = \{ \mbox{formes linéaires } E \to K \}$ est un espace vectoriel. $E^*$ est dit le dual de $E$.
+\item L'application $E^* \times E \to K$ définie par
+$$ (f,x) \mapsto f(x)$$
+ est une forme bilinéaire (avec une extention de la définition pour le cas $E \times F$).
+\end{itemize}
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Théorème 1}
+\begin{block}{}
+Soit $E$ un espace vectoriel de dimension $3$ et $\{b_1,b_2,b_3 \}$ une base de $E$\\
+Toute forme trilinéaire, alternée s'écrit :
+$$
+f(x,y,z) = 
+\left( 
+\begin{array}{l} 
+x_1y_2z_3 - x_1y_3z_2 + x_2y_3z_1-x_2y_1z_3\\
++ x_3y_1z_2 - x_3y_2z_1
+\end{array}
+\right) f(b_1,b_2,b_3)
+$$
+où $x =(x_1,x_2,x_3),y =(y_1,y_2,y_3),z =(z_1,z_2,z_3)$
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Théorème 2}
+\begin{block}{}
+Inversement, toute forme $g : E^3 \to K $ définie par :
+$$
+g	(x,y,z) = 
+\left( 
+\begin{array}{l} 
+x_1y_2z_3 - x_1y_3z_2 + x_2y_3z_1-x_2y_1z_3\\
++ x_3y_1z_2 - x_3y_2z_1
+\end{array}
+\right) \lambda
+$$
+avec $\lambda \in K$ est trilinéaireet et alternée, et si $\lambda \neq 0, g(b_1,b_2,b_3) = \lambda$.  
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Théorème 3}
+\begin{block}{}
+Soit $E$ un espace vectoriel de dimension $3$.\\
+Deux formes trilinéaires, alternées $f_1,f_2 : E^3 \to K $ diffèrent d'une constante, c-à-d, $\exists k\in K, f_2 = kf_1$.
+\end{block}
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{Déterminant}
+\begin{block}{Définition}
+On appelle le nombre 
+$$
+%\begin{array}{l} 
+x_1y_2z_3 - x_1y_3z_2 + x_2y_3z_1-x_2y_1z_3
++ x_3y_1z_2 - x_3y_2z_1
+%\end{array}
+$$
+le déterminant des $3$ vecteurs $x,y,z$ de $E$. \pause
+\end{block}
+\begin{alertblock}{}
+$$\forall (x,y,z) \in E^3, f(x,y,z) = \Det(x,y,z) f(b_1,b_2,b_3) $$
+le déterminant est une application trilinéaireet et alternée vérifiant $\Det(b_1,b_2,b_3) = 1  $
+\end{alertblock}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Exercices: Déterminant d'ordre 3}
+\begin{block}{Exercice 1}
+Démontrer que 
+$$ \Det (A) = \Det(^t A)$$
+
+\end{block}
+\pause
+\begin{block}{Exercice 2 : Déterminant de la matrice de Vandermond}
+Montrer que le déterminant 
+$$
+\left|\begin{array}{ccc} 1 & x & x^2 \\ 1 & a & a^2 \\ 1 & b & b^2 \end{array}\right|
+$$
+est un polynôme du 2ème degré en $x$. Ecriver le sous forme d'un produit de facteur du 1er degré.
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Déterminant et les vecteurs linéairement indépendants}
+\begin{block}{Théorème}
+Soit $E$ un espace vectoriel de dimension $3$ et $\{e_1,e_2,e_3 \}$ une base de $E$.\\ \pause
+Les vecteurs $x,y,z$ forment une base de $E$ si et seulement si $\Det(x,y,z) \neq 0$
+\end{block}
+\pause
+\begin{alertblock}{Démonstration}
+\begin{itemize}
+\item Considérons une application trilinéaire, alternée non nulle (il existe toujours une telle application) $f$ :\\
+\begin{center} $f(x,y,z) = \Det(x,y,z)f(e_1,e_2,e_3) $ \end{center}\pause
+\item Si $\{x,y,z \} $ est une base de $E$, $f(x,y,z) \neq 0$, sinon $f$ est nulle. \pause
+\item Si $\{x,y,z \} $ n'est pas une base de $E$, on peut représenter $x$ comme une combinaison de $y,z$ et en déduite que $f(x,y,z) = 0$, et donc $\Det(x,y,z) = 0$.
+\end{itemize}
+\end{alertblock}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Exercice}
+\begin{block}{Exercice}
+Dans $\RR^3$ on considère les vecteurs 
+$$ x=(1,1,1) \quad y = (2,3,4) \quad z = (4,9,16)  $$
+Montrer de deux façon différente que $\{x,y,z \} $ est une base de $\RR^3$.
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Reconnaître qu'un système est de Crammer}
+\begin{block}{}
+$$
+\left\{\begin{array}{ccccc} 
+a_{11}x_1 & +a_{12}x_2 & + a_{13}x_3&=&b_1\\ 
+a_{21}x_1 & +a_{22}x_2 & + a_{23}x_3&=&b_2\\ 
+a_{31}x_1 & +a_{32}x_2 & + a_{33}x_3&=&b_3 
+\end{array} \right.
+$$
+
+Le système est de Cramer ssi le rang du système de vecteurs $A_1 =^t(a_{11},a_{21},a_{31}),A_2 =^t(a_{12},a_{22},a_{32}),A_1 =^t(a_{13},a_{23},a_{33}) $ est égal à 3.
+
+\end{block}
+\begin{block}{Théorème}
+Ce système est de Cramer ssi $\Det(A_1,A_2,A_3) \neq 0$
+\end{block}
+
+
+
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{Calcul des solutions du système de Cramer}
+\begin{block}{Système}
+$$A_1x_1 + A_2x_2 +A_3x_3 = B $$
+\end{block}
+
+\begin{block}{Solutions}
+$$x_1 = \frac{\Det(B,A_2,A_3)}{\Det(A_1,A_2,A_3)}$$
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Exercices}
+\begin{block}{Résoudre le système suivant}
+$$\left\{\begin{array}{*{7}{c}} 
+3x_1 &+x_2&  &-& x_3 &=& 0 \\ 
+x_1 &-& x_2 &+&2x_3 &=& b \\ 
+x_1 &+& x_2 &-& x_3 &=& 1 \\ \end{array}\right.$$
+
+\end{block}
+\begin{block}{Solution}
+$$ \Det(A) = -2b-4$$
+$$ x_1 = -\frac12, x_2 = b + \frac72, x_3 = b +2$$
+\end{block}
+
+\end{frame}
+
+
+
+%######################
+
+
+\begin{frame}
+ \frametitle{Exercice}
+\begin{block}{}
+Soit $f:E \times E \times E \to K$ une fonction trilinéaire alternée.\\
+On suppose que $\dim E =2$\\
+Montrer que $$ f(x,y,z) = 0, \forall x,y,z \in E$$
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Exercice}
+\begin{block}{Question}
+Que se passe-t-il si $f$ ets bilinéaire et $\dim E = 3$
+\end{block}
+\pause
+\begin{exampleblock}{Solution}
+\begin{eqnarray*}
+f(x,y)  = &&(x_1y_2- y_1x_2)f(e_1,e_2) + (x_1y_3- y_1x_3)f(e_1,e_3) \\
+&&+(x_2y_3- y_2x_3)f(e_2,e_3)
+\end{eqnarray*}
+\end{exampleblock}
+
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{Exercice}
+\begin{block}{Linéaire/Multi-linéaire}
+Soit $f:\RR^3 \to \RR^3$ définie par
+$$f(x,y,z) = (4x-y+z,x+y,2x+3y-z) $$
+Cette application est-elle linéaire? trilinéaire?
+\end{block}
+\end{frame}
+
+\section{Généralisation des déterminants}
+
+
+\begin{frame}
+ \frametitle{Propriété de l'antisymétrie}
+\begin{block}{Permutation des colonnes}
+Soit $M$ une matrice $(n,n)$, que se passe-t-il pour le déterminant si on permute les colonnes de $M$?
+%Soit $f:E \times E \times E \to K$ une fonction trilinéaire alternée.\\
+\end{block}
+
+\pause
+\begin{block}{Première réponse}
+\begin{itemize}
+\item Une echange de deux colonnes: \pause change le signe. C'est une transposition
+\item Pour une permutation quelconque: combinaison des transpositions. \end{itemize}
+\end{block}
+\pause
+\begin{exampleblock}{Propriété}
+Toute permutation $\sigma$ peut s'exprimer comme produit de transpositions.
+\pause
+\alert{Preuve :} par récurrence sur $n$\\
+\pause 
+Attention : il se peut qu'il y a plusieure combinaisons des transpositions.
+\end{exampleblock}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Nombre d'inversions d'une permutation}
+\begin{block}{}
+Pour chaque permutation, on peut compter le nombre d'inversions dans l'ordre des indices en les comparant deux à deux.
+\begin{itemize}
+\item $(1 \quad 3 \quad 2)$ : une inversion
+\item $(2 \quad 3 \quad 1)$ : \pause deux inversion
+\item $(3 \quad 2 \quad 1)$ : \pause trois inversion
+\end{itemize}
+\end{block}
+
+\begin{block}{Signe d'une permutation}
+$$ \epsilon_\sigma = (-1)^{\mbox{nombre d'inversions}} $$
+\end{block}
+
+\begin{exampleblock}{Propriété}
+Toute permutation $\sigma$ peut s'exprimer comme produit de transpositions. La parité du nombre de transposition est déterminé par sa signe (1: pair: -1 : impair)
+\end{exampleblock}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Propriété de l'antisymetrie : réponse}
+\begin{block}{Théorème}
+Pour toute permutation $\sigma$ on a :
+$$ f(x_{\sigma(1)},x_{\sigma(2)},\dots, x_{\sigma(n)} ) = \epsilon_\sigma f(x_1,x_2,\dots,x_n)$$
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Caractériser l'ensembme des fonctions multilinéaires alternées}
+\begin{block}{}
+$$\mathcal{D}_n = \{ \mbox{fonctions multilinéaires alternées} E^n \to K \} $$
+\end{block}
+
+\begin{block}{}
+Soit $\{ b_1,b_2,\dots,b_n \}$ une base de $E$ \\
+et $F$ le sous espace engendré par $b_2,\dots,b_n  $ \\ 
+\pause
+tout $x \in E$ s'écrit d'une manière unique sous la forme :
+ $$ x = x_1b_1 + s, s \in F, x_1 \in K $$
+(avec la notation $x_i$ on écrira $x_i = x_{1i}b_1 + s_i$)
+\end{block}
+
+\end{frame}
+
+
+
+\begin{frame}
+ \frametitle{Première développement}
+\begin{block}{Théorème}
+
+\begin{eqnarray*}
+f(x_1,x_2,\dots,x_n) = && x_{11}f(b_1,s_2,s_3,\dots,s_n) - x_{12}f(b_1,s_1,s_3,\dots,s_n) \\
+&& + \dots \\
+&& + (-1)^{i-1}x_{1i}f(b_1,s_1,\dots,s_{i-1},s_{i+1},\dots s_n) \\
+&&+ \dots + (-1)^{n-1}x_{1n}f(b_1,s_1,\dots,s_{n-1},s_n)
+\end{eqnarray*}
+
+\end{block}
+
+\end{frame}
+
+
+\end{document}
+
+\begin{frame}
+ \frametitle{}
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{}
+\begin{block}{}
+
+\end{block}
+
+
+\begin{block}{}
+\begin{itemize}
+\end{itemize}
+
+\end{block}
+
+\end{frame}
+
+
+\begin{figure}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c||c|c|c|c||c|c|c|c|} 
+\hline
+
+Schemes &\multicolumn{4}{|c|}{$c=O(\log(N))$} &  \multicolumn{4}{|c|}{$c=O(N^{1/4})$} &\multicolumn{4}{|c|}{$c=O(N)$} \\ 
+ 
+\cline{2-13}
+Factors  & SK & C size & E time & D time  & SK & C size & E time & D time  & SK & C size & E time & D time \\ 
+
+\hline
+\end{tabular}
+\end{center}
+
+\caption{Comparision}
+\end{figure}
+
+\begin{frame}
+ \frametitle{TT: How to distinguish erased positions from unreadable position?}
+\begin{block}{}
+For an erased position, adversary is not able to decrypt at all.\\
+For a unreadable position, adversary may choose to decrypt with 0, 1 or don't decrypt. For a *valid ciphertext*, it should however to decrypt with some large probability.\\
+We can thus distinguish erased positions from unreadable positions by sending *valid* ciphertexts. 
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Relaxed condition for Code supporting erasure}
+
+\begin{block}{}
+Suppose one can detect erased position!
+W quite much weaker codition
+\end{block}
+\begin{block}{Good news}
+\begin{itemize}
+\item We can construct a variation of Tardos Code satisfying this relaxed condition
+\item The code with relaxed condition suffices for Traitor Tracing
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Code supporting erasure}
+
+\begin{tabular}{lc} 
+Traitor 1 &\includegraphics[height=.5cm]{fingers-0.pdf}\\
+Traitor 2 &\includegraphics[height=.5cm]{fingers-1.pdf}\\
+Traitor 3 &\includegraphics[height=.5cm]{fingers-2.pdf}\\
+\hline \\
+\pause Pirate & \includegraphics[height=.5cm]{fingers-3.pdf}\\
+\pause P. Eras 1 & \includegraphics[height=.5cm]{fingers-5.pdf}\\
+\pause P. Eras 2 & \includegraphics[height=.5cm]{fingers-6.pdf}\\
+
+\end{tabular}
+\end{frame}
+
+

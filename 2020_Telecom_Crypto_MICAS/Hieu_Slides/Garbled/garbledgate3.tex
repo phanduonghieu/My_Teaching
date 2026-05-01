@@ -1,0 +1,143 @@
+\documentclass[preview]{standalone}
+\usepackage{tikz}
+\usepackage{circuitikz} 
+\usepackage{amsmath,amsfonts,mathtools}
+\usepackage{bm}
+
+\usepackage[textwidth=14cm, textheight=39cm]{geometry}
+\setcounter{figure}{2} 
+
+\begin{document}
+	\hphantom{test}
+\begin{figure}
+	\begin{circuitikz}[inner sep=0pt,font=\tiny]
+		\draw 
+		(0,2) node[or port] (or1) {}
+		(0,4) node[and port] (and1) {}
+		(4,3) node[xor port] (or2) {}
+		(or1.in 1) node[left,yshift=-15pt,xshift=-50pt](h) {$
+				\arraycolsep=2pt\def\arraystretch{1.4}
+				\begin{array}{c||c}
+					\text{Order} & \text{Garbled value} \\ \hline
+					
+					{\color{red}\bullet\color{red}\bullet} &
+					\mathbb{E}_{w_3^1,w_4^1}(\prescript{\color{green}\bullet}{}w_6^1)	
+					\\
+					{\color{red}\bullet\color{green}\bullet} &
+					\mathbb{E}_{\bm{w_3^1,w_4^0}}(\prescript{\color{green}\bullet}{}{}\bm{w_6^1})
+					\\ 
+					{\color{green}\bullet\color{red}\bullet}& 
+					\mathbb{E}_{w_3^0,w_4^1}(\prescript{\color{green}\bullet}{}w_6^1) 
+					\\
+					{\color{green}\bullet\color{green}\bullet} &  \mathbb{E}_{w_3^0,w_4^0}(\prescript{\color{red}\bullet}{}w_6^0) 
+					\\
+				\end{array}
+			$}
+		(or1.in 2) node[left](i) {}
+		
+		(or1.out) node[right,xshift=20pt,yshift=0pt](j) {$ 
+				\arraycolsep=1pt\def\arraystretch{1.5}
+				\begin{array}{c}
+					W_6
+					\\
+					\prescript{\color{red}\bullet}{}w_6^0 /
+					\prescript{\color{green}\bullet}{}{}\bm{w_6^1}
+				\end{array}
+			$}
+		
+		(and1.out) node[right,xshift=20pt,yshift=0pt](j) {$
+				\arraycolsep=1pt\def\arraystretch{1.5}
+				\begin{array}{c}
+					W_5
+					\\
+					\prescript{\color{green}\bullet}{}{}\bm{w_5^0} /
+					\prescript{\color{red}\bullet}{}w_5^1
+				\end{array}
+			$}
+		
+		(or2.out) node[right](j) {}
+		(and1.in 1) node[left,yshift=-10pt,xshift=-50pt](i) {$
+				\arraycolsep=2pt\def\arraystretch{1.4}
+				\begin{array}{c||c}
+					\text{Order} & \text{Garbled value} \\ \hline
+					{\color{red}\bullet\color{red}\bullet} &
+					\mathbb{E}_{w_1^1,w_2^0}(\prescript{\color{green}\bullet}{}w_5^0)
+					\\        
+					{\color{red}\bullet\color{green}\bullet} &
+					\mathbb{E}_{w_1^1,w_2^1}(\prescript{\color{red}\bullet}{}w_5^1)	
+					\\
+					{\color{green}\bullet\color{red}\bullet} &  \mathbb{E}_{\bm{w_1^0,w_2^0}}(\prescript{\color{green}\bullet}{}{}\bm{w_5^0}) 
+					\\
+					{\color{green}\bullet\color{green}\bullet}& 
+					\mathbb{E}_{w_1^0,w_2^1}(\prescript{\color{green}\bullet}{}w_5^0) 
+					\\
+				\end{array}
+			$}
+		(and1.in 2) node[below](j) {};
+		
+		\draw 
+		(or1.in) --++ (-1,0) node[right,yshift=0pt,xshift=-1pt]{$
+				\arraycolsep=1.2pt\def\arraystretch{1.5}
+				\begin{array}{c}
+					W_3
+					\\
+					\prescript{\color{green}\bullet}{}w_3^0 /
+					\prescript{\color{red}\bullet}{}{}\bm{w_3^1}
+				\end{array}
+			$}
+		
+		(or1.in 2) --++ (-1,0) node[right,yshift=-0.5pt,xshift=-1pt]{$
+				\arraycolsep=1.2pt\def\arraystretch{1.5}
+				\begin{array}{c}
+					W_4
+					\\
+					\prescript{\color{green}\bullet}{}{}\bm{w_4^0} /
+					\prescript{\color{red}\bullet}{}w_4^1
+				\end{array}
+			$}
+		(and1.in) --++ (-1,0) node[right,yshift=0pt,xshift=-1pt]{$
+				\arraycolsep=1pt\def\arraystretch{1.5}
+				\begin{array}{c}
+					W_1
+					\\
+					\prescript{\color{green}\bullet}{}{}\bm{w_1^0} /
+					\prescript{\color{red}\bullet}{}w_1^1
+				\end{array}
+			$}
+		
+		(and1.in 2) --++ (-1,0) node[right,yshift=-0.5pt,xshift=-1pt]{$
+				\arraycolsep=1pt\def\arraystretch{1.5}
+				\begin{array}{c}
+					W_2
+					\\
+					\prescript{\color{red}\bullet}{}{}\bm{w_2^0} /
+					\prescript{\color{green}\bullet}{}w_2^1
+				\end{array}
+			$}
+		
+		(or1.out) -|++(2,0) --++(0,0.72) --(or2.in 2)
+		(and1.out) -|++(2,0) --++(0,-0.72) -- (or2.in 1)
+		
+		(or2.out)--++ (0.5,0) node[above,yshift=1pt,xshift=-6pt]{$W_7$}
+		
+		(or2.out) node[right,yshift=2pt,xshift=15pt]{$
+			\arraycolsep=2pt\def\arraystretch{1.4}
+			\begin{array}{c||c}
+				\text{Order} & \text{Garbled value} \\ \hline       
+				{\color{red}\bullet\color{red}\bullet} &
+				\mathbb{E}_{\bm{w_5^1,w_6^0}}(\bm{1})
+				\\
+				{\color{red}\bullet\color{green}\bullet} &
+				\mathbb{E}_{w_5^1,w_6^1}(0)	
+				\\ 
+				{\color{green}\bullet\color{red}\bullet}& 
+				\mathbb{E}_{w_5^0,w_6^0}(0) 
+				\\
+				{\color{green}\bullet\color{green}\bullet} &
+				\mathbb{E}_{w_5^0,w_6^1}(1) 
+				\\
+			\end{array}
+		$};
+	\end{circuitikz}
+\end{figure}
+\end{document}

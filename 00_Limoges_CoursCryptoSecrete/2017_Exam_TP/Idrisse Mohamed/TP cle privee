@@ -1,0 +1,43 @@
+Pailler := function(m)
+	p:=RandomPrime(256);
+	q:=RandomPrime(256);
+	N:=p*q;
+	r:=random( ) mod N;
+	c:=(1+N)^m;
+	c:=c*Modexp(r,N) mod N^2;
+	return c;
+endfunction;
+
+Vote := function( ) 
+	A:=0;
+	B:=0;
+	R:=1;
+	c:=[]
+	v:=[]
+	V := RandomPrime(1000);
+		while V>0 do
+		if(V/2 == 0)
+
+			V:=V div 2;
+			v:=Append(V,0);
+			c:=Append(c,Pailler(m));
+		else
+
+			V:=V div 2;
+			v:=Append(V,1);
+			c:=Append(c,Pailler(m));
+		end if
+	end while;
+	v:=Reverse(v);
+	SetOutputFile("myoutput.txt");
+	for i in [1..#c] do
+		R:=R*c[i];
+	end for;
+	return R;
+endfunction;
+
+Le résultat du chiffrement des votes est contenu dans R
+Donc R = Prod(E(mi,r1)) = E(sum(mi),prod(ri))
+On recherche les mi pour retrouver le vote de chaque individu et trouver qui de A
+ou de B l'emporte. 
+

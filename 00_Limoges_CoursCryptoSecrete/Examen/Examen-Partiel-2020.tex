@@ -1,0 +1,154 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2019-2020}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color,url}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\newcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+%\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+\def\G{\cal G}
+\def\E{\cal E}
+\def\D{\cal D}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+\title{ Master 2 Math - CRYPTIS\\[2mm]
+Examen Partiel - Cryptographie à clée secrète} % 
+\begin{document}
+\maketitle
+%\thispagestyle{empty}
+%\begin{itemize}
+%\item Dur\'ee 3h.
+%\item Manuscrits et documents autoris\'es. Les documents du voisin ne sont pas des documents autoris\'es. 
+%%\item La consultation d'un terminal  mobile (et notamment d'un t\'el\'ephone) est formellement interdite, pour quelque raison que ce soit. 
+%\item Pour chaque programme, on rédigera des explications et on joindra le fichier source magma associé
+%\item Les documents électroniques sont à envoyer par mail à \url{duong-hieu.phan@unilim.fr} avant la fin de l'épreuve 
+%
+%\end{itemize}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\begin{exo}
+
+\section*{Instructions}
+\begin{enumerate}
+   \item Dur\'ee 1h30 (2h avec tier temps).
+ \item Manuscrits et documents autoris\'es. Les documents du voisin ne sont pas des documents autoris\'es. 
+%	\item Les résultats déjà donnés classe peuvent être réutilisés.
+	\item Les solutions doivent être détaillées et les preuves présentées de la manière la plus formelle possible. La clarté de présentation des idées principales dans les preuves et/ou constructions sera prise en compte dans la notation.
+%	\item Chaque question est notée sur 6 points. 
+\end{enumerate}
+
+\section*{Problème 1}
+\section*{Problème 1.1: Hard-core}
+Suppose qu'il existe des fonctions \`a sens unique. Montrer que: pour toute fonction $h:\{0,1\}^* \to  \{0,1\} $, il existe d'une fonction    \`a sens unique  $f : \{0,1\}^* \to  \{0,1\}^* $ telle que $h$ n'est pas un prédicat ``hard-core'' de $f$. 
+\section*{Problème 1.2: Fonction \`a sens unique}
+Soient $f_1,f_2 : \{0,1\}^* \to  \{0,1\}^* $ deux fonctions à sens-unique. Déterminer si les fonctions $F$ définies comme suit sont à sens-unique :
+\begin{enumerate} 
+\item $$F(x) = (f_1(x),f_1(x)\oplus f_2(x))$$
+\item $$F(x||y) = (f_1(f_2(x))\oplus y,f_2(f_1(y))\oplus x ),$$
+(où $|y| \leq |x| \leq |y|+1$, avec $|x|$ est la taille de $x$.)
+\end{enumerate}
+
+\section*{Problème 1.3: Générateur pseudo-aléatoire }
+Soit $G$ un générateur pseudo-aléatoire avec un facteur d'expansion $l(n) = 2n$. Reécrire $G(s) = G_0(s)||G_1(s)$ où $|G_0(s)| = |G_1(s)|$ ($G_0(s)$ est la moitier gauche de $G(s)$ et $G_1(s)$ est la moitier droite de $G(s)$).
+ Déterminer si les fonctions $G'$ définies comme suit sont des générateurs pseudo-aléatoires :
+\begin{enumerate} 
+\item $G'(s) = G_1(G_0(s)) ||G_0(G_1(s)$
+\item  $G'(s_1||s_2) = G_0(G_1(s_1\oplus 10)) ||G_1(G_0( s_1 \oplus s_2)) || s_1$ (où $|s_1| \leq |s_2| \leq |s_1|+1$)
+\end{enumerate}
+
+\section*{Problème 1: Schéma de Feistel modifié}
+\begin{center}
+\includegraphics[scale=0.3]{Feistel_G.png}
+\end{center}
+\paragraph{Structure Feistel modifié.} On considère le schéma de Feistel modifié à 4 branches donné par la figure ci-dessus : les $x_i$ et $y_i$ représentent des blocs de $m$ bits. La taille de l'entrée et de la sortie est donc $4m$.
+\paragraph{Schéma de chiffrement par bloc fondé sur la structure Feistel modifié.} Ce schéma est utilisé sur $r$ tours, à chaque tour $i$ on note $f^s$ la fonction $f$ au tour $s$, sachant que ces fonctions sont dépendantes des clés de tour et changent donc chaque itération.
+
+\paragraph{Questions:}
+\begin{enumerate}
+\item Montrer que ce schémas est inversible quelque soient les fonctions $f^s$. Préciser son inverse.
+\item Étudier la sécurité du schéma à 4 tours, en supposant que les fonctions  $f^s$ sont sûrs (c'est-à-dire des fonctions pseudo-aléatoires avec les sous clés choisis aléatoirement).
+%{\em Indice: considérer la sortie ($y_1$).}
+\end{enumerate}
+
+\end{document}
+
+
+\section*{Problème 1: Fonctions \`a sens unique}
+\section*{Problème 1.1}
+Suppose qu'il existe des fonctions \`a sens unique. Montrer que: pour toute fonction $h:\{0,1\}^* \to  \{0,1\} $, il existe d'une fonction    \`a sens unique  $f : \{0,1\}^* \to  \{0,1\}^* $ telle que $h$ n'est pas un prédicat ``hard-core'' de $f$. 
+\section*{Problème 1.2}
+Soient $f_1,f_2 : \{0,1\}^* \to  \{0,1\}^* $ deux fonctions à sens-unique. Déterminer si les fonctions $F$ définies comme suit sont à sens-unique :
+\begin{enumerate} 
+\item $$F(x) = (f_1(x),f_1(x)\oplus f_2(x))$$
+\item $$F(x||y) = (f_1(f_2(x))\oplus y,f_2(f_1(y))\oplus x ),$$
+(où $|y| \leq |x| \leq |y|+1$)
+\end{enumerate}
+\section*{Problème 2: Générateur pseudo-aléatoire }
+Soit $G$ un générateur pseudo-aléatoire avec un facteur d'expansion $l(n) = 2n$. Reécrire $G(s) = G_0(s)||G_1(s)$ où $|G_0(s)| = |G_1(s)|$.
+ Déterminer si les fonctions $G'$ définies comme suit sont des générateurs pseudo-aléatoires :
+\begin{enumerate} 
+\item $G'(s) = G_0(G_0(s\oplus 1)) ||G_0(G_1(s\oplus 10)) ||G_1(G_0(s\oplus 11))||G_1(G_1(s\oplus 100))$
+\item  $G'(s_1||s_2) = G_0(G_1(s_1)) ||G_1(G_0( s_1 \oplus s_2)) || s_1$ (où $|s_1| \leq |s_2| \leq |s_1|+1$)
+\end{enumerate}
+
+\end{document}

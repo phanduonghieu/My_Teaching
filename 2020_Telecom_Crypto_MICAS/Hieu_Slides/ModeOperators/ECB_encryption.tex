@@ -1,0 +1,35 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+
+\begin{document}
+
+	\begin{tikzpicture}
+    
+        \foreach \x in {0, 1, 2} {
+            \node (f\x) at ($\x*(2.5cm,0)$) [minimum size=1.25cm,rounded corners=1ex,fill=red!20,draw] {{\sc Enc}};
+            \node (m\x) [above of=f\x, node distance=1.5cm] {$P_\x$};
+            \node (k\x) [left of=f\x, node distance=1.5cm] {$k$};
+            \node (c\x) [below of=f\x, node distance=1.5cm] {$C_\x$};
+            \draw[-latex] (m\x) -- (f\x);
+            \draw[-latex] (k\x) -- (f\x);
+            \draw[-latex] (f\x) -- (c\x);
+        }
+
+        \begin{scope}
+            \node at (6.4,0) {$\cdots\cdots$};
+        \end{scope}
+
+        \begin{scope}
+            \node (f) at (8.8cm,0) [minimum size=1.25cm,rounded corners=1ex,fill=red!20,draw] {{\sc Enc}};
+            \node (m) [above of=f, node distance=1.5cm] {$P_n$};
+            \node (k) [left of=f, node distance=1.5cm] {$k$};
+            \node (c) [below of=f, node distance=1.5cm] {$C_n$};
+            \draw[-latex] (m) -- (f);
+            \draw[-latex] (k) -- (f);
+            \draw[-latex] (f) -- (c);
+        \end{scope}
+        
+    \end{tikzpicture}
+
+\end{document}

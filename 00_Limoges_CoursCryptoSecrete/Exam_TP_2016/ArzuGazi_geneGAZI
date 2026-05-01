@@ -1,0 +1,58 @@
+print "Generateur pseudo-aleatoire";
+// on peut utiliser BlumBlumShub 
+
+// n est le nombre de bit que l'on veut générer et N est la taille des valeurs intermediaires ..
+
+
+BlumBlumShub := function(p,q,n)
+	// p et q doivent être premiers !!
+	if (IsPrime(p) eq false) then
+		print "probleme";
+	end if;
+	if (IsPrime(q) eq false) then
+		print "probleme";
+	end if;
+	N := p*q;
+	// on crée un vecteur x et un vecteur blum
+	x:= [];
+	blum := [];
+	taux_0 := 0;
+	taux_1 := 0;
+	x[1] := Random(1,N-1);
+	blum[1] := x[1] mod 2;
+	if (blum[1] eq 0) then
+		taux_0 := taux_0 + 1;
+	else 
+		taux_1 := taux_1 +1;
+	end if;
+	for i in [2..n] do
+		x[i] := x[i-1]*x[i-1] mod N;
+		blum[i] := x[i] mod 2;
+		if (blum[i] eq 0) then
+			taux_0 := taux_0 + 1;
+		else 
+			taux_1 := taux_1 +1;
+		end if;
+	end for;
+	print "taux_0 : ";
+	taux_0;
+	print "taux_1 : ";
+	taux_1;
+	return(blum);
+end function;
+
+//taux_0 et taux_1 calculent le taux de bits 0 et 1 parmi n bits générés
+
+BlumBlumShub(31,41,1000);
+
+// d'autres générateurs : Fortuna, ISAAC , Yarrow ..
+// méthode de Von Neumann
+
+vonneumann:=function()
+	gen :=[];
+	x := Random(1,N-1);
+	y := x*x ;
+	// prendre les chiffres au milieu de y et on mod 2 pour avoir des bits . et on continue de même avec y*y ..
+	for i in [2..n] do
+		gen[i] := y
+	 // a finir ..

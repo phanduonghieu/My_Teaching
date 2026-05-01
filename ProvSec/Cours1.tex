@@ -1,0 +1,224 @@
+\documentclass[twoside,12pt]{article}
+\usepackage{amsmath,amssymb,fullpage}
+%\usepackage{chapterbib}
+\usepackage[frenchb]{babel}
+%\usepackage{fancyheadings}
+%\pagestyle{myheadings}
+\usepackage[T1]{fontenc}
+\usepackage[utf8x]{inputenc}
+
+\textwidth 15cm
+\textheight 24cm
+\oddsidemargin 0.5cm
+\evensidemargin 0.5cm
+\parskip 0.3cm
+%%%%%%%%%%% package des en tetes
+
+
+
+%%%%%%%  remember chapter title
+
+%%%%%%\renewcommand{\sectionmark}[6]
+%%%%%%%%%                  {\markboth{\, {\textit{- Chapitre}}
+%%%%%%%%%%\thechapter \, - \ }{}}
+
+%%%%%%%  section number and title
+
+%%%%%%%%\renewcommand{\sectionmark}[1]%%%%%%%%%%%                  {\markright{\S \, \thesection\ \hbox{\textit{ \small{#1}}}}}
+%%%%%%% headings 
+
+
+
+
+\newcommand{\clearemptydoublepage}{\newpage{\pagestyle{empty}\cleardoublepage}}
+
+
+\usepackage{graphicx}
+\newtheorem{lem}{L\`emme}
+\newtheorem{teo}{Th\'eor\`eme}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollaire}
+\newtheorem{res}{R\'esultat}
+\newtheorem{rem}{Remarque}
+\newtheorem{ann}{R\'esultat annexe}
+
+\newcommand{\bits}{\{0,1\}}
+
+\newcommand{\qee}{\mathbb{Q}}
+\newcommand{\cee}{\mathbb{C}}
+\newcommand{\proof}{{\sc D\'emonstration.} }
+\newcommand{\ov}{\operatornamewithlimits}
+\newcommand{\noi}{\noindent}
+\newcommand{\ree}{\mathbb{R}}
+\newcommand{\nee}{\mathbb{N}}
+\newcommand{\ds}{\displaystyle}
+\newtheorem{fdefi}{D\'efinition}
+\newtheorem{flem}{Lemme}
+\newtheorem{fteo}{Th\'eor\`eme}
+\newtheorem{fcor}{Corollaire}
+\newtheorem{fres}{R\'esultat}
+\newtheorem{frem}{Remarque}
+\newtheorem{exemple}{Exemple}
+\newtheorem{exo}{Exercice}
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%% PAGE DE GARDE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\thispagestyle{empty}
+%
+%
+%\begin{center} {\Large S\'eries de fonctions 2005-2006} \end{center}
+
+%\vspace*{1cm}
+% 
+%\begin{center} {\huge {\bf Suites et s\'eries de fonctions. }}\end{center}
+%
+%\vspace*{0.5cm}
+% 
+%\begin{center} {\large {\it Support de cours, C. Carlet (d'apr\`es T. Guilbaud). }}\end{center}
+%
+%
+%\vspace*{1cm}
+%
+%\tableofcontents
+
+%\newpage
+
+
+\newcommand{\handout}[5]{
+   \renewcommand{\thepage}{#1-\arabic{page}-}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{
+    \hbox to 5.78in { {Cours de Master ``Protection de
+    l'information''} \hfill #2 }
+       \vspace{4mm}
+       \hbox to 5.78in { {\Large \hfill {\bf Cours 1 :
+       Introduction aux ``Preuves de sécurité'' }  \hfill} }
+       \vspace{3mm}
+       \hbox to 5.78in { {\it #3 \hfill #4} }
+      }
+   }
+   \end{center}
+   \vspace*{4mm}
+}
+
+\newcommand{\lecture}[3]{\handout{#1}{#2}{Enseignant: Duong
+Hieu Phan}{}{}}
+
+\def\squarebox#1{\hbox to #1{\hfill\vbox to #1{\vfill}}}
+
+\lecture{}%
+{}%
+{}
+
+%************************************************
+%***********************************************/
+
+
+\section{A retenir:}
+\begin{enumerate}
+\item Approche classique
+\item Approche moderne
+\begin{itemize}
+\item Formalisation des \emph{notions de sécurité} et des
+\emph{modèles d'attaque}
+\item Construction des schéma à partir des \emph{primitives} de base
+\item Preuve de sécurité fondée sur des \emph{hypothèses
+algorithmiques} : \emph{réduction} d'un problème algorithmique
+(statique) au problème de sécurité du schéma en question (souvent interactif)
+\end{itemize}
+\item Formalisation de la primitive de base :
+\emph{fonction à sens unique} et \emph{famille de fonctions à sens
+unique}
+\item Première preuve de sécurité : schéma Rabin.
+\end{enumerate}
+
+
+\section{Notes de cours et livres en ligne} 
+\begin{enumerate}
+   \item  Lecture Notes on Cryptography at the MIT, S.
+   Goldwasser and M. Bellare,\\
+   http://www-cse.ucsd.edu/users/mihir/papers/gb.html   
+   \item Introduction to Modern Cryptography, Mihir Bellare and
+      Phillip Rogaway,\\ http://www-cse.ucsd.edu/users/mihir/cse207/classnotes.html
+   \item The Foundations of Cryptography, Oded Goldreich, \\
+   http://www.wisdom.weizmann.ac.il/~oded/frag.html
+\end{enumerate}
+%\item[Les principes de Kerchoff ]:
+%
+%\begin{itemize}
+%\item Principe 2,3 définit le concept de chiffrement symétrique
+%\item Chiffrement asymétrique extends le principe 2.
+%\end{itemize}
+
+%\item[Impossibilité de la sécurité inconditionnelle] 
+\section{Exercices}
+\paragraph{Exercice 1 :} 
+Montrer que la fonction additive
+$f(x,y) = x+y $, où $x,y \in \mathbb{N}$,  n'est pas à sens unique.
+
+\paragraph{Exercice 2 :}
+Étant donné une fonction à sens unique $f$, pour chaque
+fonction $g$ définie comme ci-dessous, décider si $g$ est
+nécessairement une fonction à sens unique. Justifiez votre
+réponse (preuve ou contre exemple).
+\begin{enumerate}
+\item $g(x) = f(f(x)) $
+\item $g(x) = f(x),f(f(x))$
+\end{enumerate}
+
+\paragraph{Exercice 3 (fonctions à longueur régulière):} 
+Une fonction $f$ est dite à \emph{longueur régulière} si
+$\forall x,y \in \bits^\star$ tel que $|x| = |y|$, on a $|f(x)| =
+|f(y)|$. Montrer que s'il existe des fonctions à sens unique,
+alors il existe aussi des fonctions à sens unique de longueur
+régulière.
+
+\paragraph{Exercice 4 (fonctions à longueur réservée):} 
+Une fonction $f$ est dite à \emph{longueur réservé} si pour
+tout $x \in \bits^\star$ : $|f(x)| = |x|$. Montrer que s'il existe des fonctions à sens unique, alors il existe aussi des fonctions à sens unique de longueur
+réservé.
+
+\section{Sujets avancés : Fonction à sens unique et le problème $
+{\mathsf P} \text{ vs. } \mathsf{NP}$} 
+\begin{enumerate}
+\item Montrer que l'existence des fonctions
+à sens unique implique $ {\mathsf P} \neq \mathsf{NP}$
+\item Discussion sur :  $ {\mathsf P} \neq \mathsf{NP}$
+implique l'existence des fonctions à sens unique?
+\end{enumerate}
+
+
+
+%************************************************
+%***********************************************/
+
+\end{document}
+   
+   \item[Preuve par réduction]
+   \item[Hypothèses algorithmiques]
+   \item[Notions de sécurité de base :] difficile à inverser
+   (onwayness) face aux attaques de base (modélisées par des
+   machine Turing probabiliste)
+   \item[Exemple d'une preuve de sécurité :] Schéma Rabin est
+   sûr sous l'hypothèse de la difficulté du problème de factorisation
+   \item[Introduction aux notions de sécurité importantes (de
+   façon informelle) :] Sécurité sémantique, Indistinguiabilité,
+   Non-malléabilité   
+   \item[Introduction aux notions des modèles attaques avancés
+   :] attaques à clairs choisis, à chiffrés choisis
+
+\end{description}
+
+\section{Technique}
+\subsection{}
+\begin{description}
+   \item{Définition d'une fonction à sens unique}
+   \item{Définition d'une fonction à sens unique à trappe}
+   \item{Les candidats pour des fonction à sens unique (à
+   trappe)}
+\end{description}
+
+

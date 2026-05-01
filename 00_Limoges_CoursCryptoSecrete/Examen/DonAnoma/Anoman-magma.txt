@@ -1,0 +1,157 @@
+
+
+/***************************************************
+*				Exercice 1  					*
+
+****************************************************/
+Anomanprogun:= function()
+	
+	printf("/****************** Exercice 1 ********************/\n");
+	p:=115792089210356248762697446949407573530086143415290314195533631308867097853951 ;
+	Fp:=GF(p);
+	a := -3;
+	b := 0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b ;
+
+	E:=EllipticCurve([Fp!a,Fp!b]);
+	n:=Order(E);
+	
+	IsPrime(n);
+	G:=E;
+
+	P:=Random(E);
+	printf(" la valeur du point P est \n  ");
+	P;
+	k:=Random(1,n);
+	k;
+	Q:= k*P;
+
+	printf(" la valeur de Q est \n  ");
+	Q;
+	P:=ElementToSequence(P);
+	Q:=ElementToSequence(Q);
+	p:=ElementToSequence(p);
+	a:=ElementToSequence(a);
+	b:=ElementToSequence(b);
+	n:=ElementToSequence(n);
+	return [P,Q,a,b,n];
+end function;
+
+
+
+/****************************************************
+*						Exercice 2					 *
+*****************************************************/
+
+Anomanprogdeux:= function(a,b,n,P,Q,p)
+	printf("/************* Exercice 2 ***********/ \n");
+	E:= EllipticCurve([GF(p)!a,GF(p)!b]); // a et b sont les 												//paramètres de E de prog1
+	P:= E!P;
+	Q:= E!Q;
+	n:=IntegerRing()!n;
+	s0:=Random(1,n);		// la graine
+	r:=[];
+	s:=[];
+	t:=[];
+	u:=s0 * P;
+	
+	h:= ElementToSequence(u)[1]; // la coordonnéée en x
+	h:= IntegerRing()!h;
+	Append(~r,h);
+
+
+
+	for i in [1..100] do
+
+		// si
+		u:= r[i]*P;
+		h:= ElementToSequence(u)[1]; // la coordonnéée en x
+		h:= IntegerRing()!h;
+		Append(~s,h);
+
+		// ti 
+		u:= r[i]*Q;
+		h:= ElementToSequence(u)[1]; // la coordonnéée en x
+		h:= IntegerRing()!h;
+		Append(~t,h);
+
+		// on prépare Ri+1
+		u:=s[i] * P;
+		h:= ElementToSequence(u)[1]; // la coordonnéée en x
+		h:= IntegerRing()!h;
+		Append(~r,h);
+	end for;
+	return t;
+
+end function;
+/**************************************************************/
+
+
+u:=Anomanprogun();
+u;
+p:= 115792089210356248762697446949407573530086143415290314195533631308867097853951;
+P:=u[1]; // la valeur de P 
+Q:= u[2];
+a:= u[3][1];
+b:=u[4][1];
+n:=u[5][1];
+Anomanprogdeux(a,b,n,P,Q,p);
+
+
+
+
+
+/**********************************************************
+* 						Exercice 3						*
+***********************************************************/
+
+/********************************************************
+
+l'idée de cet exercice est que étant donné P (p1,p2,1) et k, on calcule
+Q= kP; Q a pour coordonnées(q1,q2,1);
+la donnée de t1 = x-coord(r1*Q) est telle que 
+*			 t1= r1*q1; dans le corps GF(p).
+d'où on calcule q1^-1 = 1/q1 dans le corps (cela marche)
+et on fait r1=t1*(q1^-1)
+De même on calcule r2=t2 *(q1^-1)
+on calcule s1 := p1 * r1.
+
+Et la donnée de r1,S1,t1,r2 nous permet de retrouver les autres termes de la suite.
+***************************************************************/
+
+
+Anomanprogtrois:= function(a,b,n,P,k,p,t1,t2)
+	
+	printf("/************* Exercice 3 *************/ \n");
+	E:= EllipticCurve([GF(p)!a,GF(p)!b]); // a et b sont les 												//paramètres de E de prog1
+
+	k:= IntegerRing()!k;
+
+	P:= E!P;
+	Q:=k*P;
+
+	u:= ElementToSequence(Q)[1];
+	u:=GF(p)!u;
+	invq1:= u^(-1);
+
+	r:=[];
+	s:=[];
+	t:=[];
+	Append(~t,IntegerRing()! t1);
+	t1:= GF(p)! t1 ;
+	r1:=invq1 * t1 ;
+
+	// on le met en forme et on l' ajoute à la liste des r
+
+	r1:= IntegerRing()! r1;
+
+	Append(~r,r1);
+	//
+
+
+	
+	return " ";
+
+end function;
+
+
+

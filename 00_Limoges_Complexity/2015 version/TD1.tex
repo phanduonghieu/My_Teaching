@@ -1,0 +1,137 @@
+%\documentclass{article}
+
+\documentclass[11pt]{Sciences}
+\UnivYear{2015-2016}
+\title{ Master 1 Informatique et Math\'ematiques\\[2mm]
+Complexité et calculabilité - Feuille d'exercices \no 1} % 
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,enumerate,bbm}
+\usepackage[english]{babel}
+
+%%%%%%%%%% Start TeXmacs macros
+\newcommand{\tmmathbf}[1]{\ensuremath{\boldsymbol{#1}}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%%%%%%%%%% End TeXmacs macros
+
+\pagestyle{empty}
+\newcommand{\cdummy}{\cdot}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\subsection*{Langages et d{\'e}nombrabilit{\'e}}
+
+\begin{exo}
+  Soit $A = \{ a, b, \ldots \}$ un alphabet. On note $\cdummy$ l'opérateur de concaténation des mots.
+  Si $E_{1}$ et $E_{2}$ sont deux ensembles de mots, on note $E_{1} \cdot E_{2}$, l'ensemble des mots de la forme $m_{1}\cdot m_{2}$,
+  avec $m_{i} \in E_{i}$, (pour $i\in \{1,2\}$).
+  Si $n \in \N_{>0}$, on note $a^n=a\cdot a\cdot \cdots a$ ($n$ occurrences de $a$).
+  Par convention, $a^{0}$ est le mot vide, noté $\varepsilon$. 
+  On note $a^{\ast}$ l'ensemble des mots de la
+  forme $a^n$, pour $n \in \mathbbm{N}$, de sorte qu'il est facile de vérifier que $a^{*}=\{ a \}^{\ast}$.
+  %Montrer que c'est $\{ a \}^{\ast}$ (c'est compl{\'e}tement, absolument et clairement trivial ! Il suffit de l'{\'e}crire.). 
+  %Alors, $a^{2} \cdummy A^{\ast}$ est l'ensemble des mots qui commencent par au moins deux $a$. 
+  De fa{\c c}on plus
+  g{\'e}n{\'e}rale, si $m$ est un mot, $m^n = m \cdummy m \cdummy \cdots \cdummy m$
+  est le mot compos{\'e} de la concat{\'e}nation de $n$ copies de $m$.
+  \begin{enumeratenumeric}
+    \item Montrer que $a^{\ast} \cdummy b^{\ast} \neq ( a b)^{\ast}$.
+    
+    \item Montrer que $\{ a, b \}^{\ast} \neq ( a b)^{\ast}$.
+    
+    \item Montrer que $a^{\ast} \cdummy b^{\ast} \subsetneqq \{ a, b
+    \}^{\ast}$.
+  \end{enumeratenumeric}
+\end{exo}
+
+%\begin{exo}
+%  Montrer que $\{ 0, 1 \}^{\ast}$ et $\{ a, b \}^{\ast}$ sont en bijection.
+%\end{exo}
+
+\begin{exo}
+ Soit $M$ un sous-ensemble de $\N$. Montrer que $M$ est dénombrable.
+\end{exo}
+
+\begin{exo} Soit $f$ une surjection de $\N$ vers un ensemble $A$. Montrer qu'il existe une injection de $A$ dans $\N$. En déduire que si $A$ est infini, il existe une bijection entre $A$ et $\N$.
+\end{exo}
+
+\begin{exo}
+Soit $A$ un alphabet. L'ensemble $A^{\ast}$ est-il d{\'e}nombrable ? L'ensemble des langages fondés sur $A$ est-il dénombrable~?
+\end{exo}
+
+\begin{exo} \hfill
+\begin{enumerate}
+\item On souhaite montrer que l'ensemble $\cal B$ des suites binaires infinies n'est pas dénombrable.
+Si l'on suppose que $\cal B$ est dénombrable, comment peut-on, par un procédé diagonal, construire une suite binaire qui n'appartient pas à $\cal B$ et engendrer ainsi une contradiction~?
+\item En déduire que l'ensemble des parties d'un ensemble infini dénombrable n'est pas dénombrable.
+\end{enumerate}
+\end{exo}
+
+
+
+\subsection*{Machines de Turing}
+
+%  Une machine de Turing binaire est une machine de Turing sur l'alphabet $\{
+%  0, 1 \}$. Les entiers sont repr{\'e}sent{\'e}s de gauche {\`a} droite (par
+%  puissances croissantes). 
+%  
+%  Par exemple $11 = 1 + 2  + 8 = 1 \times 2^0 +
+%  1 \times 2^1 + 0 \times 2^2 + 1 \times 2^3$ sera not{\'e} $1101$. 
+
+\begin{exo} Une machine de Turing binaire est une machine de Turing sur l'alphabet $\{
+  0, 1 \}$. 
+  Soit $n\in \N_{>0}$ et $n=\sum_{i=1}^{k}b_{i}2^{i}$ (avec $b_{k}\neq0$) sa décomposition en base 2.
+  On représente $n$ sur la bande de la machine par la suite
+  des bits $b_{0},b_{1},\cdots,b_{k}$, écrits de gauche à droite.
+  
+  Par exemple $11 = 1 + 2  + 8 = 1 \times 2^0 +
+  1 \times 2^1 + 0 \times 2^2 + 1 \times 2^3$ sera not{\'e} $1101$. 
+\begin{enumerate}
+\item Construire une machine de Turing binaire r{\'e}alisant la multiplication par
+  $2$ d'un entier non nul. Comment traiter le cas de zéro~?
+  \item  Construire une machine calculant le reste et le quotient de la division d'un entier $n$ par
+  $2$. On peut supposer $n>1$.
+\end{enumerate}
+\end{exo}
+
+\begin{exo} 
+\'Ecrire une machine de Turing binaire à une bande permettant de dupliquer le mot d'entrée.  La copie sera séparée du mot d'entrée un espace.
+\end{exo}
+
+\begin{exo}{[Examen 2012]} Soit $A=\{a,b\}$ un alphabet et ${\cal L}=\{a^{n}\cdot b^{n} \mid n\in \N\}$ le langage des mots formés d'un nombre $n$ de ``$a$'' suivis d'un nombre $n$ de ``$b$''. Donner la table de transitions d'une machine de Turing à une bande qui termine dans un état acceptant si le mot d'entrée est dans $\cal L$ et dans un état rejetant sinon (on dit que cette machine {\em décide} le langage $\cal L$). La tête sera initialement positionnée sur le symbole le plus à gauche du mot si le mot est non vide et sur le symbole $\square$ si le mot est vide (cas $n=0$). Indications: si $n>0$, $a^{n}b^{n}=a(a^{n-1}b^{n-1})b$. On s'autorise à modifier le mot d'entrée.
+\end{exo}
+
+ 
+
+\subsection*{Machines {\`a} registres}
+
+\begin{exo}
+  Soit $m \in \mathbbm{N}$, construire une machine {\`a} registres contenant
+  $m$ dans $R_1$ au d{\'e}but de l'ex{\'e}cution et retournant $0$ quelque
+  soit la valeur de $m$.
+\end{exo}
+
+\begin{exo}
+  Supposons que $m > n$ soient deux entiers positifs. Construire une machine
+  {\`a} registres calculant $m - n$. 
+\end{exo}
+
+\begin{exo}
+  Soient $m$ et  $n \in \mathbbm{N}$. Construire une machine {\`a}
+  registres contenant $m$ dans $R_1$ et $n$ dans $R_2$ au d{\'e}but de
+  l'ex{\'e}cution et qui contient $n$ dans $R_1$ et $m$ dans $R_2$ {\`a} la
+  fin de l'ex{\'e}cution. 
+\end{exo}
+
+\begin{exo}
+Proposer une machine à registres permettant de calculer le reste et le quotient de la division d'un entier $n$ par $2$. 
+\end{exo}
+
+\begin{exo}
+Décrire une machine à registres permettant de calculer le produit de deux entiers naturels. 
+\end{exo}
+
+
+\end{document}

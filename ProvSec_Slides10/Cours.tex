@@ -1,0 +1,211 @@
+%\documentclass[xcolor=table..]{beamer}
+%\usepackage[latin1]{inputenc}
+%\usetheme{CambridgeUS}
+\documentclass[xcolor=pdftex,dvipsnames,table]{beamer}
+\mode<presentation>
+{
+  %\usetheme{Warsaw}
+  %\usetheme{CambridgeUS}
+  \usetheme{Boadilla}
+\usecolortheme{beaver}
+  % or ...
+
+  %\setbeamercovered{transparent}
+  % or whatever (possibly just delete it)
+}
+
+
+\usepackage[english]{babel}
+% or whatever
+
+\usepackage[latin1]{inputenc}
+% or whatever
+
+\usepackage{times,xcolor,amsfonts}
+%\usepackage[T1]{fontenc}
+% Or whatever. Note that the encoding and the font should match. If T1
+% does not look nice, try deleting the line with the fontenc.
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\clA}{blue!50}
+\newcommand{\clB}{red!40}
+\newcommand{\clC}{green!40}
+
+
+
+\title[Traitor Tracing]{Cours Opérateurs linéaires}
+\author{Duong Hieu Phan}\institute{University of Paris 8}
+
+%\subtitle{Include Only If Paper Has a Subtitle}
+
+\author[{Duong Hieu Phan}] % (optional, use only with lots of authors)
+{\structure{Duong Hieu Phan}\\}
+% - Give the names in the same order as the appear in the paper.
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+\institute[] % (optional, but mostly needed)
+{
+  \url{hieu.phan@univ-paris8.fr} %Université Paris 8 %\logo{\includegraphics[height=0.5cm]{logo_p8.jpg}}
+}%
+% - Use the \inst command only if there are several affiliations.
+% - Keep it simple, no one is interested in your street address.
+
+\date[] % (optional, should be abbreviation of conference name)
+{07 octobre 2009}
+% - Either use conference name or its abbreviation.
+% - Not really informative to the audience, more for people (including
+%   yourself) who are reading the slides online
+
+\subject{}
+% This is only inserted into the PDF information catalog. Can be left
+% out. 
+
+
+
+% If you have a file called "university-logo-filename.xxx", where xxx
+% is a graphic format that can be processed by latex or pdflatex,
+% resp., then you can add a logo as follows:
+
+% \pgfdeclareimage[height=0.5cm]{university-logo}{university-logo-filename}
+% \logo{\pgfuseimage{university-logo}}
+
+\AtBeginSection[]
+{
+  \begin{frame}<beamer>{Outline}
+    \tableofcontents[currentsection,currentsubsection]
+  \end{frame}
+}
+
+% If you wish to uncover everything in a step-wise fashion, uncomment
+% the following command: 
+
+%\beamerdefaultoverlayspecification{<+->}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+  % You might wish to add the option [pausesections]
+\end{frame}
+
+\section{Présentation des cours}
+
+\begin{frame}
+ \frametitle{Présentation des cours}
+\begin{block}{Les sujets principaux}
+\begin{description}
+\item déterminants
+\item valeurs propres, sous-espaces propres,
+\item polynôme caractéristique, décomposition des endomorphismes, théorème de Cayley Hamilton
+\end{description}
+\end{block}
+
+\end{frame}
+
+
+\section*{Cours 1 : Révisions}
+\begin{frame}
+ \frametitle{Présentation des cours}
+\begin{block}{Les sujets principaux}
+\begin{description}
+\item Espaces vectoriels, dimension
+\item applications linéaires, noyau, image.
+\item résolution de systèmes d'équations linéaires.
+\end{description}
+\end{block}
+\end{frame}
+
+
+\subsection*{Pirate 2.0 vs. Code Based Schemes}
+
+\end{document}
+
+
+\begin{frame}
+ \frametitle{}
+\begin{block}{}
+
+\end{block}
+
+\end{frame}
+
+
+\begin{frame}
+ \frametitle{}
+\begin{block}{}
+
+\end{block}
+
+
+\begin{block}{}
+\begin{itemize}
+\end{itemize}
+
+\end{block}
+
+\end{frame}
+
+
+\begin{figure}
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|c||c|c|c|c||c|c|c|c|} 
+\hline
+
+Schemes &\multicolumn{4}{|c|}{$c=O(\log(N))$} &  \multicolumn{4}{|c|}{$c=O(N^{1/4})$} &\multicolumn{4}{|c|}{$c=O(N)$} \\ 
+ 
+\cline{2-13}
+Factors  & SK & C size & E time & D time  & SK & C size & E time & D time  & SK & C size & E time & D time \\ 
+
+\hline
+\end{tabular}
+\end{center}
+
+\caption{Comparision}
+\end{figure}
+
+\begin{frame}
+ \frametitle{TT: How to distinguish erased positions from unreadable position?}
+\begin{block}{}
+For an erased position, adversary is not able to decrypt at all.\\
+For a unreadable position, adversary may choose to decrypt with 0, 1 or don't decrypt. For a *valid ciphertext*, it should however to decrypt with some large probability.\\
+We can thus distinguish erased positions from unreadable positions by sending *valid* ciphertexts. 
+\end{block}
+\end{frame}
+
+\begin{frame}
+ \frametitle{Relaxed condition for Code supporting erasure}
+
+\begin{block}{}
+Suppose one can detect erased position!
+W quite much weaker codition
+\end{block}
+\begin{block}{Good news}
+\begin{itemize}
+\item We can construct a variation of Tardos Code satisfying this relaxed condition
+\item The code with relaxed condition suffices for Traitor Tracing
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+ \frametitle{Code supporting erasure}
+
+\begin{tabular}{lc} 
+Traitor 1 &\includegraphics[height=.5cm]{fingers-0.pdf}\\
+Traitor 2 &\includegraphics[height=.5cm]{fingers-1.pdf}\\
+Traitor 3 &\includegraphics[height=.5cm]{fingers-2.pdf}\\
+\hline \\
+\pause Pirate & \includegraphics[height=.5cm]{fingers-3.pdf}\\
+\pause P. Eras 1 & \includegraphics[height=.5cm]{fingers-5.pdf}\\
+\pause P. Eras 2 & \includegraphics[height=.5cm]{fingers-6.pdf}\\
+
+\end{tabular}
+\end{frame}
+
+

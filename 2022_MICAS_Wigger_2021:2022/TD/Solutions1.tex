@@ -1,0 +1,333 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Diese Datei kann mit include in eine andere geladen werden, in welcher
+%% der Befehl \let\maybe=\relax steht.
+%%
+%% conditionals inserted by HP.Schmid, 20.9.95
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\let\maybe=\relax
+
+\documentclass[a4paper,11pt]{article}
+\usepackage{adit1_main}
+
+\usepackage{amssymb}
+%\usepackage{yhmath}
+\usepackage{amscd}
+%\usepackage{dsfont}
+\usepackage{amsmath}
+\usepackage{epsfig}
+\usepackage{graphics}
+\usepackage{psfrag}
+\usepackage{rotating}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{url}
+\usepackage{color}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage{epstopdf}
+\usepackage{amsthm}
+%\usepackage{pgfplots}
+\usepackage{tikz}
+%\usepackage{bbm}
+\usepackage{mathtools}
+%\usepackage{makecell}
+\usetikzlibrary{arrows,shapes,decorations,backgrounds}
+\usepackage[final]{pdfpages}
+
+\newcommand{\titeltext}{Solutions to Problem Set 1}
+
+\begin{document}
+
+  \kopf
+
+
+  \bigskip
+  \bigskip
+  
+
+
+  \renewcommand{\problemname}{Problem 1}
+  \renewcommand{\problemtitel}{PRGs with Non-Uniform Seeds}
+  \problemkopf
+  
+\begin{enumerate}
+	\item The proof is by contradiction, i.e., we shall show that if $G'$ is not secure then neither is $G$. Since $G$ is assumed secure, this results in the desired contradiction.
+	
+	 Consider an ``efficient" attacker $A'$ on $G'$, so that for some non-negligible $\epsilon >0$:
+	 \begin{equation} 
+	 \textnormal{Adv}_{\textnormal{PRG}}(A'(G')) >\epsilon. \nonumber 
+	 \end{equation}
+Let now $B_R$ be a truely random sequence over $\{0,1\}^n$. Then:
+	\begin{align*}
+	 \textnormal{Adv}_{\textnormal{PRG}}(A'(G')) &=	|\Pr[A'(G'(K_1,K_2))=1]-\Pr[A'(B_R)=1]| \nonumber
+	\\
+	&=	|\Pr[A'(G(K_1)\| K_2)=1]-\Pr[A'(B_{R_1}\| B_{R_2})=1]|
+	\\
+	&=\left|\frac{1}{2^m}  \sum_{k_2}\Big(\Pr[A'(G(K_1)\| k_2)=1  \mid K_2=k_2]-\Pr[A'({B_{R_1} }\|k_2)=1  \mid B_R=k_2]\Big)\right|
+	\\
+	&\stackrel{(a)}{\leq} \frac{1}{2^m} \sum_{k_2}\Big |\Pr[A'(G(K_1)\|k_2 )=1\mid K_2=k_2]-\Pr[A'(B_{R_1}\| k_2)=1\mid B_R=k_2]\Big|
+	\\
+	&\leq \max_{k_2}	\left|\Pr[A_{k_2}'(G(K_1))=1]-\Pr[A_{k_2}'(B_{R_1})=1]\right|
+	\end{align*}
+	where $(a)$ holds by the  triangle inequality, and $A'_{k_2}(x):=A'(x\|k_2)$ is an adversary on the PRG $G$.
+	
+	Combining this with the first inequality, we obtain that there exists an ``efficient" attacker $A_{k_2}'$ on $G$ with advantage 
+	\begin{equation}
+	\textnormal{Adv}_{\textnormal{PRG}}(A_{k_2}'(G) ) \geq \epsilon, \nonumber
+	\end{equation}
+	and thus $G$ cannot be secure, yielding the desired contradition.
+	
+	\item No. Consider the  efficient attacker $A$ that checks whether the last $m-n$ bits of $G''(K)$ are zero. If they are all zero, declare $A=1$  otherwise $A=0$. This gives a non-negligible advantage:
+		$$\textnormal{Adv}(A)=|\underbrace{\Pr[A(G''(\tilde{K}))=1]}_{=1}-\underbrace{\Pr[A(B_R)=1]}_{=2^{n-m}}|=1-2^{n-m},$$
+		which is non-negligible.
+	\item No. Consider the  following attacker:
+	$$A(\vect{x})=\begin{cases}
+	0 &\quad \text{if last bit of }\vect{x}=0\\
+		1 &\quad \text{if last bit of }\vect{x}=1.
+	\end{cases}$$
+	Let $\tilde{K}$ be a key that is uniformly drawn over all $\lambda n$-bitstrings with last bit $0$. Then,  the advantage of attacker $A$  is 
+	$$\textnormal{Adv}(A)=|\underbrace{\Pr[A(G'(\tilde{K}))=1]}_{=0}-\underbrace{\Pr[A(B_R)=1]}_{=\frac{1}{2}}|=\frac{1}{2},$$
+	and the PRG $G'$  is thus not secure.
+\end{enumerate}
+\bigskip 
+ \bigskip
+  
+  \renewcommand{\problemname}{Problem 2}
+  \renewcommand{\problemtitel}{Encryption Chain}
+  \problemkopf
+  
+  Let $K_1, K_2$ be IID Bernouli-$\frac{1}{2}$ bit-strings independent of $M$. Then:
+\begin{align}
+I(E'((K_1,K_2), M));M)&=I(E(K_1,K_2),E(K_2,M); M)\nonumber\\
+&\stackrel{(a)}{=}\underbrace{I(E(K_2,M);M)}_{=0}+I(E(K_1,K_2);M\mid E(K_2,M))\nonumber\\
+&\stackrel{(b)}\leq I(E(K_1,K_2);M, E(K_2,M) )\nonumber\\
+&\stackrel{(c)}\leq  I(E(K_1,K_2);M, E(K_2,M),K_2 )\nonumber\\
+&\stackrel{(d)}=I(E(K_1,K_2);M,K_2)\nonumber\\
+&\stackrel{(e)}=\underbrace{I(E(K_1,K_2);K_2)}_{=0}+\underbrace{I(E(K_1,K_2);M\mid K_2))}_{=0}\nonumber\\
+&= 0,\nonumber
+\end{align}
+where equality $(a)$ holds by the chain rule; inequality $(b)$ because the first term is zero and conditioning can only reduce entropy; inequality $(c)$ by the chain rule and because $I(E(K_1,K_2);K_2|M, E(K_2,M) )\geq 0$.
+
+So $I(E'(K,M); M)$ is zero which means $(E',D')$ is perfectly secure.
+
+    
+    \bigskip
+    \bigskip
+  \renewcommand{\problemname}{Problem 3}
+  \renewcommand{\problemtitel}{A Secure PRG from a Secure PRF}
+  \problemkopf
+The proof is by contradiction, i.e., we shall show that if the PRG $G$ is not secure then neither is the PRF $F$. 
+Assume an ``efficient'' PRG-attacker $A$ so that:
+\begin{align}\label{prg}
+	 \textnormal{Adv}_{\textnormal{PRG}}(A(G)) =  |\Pr[A(G(K))=1]-\Pr[A(B_R)=1]|>\epsilon
+\end{align}
+for some non-negligible $\epsilon$ and where  $B_R$ is  an IID Bernoulli-$\frac{1}{2}$ sequence.
+
+Define now a PRF-attacker $B$ that chooses the  $q$  queries $x_1=1, x_2=2,\ldots, x_q=q$ and after receiving the corresponding $q$ function values $f_1,\ldots, f_q$ produces 
+\begin{align}
+B((1, f_1), \ldots, (q,f_q)):=A(f_1\| \cdots \| f_q).
+\end{align}
+For convenience, we shall abbreviate the left-hand side by $B(f_1,\ldots, f_q)$.
+
+The advantage of this PRF-attacker $B$  is 
+\begin{align}\label{prg}
+	 \textnormal{Adv}_{\textnormal{PRF}}(B(F)) & =  |\Pr[B( F(K,1), \ldots, F(K,q))=1]-\Pr[B(F_R(1), \ldots, F_R(q))=1]| \nonumber \\
+	 & =  |\Pr[A ( F(K,1)\| \cdots\| F(K,q))=1]-\Pr[A(F_R(1)\| \cdots\| F_R(q))=1]| \nonumber \\
+	 & =     |\Pr[A ( F(K,1)\| \cdots\| F(K,q))=1]-\Pr[A(B_R)=1]|  \nonumber \\
+	 & >  \epsilon,
+\end{align}
+where $F_R$ is a purely random function and the last equality holds by the properties of a purely random function.
+
+Since $\epsilon$ is nonnegligible, this implies that the PRF $F$ is not secure, yielding the desired contradiction.
+
+ 
+   \bigskip
+\bigskip
+
+    \renewcommand{\problemname}{Problem 4}
+    \renewcommand{\problemtitel}{Fragments of  Keys}
+    \problemkopf
+    
+\begin{enumerate}
+	\item Take $k_1$  IID with Bernoulli distribution independent of $k$. Distribute the following two sequences to the two users:
+	$$\begin{cases}
+	A_1&\colon k_1,\\
+	A_2&\colon k_1\oplus k,
+	\end{cases}$$
+	where here $\oplus$ denotes the componentwise XOR.
+	
+The XORed sequence  $k_1 \oplus k$ is independent of the key $k$ and the plaintext-ciphertext pair $(m, m\oplus k)$. The same holds for $k_1$, of course. Thus, no user learns any information about the key $k$ by its own. Together they can recover the key by computing $k_1 \oplus (k_1 \oplus k)=k$, and hence decrypt the ciphertext.
+	\item Let $k_1$ and $k_2$ be  IID  Bernoulli-$1/2$ independent of $k$, and  distribute the following sequences:
+	$$\begin{cases}
+	A_1&\colon k_1\\
+	A_2&\colon (k_1\oplus k, k_2)\\
+	A_3&\colon (k_1\oplus k, k_2 \oplus k)
+	\end{cases}$$
+All distributed sequences  are independent of the key $k$ and the plaintext-ciphertext pair $(m, m\oplus k)$. Thus, no user learns any information about the key $k$ by its own. Any pair of users $1 \leq i < j \leq 3$ however can recover the key $k$ by computing $k_i \oplus (k_i \oplus k)=k$, and hence decrypt the ciphertext.
+	\item Let $k_1, k_2, \ldots, k_\tau$ be  IID  Bernoulli-$1/2$ independent of $k$, and  distribute the following sequences:
+	$$\begin{cases}
+	A_1&\colon k_1\\
+	A_2&\colon(k_1\oplus k, k_2)\\
+	\vdots &\quad  \vdots \\
+		A_{\tau} & \colon  (k_1 \oplus k), (k_2 \oplus k), \ldots, (k_{\tau-2}\oplus k), k_{\tau-1}\\
+	A_{\tau} & \colon  (k_1 \oplus k), (k_2 \oplus k), \ldots, (k_{\tau-1}\oplus k)
+	\end{cases}$$
+All distributed sequences  are independent of the key $k$ and the plaintext-ciphertext pair $(m, m\oplus k)$. Thus, no user learns any information about the key $k$ by its own. Any pair of users $1 \leq i < j \leq \tau $ however can recover the key $k$ by computing $k_i \oplus (k_i \oplus k)=k$, and hence decrypt the ciphertext.
+
+
+\end{enumerate}
+  \bigskip
+\bigskip
+
+    \renewcommand{\problemname}{Problem 5}
+    \renewcommand{\problemtitel}{Security of RC4}
+    \problemkopf
+\begin{enumerate}
+	\item The key size would correspond to $\log2((256)!)=1684$ bits.
+	\item The procedure is depicted in the Figure~\ref{RC4} :
+	%% Document
+%%
+\begin{figure}[!htb]
+		\begin{tikzpicture}
+		[entry/.style = {
+			draw=black, fill=white, rectangle, minimum size=\spacing cm
+		},
+		index/.style = {
+			minimum size=0.5cm
+		},
+		pointer/.style = {
+			->, draw=black
+		}
+		]
+			\def \spacing{0.6}
+			\node at (-1,1){Round~1:};
+		\node at(0,0) {S:};
+		\node[entry] (1) at (\spacing,0 ) {$x$};
+		\node[index] at (\spacing, \spacing) {\scriptsize 1};
+			\draw[pointer] (\spacing * 1, -\spacing) node[below] {$i=1$} -- (1);
+			\draw[pointer] (\spacing * 1.3, -\spacing-0.3) node[below] {$j=0$} -- (0.8,-.3);
+		
+			
+			
+			\node[entry] (2) at (2*\spacing,0 ) {$0$};
+			\node[index] at (2*\spacing, \spacing) {\scriptsize 2};
+			\node  at (3*\spacing,0) {$\cdots$};
+			\node[entry] (x) at (4*\spacing,0 ) {$y$};
+			\node[index] at (4*\spacing, \spacing) {\scriptsize x};
+			\node  at (5*\spacing,0) {$\cdots$};
+			
+			\node[entry] (256) at (6*\spacing,0 ) {};
+			\node[index] at (6*\spacing, \spacing) {\scriptsize 256};
+
+			%%
+			%%
+				\node at(0,0) {S:};
+			\node[entry] (1) at (\spacing,0-3 ) {$x$};
+			\node[index] at (\spacing, \spacing-3) {\scriptsize 1};
+
+			\node[entry] (2) at (2*\spacing,0-3 ) {$0$};
+			\node[index] at (2*\spacing, \spacing-3) {\scriptsize 2};
+			\node  at (3*\spacing,0-3) {$\cdots$};
+			\node[entry] (x) at (4*\spacing,0-3 ) {$y$};
+			\node[index] at (4*\spacing, \spacing-3) {\scriptsize x};
+			\node  at (5*\spacing,0) {$\cdots$};
+			
+			\node[entry] (256) at (6*\spacing,0-3 ) {};
+			\node[index] at (6*\spacing, \spacing-3) {\scriptsize 256};
+				\draw[pointer] (\spacing * 1, -\spacing-3) node[below] {$i=1$} -- (1);
+			\draw[pointer] (\spacing * 4, -\spacing-0.3-3) node[below] {$j=0+S[1]=x$} -- (x);
+				
+			%%
+			\node at(4,-5.3) {Swapping value of $S[1]$ with value of $S[x]$: $S[1]=y$  $S[j=x]=x$ }	;		
+			\node at (+9,-6) {$\to$Output: $S\Big[S[1]+S[x]\Big]=S[x+y]$};
+			
+			%%%%
+%			round2
+			\node at (-1,-7){Round~2:};
+			\node at(0,-8) {S:};
+			\node[entry] (1) at (\spacing,0-8) {$y$};
+			\node[index] at (\spacing, \spacing-8) {\scriptsize 1};
+		
+			\node[entry] (2) at (2*\spacing,-8) {$0$};
+			\node[index] at (2*\spacing, \spacing-8) {\scriptsize 2};
+			
+			\draw[pointer] (\spacing * 2, -\spacing-8) node[below] {$i=2$} -- (2);
+			\node[entry] (x2) at (4*\spacing,0-8 ) {};
+					\draw[pointer] (\spacing * 4, -\spacing-8) node[below] {$j=x$} -- (x2);
+					
+					
+			\node  at (3*\spacing,-8) {$\cdots$};
+			\node[entry] (x) at (4*\spacing,-8 ) {$x$};
+			\node[index] at (4*\spacing, \spacing-8) {\scriptsize x};
+			\node  at (5*\spacing,0-8) {$\cdots$};
+			
+			\node[entry] (256) at (6*\spacing,0-8) {};
+			\node[index] at (6*\spacing, \spacing-8) {\scriptsize 256};
+
+%			
+			%%
+			%\node at(0,-9) {S:};
+			\node[entry] (1) at (\spacing,-10) {$y$};
+			\node[index] at (\spacing, -10+\spacing) {\scriptsize 1};
+			\node[entry] (2) at (2*\spacing,0-10) {$x$};
+			\node[index] at (2*\spacing, \spacing) {\scriptsize 2};
+			\node  at (3*\spacing,0-10) {$\cdots$};
+			\node[entry] (x) at (4*\spacing,0-10) {$0$};
+			\node[index] at (4*\spacing, \spacing-10) {\scriptsize x};
+			\node  at (5*\spacing,0-12) {$\cdots$};
+				\draw[pointer] (\spacing * 2, -10-\spacing) node[below] {$i=2$} -- (2);
+			\draw[pointer] (\spacing * 4, -10-\spacing-0.3) node[below] {$j=x$} -- (x);
+			
+			\node[entry] (256) at (6*\spacing,0 -10) {};
+			\node[index] at (6*\spacing, \spacing-10) {\scriptsize 256};
+%			
+\node at(4,-12) {Swapping value of $S[i=2]$ with value of $S[j=x]$: $S[2]=0$  $S[j=x]=x$ }	;
+\node at (+8.5,-12.5) {$\to$Output: $S\Big[S[i=2]+S[j=x]\Big]=S[x+0]=0$};
+%		%%
+	
+		
+		% Define how many elements the permutation should have
+%		\def \permutationsize{16}
+%		
+%		% Spacing between each element
+%		\def \spacing{0.6} 
+%		
+%		\node at (0, 0) {S:};
+%		
+%		% Setup identity permutation
+%		\foreach \i in {1, ..., \permutationsize}{
+%			\node[entry] (\i) at (\i*\spacing, 0) {\i};
+%			\node[index] at (\i*\spacing, \spacing) {\scriptsize \i};
+%		}
+%		
+%	%		\node[1] (\i) at (\i*\spacing, 0) {$x$};
+%	%	\node[2] (\i) at (\i*\spacing, 0) {0};
+%	%	\node[entry] (5) at (\i*\spacing, 0) {$y$};
+%		
+%		% Swap two elements
+%		\node[entry] at (4 * \spacing, 0) {8};
+%		\node[entry] at (8 * \spacing, 0) {4};
+%		
+%		\draw[pointer] (\spacing * 1, -\spacing) node[below] {$i$} -- (1);
+%		\draw[pointer] (\spacing * 1.2, -\spacing) node[below] {$j$} -- (1);
+	%	\draw[pointer] (\spacing * 8, -\spacing) node[below] {$k$} -- (8);
+		\end{tikzpicture}
+		\label{RC4}
+		\caption{Two-round RC-4}
+		\end{figure}
+%%
+%%
+	\item 
+	\begin{itemize}
+		\item[(a)] We have $\Pr[z2 = 0, S(2) = 0] = 1$
+		n, where we set $n = 256$.
+		\item[(b)] 	 We have $\Pr[z_2 = 0, S(2)\neq  0] = \Pr[z_2 = 0\mid S(2) \neq 0]\cdot \Pr[S(2) \neq 0]= \frac{1}{n}\cdot \frac{n-1}{n}$%
+		 and thus $\Pr[z_2 = 0]=\Pr[z_2 = 0, S(2) = 0]+\Pr[z_2 = 0,S(2) \neq 0]$
+		 \item[(c)] No, the RC4 PRG is not secure. Consider the efficient attacker A that outputs 1 if
+		 	$z_2 = 0$ and outputs 0 otherwise. The advantage of this attacker is (where we denote by
+		 	$G(K)$ the outputs of the RC4 PRG sequence with a purely random initialization):
+		 $$Adv(A;G) =\left|\Pr[A(G(K)) = 1]-\Pr[A(B_R) = 1]\right|=\left|\frac{2}{n}-\frac{1}{n^2}-\frac{1}{n}\right|=\frac{1}{n}-\frac{1}{n^2}=\frac{255}{256^2}\approx 2^{-8}$$ which can be considered nonnegligible.
+	\end{itemize} 
+
+ \end{enumerate}
+
+\end{document}

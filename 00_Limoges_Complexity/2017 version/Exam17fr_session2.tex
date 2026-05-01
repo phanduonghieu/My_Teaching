@@ -1,0 +1,91 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2016-2017}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Examen 2ème session: Complexit\'e et calculabilit\'e} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+
+\begin{itemize}
+\item Dur\'ee 1h30.
+\item Manuscrits et documents autoris\'es. Les documents du voisin ne sont pas des documents autoris\'es. 
+\item La consultation d'un terminal mobile (notamment d'un t\'el\'ephone) est formellement interdite.
+\item Le bar\^eme est indicatif.
+\end{itemize}
+
+
+\begin{exo}{{\bf Machine de Turing} [7 points]} 
+
+Etant donné un langage $L$ des mots formés sur l'alphabet $A =\{ (,) \}$ qui correspondent à un bon parenthésage.
+
+A titre d'exemple, le mot suivant appartient à $L$ :
+
+$$ w = ()(()((())()))$$
+Construire une machine de Turing à deux bandes qui reconnaît le langage $L$
+(c'est-à-dire construire une machine de Turing à deux bandes qui décide si un mot $x \in A^*$ appartient à $L$.)
+
+Donner une estimation de la complexité en temps et en espace de votre machine proposée.
+
+
+\end{exo}
+
+
+
+
+
+\begin{exo}{{\bf Réduction} [6 points]} 
+
+
+{\bf Sous-problème 1:}\\
+Soit $X = \{ x,y,z,t \} $ un ensemble de quatre variables booléennes et soit $C$ l'ensemble de dix clauses :
+$$\{ x \}, \{ y \},\{ z\},\{ t \},\{\bar{x},\bar{y} \},\{\bar{y},\bar{z} \},\{\bar{z},\bar{x} \},\{x, \bar{t} \},\{y, \bar{t} \},\{z, \bar{t} \}$$
+
+Montrer que toute interprétation $ \tau$ (c'est-à-dire toutes les évaluations des littéraux $x,y,z,t$) ne peut satisfaire qu'au plus sept clauses et que si elle satisfait exactement sept clauses, au moins une des variables $x,y$ ou $z$ reçcoit la valeur 1.
+
+
+
+{\bf Sous-problème 2:}\\
+On considère le problème $MAX-k-SAT$ :
+
+Etant donné un ensemble de clauses $C$ sur l'ensemble fini de variables $X$ où chaque clause possède au plus $k$ littéraux; un nombre entier $B$ inférieur ou égal au nombre de clauses.
+
+Existe-t-il une interprétation (c'est-à-dire toutes les évaluations des littéraux) qui satisfasse au moins $B$ clauses de $C$?
+
+\begin{enumerate}
+\item Montrer que $MAX-k-SAT$ est dans $NP$ pour $k\geq 2$
+\item Montrer que $MAX-2-SAT$ est un problème $NP-$complet.
+\end{enumerate}
+
+{\em Indice :} Faire une réduction de $3SAT$ à $MAX-2-SAT$. A chaque clause $x_1 \wedge x_2 \wedge x_3 $, ajouter une nouvelle variable $t$ et 10 clauses similaires à celles dans le sous-problème 1 (en considérant $x_1,x_2,x_3,t$ comme $x,y,z,t$.)
+\end{exo}
+
+\end{document}

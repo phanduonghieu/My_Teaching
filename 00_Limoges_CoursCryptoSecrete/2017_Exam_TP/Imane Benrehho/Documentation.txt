@@ -1,0 +1,37 @@
+
+Question 1 : Chiffrement de Paillier (Chiffrement.txt)
+
+Pour le chiffrement de Paillier : 
+Initialement on génère deux nombres premiers p et q  de taille 256 bits aléatoirement en utilisant la commande RandomPrime(256) et on calcule N = p*q.
+Ensuite, on choisit r aléatoiremet compris entre 1 et N-1 (i.e appartenant à Z_N*) en utilisant la commande Random(1,N-1)
+Ainsi, Pour chiffrer un message donné M dans Z_N on calcule (1+N)^M * r^N mod N² car le déchiffré tombe dans Z_(N²)*
+
+
+Question 2 : Génération d'une suite binaire de 1000 bits (GenerationSuite.txt)
+
+Dans cette question, je définit une fonction "GenerationSuite" qui génère la suite binaire en utilisant le générateur pseudo aléatoire 
+Blum Blum Shub par le billet de la commande RandomBlumBlumShub(1012,1000) où 1012 est la taille du module utilisé dans la génération.
+Ensuite, je stocke la sortie dans un fichier nommé "Suite.txt" et la fonction a aussi comme valeur de retour la suite générée.
+
+Question 3 : Chiffrement de la suite (Vote.txt)
+
+Dans cette question je crée une fonction nommée "VoteElectronique" qui prend en paramètre la suite générée dans la question précédente et qui chiffre en utilisant le chiffrement de Paillier chaque élément Suite[i] de la suite tout en multipliant tous les chiffrés et en stockant le résultat dans une variable R qui sera donnée en paramètre de retour de la fonction plus les deux clés privées p et q (Chosis dans la génération des clés pour le chiffrement).
+
+
+Question 4 : Le déchiffrement de R (Dechiffrement.txt)
+
+
+On désigne par M le déchiffré de R. Pour déchiffrer R on procède comme suit : 
+
+On a : R = (1+N)^M*r^N mod N²
+
+Alors : R = r^N mod N 
+
+Ainsi : r = R^(N^(-1) mod phi(N)) mod N où phi(N) = (p-1)(q-1) est l'indicatrice d'Euler de N.
+
+D'autre part on a : R/r^N = (1+N)^M mod N²
+
+En utilisant le binôme de Newton, on obtient que : R/r^N = 1 + N*M mod N²
+
+D'où : M = ((R*r^(-N)  mod N²) -1) / N
+

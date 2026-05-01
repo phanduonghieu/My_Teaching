@@ -1,0 +1,262 @@
+%\documentclass{article}
+
+\documentclass[10pt]{Sciences}
+\UnivYear{2014-2015}
+\title{ Master 1 Informatique et Math\'ematiques\\[2mm]
+Complexité et calculabilité - Corrigé de l'examen}% 
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,enumerate,bbm}
+\usepackage[english]{babel}
+
+%%%%%%%%%% Start TeXmacs macros
+\newcommand{\tmmathbf}[1]{\ensuremath{\boldsymbol{#1}}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%%%%%%%%%% End TeXmacs macro
+
+\pagestyle{empty}
+\newcommand{\cdummy}{\cdot}
+\newcommand{\hs}{\hspace*{5mm}}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\vspace{-5mm}
+
+\begin{exo}
+On peut procéder comme suit~: on s'assure que le premier symbole et le dernier symbole du mot sont identiques, on les efface et on recommence avec les symboles restants.
+Si l'on parvient à effacer tous les symboles, le mot d'entrée était un palindrome, sinon, ce n'était pas le cas.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+ & $0$ & $1$ & $\square$ & \\ \hline
+ $q_{0}$ & $\square,R,q_{1}$ & $\square,R,q_{2}$ & $\square,N,q_{acc}$ & on lit et on efface le premier symbole \\ \hline
+ $q_{1}$ & $0,R,q_{1}$ & $1,R,q_{1}$ & $\square,L,q_{3}$ & on se place sur le dernier symbole \\ \hline
+ $q_{2}$ & $0,R,q_{2}$ & $1,R,q_{2}$ & $\square,L,q_{4}$ & on se place sur le dernier symbole \\ \hline
+ $q_{3}$ & $\square,L,q_{5}$ & - & $\square,N,q_{acc}$ & on contrôle le dernier symbole et on l'efface \\ \hline
+ $q_{4}$ & - & $\square,L,q_{5}$ & $\square,N,q_{acc}$ & on contrôle le dernier symbole et on l'efface \\ \hline
+ $q_{5}$ & $0,L,q_{5}$ & $1,L,q_{5}$& $\square,R,q_{0}$ & on recommence au début du mot restant \\ \hline
+\end{tabular}
+\end{center}
+\end{exo}
+
+
+\begin{exo}\hfill
+\begin{enumerate}
+\item Faux. On a montré en TD que l'ensemble des machines de Turing opérant sur un alphabet $A$ était dénombrable.
+Pour un nombre d'états fixé, il n'y a qu'un nombre fini de machines possibles,  donc on peut énumérer les machine de Turing.
+\item Faux. Si $M$ décide un langage $\cal L$, la machine qui renvoie la négation de ce que $M$ renvoie décide le langage $\bar{{\cal L}}$.
+\item Faux. On a montré que si un langage et son complémentaire sont récursivement énumérables, alors ce langage est décidable. Or, on a rencontré des langages récursivement énumérables qui ne sont pas décidables (ex: ${\cal L}_{acc}$).
+\item Vrai. Il suffit de construire une machine qui exécute $M$ sur $w$ et accepte si et seulement si $M$ s'arrête sur $w$.
+\item Vrai. On a vu un théorème qui indique que si une machine à $k$ bandes fait un traitement en $g(n)$ transition, alors il existe une machine à une bande
+qui fait le même traitement en $O(g(n)^{2})$ transitions.
+\item Vrai. On a construit en TD une machine qui accepte $\cal L$.
+\item Vrai. Ce langage est récursivement énumérable, donc il admet un énumérateur (voir devoir à la maison).
+\item Vrai. On a construit une machine de Turing qui accepte ce langage, donc il est récursivement énumérable et admet un énumérateur (voir devoir à la maison).
+De plus, puisque le langage est décidable, il existe un énumérateur qui produit les mots dans l'ordre suivant~: les mots sont ordonnés par longueur, puis par ordre alphabétique pour les mots de même longueur.
+\end{enumerate}
+\end{exo}
+
+\newpage
+
+\begin{exo}\hfill
+\begin{enumerate}
+\item L'ensemble ${\cal K}=\left\{ \{1,2,8\}, \{3,4,6,7\}, \{5,6\} \right\}$ est une 3-CE. Une converture de $S_{8}$ comporte au moins 8 éléments. Or la somme des cardinaux de deux éléments
+de ${\cal C}$ est au plus 7, donc il ne peut y avoir de 2-CE.
+\item
+\begin{enumerate}
+\item \hfill
+
+{\tt fonction {\sc Inclus}($\cal K$, $\cal C$)\\
+\hs $t \leftarrow |{\cal K}|$ \\
+\hs $m  \leftarrow |{\cal C}|$ \\
+\hs pour $i$ de 1 à $t$ faire \\
+\hs\hs $b  \leftarrow $ Faux \\
+\hs\hs pour $j$ de 1 à $m$ faire \\
+\hs\hs\hs Si ${\cal K}_{i}=C_{j}$ alors $b  \leftarrow $ Vrai \\
+\hs\hs Si Non($b$) alors Retourner( Faux )\\
+\hs Retourner(Vrai) \\
+}
+
+Le nombre de comparaisons ${\cal K}_{i}=C_{j}$ s'exécute au plus $|{\cal K}| \times |{\cal C}|$ fois.
+
+\item Il faut vérifier que $\cal K$ a pour cardinal $k$, que $\cal K$ est bien un sous-ensemble de $\cal C$ et que l'union des éléments de $K$ comporte bien $n$ éléments.
+
+{\tt fonction {\sc Vérifier}($S_{n}$, $\cal C$, $\cal K$, $k$) \\
+\hs $n \leftarrow |S_{n}|$ \\
+\hs $t \leftarrow |{\cal K}|$ \\
+\hs $m  \leftarrow |{\cal C}|$ \\
+\hs Si $t \neq k$ alors Renvoyer( Faux ) \\
+\hs Si Non({\sc Inclus}($\cal K$, $\cal C$)) alors Renvoyer( Faux ) \\
+\hs $E \leftarrow \{\}$ \\
+\hs pour $i$ de 1 à $t$ faire \\
+\hs \hs $E \leftarrow E \cup {\cal K}_{i}$ \\
+\hs Si $|E|=n$ alors Renvoyer( Vrai ) sinon Renvoyer( Faux )\\
+}
+
+\item On a $T_{e}=T(S_{n})+T({\cal C})+T({\cal K})+T(k)=n|n|+T({\cal C})+T({\cal K})+|n|$. Il suffit donc de montrer que chaque étape peut s'exécuter
+en temps polynomial en fonction $n$, $T({\cal C})$ et $T({\cal K})$ puisque $n \leq T_{e}$, $T({\cal C})\leq T_{e}$ et  $T({\cal K}) \leq T_{e}$.
+%D'après l'hypothèse (1), chaque entier de $S_{n}$ est représenté dans $\cal C$, donc $n \leq \sum_{i} |C_{i}| \leq T({\cal C}) \leq T_{e}$.
+
+
+\begin{itemize}
+\item Le calcul des cardinaux s'effectue en temps $\mbox{Poly}(T({\cal K}))$ et $\mbox{Poly}(T({\cal C}))$.
+%c'est-à-dire $\mbox{Poly}(T_{e})$ puisque $T({\cal K}) \leq T_{e}$ et $T({\cal C}) \leq T_{e}$.
+\item Le test d'inclusion nécessite $|{\cal K}| \times |{\cal C}|$ comparaisons d'ensembles. Mais chaque ensemble ${\cal K}_{i}$  et $C_{j}$ comporte au plus $n$ entiers inférieurs à $n$, donc $T({\cal K}_{i}) \leq n|n|\leq n^{2}$ et $T(C_{j}) \leq n|n|\leq n^{2}$. Le test  s'exécute donc en temps $|{\cal K}| \times |{\cal C}|\times \mbox{Poly}(n)$. 
+Puisque $|{\cal K}| \leq T({\cal K})$ et $|{\cal C}| \leq T({\cal C})$, on a bien la majoration attendue.
+%$n \leq T_{e}$, il s'exécute donc en temps $\mbox{Poly}(T_{e})$.
+\item Puisque $E$ est toujours un sous-ensemble de $S_{n}$, on a à chaque itération  $T(E) \leq n|n|\leq n^{2}$ et
+ la construction de $E$ se fait en temps $|{\cal K}|\times \mbox{Poly}(n) \subset \mbox{Poly}{(T_{e})}$.
+\item Le calcul du cardinal de $E$ se fait en temps $\mbox{Poly}(n) \subset \mbox{Poly}(T_{e})$.
+\end{itemize}
+Les autres opérations ont un coût négligeable, donc la vérification peut se faire en temps $\mbox{Poly}(T_{e})$.
+\end{enumerate}
+\item 
+\begin{enumerate}
+\item On obtient facilement~:
+$$ C_{1}= \{1,2,8\},\; C_{2}=\{1\},\; C_{3}=\{4,5\}, \; C_{4}=\{2,3\},\; C_{5}=\{3,4,6,7\},\; C_{6}=\{5,6,8\}.$$
+La 3-CE de la question 1 correspond aux sommets $\{1,5,6\}$ de $G$, qui forment bien une 3-VC de $G$.
+\item \hfill
+
+{\bf $\Rightarrow$}. Soit $K \subset S_{n}$ une $k$-VC de $G$. 
+L'union des arêtes incidentes aux sommets de $K$ est égale à $A$ puisque toutes les arêtes de $G$ sont couvertes par $K$.
+On en déduit que ${\cal K}=\{ C_{i} \mid i \in K\}$ est une $k$-CE pour $(S_{r},{\cal C})$.
+
+{\bf $\Leftarrow$}. Soit ${\cal K} \subset {\cal C}$ une $k$-CE pour $(S_{r},{\cal C})$ et considérons $K=\{i \in S_{r} \mid C_{i}\in {\cal K}\}$. Chaque arête de $A$
+correspond à un élément de $S_{r}$ et appartient à un $C_{i}$ de $\cal K$. Elle est donc couverte par un sommet de $K$, de sorte que $K$ est bien une $k$-VC.
+
+\item
+{\tt fonction {\sc Réduction}($S_{n}$, $A$) \\
+\hs $n \leftarrow |S_{n}|$ \\
+\hs pour $j$ de 1 à $n$ faire \\
+\hs \hs $C_{j} \leftarrow \{\}$ \\
+\hs$r \leftarrow |A|$ \\
+\hs $S_{r} \leftarrow \{\}$ \\
+\hs pour $i$ de 1 à $r$ faire \\
+\hs\hs $\{u,v\} \leftarrow a_{i}$ \\
+\hs\hs $C_{u} \leftarrow C_{u} \cup \{i\}$ \\
+\hs\hs $C_{v} \leftarrow C_{v} \cup \{i\}$ \\
+\hs\hs $S_{r} \leftarrow S_{r} \cup \{i\}$ \\
+%\hs ${\cal C} \leftarrow \{\}$ \\
+%\hs Pour $j$ de 1 à $n$ faire \\
+%\hs\hs Si $C_{j} \neq \{\}$ alors ${\cal C} \leftarrow {\cal C} \cup \{C_{j}\}$ \\
+\hs Retourner( ($S_{r}$, $\{C_{1},C_{2},\dots, C_{n}\}$) ) \\
+}
+
+\item On note $T_{e}=T(S_{n})+T(A)= |n|n+T(A)\geq n+r$ la taille de l'entrée, où l'on rappelle que $r$ est le nombre d'arêtes de $G$.
+Il suffit donc de montrer que l'algorithme s'exécute en un temps polynomial en fonction de $T(A)$, $r$ et $n$.
+%Puisque chaque sommet de $G$ est l'extrémité d'une arête 
+%Les $C_{j}$ contiennent au plus $r$ entiers, tous inférieurs à $r$. Représenter l'ensemble des $C_{j}$ nécessite donc donc au plus $n\times r \times |r|$ bits.
+%Comme un graphe à $n$ sommets comporte au plus $n(n-1)/2$ arêtes, on a $r \leq n(n-1)/2 \in \mbox{Poly}(n)$ et on en déduit que l'espace nécessaire au $C_{j}$
+%est polynomial en $n$.
+\begin{itemize}
+\item L'initialisation des $C_{j}$ peut se faire en temps $n \times \mbox{Poly}(n) \subset \mbox{Poly}(n)$.
+\item Les calculs de $|A|$ et de $|S_{n}|$ peuvent se faire respectivement en temps 
+$\mbox{Poly}(T(A))\subset  \mbox{Poly}(T_{e})$ et $\mbox{Poly}(T(S_{n}))\subset  \mbox{Poly}(T_{e})$.
+\item L'accès à $a_{i}$ se fait en temps $\mbox{Poly}(T(A))$ et les mises à jour de $C_{u}$, $C_{v}$ et $S_{r}$ se font respectivement en temps $\mbox{Poly}(n)$,
+$\mbox{Poly}(n)$, et $\mbox{Poly}(T(S_{r}))=\mbox{Poly}(r|n|) \subset \mbox{Poly}(T_{e})$.
+\item L'ensemble $C_{i}$ contient au plus $r$ entiers de taille $|r|$, donc la taille du résultat est majorée par $T(S_{r})+n\times r \times |r| \subset \mbox{Poly}(T_{e})$. 
+Construire et renvoyer le résultat peut donc se faire en temps $\mbox{Poly}(T_{e})$.
+\end{itemize}
+\end{enumerate}
+\item On a montré à la question 2 que le problème {\bf COUVERTURE par ENSEMBLES} était dans NP. On a prouvé à la question 3 que {\bf COUVERTURE par SOMMETS}
+se réduit polynomialement au problème {\bf COUVERTURE par ENSEMBLES}. Puisque  {\bf COUVERTURE par SOMMETS} est NP-complet, on en conclut que 
+{\bf COUVERTURE par ENSEMBLES} est aussi NP-complet.
+\end{enumerate}
+\end{exo}
+
+
+
+%\item Il y a une équivalence à montrer. Pour cela, on traite les deux implications séparément.\\
+%
+%{\bf Implication $\Rightarrow$}. On suppose qu'il existe une machine de Turing $D$ qui décide $\cal L$ et 
+%on construit un énumérateur $E$ pour $\cal L$, qui sera une machine à deux bandes $B_{1}$ et $B_{2}$.
+%La machine $E$ construit successivement sur $B_{1}$ tous les mots de $A^{*}$ grâce à $SUCC$ et utilise $D$ pour décider s'ils sont dans $\cal L$.
+%Plus précisément~:
+%
+%{\underline{Machine E}}\\
+%\hs {\em Entrée: le mot vide sur $B_{1}$ ($B_{1}$ est vide). La bande $B_{2}$ est vide aussi.} \\[1mm]
+%\hs Répéter\\
+%\hs\hs  $E$ exécute $SUCC$ sur $B_{1}$\\
+%\hs\hs $E$ exécute $D$ sur $B_{1}$ \hs (*)\\
+%\hs \hs Si $D$ accepte, alors $E$ recopie le mot sur $B_{1}$ à la fin de $B_{2}$, suivi d'un espace\\
+%\hs Fin Répéter\\
+%
+%Cette machine ne s'arrête clairement pas (que $\cal L$ soit fini ou pas) et  écrit bien sur $B_{2}$ tous les mots de $\cal L$ dans l'ordre $\prec$.\\
+%
+%
+%{\bf Implication $\Leftarrow$.} On suppose qu'il existe un énumérateur $E$ pour le langage $\cal L$ qui respecte l'ordre $\prec$ et 
+%on construit une machine de Turing $D$ à deux bandes $B_{1}$ et $B_{2}$ qui décide $L$. On utilise $E$ pour construire les mots de $\cal L$ l'un après l'autre, mais en modifiant $E$ pour qu'elle suspende son exécution après l'écriture d'un mot et puisse relancer le calcul du mot suivant plus tard. La machine $D$ s'arrête lorsque le mot d'entrée $w$ atteint 
+%ou dépassé (pour l'ordre $\prec$). En d'autres termes~:
+%
+%{\underline{Machine $D$}\\
+%\hs {\em Entrée:  $w \in A^{*}$, sur $B_{1}$. La bande $B_{2}$ est vide.}\\[1mm]
+%\hs Répéter\\
+%\hs\hs $D$ relance $E$, qui écrit un nouveau mot $v$ de $\cal L$ sur $B_{2}$ et suspend son calcul\\
+%\hs\hs $D$ compare le mot $w$ de $B_{1}$ au dernier mot $v$ de $B_{2}$\\
+%\hs\hs Si $v=w$, alors $D$ accepte\\
+%\hs\hs Si $w \prec v$ alors $D$ rejette\\
+%\hs Fin Répéter
+%}\\
+%
+%Si $w \in {\cal L}$, il est clair que cette machine s'arrête et accepte $w$ puisque $E$ va produire successivement tous les mots de $\cal L$.
+%D'autre part, comme $\cal L$ est supposé infini, il existe bien des mots de $\cal L$ strictement plus grands que $w$. Si $w \not \in {\cal L}$, lorsque le plus petit de ces mots a été produit,
+%la machine $D$ s'arrête et rejette $w$ à juste raison puisque $E$ produit les mots dans l'ordre $\prec$ et que $w$ n'a pas été produit.
+%
+%Si le langage $\cal L$ est fini, la situation dépend du comportement de l'énumérateur, qui n'est pas spécifié dans l'énoncé. Si l'énumérateur s'arrête lorsque le dernier mot de $\cal L$ a été écrit, alors il est facile de modifier la description de $D$ pour traiter cette situation. Si l'énumérateur tourne indéfiniment sans jamais produire de nouveau mot, la machine $D$ ne s'arrête jamais et ne décide pas $\cal L$, mais se contente de reconnaître $\cal L$.
+%
+%
+%\item 
+%
+%{\bf Implication $\Rightarrow$}.
+%On suppose maintenant qu'il existe une machine de Turing $M$ qui reconnaît $\cal L$ et 
+%on construit un énumérateur $E$ pour $\cal L$, qui sera une machine à trois bandes.
+%On s'inspire de la machine $E$ construite à la question 2(a), mais il y a une difficulté supplémentaire~: l'exécution de $M$ sur le mot courant (instruction marquée (*)) peut ne pas se terminer si le mot n'est pas dans le langage, et ainsi bloquer l'énumérateur indéfiniment. Pour contourner ce problème, on utilise une technique déjà rencontrée en TD~: on va limiter le nombre de transitions effectuées par $M$. Pour cela, on construit la machine $\tilde{M}$ à deux bandes~:
+%
+%\underline{Machine $\tilde{M}$}\\
+%\hs {\em Entrée~: un entier $i$ sur $B_{1}$ et $w \in A^{*}$ sur $B_{2}$. }\\[1mm]
+%\hs $\tilde{M}$ exécute au plus $i$ transitions de $M$ sur $w$. \\
+%\hs Si $M$ accepte en au plus $i$ transitions, $\tilde{M}$ accepte \\
+%\hs Sinon, $\tilde{M}$ rejette\\
+%
+%Il est clair que $\tilde{M}$ s'arrête toujours. La description de l'énumérateur $E$ est alors~:
+%
+%\underline{Machine $E$} \\
+%\hs {\em Entrée~: L'entier 1 sur $B_{1}$, le mot vide sur $B_{2}$. La bande $B_{3}$ est aussi vide.}\\[1mm]
+%\hs Répéter\\
+%\hs \hs Pour $k$ de 1 à l'entier sur $B_{1}$ faire\\
+%\hs\hs\hs $E$ exécute $SUCC$ sur $B_{2}$ \\
+%\hs\hs\hs Si le mot sur $B_{2}$ ne figure pas sur $B_{3}$ alors\\
+%\hs\hs\hs\hs $E$ exécute $\tilde{M}$ sur $B_{1}$ et $B_{2}$ \\ 
+%\hs\hs\hs\hs Si $\tilde{M}$ accepte, alors $E$ recopie le mot de $B_{2}$ sur $B_{3}$ \\
+%\hs\hs Fin Pour. \\
+%\hs\hs $E$ efface le mot sur $B_{2}$ \\
+%\hs\hs $E$ incrémente de 1 l'entier sur $B_{1}$\\
+%\hs Fin Répéter.\\
+%
+%En d'autres termes, si $i$ est l'entier sur $B_{1}$, à chaque itération, la machine exécute $i$ transitions de $M$ sur les $i$ premiers mots de $A^{*}$ et recopie sur $B_{3}$  les mots de $\cal L$ qui n'y figurent pas déjà. Ainsi, un mot $w$ de $\cal L$ sera bien écrit sur $B_{3}$ dès que l'entier $i$ aura dépassé l'indice de $w$ dans la liste ordonnée des mots de $A^{*}$ et le nombre de transitions qu'il faut à $M$ pour accepter $w$. Contrairement à la situation précédente, les mots n'apparaîtront pas dans l'ordre $\prec$, puisque leur ordre d'apparition dépend du nombre de transitions nécessaires pour que $M$ les accepte.
+%
+%
+%{\bf Implication $\Leftarrow$}. \'Etant donné un énumérateur $E$, on construit une machine $M$ qui reconnaît $\cal L$, très similaire à celle de la question 2(a).
+%
+%{\underline{Machine $M$}\\
+%\hs {\em Entrée:  $w \in A^{*}$, sur $B_{1}$. La bande $B_{2}$ est vide.}\\[1mm]
+%\hs Répéter\\
+%\hs\hs $M$ relance $E$ sur $B_{2}$, qui écrit un nouveau mot $v$ de $\cal L$ sur $B_{2}$. \\
+%\hs\hs $M$ compare le mot $w$ de $B_{1}$ au dernier mot $v$ écrit sur $B_{2}$.\\
+%\hs\hs Si $v=w$, alors $M$ accepte.\\
+%\hs Fin Répéter
+%}\\
+%
+%Contrairement à la machine $D$ de 2(a), la machine $M$ ne s'arrête pas si $w$ n'est pas dans $\cal L$.
+%
+%\item Les exemples proposés ci-dessous ont été vus en TD.
+%\begin{itemize}
+%\item N'importe quel langage décidable convient~: $A^{*}$, $\{a^{n}\cdot b^{n} \mid n \in \N\}$, etc.
+%\item N'importe quel langage de $RE$ qui n'est pas dans $R$ convient~: ${\cal L}_{acc}$, ${\cal L}_{stop}$.
+%\item N'importe quel langage qui n'est pas dans $RE$~: ${\cal L}_{eg}$,  $\bar{{\cal L}}_{acc}$, $\bar{{\cal L}}_{stop}$ (en effet, le complémentaire d'un langage de $RE$ qui n'est pas dans $R$ n'est pas dans $RE$, voir TD 2).
+%\end{itemize}
+%\end{enumerate}
+%\end{enumerate}
+
+\end{document}

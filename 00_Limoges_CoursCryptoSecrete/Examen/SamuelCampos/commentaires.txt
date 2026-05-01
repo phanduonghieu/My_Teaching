@@ -1,0 +1,21 @@
+--- Programme 1 ---
+La valeur de n a été calculée via Magma Online car il manque un package sur mon ordinateur.
+
+--- Programme 3 ---
+L'attaque consiste à retrouver la valeur s2 à partir de t1 et t2.
+Voici les étapes de cette attaque :
+- Grâce à la fonction Points(E, t1), on trouve tous les points de E qui ont t1 pour x-coordonnée, on notera ces points les Mi, r1*Q étant forcément un de ces Mi.
+- Pour chacun de ces Mi, on applique la méthode suivante :
+    - On calcule l*Mi, où l est l'inverse de k modulo n, calculé avec Euclide étendu (si Mi = r1*Q alors l*Mi = r1*P)
+    - En supposant que Mi = r1*Q, s1 est la x-coordonnée de Mi donc on applique les étapes de l'algorithme Dual EC_DRBG pour retrouver s2
+    - Avec la fonction Points(E, t2), on trouve les Ni de E qui ont t2 pour x-coordonnée, un de ces Ni est r2*Q.
+    - Pour chacun de ces Ni, on répète :
+         - On calcule l*Ni, si Ni est r2*Q alors la x-coordonnée de l*Ni est s2, on compare avec la valeur s2 obtenue avec le Mi courant, s'il y a égalité, on a trouvé les bons Mi et Ni, alors on sort de la boucle et on exécute la suite de l'algorithme Dual EC_DRBG pour trouver les ti suivants.
+
+Kính gửi anh Bùi Thanh Phương, 
+Chúng tôi sắp tới sẽ tổ chức một hội nghị khoa học Asiacrypt tại Hà nội. Hội nghị có khoảng 200 khách quốc tế. Hội nghị thuần tuý về khoa học với các bài trình bày trong lĩnh vực Mật mã (lĩnh vực thuộc Toán - Tin học). Chúng tôi có làm một poster để giới thiệu về hội nghị và muốn gửi gắm một nét về Hà nội với khách quốc tế. Chúng tôi dự định làm một poster như dưới đây với ẩn sau hình ảnh Hà nội với tranh của cụ Bùi Xuân Phái. Chúng tôi muốn xin phép anh và gia đình về việc lồng tranh của cụ vào poster về hội nghị khoa học như vậy. 
+Mục đích hội nghị thuần tuý khoa học, phi lợi nhuận, và chúng tôi đang tìm chi phí giúp những người làm khoa học trong nước có điều kiện tham gia hội nghị. 
+
+Cảm ơn anh.
+Trân trọng, 
+Hiệu 

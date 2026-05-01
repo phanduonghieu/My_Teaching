@@ -1,0 +1,788 @@
+<!doctype html public "-//w3c//dtd html 4.0 transitional//en">
+<html>
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+   <meta name="GENERATOR" content="Mozilla/4.61 [en] (X11; U; Linux 2.2.12-20 i586) [Netscape]">
+   <title>IOCCC Guidelines</title>
+</head>
+<body text="#000000"><!-- FireSite -->
+
+<center><img SRC="ioccc.png" ALT="IOCCC" height=78 width=267>
+<p><i><font size=+3>The International Obfuscated C Code Contest</font></i>
+<p><b><font size=+4>Guidelines</font></b>
+<p><font size=+1>[ <a href="judges.html">The judges</a> |
+<a href="index.html">IOCCC
+home page</a> |
+<a href="index.html#enter">How to enter</a> |</font>
+<br><font size=+1><a href="index.html#new">IOCCC news</a> |
+<a href="winners.html">People
+who have won</a> |
+<a href="years.html">Winning entries</a> ]</font>
+<p>Now serving&nbsp;<img SRC="hitcount" ALT="page counter" height=16 width=56 align=ABSCENTER>
+<p><font size=+1>The official URL for this page is
+<a href="guidelines.html">http://www.ioccc.org/guidelines.html</a></font></center>
+
+<p><font size=-1>Copyright &copy; Landon Curt Noll, Jeremy Horn, Peter
+Seebach and Leonid A. Broukhis, 1998.</font>
+<br><font size=-1>All Rights Reserved.</font>
+<br><font size=-1>Permission for personal, education or non-profit use
+is granted provided this copyright and notice are included in its entirety
+and remains unaltered. All other uses must receive prior permission in
+writing from the <a href="judges.html">contest judges</a>.</font>
+<p>
+<hr SIZE="7" WIDTH="90%">
+<center>
+<p><b><font size=+2>The 15<sup>th</sup> International Obfuscated C Code
+Contest</font></b></center>
+<!-- NOTE - close this comment on the next line when the contest is not running
+
+Sorry, right now you cannot enter the contest.
+</FONT>
+
+The 1International Obfuscated C Code Contest is <B>closed</B>.
+<BR><BR>
+Even though you missed last year's contest, <B>please consider
+entering the next contest!</B>
+While you should want for the new rules before sending in an entry,
+you can get an idea of what to expect by reading the
+<FONT SIZE="4"><B><A HREF="rules.html">old rules</A></B></FONT>
+and the
+<FONT SIZE="4"><B><A HREF="#guidelines">old guidelines</A></B>
+below </FONT>.
+
+<BR><BR>
+
+<HR SIZE="7" WIDTH="90%"><BR><BR>
+
+NOTE - open the comment on the prev line when the contest is not running --><a NAME="guidelines"></a>
+<center><font size=-1>(most changes from last year are shown in</font><b><font color="#AF3F00">color</font></b><font size=-1>)</font></center>
+
+<center>
+<h2>
+Contest Guidelines</h2></center>
+This file is intended to help people who wish to submit entries to the
+International Obfuscated C Code Contest (IOCCC for short).
+<br><!-- NOTE - insert the guidelines below -->
+<pre>&nbsp;&nbsp;&nbsp; This is not the IOCCC rules, though it does contain comments about
+&nbsp;&nbsp;&nbsp; them.&nbsp; The guidelines should be viewed as hints and suggestions.
+&nbsp;&nbsp;&nbsp; Entries that violate the guidelines but remain within the rules are
+&nbsp;&nbsp;&nbsp; allowed.&nbsp; Even so, you are safer if you remain within the guidelines.
+
+&nbsp;&nbsp;&nbsp; You should read the current IOCCC rules, prior to submitting entries.
+&nbsp;&nbsp;&nbsp; The rules are typically sent out with these guidelines.
+
+&nbsp;&nbsp;&nbsp; <b><font color="#AF3F00">Changes from the 1998 rules are denoted by change bars.&nbsp; --->&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</font></b>&nbsp;&nbsp;&nbsp; Not every change is marked in this file is marked, but
+&nbsp;&nbsp;&nbsp; most are. :-)
+
+
+WHAT IS NEW IN 2000:
+
+&nbsp;&nbsp;&nbsp; <b><font color="#AF3F00">The contest runs from 01-Feb-2000 00:00 UTC to 31-Mar-2000 23:59 UTC.
+
+</font></b>HINTS AND SUGGESTIONS:
+
+&nbsp;&nbsp;&nbsp; You are encouraged to examine the winners of previous contests.&nbsp; See
+&nbsp;&nbsp;&nbsp; FOR MORE INFORMATION for details on how to get previous winners.
+
+&nbsp;&nbsp;&nbsp; Keep in mind that rules change from year to year, so some winning entries
+&nbsp;&nbsp;&nbsp; may not be valid entries this year.&nbsp; What was unique and novel one year
+&nbsp;&nbsp;&nbsp; might be 'old' the next year.
+
+&nbsp;&nbsp;&nbsp; An entry is usually examined in a number of ways.&nbsp; We typically apply
+&nbsp;&nbsp;&nbsp; a number of tests to an entry:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * look at the original source
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * convert ANSI tri-graphs to ASCII
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * C pre-process the source ignoring '#include' lines
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * C pre-process the source ignoring '#define' and '#include' lines
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * run it through a C beautifier
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * examine the algorithm
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * lint it
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * compile it
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * execute it
+
+&nbsp;&nbsp;&nbsp; You should consider how your entry looks in each of the above tests.
+&nbsp;&nbsp;&nbsp; You should ask yourself if your entry remains obscure after it has been
+&nbsp;&nbsp;&nbsp; 'cleaned up' by the C pre-processor and a C beautifier.
+
+&nbsp;&nbsp;&nbsp; Your entry need not pass all of the above tests.&nbsp; In certain
+&nbsp;&nbsp;&nbsp; cases, a test is not important.&nbsp; Entries that compete for the
+&nbsp;&nbsp;&nbsp; 'strangest/most creative source layout' need not do as well as
+&nbsp;&nbsp;&nbsp; others in terms of their algorithm.&nbsp; On the other hand, given
+&nbsp;&nbsp;&nbsp; two such entries, we are more inclined to pick the entry that
+&nbsp;&nbsp;&nbsp; does something interesting when you run it.
+
+&nbsp;&nbsp;&nbsp; We try to avoid limiting creativity in our rules.&nbsp; As such, we leave
+&nbsp;&nbsp;&nbsp; the contest open for creative rule interpretation.&nbsp; As in real life
+&nbsp;&nbsp;&nbsp; programming, interpreting a requirements document or a customer request
+&nbsp;&nbsp;&nbsp; is important.&nbsp; For this reason, we often award 'worst abuse of the
+&nbsp;&nbsp;&nbsp; rules' to an entry that illustrates this point in an ironic way.
+
+&nbsp;&nbsp;&nbsp; We do realize that there are holes in the rules, and invite entries
+&nbsp;&nbsp;&nbsp; to attempt to exploit them.&nbsp; We will award 'worst abuse of the rules'
+&nbsp;&nbsp;&nbsp; and then plug the hole next year.&nbsp; Even so, we will attempt to use
+&nbsp;&nbsp;&nbsp; the smallest plug needed, if not smaller.&nbsp; :-)
+
+&nbsp;&nbsp;&nbsp; Check out your program and be sure that it works.&nbsp; We sometimes make
+&nbsp;&nbsp;&nbsp; the effort to debug an entry that has a slight problem, particularly
+&nbsp;&nbsp;&nbsp; in or near the final round.&nbsp; On the other hand, we have seen some
+&nbsp;&nbsp;&nbsp; of the best entries fall down because they didn't work.
+
+&nbsp;&nbsp;&nbsp; We tend to look down on a prime number printer, that claims that
+&nbsp;&nbsp;&nbsp; 16 is a prime number.&nbsp; If you do have a bug, you are better off
+&nbsp;&nbsp;&nbsp; documenting it.&nbsp; Noting "this entry sometimes prints the 4th power
+&nbsp;&nbsp;&nbsp; of a prime by mistake" would save the above entry.&nbsp; And sometimes,
+&nbsp;&nbsp;&nbsp; a strange bug/feature can even help the entry!&nbsp; Of course, a correctly
+&nbsp;&nbsp;&nbsp; working entry is best.
+
+&nbsp;&nbsp;&nbsp; People who are considering to just use some complex mathematical
+&nbsp;&nbsp;&nbsp; function or state machine to spell out something such as "hello,
+&nbsp;&nbsp;&nbsp; world!" may want to try and be more creative.
+
+&nbsp;&nbsp;&nbsp; Ultra-obfuscated programs are in some cases some cases easier to
+&nbsp;&nbsp;&nbsp; deobfuscate than subtly-obfuscated programs.&nbsp; Consider using
+&nbsp;&nbsp;&nbsp; misleading or subtle tricks layered on top of or under an
+&nbsp;&nbsp;&nbsp; appropriate level of obfuscation.
+
+&nbsp;&nbsp;&nbsp; Programs that use VTxxx/ANSI sequences that are NOT limited to a
+&nbsp;&nbsp;&nbsp; specific terminal brand and that can also work in a standard xterm
+&nbsp;&nbsp;&nbsp; are considered portable.
+
+
+OUR LIKES AND DISLIKES:
+
+&nbsp;&nbsp;&nbsp; Doing masses of #defines to obscure the source has become 'old'.&nbsp; We
+&nbsp;&nbsp;&nbsp; tend to 'see thru' masses of #defines due to our pre-processor tests
+&nbsp;&nbsp;&nbsp; that we apply.&nbsp; Simply abusing #defines or -Dfoo=bar won't go as far
+&nbsp;&nbsp;&nbsp; as a program that is more well rounded in confusion.
+
+&nbsp;&nbsp;&nbsp; Many ANSI C compilers dislike the following code, and so do we:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; #define d define
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; #d foo&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;-- don't expect this to turn into #define foo
+
+&nbsp;&nbsp;&nbsp; When declaring local or global variables, you should declare the type:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; int this_is_ok;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; this_is_not;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &lt;-- don't use such implicit type declaration
+
+&nbsp;&nbsp;&nbsp; We suggest that you compile your entry with an ANSI C compiler.&nbsp; If you
+&nbsp;&nbsp;&nbsp; must use non-ANSI C, such as K&amp;R C, you must avoid areas that result in
+&nbsp;&nbsp;&nbsp; compile/link errors for ANSI C compilers.&nbsp; For example, using gcc
+&nbsp;&nbsp;&nbsp; local function declarations, such as:
+
+&nbsp;&nbsp;&nbsp;<font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp; <b>int&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>main() {&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b></font><b><font color="#AF3F00">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</font></b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; void blah() { printf("blah\n"); }
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; blah();
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; }
+
+&nbsp;&nbsp;&nbsp; are not allowed even though their existence seems tailor made for
+&nbsp;&nbsp;&nbsp; this contest!&nbsp;&nbsp; But for now, since they are not in wide spread use
+&nbsp;&nbsp;&nbsp; we cannot accept entries that use them.
+
+&nbsp;&nbsp;&nbsp; If your entry uses functions that have a variable number of
+&nbsp;&nbsp;&nbsp; arguments, be careful. Systems implement va_list as a wide variety
+&nbsp;&nbsp;&nbsp; of ways.&nbsp; Because of this, a number of operations using va_list are
+&nbsp;&nbsp;&nbsp; not portable and must not be used:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * assigning a non-va_list variable to/from a va_list variable
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * casting a non-va_list variable into/from a va_list variable
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * passing a va_list variable to a function expecting a non-va_list arg
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * passing a non-va_list variable to a function expecting a va_list arg
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * performing arithmetic on va_list variables
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * using va_list as a structure or union
+
+&nbsp;&nbsp;&nbsp; In particular, do not treat va_list variables as if they were a char **'s.
+
+&nbsp;&nbsp;&nbsp; Avoid using &lt;varargs.h>.&nbsp; Use &lt;stdarg.h> instead.
+
+&nbsp;&nbsp;&nbsp; <b><font color="#000000">If you use C preprocessor directives (#define, #if, #ifdef, ...),&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</font></b><font color="#000000">&nbsp;&nbsp;&nbsp; <b>the leading '#' must be the first non-whitespace character on a line.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</b>&nbsp;&nbsp;&nbsp; <b>While some broken C preprocessors do not allow whitespace before a&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</b>&nbsp;&nbsp;&nbsp; <b>'#', most do.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</b>&nbsp;&nbsp;&nbsp; <b>The exit() function returns void.&nbsp; On some broken systems have exit()&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</b>&nbsp;&nbsp;&nbsp; <b>return int.&nbsp; Your entry should assume that exit() returns a void.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</b></font>&nbsp;&nbsp;&nbsp; Small programs are best when they are short, obscure and concise.
+&nbsp;&nbsp;&nbsp; While such programs are not as complex as other winners, they do
+&nbsp;&nbsp;&nbsp; serve a useful purpose.&nbsp; They are often the only program that people
+&nbsp;&nbsp;&nbsp; attempt to completely understand.&nbsp; For this reason, we look for
+&nbsp;&nbsp;&nbsp; programs that are compact, and are instructional.
+
+&nbsp;&nbsp;&nbsp; One line programs should be short one line programs, say around 80
+&nbsp;&nbsp;&nbsp; bytes long.&nbsp; Getting close to 160 bytes is a bit too long in our opinion.
+
+&nbsp;&nbsp;&nbsp; We tend to dislike programs that:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * are very hardware specific
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * are very OS version specific
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (index/strchr differences are ok, but socket/streams specific
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; code is likely not to be)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * dump core or have compiler warnings
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; (it is ok only if you warn us in the 'remark' header item)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * won't compile or run under a POSIX P1003.1/P1003.2 like systems
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * depend on a utility or application not normally found on most
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; most POSIX P1003.1/P1003.2 like systems
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * abuse the build file to get around the size limit
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * obfuscate by excessive use of ANSI tri-graphs
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * are longer than they need to be
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * are similar to previous winners
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * are identical to previous losers&nbsp; :-)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * are identical to future losers (Windows 95) :-)
+
+&nbsp;&nbsp;&nbsp; Unless you are cramped for space, or unless you are entering the
+&nbsp;&nbsp;&nbsp; 'best one liner' category, we suggest that you format your program
+&nbsp;&nbsp;&nbsp; in a more creative way than simply forming excessively long lines.
+
+&nbsp;&nbsp;&nbsp; The build file should not be used to try and get around the size
+&nbsp;&nbsp;&nbsp; limit.&nbsp; It is one thing to make use of a several -D's to help out,
+&nbsp;&nbsp;&nbsp; but it is quite another to use 200+ bytes of -D's in order to
+&nbsp;&nbsp;&nbsp; try and squeeze the source under the size limit.&nbsp; You should feel
+&nbsp;&nbsp;&nbsp; free to make use of the build file space, but you are better off
+&nbsp;&nbsp;&nbsp; if you show some amount of restraint.
+
+&nbsp;&nbsp;&nbsp; We want to get away from source that is simply a compact blob of
+&nbsp;&nbsp;&nbsp; characters.&nbsp; To help, we give a break to source that contains
+&nbsp;&nbsp;&nbsp; whitespace, and in certain cases ; { or } characters.&nbsp; While the
+&nbsp;&nbsp;&nbsp; number of characters excluding whitespace (tab, space, newline),
+&nbsp;&nbsp;&nbsp; and excluding any ; { or } followed immediately by either whitespace
+&nbsp;&nbsp;&nbsp; or end of file, must be &lt;= 1536, the total size may be less than 3217
+&nbsp;&nbsp;&nbsp; bytes.&nbsp; This means that one may use "free of charge" up to 1681
+&nbsp;&nbsp;&nbsp; bytes of whitespace, or ; { or } followed by either whitespace
+&nbsp;&nbsp;&nbsp; or end of file.&nbsp; [[Q: What is special about 1681?]]
+
+&nbsp;&nbsp;&nbsp; <b><font color="#000000">Please do not use things like gzip to get around the size limit.&nbsp;&nbsp;&nbsp;</font><font color="#AF3F00">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</font></b>&nbsp;&nbsp;&nbsp; Given two versions of the same program, one that is a compact blob
+&nbsp;&nbsp;&nbsp; of code, and the other that is formatted more like a typical C
+&nbsp;&nbsp;&nbsp; program, we tend to favor the second version.&nbsp; Of course, a third
+&nbsp;&nbsp;&nbsp; version of the same program that is formatted in an interesting
+&nbsp;&nbsp;&nbsp; and/or obfuscated way, would definitely win over the first two!
+
+&nbsp;&nbsp;&nbsp; We suggest that you avoid trying for the 'smallest self-replicating'
+&nbsp;&nbsp;&nbsp; source.&nbsp; The smallest, a zero byte entry, won in 1994.
+
+&nbsp;&nbsp;&nbsp; <font color="#000000"><b>We do not like writable strings.&nbsp; That is, we don't want stuff like:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; char *T = "So many primes, so little time!";
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ...
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; T[14] = ';';
+
+&nbsp;&nbsp;&nbsp; <b>Please don't make use of this feature, even if your system allows it.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</b></font>&nbsp;&nbsp;&nbsp; X client entries should be as portable as possible.&nbsp; Entries that
+&nbsp;&nbsp;&nbsp; adapt to a wide collection of environments will be favored.&nbsp; Don't
+&nbsp;&nbsp;&nbsp; depend on a particular type of display.&nbsp; For example, don't depend
+&nbsp;&nbsp;&nbsp; on color or a given size.&nbsp; Don't require backing store.
+
+&nbsp;&nbsp;&nbsp; X client entries should avoid using X related libraries and
+&nbsp;&nbsp;&nbsp; software that is not in wide spread use.&nbsp; We ask that such X client
+&nbsp;&nbsp;&nbsp; entries restrict themselves to only the low level Xlib and the
+&nbsp;&nbsp;&nbsp; Athena widget set (libX11.a, libXaw.a, libXmu.a and libXt.a).
+&nbsp;&nbsp;&nbsp; Don't use M*tif, Xv*ew, or OpenL*ok toolkits, since not everyone
+&nbsp;&nbsp;&nbsp; has them.&nbsp; Avoid depending on a particular window manager.&nbsp; Not
+&nbsp;&nbsp;&nbsp; everyone has X11r5, and some people are stuck back in X11r4 (or
+&nbsp;&nbsp;&nbsp; earlier), so try to target X11r5 without requiring X11r5.&nbsp; Better
+&nbsp;&nbsp;&nbsp; yet, try to make your entry run on all version 11 X Window Systems.
+
+&nbsp;&nbsp;&nbsp; X client entries should not to depend on particular items on
+&nbsp;&nbsp;&nbsp; .Xdefaults.&nbsp; If you must do so, be sure to note the required lines
+&nbsp;&nbsp;&nbsp; in the ---remark--- section.
+
+&nbsp;&nbsp;&nbsp; While we recognize that UN*X is not a universal operating system, the
+&nbsp;&nbsp;&nbsp; contest does have a bias towards such systems.&nbsp; In an effort to expand
+&nbsp;&nbsp;&nbsp; the scope of the contest, we phrase our bias in terms of POSIX P1003.1
+&nbsp;&nbsp;&nbsp; and P1003.2 standards.&nbsp; This will allow certain non-UN*X OS users to
+&nbsp;&nbsp;&nbsp; submit entries.&nbsp; On the other hand, this is a guideline and not a rule.
+&nbsp;&nbsp;&nbsp; We will not reject an entry based on some POSIX technicality.
+
+&nbsp;&nbsp;&nbsp; When dealing with OS and application environments, we suggest that you
+&nbsp;&nbsp;&nbsp; be reasonable with a nod towards vanilla UN*X-like systems.&nbsp; POSIX will
+&nbsp;&nbsp;&nbsp; evolve but not as much as the contest, so avoid stuff like POSIX real
+&nbsp;&nbsp;&nbsp; time, security, etc.
+
+&nbsp;&nbsp;&nbsp; We like programs that:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * are as concise and small as they need to be
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * do something at least quasi-interesting
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * pass lint without complaint (not a requirement, but it is nice)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * are portable
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * are unique or novel in their obfuscation style
+<font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>* MAKE USE OF A NUMBER OF DIFFERENT TYPES OF OBFUSCATION&nbsp; &lt;== HINT!!&nbsp;&nbsp;
+</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>* make us laugh and/or throw up&nbsp; :-)&nbsp; (humor helps!)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</b></font>&nbsp;&nbsp;&nbsp; Some types of programs can't excel (tm) in some areas.&nbsp; Of course, your
+&nbsp;&nbsp;&nbsp; program doesn't have to excel in all areas, but doing well in several
+&nbsp;&nbsp;&nbsp; areas really does help.
+
+&nbsp;&nbsp;&nbsp; You are better off explaining what your entry does in the
+&nbsp;&nbsp;&nbsp; ---remark--- section rather than leaving it obscure for the judges
+&nbsp;&nbsp;&nbsp; as we might miss something and/or be too tired to notice.
+
+&nbsp;&nbsp;&nbsp; We freely admit that interesting, creative or humorous comments in
+&nbsp;&nbsp;&nbsp; the ---remark--- section help your chances of winning.&nbsp; If you had to
+&nbsp;&nbsp;&nbsp; read so many twisted entries, you too would enjoy a good laugh or two.
+&nbsp;&nbsp;&nbsp; We think the readers of the contest winners do as well.&nbsp; We do read
+&nbsp;&nbsp;&nbsp; the ---remark--- section during the judging process, so it is worth
+&nbsp;&nbsp;&nbsp; your while to write a remarkable ---remark--- section.
+
+&nbsp;&nbsp;&nbsp; Be creative!
+
+
+ABUSING THE RULES:
+
+&nbsp;&nbsp;&nbsp; Legal abuse of the rules is somewhat encouraged.&nbsp; Legal rule abuse may
+&nbsp;&nbsp;&nbsp; involve, but is not limited to, doing things that are technically
+&nbsp;&nbsp;&nbsp; allowed by the rules and yet do not fit the spirit of what we
+&nbsp;&nbsp;&nbsp; intended to be submitted.
+
+&nbsp;&nbsp;&nbsp; Legal rule abuse is encouraged to help promote creativity.&nbsp; Rule
+&nbsp;&nbsp;&nbsp; abuse entries, regardless of if they receive an award, result in
+&nbsp;&nbsp;&nbsp; changes to the next year's rules and guidelines.
+
+&nbsp;&nbsp;&nbsp; Legal abuse of the rules is NOT an invitation to violate the
+&nbsp;&nbsp;&nbsp; rules.&nbsp; An entry that violates the rules in the opinion of the
+&nbsp;&nbsp;&nbsp; judges, WILL be disqualified.&nbsp; RULE ABUSE CARRIES A CERTAIN LEVEL
+&nbsp;&nbsp;&nbsp; OF RISK!&nbsp; If you have an entry that might otherwise be interesting,
+&nbsp;&nbsp;&nbsp; you might want to submit two versions; one that does not abuse the
+&nbsp;&nbsp;&nbsp; rules and one that does.
+
+&nbsp;&nbsp;&nbsp; If you intend to abuse the rules, indicate so in the ---remark---
+&nbsp;&nbsp;&nbsp; section.&nbsp; You must try to justify why you consider your rule abuse
+&nbsp;&nbsp;&nbsp; to be allowed under the rules.&nbsp; That is, you must plead your case
+&nbsp;&nbsp;&nbsp; as to why your entry is valid.&nbsp; Humor and/or creativity help plead
+&nbsp;&nbsp;&nbsp; a case.
+
+&nbsp;&nbsp;&nbsp; Abusing the entry format tends to annoy us more than amuse us.
+
+&nbsp;&nbsp;&nbsp; We are often asked why the contest rules and guidelines seem too
+&nbsp;&nbsp;&nbsp; strange or contain mistakes, flaws or grammatical errors.
+&nbsp;&nbsp;&nbsp; One reason is that we sometimes make genuine mistakes.&nbsp; But in many
+&nbsp;&nbsp;&nbsp; cases such problems, flaws or areas of confusion are deliberate.
+&nbsp;&nbsp;&nbsp; Changes to rules and guidelines in response to rule abuses, are
+&nbsp;&nbsp;&nbsp; done in a minimal fashion.&nbsp; Often we will deliberately leave
+&nbsp;&nbsp;&nbsp; behind holes (or introduce new ones) so that future rule abuse may
+&nbsp;&nbsp;&nbsp; continue.
+
+&nbsp;&nbsp;&nbsp; At the risk of stating the obvious, this contest is a parity of the
+&nbsp;&nbsp;&nbsp; software development process.&nbsp; The rules and guidelines are
+&nbsp;&nbsp;&nbsp; only a small part of the overall contest.&nbsp; Even so, one may think
+&nbsp;&nbsp;&nbsp; the contest rule and guideline process as a parody of the sometimes
+&nbsp;&nbsp;&nbsp; tragic mismatch between what a customer (or marketing) wants and
+&nbsp;&nbsp;&nbsp; what engineering delivers.
+
+
+ENTRY FORMAT:
+
+&nbsp;&nbsp;&nbsp; In order to help us process the many entries, we must request your
+&nbsp;&nbsp;&nbsp; assistance by formatting your entries in a certain way.&nbsp; This format,
+&nbsp;&nbsp;&nbsp; in addition, allows us to quickly separate information about the
+&nbsp;&nbsp;&nbsp; author from the program itself.&nbsp; (see JUDGING PROCESS)
+
+&nbsp;&nbsp;&nbsp; We have provided the program, mkentry, as an example of how to
+&nbsp;&nbsp;&nbsp; format entries.&nbsp; You should be aware of the following warning that
+&nbsp;&nbsp;&nbsp; is found in mkentry.c:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; This program attempts to implement the IOCCC rules.&nbsp; Every
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; attempt has been made to make sure that this program produces
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; an entry that conforms to the contest rules.&nbsp; In all cases,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; where this program differs from the contest rules, the
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; contest rules will be used.&nbsp; Be sure to check with the
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; contest rules before submitting an entry.
+
+&nbsp;&nbsp;&nbsp; You are not required to use mkentry.&nbsp; It is convenient, however,
+&nbsp;&nbsp;&nbsp; as it attempts to uuencode the needed files, and attempt to check
+&nbsp;&nbsp;&nbsp; the entry against the size rules.
+
+&nbsp;&nbsp;&nbsp; If you have any suggestions, comments, fixes or complaints about
+&nbsp;&nbsp;&nbsp; the mkentry.c program, please send EMail to the judges.&nbsp; (see below)
+
+&nbsp;&nbsp;&nbsp; The following is a sample entry (the | change bars are not part
+&nbsp;&nbsp;&nbsp; of the example, don't add them to your entry!)
+
+---entry---
+<font color="#993300">rule:&nbsp;&nbsp; 2000
+</font>fix:&nbsp;&nbsp;&nbsp; y
+title:&nbsp; chlejhse
+entry:&nbsp; 0
+<font color="#993300">date:&nbsp;&nbsp; Wed Feb 2 00:47:00 2000
+</font>host:&nbsp;&nbsp; Un*x v6, pdp11/45
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 2.9BSD, pdp11/70
+---remark---
+&nbsp;&nbsp;&nbsp; This is a not-very-obfuscated C program.&nbsp; It is likely not to win a
+&nbsp;&nbsp;&nbsp; prize, because it doesn't have what it takes to win and because the
+&nbsp;&nbsp;&nbsp; author plans to forget to send it in before the deadline!&nbsp; :-)
+---author---
+name:&nbsp;&nbsp; Landon Curt Noll
+org:&nbsp;&nbsp;&nbsp; IOCCC Judging Group
+addr:&nbsp;&nbsp; Toad Hall
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PO Box 170608
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; San Francisco, California
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 94117-0608
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; USA
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Earth
+email:&nbsp; chongo@no_spam.fake.address
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; nobody@toad.com
+url:&nbsp;&nbsp;&nbsp; http:///reality.sgi.com/chongo
+anon:&nbsp;&nbsp; y
+---author---
+name:&nbsp;&nbsp; Leonid A. Broukhis
+org:&nbsp;&nbsp;&nbsp; IOCCC Judging Group
+addr:&nbsp;&nbsp; Toad Hall
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PO Box 170608
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; San Francisco, California
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 94117-0608
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; USA
+email:&nbsp; leob@no_spam.fake_org
+url:&nbsp;&nbsp;&nbsp; http://www.mailcom.com/main.shtml
+anon:&nbsp;&nbsp; n
+---author---
+name:&nbsp;&nbsp; Jeremy Horn
+org:&nbsp;&nbsp;&nbsp; IOCCC Judging Group
+addr:&nbsp;&nbsp; Toad Hall
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PO Box 170608
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; San Francisco, California
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 94117-0608
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; USA
+email:&nbsp; jhorn@no_spam.fake_edu
+url:&nbsp;&nbsp;&nbsp; none
+anon:&nbsp;&nbsp; n
+---author---
+name:&nbsp;&nbsp; Peter Seebach
+org:&nbsp;&nbsp;&nbsp; IOCCC Judging Group
+addr:&nbsp;&nbsp; Toad Hall
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PO Box 170608
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; San Francisco, California
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 94117-0608
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; USA
+email:&nbsp; seebs@no_spam.fake_com
+url:&nbsp;&nbsp;&nbsp; none
+anon:&nbsp;&nbsp; y
+---info---
+begin 444 info.file
+M5&amp;AI<R!F:6QE(&ES(&EN('1H92!P=6)L:6,@9&]M86EN+@H*:'1T><#HO+W)E M86QI='DN<V=I+F-O;2]C:&]N9V\*:' 1T><#HO+W=W=RYI;V-C8RYO><F><*"E1H M870@=&AA="!I><RP@:7,N"E1H870@=&AA="!I><R!N;W0L"B`@("!I><R!N;W0@ M=&AA="!T:&%T( &YO="!I<RX*5&AA=" !I><RP@=&AA="!T:&%T(&ES(&YO="P@ M:7 , A"@H ) "2TM(&-H;VYG;R`Q.3<T" @I);B`Q.3DW+"!W:&5R92!T:&5R92!W M87 , @;F\@8V]N=&5S="`Z+2@@9'5E('1O(%-R:7)A;2!D<F]P<&EN9R!O9F8@
+M=&AE" F9A8V4@;V8@=&AE( $5A><G1H("AA;GEO;F4@:VYO=R!W:&5R92!3><FER M86T@4W ) I;FEV87-A;B!W96YT/R`@268@=&\@><V5N9`I%36%I;"!T;R!Q=65S M=&EO;G-`:6]C8V, N;W ) G*2!A;F0@3&%R><GD@0F%S><V5L(&)E:6YG('5N86)L M92!T;R!C;VYT:6YU90HH9'5E( '1O(&AI<R!C=7)R96YT(%!H1"!W;W)K("XN
+M+B!B97-T(' =I><VAE><R!,87)R>2$I+"!O;F4@;6EG:'0@<V%Y.@H*"3(@:7,@ M=&AE( &=R96%T97-T( &]D9"!P><FEM92!B96-A=7-E(&ET(&ES('1H92!L96%S M="!E=F5N('!R:6UE+@H*06YD(&9O<B`Q.3DX(&]N92!M:6=H=" !S87DZ"@H) M4V\@;6%N>2!P<FEM97,@+BXN('-O(&QI='1L92!T:6UE(0H*26X@,3DY,BP@ M;VYE( '!E<G-O;B!T;VQD(' 5S( '1H870@=&AE>2!A8W1U86QL>2!D96-O9&amp;5D
+M(' 1H:7 , @9FEL92X@($EN"C$Y.3,@86YD(#$Y.30@82!F97&lt;@;6]R92!D:60@ M=&amp;AE( '-A;64N("!);B`Q.3DU+"!A(&amp;YU;6)E<B!O9B!P96]P;&4@9G)O;0I%
+M87-T97)N($5U<F]P92!T;VQD(' 5S( '1H870@=&AE>2!D96-O9&amp;5D(' 1H:7 , @ M9FEL92X@( %-E96US('1H97)E(&amp;ES(&amp;$*><VUA;&P@=75D96-O9&4@9W)O=7`@ M:6X@16%S=&5R;B!%=7) O><&4A("`Z+2D*"E=H>2!D;VXG="!Y;W4@=&amp;5L;"!U
+M<R!W:'D@>6]U(&amp;1E8V]D960@=&amp;AI<R!F:6QE(&)Y('-E;F1I;F><@14UA:6P@ M=&\Z"@H)><75E><W1I;VYS0&EO8V-C+F]R9PH*4&5R:&%P><R!Y;W4@;6EG:'0@ M><W5G9V5S="!A(&)E='1E><B!E>&%M<&QE(&9I;&4@86YD('!R;V=R86T@9F]R M( '1H:7,*<V%M<&QE(&5N=' ) Y/R`@268@>6]U(&1O('-E;F0@:7,@82!B971T
+M97(@97AA;7!L92!F:6QE+"!B92!W87)N960@+BXN"G1H870@:70@8V%N;F]T
+M(&)E(&-O;G-I9&5R960@87,@82!C;VYT97-T(&5N=')Y+B`@4V\@>6]U(&UI
+M9VAT(&YO=`IW86YT('1O('-E;F0@:6X@>6]U<B!B97-T('=O><FL@+BXN('-A M=F4@=&AA="!F;W( @=&AE(&-O;G1E><W0N("!/;B!T:&4@"F]T:&5R(&AA;F0@ M+BXN( 'EO=2!M:6=H="!W86YT(' 1O( '-E;F0@=7,@>6]U<B!M;W-T(&AU;6]R
+M;W5S(' =O><FLN("`@.BTI"E5U96YC;V1E9"!C><F5D:70@=VEL;"!B92!G:79E ;;B!I9B!W92!P:6-K('EO=7( @97AA;7!L92X* ` end ---build--- begin 444 build K9V-C( "UA;G-I('!R;V<N8R`M3R`M1%-)3$Q97T1%1DE.12`M;R!P<F]G" @`` ` end ---program--- begin 444 prog.c M;6%I;B@I"GL*( "`@(" \J"B`@("`@*B!.;W0@=F5R>2!O8F9U<V-A=&5D(&)U M="!T:&5N('=H870@9&ED('EO=2!E>'!E8W0@+BXN('1H:7,@:7,@:G5S=`H@
+M(" `@("H@82!P;&%C96AO;&1E><B!E>&amp;%M&lt;&amp;QE+@H@("`@("HO"B`@("!P<FEN M=&8H( E-O;65D87D@22!M:6=H="!W><FET92!A(&)E='1E><B!E>&%M<&QE+EQN M( BD["B`@( "!P<FEN=&8H(D]N('-E8V]N9" !T:&]G=6AT( "XN+B!N86@A7&XB
+M*3L*(" `@('!R:6YT9B@B4V5N9"!U><R!A(&=O;V0@97AA;7!L92!B=70@8F4@ M=V%R;F5D+"!A;GD@97AA;7!L92!Y;W5><;B(I.PH@("`@><')I;G1F*")S96YD M( '5S(' =I;&P@;F]T(&)E(&-O;G-I9&5R960@87,@86X@96YT><GD@9F]R('1H M92!C;VYT97-T( 5QN( BD["B`@( "!P<FEN=&8H(E-O('EO=2!M:6=H=" !N;W0@ M=V%N="!T;R!S96YD( &%N(&5X86UP;&4@;V8@>6]U<B!B97-T('=O><FM><;B(I M.PH@( "`@<')I;G1F*" ( N+BX@><V%V92!T:&%T(&9O><B!T:&4@8V]N=&5S="X@ M( $)U="!A(&=O;V0@:'5M;W)O=7,@<')O9R!M:6=H=%QN(BD[" B`@( "!P<FEN
+M=&8H(F1O(" XN+B!A;F0@=V4@=VEL;"!G:79E( 'EO=2!U=65N8V]D960@8W)E
+M9&ET(&EN(' ) E='5R;BY<;B(I.PH@("`@+RH@14UA:6PZ(' %U97-T:6]N><T!I M;V-C8RYO><F><@*B\*(VEF("%D969I;F5D*%-)3$Q97T1%1DE.12D*("`@(&UA F:6XH*3L*( V5N9&EF"B`@( "!E>&amp;ET*#(Q-S`Q(" 4@ , 3( W*3L*?0H` ` end ---end--- &nbsp;&nbsp;&nbsp; Your entry's sections must be the same order as in the above example. &nbsp;&nbsp;&nbsp; Typically the build file should assume that the source is prog.c &nbsp;&nbsp;&nbsp; and will compile into prog.&nbsp; If an entry wins , we will rename &nbsp;&nbsp;&nbsp; its source and binary to avoid filename collision.&nbsp; By tradition , &nbsp;&nbsp;&nbsp; we use the name of the entry's title , followed by an optional &nbsp;&nbsp;&nbsp; digit in case of name conflicts. &nbsp;&nbsp;&nbsp; Please note that the title must match the following regexp: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ^[a-zA-Z0-9_=][a-zA-Z0-9_=+-]*$ &nbsp;&nbsp;&nbsp;><font color="#000000"><b>and must be 1 to 31 chars in length.&nbsp; Titles such as:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; foo.c
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; this_invalid_title_is_too_long&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; !
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; /dev/null
+
+&nbsp;&nbsp;&nbsp; are right out!&nbsp; :-)
+
+&nbsp;&nbsp;&nbsp; <b>Titles can be 31 chars long now, but please try to keep them short.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</b>&nbsp;&nbsp;&nbsp; <b>Why 31?&nbsp; Because at least one of the judges likes Mersenne primes!&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</b></font>&nbsp;&nbsp;&nbsp; It is suggested, but not required, that the title should incorporate
+&nbsp;&nbsp;&nbsp; the author(s) username(s).
+
+&nbsp;&nbsp;&nbsp; If the above entry somehow won the 'least likely to win' award,
+&nbsp;&nbsp;&nbsp; we would use chonglab.c and chonglab.
+
+&nbsp;&nbsp;&nbsp; If your entry depends on, or requires that your build, source
+&nbsp;&nbsp;&nbsp; and/or binary files be a particular name, please say so in the
+&nbsp;&nbsp;&nbsp; ---remark--- section.&nbsp; If this case applies, it would be be helpful
+&nbsp;&nbsp;&nbsp; if you did one of the following:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * Tell us how to change the filename(s) in your entry.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * Have the build file make copies of the files.&nbsp; For example:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; cc prog.c -o special_name
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; or&nbsp; rm -f special_src.c
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; cp prog.c special_src.c
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; cc special_src.c -o special_name
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; or&nbsp; rm -f special_build
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; tail +4 build > special_build
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; sh &lt; special_build
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * Assume that we will use the entry title.&nbsp; Send us a version of
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; your build/program files that uses the name convention.&nbsp; You
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; should uuencode these files in ---info--- sections.
+
+&nbsp;&nbsp;&nbsp; If your entry needs to modify its source, info or binary files,
+&nbsp;&nbsp;&nbsp; please say so in the ---remark--- section.&nbsp; You should try to avoid
+&nbsp;&nbsp;&nbsp; touching your original build, source and binary files.&nbsp; You should
+&nbsp;&nbsp;&nbsp; arrange to make copies of the files you intend to modify.&nbsp; This
+&nbsp;&nbsp;&nbsp; will allow people to re-generate your entry from scratch.
+
+&nbsp;&nbsp;&nbsp; Remember that your entry may be built without a build file.&nbsp; We
+&nbsp;&nbsp;&nbsp; typically incorporate the build lines into a Makefile.&nbsp; If the
+&nbsp;&nbsp;&nbsp; build file must exist, say so in the ---remark--- section.
+
+&nbsp;&nbsp;&nbsp; Typically the ---build--- command will contain a "cc" command.
+&nbsp;&nbsp;&nbsp; It is also ok to use a "gcc" command (and gcc args).&nbsp; However keep
+&nbsp;&nbsp;&nbsp; in mind that your entry should be compilable by any standard ANSI C
+&nbsp;&nbsp;&nbsp; compiler and thus should not depend on a special gcc feature.
+
+&nbsp;&nbsp;&nbsp; If your entry needs special info files, you should uuencode them
+&nbsp;&nbsp;&nbsp; into ---info--- sections.&nbsp; In the case of multiple info files,
+&nbsp;&nbsp;&nbsp; use multiple ---info--- sections.&nbsp; If no info files are needed,
+&nbsp;&nbsp;&nbsp; then skip the ---info--- section.
+
+&nbsp;&nbsp;&nbsp; Info files are intended to be input, or detailed information that
+&nbsp;&nbsp;&nbsp; does not fit well into the ---remark--- section.&nbsp; For example, an
+&nbsp;&nbsp;&nbsp; entry that implements a compiler might want to provide some sample
+&nbsp;&nbsp;&nbsp; programs for the user to compile.&nbsp; An entry might want to include a
+&nbsp;&nbsp;&nbsp; lengthy design document, that might not be appropriate for a
+&nbsp;&nbsp;&nbsp; 'hints' file.
+
+&nbsp;&nbsp;&nbsp; Info files should be used only to supplement your entry.&nbsp; For
+&nbsp;&nbsp;&nbsp; example, info files may provide sample input or detailed
+&nbsp;&nbsp;&nbsp; information about your entry.&nbsp; Because they are supplemental,
+&nbsp;&nbsp;&nbsp; the entry should not require them exist.
+
+&nbsp;&nbsp;&nbsp; In some cases, your info files might be renamed to avoid name
+&nbsp;&nbsp;&nbsp; conflicts.&nbsp; If info files should not be renamed for some reason,
+&nbsp;&nbsp;&nbsp; say so in the ---remark--- section.
+
+&nbsp;&nbsp;&nbsp; Info files must uudecode into the current directory.&nbsp; If they
+&nbsp;&nbsp;&nbsp; absolutely must be renamed, or moved into a sub-directory, say
+&nbsp;&nbsp;&nbsp; so in the ---remark--- section.
+
+&nbsp;&nbsp;&nbsp; When submitting multiple entries, be sure that each entry has
+&nbsp;&nbsp;&nbsp; a unique entry number from 0 to 7.&nbsp; Your first entry should
+&nbsp;&nbsp;&nbsp; have entry number 0.
+
+&nbsp;&nbsp;&nbsp; With the exception of the header, all text outside of the entry
+&nbsp;&nbsp;&nbsp; format may be ignored.&nbsp; That is, don't place text outside of the
+&nbsp;&nbsp;&nbsp; entry and expect us to see it.&nbsp; (Our decoding tools are not AI
+&nbsp;&nbsp;&nbsp; progs!) If you need tell the judges something, put it in the
+&nbsp;&nbsp;&nbsp; ---remark--- section, or send a EMail to:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b><font color="#000000">questions@ioccc.org&nbsp;&nbsp;&nbsp;&nbsp; (not the address for submitting entries)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</font></b>&nbsp;&nbsp;&nbsp; The date should be given with respect to UTC.&nbsp; (Some systems refer
+&nbsp;&nbsp;&nbsp; to this as GMT or GMT0)&nbsp; The format of the date should be that as
+&nbsp;&nbsp;&nbsp; returned by asctime() in the C locale.&nbsp; An example of such a string is:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <font color="#993300">Wed Feb 2 00:47:00 2000
+
+</font>&nbsp;&nbsp;&nbsp; This format is similar to the output of the date(1) command.&nbsp; The
+&nbsp;&nbsp;&nbsp; string does not include the timezone name before the year.&nbsp; On many
+&nbsp;&nbsp;&nbsp; systems, one of the following command will produce a similar string:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <font color="#993300">date -u "+%a %h %d %T 20%y"
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; date -u | sed -e 's/... \(20[0-9][0-9]\)$/\1/'
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; sh -c 'TZ=UTC date | sed -e "s/... \(20[0-9][0-9]\)$/\1/"'
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; sh -c 'TZ=GMT date | sed -e "s/... \(20[0-9][0-9]\)$/\1/"'
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; sh -c 'TZ=GMT0 date | sed -e "s/... \(20[0-9][0-9]\)$/\1/"'
+
+</font>&nbsp;&nbsp;&nbsp; You are allowed to update/fix/revise your entry.&nbsp; To do so, set
+&nbsp;&nbsp;&nbsp; the 'fix' line in the ---entry--- section to 'y' instead of 'n'.
+&nbsp;&nbsp;&nbsp; Be sure that the resubmission uses the same title and entry number
+&nbsp;&nbsp;&nbsp; as well, as these are used to determine which entry is to be
+&nbsp;&nbsp;&nbsp; replaced.
+
+JUDGING PROCESS:
+
+&nbsp;&nbsp;&nbsp; <font color="#000000"><b>Entries are judged by Leonid A. Broukhis, Jeremy Horn, Landon Curt Noll&nbsp;&nbsp;&nbsp;
+</b>&nbsp;&nbsp;&nbsp; <b>and Peter Seebach.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b></font><b><font color="#AF3F00">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</font></b>&nbsp;&nbsp;&nbsp; Entries are unpacked into individual directories.&nbsp; The EMail message
+&nbsp;&nbsp;&nbsp; is unpacked into individual files, each containing:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ---entry--- section
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; all ---author--- sections
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; all ---info--- sections
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ---build--- section
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ---program--- section
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; any other text, including the EMail message headers
+
+&nbsp;&nbsp;&nbsp; Prior to judging, the 'any other text' file is scanned to be sure
+&nbsp;&nbsp;&nbsp; it does not contain useful information (or in case the entry was
+&nbsp;&nbsp;&nbsp; malformed and did not unpack correctly).&nbsp; Information from the
+&nbsp;&nbsp;&nbsp; ---author--- sections and the title from the ---entry--- section
+&nbsp;&nbsp;&nbsp; are not read until the judging process is complete, and then only
+&nbsp;&nbsp;&nbsp; from entries that have won an award.
+
+&nbsp;&nbsp;&nbsp; The above process helps keep us biased for/against any one particular
+&nbsp;&nbsp;&nbsp; individual.&nbsp; We are usually kept in the dark as much as you are
+&nbsp;&nbsp;&nbsp; until the final awards are given.&nbsp; We like the surprise of finding
+&nbsp;&nbsp;&nbsp; out in the end, who won and where they were from.
+
+&nbsp;&nbsp;&nbsp; We attempt to keep all entries anonymous, unless they win an award.
+&nbsp;&nbsp;&nbsp; Because the main 'prize' of winning is being announced, we make all
+&nbsp;&nbsp;&nbsp; attempts to send non-winners into oblivion.&nbsp; We remove all non-winning
+&nbsp;&nbsp;&nbsp; files, and shred all related paper.&nbsp; By tradition, we do not even
+&nbsp;&nbsp;&nbsp; reveal the number of entries that we received.&nbsp; (For the curious,
+&nbsp;&nbsp;&nbsp; we do indicate the volume of paper consumed when presenting the IOCCC
+&nbsp;&nbsp;&nbsp; winners at talks)
+
+&nbsp;&nbsp;&nbsp; After the Usenix announcement, we attempt to send EMail to the
+&nbsp;&nbsp;&nbsp; authors of the winning entries.&nbsp; One reason we do this is to give
+&nbsp;&nbsp;&nbsp; the authors a chance to comment on the way we have presented their
+&nbsp;&nbsp;&nbsp; entry.&nbsp; They are given the chance to correct mistakes and typos.&nbsp; We
+&nbsp;&nbsp;&nbsp; often accept their suggestions/comments about our remarks as well.
+&nbsp;&nbsp;&nbsp; This is done prior to posting the winners to the wide world.
+
+&nbsp;&nbsp;&nbsp; Judging consists of a number of elimination rounds.&nbsp; During a round,
+&nbsp;&nbsp;&nbsp; the collection of entries are divided into two roughly equal piles;
+&nbsp;&nbsp;&nbsp; the pile that advances on to the next round, and the pile that does
+&nbsp;&nbsp;&nbsp; not.&nbsp; We also re-examine the entries that were eliminated in the
+&nbsp;&nbsp;&nbsp; previous round.&nbsp; Thus, an entry gets at least two readings.
+
+&nbsp;&nbsp;&nbsp; A reading consists of a number of actions:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * reading the ---entry--- section
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * reading the uudecoded ---build--- section
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * reading the uudecoded ---program--- section
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * reading the uudecoded ---info--- section(s), if any
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * passing the source thru the C pre-processor
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; skipping over any #include files
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * performing a number of C beautify/cleanup edits on the source
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * passing the beautified source thru the C pre-processor
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; skipping over any #include files
+
+&nbsp;&nbsp;&nbsp; In later rounds, other actions are performed:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * linting the source
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * compiling/building the source
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * running the program
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * performing miscellaneous tests on the source and binary
+
+&nbsp;&nbsp;&nbsp; Until we reduce the stack of entries down to about 25 entries, entries
+&nbsp;&nbsp;&nbsp; are judged on an individual basis.&nbsp; An entry is set aside because it
+&nbsp;&nbsp;&nbsp; does not, in our opinion, meet the standard established by the round.
+&nbsp;&nbsp;&nbsp; When the number of entries thins to about 25 entries, we begin to form
+&nbsp;&nbsp;&nbsp; award categories.&nbsp; Entries begin to compete with each other for awards.
+&nbsp;&nbsp;&nbsp; An entry often will compete in several categories.
+
+&nbsp;&nbsp;&nbsp; The actual award category list will vary depending on the types of entries
+&nbsp;&nbsp;&nbsp; we receive.&nbsp; A typical category list might be:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * best small one line program
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * best small program
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * strangest/most creative source layout
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * most useful obfuscated program
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * best game that is obfuscated
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * most creatively obfuscated program
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * most deceptive C code
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * best X client (see OUR LIKES AND DISLIKES)
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * best abuse of ANSI C
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * worst abuse of the rules
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; * anything else so strange that it deserves an award
+
+&nbsp;&nbsp;&nbsp; We do not limit ourselves to this list.&nbsp; For example, a few entries are so
+&nbsp;&nbsp;&nbsp; good/bad that they are declared winners at the start of the final round.
+&nbsp;&nbsp;&nbsp; We will invent awards categories for them, if necessary.
+
+&nbsp;&nbsp;&nbsp; In the final round process, we perform the difficult tasks of
+&nbsp;&nbsp;&nbsp; reducing the remaining entries (typically about 25) down to 8 or 10
+&nbsp;&nbsp;&nbsp; winners.&nbsp; Often we are confident that the entries that make it into
+&nbsp;&nbsp;&nbsp; the final round are definitely better than the ones that do not
+&nbsp;&nbsp;&nbsp; make it.&nbsp; The selection of the winners out of the final round, is
+&nbsp;&nbsp;&nbsp; less clear cut.
+
+&nbsp;&nbsp;&nbsp; Sometimes a final round entry os good enough to win, but is beat out
+&nbsp;&nbsp;&nbsp; by a similar, but slightly better entry.&nbsp; For this reason, it is
+&nbsp;&nbsp;&nbsp; sometimes worthwhile to re-enter an improved version of an entry
+&nbsp;&nbsp;&nbsp; that failed to win in a previous year.&nbsp; This assumes, of course,
+&nbsp;&nbsp;&nbsp; that the entry is worth improving in the first place!
+
+&nbsp;&nbsp;&nbsp; More often than not, we select a small entry (usually one line), a
+&nbsp;&nbsp;&nbsp; strange/creative layout entry, and an entry that abuses the contest
+&nbsp;&nbsp;&nbsp; rules in some way.
+
+&nbsp;&nbsp;&nbsp; In the end, we traditionally pick one entry as 'best'.&nbsp; Sometimes such
+&nbsp;&nbsp;&nbsp; an entry simply far exceeds any of the other entries.&nbsp; More often, the
+&nbsp;&nbsp;&nbsp; 'best' is picked because it does well in a number of categories.
+
+
+ANNOUNCEMENT OF WINNERS:
+
+&nbsp;&nbsp;&nbsp; The first announcement, occurs at the main Usenix conference.&nbsp; By
+&nbsp;&nbsp;&nbsp; <b><font color="#AF3F00">tradition, this is done during the IOCCC BOF.&nbsp; Like in 1999,
+&nbsp;&nbsp;&nbsp; an announcement may take place on the web first in May 2000, just
+&nbsp;&nbsp;&nbsp; before the conference.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</font></b>&nbsp;&nbsp;&nbsp; <font color="#993300">Winning entries will be posted in June to the following groups:
+
+</font><font color="#000000">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>comp.lang.c&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; comp.lang.c.moderated&nbsp; alt.sources&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</b>&nbsp;&nbsp;&nbsp; In addition, pointers to these postings are posted to the following
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>comp.sources.misc&nbsp;&nbsp;&nbsp; comp.windows.x&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; comp.programming&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</b>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>misc.misc&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; comp.std.c&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; alt.folklore.computers
+
+</b>&nbsp;&nbsp;&nbsp; Winning entries will be deposited into the uunet archives.&nbsp; See
+</font>&nbsp;&nbsp;&nbsp; below for details.
+
+&nbsp;&nbsp;&nbsp; Often, winning entries are published in selected magazines from around
+&nbsp;&nbsp;&nbsp; the world.&nbsp; Winners have appeared in books ("The New Hackers Dictionary")
+&nbsp;&nbsp;&nbsp; and on T-Shirts.
+
+&nbsp;&nbsp;&nbsp; Last, but not least, winners receive international fame and flames!&nbsp; :-)
+
+
+FOR MORE INFORMATION:
+
+&nbsp;&nbsp;&nbsp; You may contact the judges by sending EMail to the following address:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b><font color="#AF3F00">questions@ioccc.org&nbsp;&nbsp;&nbsp;&nbsp; (not the address for submitting entries)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</font></b>&nbsp;&nbsp;&nbsp; Questions and comments about the contest are welcome.&nbsp; Comments about
+&nbsp;&nbsp;&nbsp; confusing rules and guidelines are also welcome.
+
+&nbsp;&nbsp;&nbsp; The rules and the guidelines may (and often do) change from year to
+&nbsp;&nbsp;&nbsp; year.&nbsp; You should be sure you have the current rules and guidelines
+&nbsp;&nbsp;&nbsp; prior to submitting entries.&nbsp; To obtain them, send EMail to the address
+&nbsp;&nbsp;&nbsp; above and use the subject 'send rules'.
+
+&nbsp;&nbsp;&nbsp; Check out the IOCCC Web page:
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b><font color="#AF3F00">http://www.ioccc.org&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+</font></b>&nbsp;&nbsp;&nbsp; <b><font color="#AF3F00">It has rules, guidelines and winners of previous contests (1984 to date).&nbsp;
+
+</font></b>&nbsp;&nbsp;&nbsp; <b><font color="#AF3F00">As a last resort, previous winners may be obtained by sending EMail&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</font></b>&nbsp;&nbsp;&nbsp; <b><font color="#AF3F00">to questions@ioccc.org.&nbsp; Please use the subject 'send YEAR winners',&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</font></b>&nbsp;&nbsp;&nbsp; <b><font color="#AF3F00">where YEAR is a single 4 digit year or a year range (such as 1993-1994),&nbsp;&nbsp;
+</font></b>&nbsp;&nbsp;&nbsp; <b><font color="#AF3F00">or the word 'all'.</font></b></pre>
+<b><font size=+1>And now for the fine print:-)</font></b>
+<p><font size=-2>Some of the changes from the 1998 rules have been denoted
+by <b><font color="#AF3F00">color</font></b>. All decisions of the judges
+are their</font>
+<br><font size=-2>own decisions. This contest is NULL and void* where prohibitied
+by brain damaged compilers. The judges and</font>
+<br><font size=-2>winners are not responsible for the laws of physics,
+the compositeness of 2^11-1, eye strain or the corruption</font>
+<br><font size=-2>of the programming of the impressionable. (still reading
+this are you?) Ok, if you read this far I guess we can</font>
+<br><font size=-2>get to the real reason for this disclaimer ...</font>
+<p><font size=-2>This page is an attempt to render the guidelines into
+HTML. While we tried to make this page reflect the guidelines, we</font>
+<br><font size=-2>may have made some mistakes. For this reason, this page
+is <b>not</b> the official rule set. And the same reason, the</font>
+<br><font size=-2><a href="rules.html">rules</a> page is <b>not</b> the
+official rules set.</font>
+<p><font size=-2>When in doubt, consult the official
+<a href="official/rules">rules</a>
+and consult the official
+<a href="official/guidelines">guidelines</a> .</font>
+<p><br>
+<p>
+<hr SIZE="7">
+<p><b><font size=+2>C</font><font size=+1>redits</font><font size=+2>:</font></b>
+<p>Authored by:
+<blockquote><a href="http://reality.sgi.com/chongo/index.html">chongo</a>
+&lt;was here> <b>/\oo/\</b></blockquote>
+
+</body>
+</html>

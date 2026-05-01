@@ -1,0 +1,475 @@
+\documentclass{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage[french]{babel}
+\usepackage{hyperref}
+\def\email#1{\mbox{\href{mailto:#1}{\tt #1}}}
+\def\url#1{\mbox{\href{#1}{\tt #1}}}
+
+\usepackage{url,bibunits}
+\usepackage{psfig,frbib}
+\usepackage{color,graphicx}
+
+
+\newenvironment{resume}{\begin{trivlist}\item[]{\bf L'essentiel. }\em }%
+{\samepage \hfill$\diamond$\end{trivlist}}
+
+%%%%%%%%%%%%%%%%%%%
+
+\setlength{\topmargin}{-15mm}
+\setlength{\textheight}{24cm}
+\setlength{\evensidemargin}{0mm}  
+\setlength{\oddsidemargin}{0cm}
+\setlength{\textwidth}{16cm}  
+
+%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\A}{{\cal A}}
+\newcommand{\C}{{\cal C}}
+\newcommand{\B}{{\cal B}}
+\newcommand{\Rc}{{\cal R}}
+\newcommand{\M}{{\cal M}}
+\newcommand{\Fc}{{\cal F}}
+\renewcommand{\P}{{\cal P}}
+\renewcommand{\H}{{\mathcal{H}}} 
+\renewcommand{\L}{{\mathcal{L}}} 
+
+%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\F}{{\mathbb{F}}}
+\newcommand{\N}{{\mathbb{N}}}
+\newcommand{\R}{{\mathbb{R}}}
+\newcommand{\Z}{{\mathbb{Z}}}
+\newcommand{\Q}{{\mathbb{Q}}}
+
+%%%%%%%%%%%%%%%%%%%
+
+\newtheorem{theo}{Th\' eor\`eme}
+\newtheorem{defi}{D\' efinition} 
+\newtheorem{cor}{Corollaire} 
+\newtheorem{lem}{Lemme} 
+\newtheorem{prop}{Proposition}
+\newtheorem{rem}{Remarque}
+\newtheorem{nota}{Notation}
+\newtheorem{ex}{Exemple}
+\newenvironment{proof}{\begin{trivlist}\item[]{\bf D\'emonstration~:\ 
+}}{\samepage\hfill$\Box$\end{trivlist}}
+\newenvironment{propri}{\begin{trivlist}\item[]{\bf Propri\'et\'es~:\ 
+}}{\samepage\hfill$\Box$\end{trivlist}}
+
+%%%%%%%%%%%%%%%%%%%
+
+\everymath{\displaystyle}
+
+%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%
+
+	      
+\begin{document}
+
+
+
+
+\section*{L'AES, Advanced Encryption Standard}
+
+%\subsection*{L'AES}
+\vspace{5mm}
+l'AES est un algorithme it\'eratif de chiffrement par blocs qui
+chiffre des blocs de longueur $B$=128 bits (dans la version initiale
+de Rijndael trois longueurs \'etaient propos\'ees : 128, 192 ou 256
+bits) sous des cl\'es
+de taille $k$=128, 192 ou 256 bits. Il est compos\'e d'une addition
+de cl\'e initial (avec la sous-cl\'e $K_0$), d'un nombre
+variable d'\'etages : 10, 12 ou 14, fonction de la longueur de la
+cl\'e et de celle des blocs \`a chiffrer : 
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline 
+Nb tours & B=128 & B=192 & B=256 \\
+\hline 
+k=128 & 10 & 12 & 14 \\
+\hline 
+k=192 & 12 & 12 & 14 \\
+\hline 
+k=256 & 14 & 14 & 14 \\ 
+\hline 
+\end{tabular}
+\end{center}
+
+Notons que la norme FIPS-197 n'autorise que le cas d'un
+bloc de 128 bits.
+
+Il utilise une structure parall\`ele mettant en oeuvre quatre
+transformations o\`u les blocs \`a
+chiffrer sont repr\'esent\'es par des matrices d'octets :
+\begin{itemize}
+\item SubBytes : substitution non lin\'eaire faisant appel \`a une
+bo\^{\i}te $S$ pour garantir de bonnes propri\'et\'es de confusion.
+\item ShiftRows : application lin\'eaire qui d\'ecale les lignes de
+la matrice.
+\item MixColumns : application lin\'eaire (multiplication matricielle
+dans le corps $GF(256)$, fond\'ee sur les codes MDS) garantissant une
+bonne diffusion.
+\item AddRoundKey : addition de cl\'e classique (x-or entre le bloc
+courant et la sous-cl\'e de l'\'etage.
+\end{itemize}
+Notons que le dernier \'etage ne comporte pas la transformation
+MixColumns. On peut donc repr\'esenter la fonction de chiffrement par
+le sch\'ema de la figure \ref{AESgene}.
+
+\begin{center}
+\begin{figure}[!h]
+\begin{center}
+\includegraphics[height=7cm]{Figures/AESgene.png}
+\caption{Sch\'ema g\'en\'eral de l'AES.} \label{AESgene}
+\end{center}
+\end{figure}
+\end{center}
+
+
+La fonction de d\'echiffrement de l'AES se d\'eduit tr\`es
+facilement
+de la fonction de chiffrement. Il suffit, avec la m\^eme structure
+g\'en\'erale, d'utiliser les fonctions inverses des pr\'ec\'edentes et
+d'inverser leur position dans le tour.
+
+Dans la suite, nous nous repr\'esenterons un bloc de 128 bits \`a
+chiffrer par la
+matrice $4 \times 4$ d'octets suivante :
+\begin{center}
+A =  \begin{tabular}{|c|c|c|c|} \hline $a_{0,0}$ & $a_{0,1}$ &
+$a_{0,2}$ & $a_{0,3}$ \\
+\hline $a_{1,0}$ & $a_{1,1}$ & $a_{1,2}$ & $a_{1,3}$ \\
+\hline $a_{2,0}$ & $a_{2,1}$ & $a_{2,2}$ & $a_{2,3}$ \\
+\hline $a_{3,0}$ & $a_{3,1}$ & $a_{3,2}$ & $a_{3,3}$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection*{La Fonction d'\'etage}
+Nous allons \`a pr\'esent d\'ecrire la fonction d'\'etage de l'AES
+compos\'ee de 4 transformations : SubBytes, ShiftRows, MixColumns et
+AddRoundKey.
+\paragraph{SubBytes.}
+L'op\'eration SubBytes fait intervenir une bo\^{\i}te $S$,
+permutation non
+lin\'eaire de $GF(256) \approx GF(2)[x]/(x^8+x^4+x^3+x+1)$ dans
+lui-m\^eme, de la fa\c{c}on suivante :
+
+\begin{center}
+\begin{tabular}{ccc}
+\begin{tabular}{|c|c|c|c|}
+\hline $b_{0,0}$ & $b_{0,1}$ & $b_{0,2}$ & $b_{0,3}$ \\
+\hline $b_{1,0}$ & $b_{1,1}$ & $b_{1,2}$ & $b_{1,3}$ \\
+\hline $b_{2,0}$ & $b_{2,1}$ & $b_{2,2}$ & $b_{2,3}$ \\
+\hline $b_{3,0}$ & $b_{3,1}$ & $b_{3,2}$ & $b_{3,3}$ \\
+\hline
+\end{tabular}       &
+=  &
+\begin{tabular}{|c|c|c|c|} \hline $S(a_{0,0})$ & $S(a_{0,1})$ &
+$S(a_{0,2})$ & $S(a_{0,3})$ \\
+\hline $S(a_{1,0})$ & $S(a_{1,1})$ & $S(a_{1,2})$ & $S(a_{1,3})$ \\
+\hline $S(a_{2,0})$ & $S(a_{2,1})$ & $S(a_{2,2})$ & $S(a_{2,3})$ \\
+\hline $S(a_{3,0})$ & $S(a_{3,1})$ & $S(a_{3,2})$ & $S(a_{3,3})$ \\
+\hline
+\end{tabular}  \\
+\end{tabular}
+\end{center}
+Si on \'ecrit un octet d'entr\'ee $a_{i,j}=(xy)_h$ comme la
+concat\'enation de $x$ et $y$ deux mots de 4 bits, la sorite
+correspondante $b_{i,j}$ sera l'\'el\'ement de la ligne $x$ et de la
+colonne $y$ de la table donn\'ee \`a la figure \ref{SAES}
+repr\'esentant $S$. 
+
+\begin{figure}[!h]
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+& 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & a & b & c & d & e & f \\
+\hline
+0 & 63 & 7c & 77 & 7b & f2 & 6b & 6f & c5 & 30 & 01 & 67 & 2b & fe &
+d7 & ab & 76 \\
+\hline
+1 & ca & 82 & c9 & 7d & fa & 59 & 47 & f0 & ad & d4 & a2 & af & 9c &
+a4 & 72 & c0 \\
+\hline
+2 & b7 & fd & 93 & 26 & 36 & 3f & f7 & cc & 34 & a5 & e5 & f1 & 71 &
+d8 & 31 & 15 \\
+\hline
+3 & 04 & c7 & 23 & c3 & 18 & 96 & 05 & 9a & 07 & 12 & 80 & e2 & eb &
+27 & b2 & 75 \\
+\hline
+4 & 09 & 83 & 2c & 1a & 1b & 6e & 5a & a0 & 52 & 3b & d6 & b3 & 29 &
+e3 & 2f & 84 \\
+\hline
+5 & 53 & d1 & 00 & ed & 20 & fc & b1 & 5b & 6a & cb & be & 39 & 4a &
+4c & 58 & cf \\
+\hline
+6 & d0 & ef & aa & fb & 43 & 4d & 33 & 85 & 45 & f9 & 02 & 7f & 50 &
+3c & 9f & a8 \\
+\hline
+7 & 51 & a3 & 40 & 8f & 92 & 9d & 38 & f5 & bc & b6 & da & 21 & 10 &
+ff & f3 & d2 \\
+\hline
+8 & cd & 0c & 13 & ec & 5f & 97 & 44 & 17 & c4 & a7 & 7e & 3d & 64 &
+5d & 19 & 73 \\
+\hline
+9 & 60 & 81 & 4f & dc & 22 & 2a & 90 & 88 & 46 & ee & b8 & 14 & de &
+5e & 0b & db \\
+\hline
+a & e0 & 32 & 3a & 0a & 49 & 06 & 24 & 5c & c2 & d3 & ac & 62 & 91 &
+95 & e4 & 79 \\
+\hline
+b & e7 & c8 & 37 & 6d & 8d & d5 & 4e & a9 & 6c & 56 & f4 & ea & 65 &
+7a & ae & 08 \\
+\hline
+c & ba & 78 & 25 & 2e & 1c & a6 & b4 & c6 & e8 & dd & 74 & 1f & 4b &
+bd & 8b & 8a \\
+\hline
+d & 70 & 3e & b5 & 66 & 48 & 03 & f6 & 0e & 61 & 35 & 57 & b9 & 86 &
+c1 & 1d & 9e \\
+\hline
+e & e1 & f8 & 98 & 11 & 69 & d9 & 8e & 94 & 9b & 1e & 87 & e9 & ce &
+55 & 28 & df \\
+\hline
+f & 8c & a1 & 89 & 0d & bf & e6 & 42 & 68 & 41 & 99 & 2d & 0f & b0 &
+54 & bb & 16  \\
+\hline
+\end{tabular} 
+\end{center}
+\caption{La bo\^{\i}te $S$ de l'AES de $GF(256)$ dans $GF(256)$.}
+\label{SAES}
+\end{figure}
+
+Par exemple, si l'entr\'ee est $(53)_h$, la sortie correspondante
+est, toujours en hexad\'ecimal, $(ed)_h$. \\
+
+La bo\^{\i}te $S$ utilis\'ee dans la transformation SubBytes est la
+compos\'ee
+de deux transformations :
+\begin{itemize}
+\item L'inversion (avec $0^{-1}=0$) dans le corps $GF(256)$
+repr\'esent\'e sous la forme $GF(256) \approx
+GF(2)[x]/(x^8+x^4+x^3+x+1)$. Cette op\'eration permet de garantir une
+bonne confusion la
+plus forte non lin\'earit\'e possible, c'est \`a dire de rendre
+minimaux
+les coefficients utilis\'es en cryptanalyse diff\'erentielle et en
+cryptanalyse lin\'eaire.
+Ici, on a $DP_{S} =  2^{-6}$ et $LP_{S} = 2^{-6}$
+
+\item Une transformation affine de $GF(2)^8$ dans $GF(2)^8$ de la
+forme $y=A \cdot x + B$ o\`u $A$ est une matrice $8 \times 8$ \`a
+coefficients dans $GF(2)$ et o\`u $B$ est un vecteur colonne de
+taille $8$ \'egalement \`a coefficients dans $GF(2)$. Les octets
+d'entr\'ee et de sortie sont repr\'esent\'es sous forme d'un vecteur
+colonne de taille 8 \`a coefficients dans $GF(2)$ :
+$$ \left[
+\begin{array}{c} y_0 \\ y_1 \\ y_2 \\ y_3 \\ y_4 \\ y_5 \\ y_6 \\
+y_7 \\
+\end{array} \right] =
+\left[ \begin{array}{cccccccc} 1 & 0&0 &0 &1&1&1&1 \\ 1&1 & 0&0 &0
+&1&1&1 \\1&1&1 & 0&0 &0 &1&1
+\\1&1&1&1 & 0&0 &0 &1  \\1&1&1&1&1 & 0&0 &0  \\0&1&1&1&1&1 & 0&0
+\\0&0&1&1&1&1&1 & 0 \\ 0&0 &0 &1&1&1&1&1 \\
+\end{array} \right] \times
+\left[ \begin{array}{c}
+x_0 \\ x_1 \\ x_2 \\ x_3 \\ x_4 \\ x_5 \\ x_6 \\ x_7 \\
+\end{array} \right]  +
+\left[ \begin{array}{c}
+1 \\ 1 \\ 0 \\ 0 \\ 0 \\ 1 \\ 1 \\ 1 \\
+\end{array} \right]
+$$
+L'utilisation d'une transformation affine est destin\'ee \`a cacher
+les propri\'et\'es alg\'ebriques remarquables propres \`a l'inversion.
+Cette derni\`ere a \'et\'e \'egalement choisie pour \'eviter la
+pr\'esence de
+points fixes (i.e. tels que $S(x)=x$).
+\end{itemize}
+
+\paragraph{ShiftRows.}
+L'op\'eration ShiftRows consiste \`a faire subir une permutation
+circulaire vers la gauche aux lignes de la matrice \`a chiffrer :
+
+\begin{center}
+\begin{tabular}{ccc}
+\begin{tabular}{|c|c|c|c|}
+\hline $m$ & $n$ & $o$ & $p$ \\
+\hline $i$ & $j$ & $k$ & $l$ \\
+\hline $d$ & $e$ & $f$ & $g$ \\
+\hline $w$ & $x$ & $y$ & $z$ \\
+\hline
+\end{tabular}       &
+\begin{tabular}{c}
+$ \stackrel{\mbox{pas de d\'ecalage}}{\longleftarrow} $  \\ $
+\stackrel{\mbox{d\'ecalage de 1}}{\longleftarrow} $  \\
+$ \stackrel{\mbox{d\'ecalage de 2}}{\longleftarrow} $  \\ $
+\stackrel{\mbox{d\'ecalage de 3}}{\longleftarrow} $  \\
+\end{tabular}
+\begin{tabular}{|c|c|c|c|}
+\hline $m$ & $n$ & $o$ & $p$ \\
+\hline $j$ & $k$ & $l$ & $i$ \\
+\hline $f$ & $g$ & $d$ & $e$ \\
+\hline $z$ & $w$ & $x$ & $y$ \\
+\hline
+\end{tabular}  \\
+\end{tabular}
+\end{center}
+
+\paragraph{MixColumns.}
+
+MixColumns peut \^etre vu comme une multiplication
+matricielle portant sur chaque colonne de la matrice repr\'esentant
+le bloc d'entr\'ee :
+$$
+\left[ \begin{array}{c}
+b_{0,i} \\ b_{1,i} \\ b_{2,i} \\ b_{3,i} \\
+\end{array} \right] =
+\left[ \begin{array}{cccc} 02 & 03 & 01 & 01 \\ 01 & 02 & 03 & 01
+\\ 01 & 01 & 02 & 03
+\\03 & 01 & 01 & 02  \\
+\end{array} \right]
+\left[ \begin{array}{c}
+a_{0,i} \\ a_{1,i} \\ a_{2,i} \\ a_{3,i} \\
+\end{array} \right] \mbox{ pour $i$ allant de 0 \`a 3}
+$$
+
+Pour le calcul, on repr\'esente le corps $GF(256)$ par
+$GF(2)[x]/(x^8+x^4+x^3+x+1)$ et chaque octet
+par un polyn\^ome de degr\'e au plus 7. La multiplication est donc
+d\'efinie comme une multiplication de polyn\^omes binaires modulo
+$x^8+x^4+x^3+x+1$. Par exemple, la multiplication par $'02'$
+correspond \`a la multiplication par $x$, les chiffres entre c\^otes
+\'etant exprim\'es en hexad\'ecimal. On note $\bullet$ cette
+multiplication.
+
+\paragraph{AddRoundKey.}
+L'addition de cl\'e est un simple Xor bit \`a bit sur tous les octets
+de la matrice :
+\begin{center}
+\begin{tabular}{ccccc}
+\begin{tabular}{|c|c|c|c|}
+\hline $b_{0,0}$ & $b_{0,1}$ & $b_{0,2}$ & $b_{0,3}$ \\
+\hline $b_{1,0}$ & $b_{1,1}$ & $b_{1,2}$ & $b_{1,3}$ \\
+\hline $b_{2,0}$ & $b_{2,1}$ & $b_{2,2}$ & $b_{2,3}$ \\
+\hline $b_{3,0}$ & $b_{3,1}$ & $b_{3,2}$ & $b_{3,3}$ \\
+\hline
+\end{tabular}       &
+$ = $  &
+\begin{tabular}{|c|c|c|c|}
+\hline $a_{0,0}$ & $a_{0,1}$ & $a_{0,2}$ & $a_{0,3}$ \\
+\hline $a_{1,0}$ & $a_{1,1}$ & $a_{1,2}$ & $a_{1,3}$ \\
+\hline $a_{2,0}$ & $a_{2,1}$ & $a_{2,2}$ & $a_{2,3}$ \\
+\hline $a_{3,0}$ & $a_{3,1}$ & $a_{3,2}$ & $a_{3,3}$ \\
+\hline
+\end{tabular} &
+$ \oplus $  &
+\begin{tabular}{|c|c|c|c|}
+\hline $k_{0,0}$ & $k_{0,1}$ & $k_{0,2}$ & $k_{0,3}$ \\
+\hline $k_{1,0}$ & $k_{1,1}$ & $k_{1,2}$ & $k_{1,3}$ \\
+\hline $k_{2,0}$ & $k_{2,1}$ & $k_{2,2}$ & $k_{2,3}$ \\
+\hline $k_{3,0}$ & $k_{3,1}$ & $k_{3,2}$ & $k_{3,3}$ \\
+\hline
+\end{tabular} \\
+\end{tabular}
+\end{center} 
+
+\subsection*{La g\'en\'eration des sous-cl\'es}
+
+Cette op\'eration permet de g\'en\'erer les sous-cl\'es du sch\'ema de
+chiffrement \`a partir de la cl\'e ma\^{\i}tre. Le
+cadencement de cl\'e se d\'eroule en deux \'etapes : d'abord
+l'expansion
+de cl\'e, o\`u la cl\'e de chiffrement est transform\'ee en une cl\'e
+\'etendue dont la longueur est \'egale au nombre de bits
+n\'ecessaires \`a
+la formation de toutes les sous-cl\'es, ensuite la s\'election des
+sous-cl\'es g\'en\'er\'ees \`a partir de la cl\'e \'etendue.
+\paragraph{L'Expansion de Cl\'e.}
+On note :
+\begin{itemize}
+\item $Nr$ le nombre de tours.
+\item $Nb$ le nombre de colonnes des blocs \`a chiffrer dans la
+repr\'esentation matricielle, c'est \`a dire la longueur des blocs
+divis\'ee par 32. Ici, $Nb=4$.
+\item $Nk$ le nombre de colonnes de la cl\'e de chiffrement ($=\frac{
+\mbox{longueur de cl\'e} }{32}$).
+\end{itemize}
+La cl\'e \'etendue est repr\'esent\'ee par un tableau de mots de 4
+octets
+qui sont not\'es $W[0]$ \`a $W[Nb*(Nr+1)-1$]. On note $CC$ la cl\'e de
+chiffrement, repr\'esent\'ee de la m\^eme mani\`ere. On peut alors
+repr\'esenter l'expansion de cl\'e par la proc\'edure r\'ecursive
+suivante
+:
+\begin{itemize}
+\item Les $Nk$ premi\`eres valeurs de la cl\'e \'etendue (c'est \`a
+dire les $Nk$ premiers mots de 4 octets) re\c{c}oivent
+les $Nk$ premi\`eres valeurs de la cl\'e de chiffrement.
+\item Pour les valeurs de $j$ multiples de $Nk$, on applique la
+transformation suivante :
+$W[j] \leftarrow W[j-Nk] \oplus Sub4Byte(W[j-1]^{<<1}) \oplus
+Rcon[\frac{j}{Nk}]$ o\`u $Sub4Byte$ est la bo\^{\i}te $S$ de Rijndael
+du
+paragraphe 1.2 appliqu\'ee \`a chacun des quatre octets, $^{<<1}$
+d\'esigne la rotation circulaire d'un octet vers la gauche et $Rcon$
+une table de constantes.
+\item Pour les valeurs $i$ telles que $i \mbox{ mod } Nk \neq 0$ et
+$i \mbox{ mod } Nk \neq 4 \mbox{ pour } Nk=8$, on utilise la relation
+:
+$W[i+j] \leftarrow W[i+j-Nk] \oplus W[i+j-1]$.
+\item Si dans le cas $Nk=8$ on a $i\mbox{ mod } Nk = 4$, alors on a
+$W[i] \leftarrow W[i-Nk] \oplus Sub4Byte(W[i-1])$
+\end{itemize}
+
+L'expression algorithmique en est :
+\begin{center}
+\begin{tabular}{l}
+Pour $i$ allant de $0$ \`a $(Nk-1)$ faire  \\ $ \; \; \; \;
+\;$      $W[i] \leftarrow CC[i]$  \\
+Fin Pour \\ Pour $i$ allant de $Nk$ \`a $Nb*(Nr+1)-1$ faire
+\\
+$\; \; \; \; \;$ Si ($i$ mod $Nk$=0) alors \\ $\; \; \; \; \; \;
+\; \; \; \; W[i] \leftarrow W[i-Nk] \oplus Sub4Byte(W[i-1]^{<<1})
+\oplus Rcon[\frac{i}{Nk}]$ \\ $\; \; \; \; \; \; \;
+\; \; \;$ Sinon Si ($Nk > 6$) et ($i$ mod $Nk$=4) alors \\
+$\; \; \; \; \; \; \; \; \; \; \; \; \; \; \; W[i]
+\leftarrow W[i-Nk] \oplus Sub4Byte(W[i-1])$ \\
+$\; \; \; \; \; \; \; \; \; \; \; \; \; \; \;$ Sinon $W[i]
+\leftarrow W[i-Nk] \oplus W[i-1]$ \\
+$ \; \;
+\; \; \; \; \; \; \; \;$ Fin Si \\
+$ \; \; \; \; \;$ Fin Si \\ Fin Pour \\
+\end{tabular}
+\end{center}
+
+On peut r\'esumer l'expansion de cl\'e par le sch\'ema suivant :
+\begin{figure}[!h]
+\begin{center}
+\includegraphics[height=3.5cm]{Figures/aes-cleetendue.jpg}
+\end{center}
+\end{figure}
+
+\vspace{-1cm}
+\paragraph{S\'election des Sous-Cl\'es.}
+La sous-cl\'e $i$, de taille $Nb$ est simplement donn\'ee par les mots
+$W[Nb*i]$ \`a $W[Nb*(i+1)-1]$. On obtient par exemple le sch\'ema
+suivant :
+\begin{figure}[!h]
+\begin{center}
+\includegraphics[height=3.5cm]{Figures/aes-decoupage.jpg}
+\end{center}
+\end{figure}
+
+
+
+
+\end{document}
+
+
+%%%%%%%%%%%%%%%%%%%
+
+

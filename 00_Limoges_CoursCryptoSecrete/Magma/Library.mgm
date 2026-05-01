@@ -1,0 +1,409 @@
+
+F:=GF(2);
+Z:=Integers();
+K<x>:=PolynomialRing(F);
+Re:=RealField(3);
+
+n:=4;
+/* nombre de variables, supporte jusqu'a 8 */
+// R<x1,x2,x3,x4,x5,x6,x7,x8>:=PolynomialRing(F,8);
+R<x1,x2,x3,x4>:=PolynomialRing(F,4);
+V:=VectorSpace(F,n);
+N:=2^n;
+
+
+
+/* Manipulation des formats (entiers, binaires, listes... )       */
+
+Longueur:=function(L);
+/* retourne la longueur d'une liste, d'une sequence ou d'un vecteur */
+if Type(Parent(L)) eq ModTupFld then nn:=Dimension(Parent(L));
+else nn:=#L;
+end if;
+return nn;
+end function;
+
+
+IntToSeq:=function(a) 
+/* transforme un entier en la liste de ses coefs en base 2, 
+les coefficients sont dans GF(2) */
+
+Bin:=[];
+b:=a;
+while b gt 0 do
+if b mod 2 eq 1 then
+Append(~Bin,F!1);
+else
+Append(~Bin,F!0);
+end if;
+b:= b div 2;
+end while;
+return Bin;
+end function;
+
+
+IntToSeqN:=function(a,N) 
+/* transforme un entier en la liste de ses coefs en base 2, completee en liste de longueur fixe N,
+les coefficients sont dans GF(2) */
+
+if a gt 2^N then return "erreur";
+else
+   Bin:=IntToSeq(a);
+   for i:= #Bin+1 to N do
+   Append(~Bin,F!0);
+   end for;
+   return Bin;
+end if;
+end function;
+
+
+/* IntegerToSequence(a,2)  idem que IntToSeq, sauf que la liste est dans  Z  */
+
+SeqToInt:=function(S) 
+/* transformation inverse de IntToSeq */
+a:=Z!0;
+m:=Longueur(S);
+for i in [1..m] do
+if S[i] eq 1 then 
+a:=a+2^(i-1);
+end if;
+end for;
+return a;
+end function;
+
+/* SequenceToInteger(L,2): inverse de IntegerToSequence(a,2) */
+
+VectorToSequence:=function(v)
+/* transforme un vecteur en la liste de ses coordonnees
+la fonction inverse est simplement v:=V!L  i.e. la coercion 
+d'une liste en element de l'espace vectoriel V */
+m:=Longueur(v); 
+S:=[];
+for i:=1 to m do
+Append(~S,v[i]);
+end for;
+return S;
+end function;
+
+/*Sequence vers vecteurs: 
+definir V:=VectorSpace(F,n); puis coercion de la liste L v:=V!L;    */
+
+
+
+SeqToPol:=function(S) 
+/* transforme une sequence binaire en polynome a coefs dans F */
+n:=#S;
+Sp:=GF(2)!0;
+for i in [0..n-1] do
+Sp:=Sp+S[i+1]*x^i;
+end for;
+return Sp;
+end function;
+
+/* La fonction  Coefficients(P) retourne une liste de coefficient de longueur deg(P)+1 */
+
+PolToSeq:=function(P,n)
+/* retourne la liste de longueur n forme par les coefficients du polyn™me P
+Attention, on doit avoir deg(P) <n  */
+L:=Coefficients(P);
+for i:=#L+1 to n do Append(~L,0);
+end for;
+return L;
+end function;
+
+
+/*    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%   */
+
+
+/*  quelques utilitaires    */
+
+
+
+RandCle:=function(r) 
+/* retourne retourne un r-uplet binaire aleatoire */
+K:=[];
+for i:=1 to r do
+Append(~K,Random(F));
+end for;
+return K;
+end function;
+
+XOR:=function(A,B)
+/* XOR de 2 listes de meme longueur, coefficients dans GF(2) */
+C:=A;
+nn:=Longueur(A);
+for i:=1 to nn do
+C[i]:=C[i]+B[i];
+end for;
+return C;
+end function;
+
+
+XXOR:=function(A,B);
+/* A et B sont des listes de listes, on XOR les elements bits a bits */
+Res:=[];
+for i:=1 to #A do
+   Append(~Res,XOR(A[i],B[i]));
+end for;
+return Res;
+end function;
+
+
+AND:=function(A,B)
+/* AND de 2 listes de meme longueur, coefficients dans GF(2) */
+C:=A;
+nn:=Longueur(A);
+for i:=1 to nn do
+C[i]:=C[i]*B[i];
+end for;
+return C;
+end function;
+
+
+/*    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%   */
+
+/*   Fonctions Booleennes    */
+
+
+
+
+/* Les fonctions booleennes en n variables sont donnees par une liste de longuer 2^n contenant la valeur de f en ce point.
+Par convention, a une liste binaire de taille n, on associe l'entier correspondant en base 2, excepte 0 qui est stocke en 2^n*/
+
+f:=[F!0,1,1,0,1,0,0,1,0,1,1,1,0,0,0,1]; /* exemple de fonction booleeenne */
+
+
+/* Utilitaires Formes algebrique normale et reciproque */
+
+
+VToMon:=function(v)
+/* entree un n-uplet v, sortie, le monome X^v */
+if v eq 0 then Mon:=R!0;
+else
+   Mon:=R!1;
+   for i:=1 to n do 
+      if v[i] eq 1 then Mon:=Mon*R.i;
+      end if;
+   end for;
+end if;
+return Mon;
+end function;
+
+
+MonToV:=function(Mon)
+/* entree un monome, sortie v in V tel que Mon=X^v */
+v:=V!0;
+for i:=1 to n do
+    if Degree(Mon,i) eq 1 then
+    v[i]:=1;
+    end if;
+end for;
+return v;
+end function;
+
+IntToMon:=function(i)
+/* entree un entier, sortie le monome dont l'exposant 
+ correspond a la decomposition en base 2 de i */ 
+if i eq N then 
+return R!1;
+else
+Mon:=R!1;
+j:=i;
+k:=1;
+while j gt 0 do
+if (j mod 2) eq 1 then
+   Mon:=R.k*Mon;
+end if;
+k:=k+1;
+j:=j div 2;
+end while;
+end if;
+return Mon;
+end function;
+
+IntToV:=function(i)
+/* entree un indice i entre 1 et N, sortie le vecteur x associe 
+a la decomposition en base 2 de i, convention: le vecteur 0 est en position N */
+if i eq N then v:=V!0;
+else
+v1:=IntToSeq(i);
+v:=V!0;
+for j:=1 to Longueur(v1) do v[j]:=v1[j];
+end for;
+end if;
+return v;
+end function;
+
+
+PO:=function(v,w)
+/*retourne true si v ² w, false sinon */
+for i:=1 to n do
+  if Z!v[i] gt Z!w[i] then return false;
+  end if;
+end for;
+return true;
+end function;
+
+
+LToFan:=function(L)
+/* L: liste des coefficients, retourne le polyn™me associe*/
+LL:=[];
+for i:=1 to N do
+Append(~LL,F!0);
+end for;
+
+for i:=1 to N do 
+   if L[i] eq 1 then
+       v:=IntToV(i);
+       for w in V do
+       if PO(v,w) then
+           j:=SeqToInt(w); 
+           if j eq 0 then j:=N;
+           end if;
+           LL[j]:=LL[j]+1;
+       end if;
+       end for;
+    end if;
+end for;
+/* transformation de la liste en polynome */
+P:=R!LL[N];
+for i:=1 to N-1 do
+   P:=P+LL[i]*IntToMon(i);
+end for;
+return P;
+end function;
+
+
+FanToL:=function(P)
+/* construit la table de verite du polynome P */
+Li:=[];
+for i:=1 to N-1 do
+v:=IntToSeq(i);
+for j:=#v+1 to 8 do
+Append(~v,0);
+end for;
+Append(~Li,Evaluate(P,v));
+end for;
+v:=[F!0];
+for j:=2 to 8 do
+Append(~v,0);
+end for;
+Append(~Li,Evaluate(P,v));
+
+return Li;
+end function;
+
+    
+/* fin utilitaire Forme algebrique normale */
+
+
+
+/*  Equilibre  */
+
+Equilibre:=function(f)
+/* f est une liste binaire, on retourne le nombre de 1 moins le nombre de 0 */
+Res:=0;
+for a in f do if a eq 0 then Res:=Res-1;
+else Res:=Res+1;
+end if;
+end for;
+return Res;
+end function;
+
+/* Transformee de Wash    */
+
+Walsh:=function(f,u)
+/* retourne la valeur de la transformee de Walsh de f en u */
+res:=0;
+nn:=Longueur(u);
+v:=V!u;
+for x in V do
+indice:=SeqToInt(x);
+if indice eq 0 then indice:=N;
+end if;
+if (f[indice]+(x,v)) eq 0 then res:=res+1;
+else res:=res-1;
+end if;
+end for;
+return res;
+end function;
+
+
+/* Non-linearite fonction booleeennes */
+
+NL:=function(f)
+/* Indice de non-linearite */
+Max:=0;
+for u in V do s:=AbsoluteValue(Walsh(f,u));
+if s gt Max then Max:=s;
+end if;
+end for;
+Res:=Z!((N-Max)/2);
+return Res;
+end function;
+
+
+NonCorrelation:=function(f)
+/* indice de non-correlation */
+NC:=n;
+for v in V do
+   if v ne 0 then
+      if Walsh(f,v) ne 0 then
+      w:=Weight(v);
+         if w lt NC then NC:=w;
+         end if;
+      end if;
+   end if;
+end for;
+return NC-1;
+end function;
+
+/* Non-linearite fonctions vectorielles
+la fonction f est donnee sous la forme d'une liste de n-uplets:
+exemple
+v1:=[1,8,3,14,12,6,5,9,10,2,13,15,0,7,11,4];
+definit une bijection de F_2^4 dans F_2^4  */
+
+
+NLVec:=function(f)
+/* retourne l'indice de non-linŽaritŽ, et les valeurs max qui atteignent la borne */
+Max:=[*Z!0,V!0,V!0*];
+fbin:=[];
+for i:=1 to 16 do 
+Append(~fbin,IntToSeqN(f[i],4));
+end for;
+
+for b in V do 
+if b ne V!0 then
+      for a in V do
+      res:=0;
+      
+         for y in V do
+         indice:=SeqToInt(y);
+         if indice eq 0 then indice:=N;
+         end if;
+         if ((b,V!fbin[indice])+(y,a)) eq 0 then res:=res+1;
+         else res:=res-1;
+         end if;
+         end for;
+         
+      res:=AbsoluteValue(res);
+      if res ge 8 then a,b,res;
+      end if;
+      
+      max:=Max[1];
+      if res gt max then
+      Max:=[*res,b,a*];
+      end if;
+      end for;
+end if;
+end for;
+return 2^(n-1)-Floor(Max[1]/2), Max;
+end function;
+
+   
+
+   
+   
+   
+

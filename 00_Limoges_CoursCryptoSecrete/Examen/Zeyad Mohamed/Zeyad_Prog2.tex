@@ -1,0 +1,29 @@
+//les  entres 
+p :=115792089210356248762697446949407573530086143415290314195533631308867097853951;
+a := −3; 
+b := 0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b;
+Fp := GF(p);  
+E := EllipticCurve([Fp!-3,Fp!b]);
+P := Random(E);
+k:=Random(n);
+Q := k*P;
+// grain
+s:=Random(n);
+//la sortie 
+t := AssociativeArray();
+for i in [1..100] do
+	sP_seq := ElementToSequence(s*P);
+	r:=(IntegerRing()!sP_seq[1]) mod n;     // r est x−coordonnée de sP
+
+	rP_seq := ElementToSequence(r*P);
+	s:=(IntegerRing()!rP_seq[1]) mod n;     // s est x−coordonnée de rP
+
+	rQ_seq := ElementToSequence(r*Q);
+	t[i]:=(IntegerRing()!rQ_seq[1]) mod n;     // t[i] est x−coordonnée de rQ
+end for;
+    //  la table t contient la suite pseudo aléatoire t1,t2,t3 ...
+	
+	// affichage de la suite pseudo aléatoire
+for i in [1..100] do 
+  t[i];
+end for;

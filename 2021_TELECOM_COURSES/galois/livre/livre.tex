@@ -1,0 +1,83 @@
+%%% Emacs: -*- mode:latex; coding:utf-8; -*-
+\documentclass[a4paper,9pt]{amsbook}
+\def\danslelivre{1}
+\input{../config/preambule}
+\input{../config/macros}
+
+%\InputIfFileExists{../.cv.tex}{}{}
+
+%\textwidth18cm
+%\voffset-2cm
+%\hoffset-2.5cm
+%\textheight25cm
+
+\title{Théorie de Galois et ses ramifications}
+\author{David Madore}
+\author{Fabrice Orgogozo}
+
+\begin{document}
+\begin{center}
+
+\vglue3cm
+
+{\fontspec{Linux Libertine O}\fontsize{40}{48}\selectfont
+Théorie de Galois\\et ses ramifications\par}
+
+\vglue2cm
+
+{\fontspec{Linux Biolinum O}\fontsize{30}{36}\selectfont
+\textbf{David Madore}\\\textbf{Fabrice Orgogozo}\par}
+\end{center}
+
+\vglue11cm
+
+Git: \showgitstatus
+
+%\IfFileExists{.cv.tex}{\version}{}
+
+\pagenumbering{roman}
+\tableofcontents
+\input{../decorum/leitfaden}
+\input{../decorum/plan-bouquin}
+\cleardoublepage
+\pagenumbering{arabic}
+\part{Fondements}
+\input{../chapitres/spectre}
+\input{../chapitres/extensions-algebriques}
+\input{../chapitres/corps-finis}
+\input{../chapitres/correspondance-galois}
+%\appendix
+\input{../chapitres/categories}
+\input{../chapitres/produit-tensoriel}
+
+\part{Algorithmes et exemples}
+\input{../chapitres/algo-corps-finis}
+\input{../chapitres/bases-groebner}
+\input{../chapitres/exemples-galois}
+\input{../chapitres/calculs-galois}
+\input{../chapitres/radicaux}
+\input{../chapitres/groupes-permutations}
+
+\part{Formes et algèbres}
+\input{../chapitres/formes-tordues}
+\input{../chapitres/corps-c1}
+\input{../chapitres/brauer}
+\input{../chapitres/verselles}
+\input{../chapitres/KASW}
+
+\part{Vrac}
+\input{../chapitres/krull}
+\input{../chapitres/omega}
+\input{../chapitres/AC}
+\input{../chapitres/AVD-Dedekind}
+\input{../chapitres/locaux-globaux}
+\input{../chapitres/Cebotarev}
+%\input{cohomologie-groupes}
+
+\backmatter
+
+\bibliography{../biblio/bibliographie-livre}
+\bibliographystyle{../biblio/style-bib-livre}
+\input{../decorum/translitterations}
+\input{../decorum/chronologie}
+\end{document}

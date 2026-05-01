@@ -1,0 +1,491 @@
+\documentclass[9pt]{beamer}
+
+\usepackage[retainorgcmds]{IEEEtrantools}
+ \usepackage{color}
+ \usepackage{psfrag}
+%\documentclass[10pt, handout]{beamer}
+%\usepackage[german]{LNTbeamer} % For German
+\usepackage[english]{LNTbeamer}
+\usepackage{amsmath, amsfonts, tikz, amssymb}
+\usepackage{bbm}
+\usepackage{bbold}
+\usepackage{pgfplots}
+\usepackage{verbatim}
+\usetikzlibrary{decorations.markings}
+%\usepackage[absolute,overlay]{textpos}
+%\usepackage{algorithmic}
+
+%\setbeamercovered{transparent}
+\usepackage{animate} 
+
+% don't show table of content between sections
+\AtBeginSection[]{}
+
+% Special math commands
+\newcommand{\mbf}[1]{\mathbf{#1}}
+\newcommand{\set}[1]{\mathcal{#1}}
+\renewcommand{\sf}[1]{\mathsf{#1}}
+\renewcommand{\b}[1]{\mathbb{#1}}
+\newcommand{\bs}[1]{^{\hspace{-0.2mm}\scriptscriptstyle (\hspace{-0.2mm}#1\hspace{-0.2mm})}}
+\newcommand{\step}[2]{\stackrel{\textnormal{#1}}{#2}}
+\newcommand{\id}{\imath}
+\newcommand{\indicator}[1]{\mathbbm{1}{\left\{ {#1} \right\} }}
+\newcommand{\argmax}{\operatornamewithlimits{arg\ max}}
+\newcommand{\argmin}{\operatornamewithlimits{arg\ min}}
+\newcommand{\s}{\textnormal{s}}
+\newcommand{\w}{\textnormal{w}}
+\newcommand{\Ks}{K_\s}
+\newcommand{\Kw}{K_\2}
+\renewcommand{\Pr}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\C}{\sf{C}}
+\newcommand{\RCU}{{\tau}}
+\newcommand{\RCE}{\sf{E}_\text{r}}
+\newcommand{\Eo}{\sf{E}_\text{o}}
+\newcommand{\RC}{{\sf{R}_{\tex\RUt{0}}}}
+\newcommand{\RCR}{{\sf{R}_{\text{cr}}}}
+\newcommand{\RU}{{R^*}}
+\newcommand{\CS}{{\sf{C}}}
+\newcommand{\nD}{{n_\Delta}}
+\newcommand{\fan}[1]{\text{fan}\left(#1\right)}
+\newcommand{\AD}{{\langle\sf{D}_N\rangle}}
+\newcommand{\Adv}{\textnormal{Adv}}
+\newcommand{\mb}[1]{\mathbf{#1}}
+\newcommand{\centerblock}[2]{
+\begin{center}
+\begin{columns}
+\column{#2}
+\begin{block}{}
+\hspace{0.5cm}#1 \hspace{0.5cm}
+\end{block}
+\end{columns}
+\end{center}
+}
+
+\newcommand{\centerblockT}[3]{
+\begin{center}
+\begin{columns}
+\column{#3}
+\begin{block}{#1}
+\hspace{0.5cm} #2 \hspace{0.5cm}
+\end{block}
+\end{columns}
+\end{center}
+}
+
+\newcommand{\centerblocktitle}[3]{
+\begin{center}
+\begin{columns}
+\column{#3}
+\begin{block}{#1}
+\hspace{0.5cm}#2 \hspace{0.5cm}
+\end{block}
+\end{columns}
+\end{center}
+}
+% Colours
+\definecolor{roygreen}{rgb}{0.12, 0.3, 0.17}
+
+% Path to graphics 
+\graphicspath{{.}{./Figures/}}
+
+%%%%
+%%%%
+%%%%
+%%%%
+
+% Slides
+
+\title{Preliminaries on Number Theory for Part II of the Course}
+\author[Wigger]{Mich\`{e}le Wigger}
+
+%\vspace{10mm}
+\institute{\footnotesize}
+\date{Telecom Paris, \today}
+
+\begin{document}
+
+\begin{frame}
+\begin{center} 
+
+\vspace{-1.1cm}
+
+\titlepage	
+
+\includegraphics[height=1.2cm]{logo-Telecom-RGB}
+\end{center}
+\end{frame}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Euclidean Algorithm to find Greatest Common Divisor} 
+	\begin{itemize}
+	\item  Greatest common divisor of two integers $x, y>0$:  gcd$(x,y)$\\[3ex]
+	\item If gcd$(x,y)=1$, then we say $x$ and $y$ are coprime\\[3ex]
+\item For any integers $x,y\geq 0$  there exist integers $a,b$ satisfying
+	\begin{equation*}
+	\textnormal{gcd}(x,y)= a x + by
+	\end{equation*}
+	\item Find $a,b$ with Extended Euclidean Algorithm:  $\to$ Ex. $x= 84$ and $y=217$:
+\begin{columns}
+\column{0.15\textwidth}
+	\begin{eqnarray*}
+	217 - {\color{blue}2} \cdot 84  & = & 49 \\
+	84 - {\color{blue} 1} \cdot 49 & =& 35\\
+	49 -{\color{blue} 1} \cdot 35 & =& 14 \\
+	35- {\color{blue} 2} \cdot 14 & =& 7 \\
+	14 -{\color{blue} 2} \cdot {\color{red}7} & =& 0 \\
+	\end{eqnarray*}
+	\column{0.01\textwidth} 
+	
+	\column{0.72\textwidth} 
+	\begin{eqnarray*}
+	84-1 \cdot (217- 2 \cdot 84)-&& \nonumber \\
+	2\cdot ( (217- 2 \cdot 84)- 1 \cdot (84-1\cdot  (217- 2 \cdot 84)) )& =& 7 \\
+	(84-1 \cdot 49)-2\cdot (49- 1 \cdot (84-1\cdot 49) )& =& 7\\
+	35- 2 \cdot (49 - 1 \cdot 35)&=& 7\\
+	35- 2 \cdot 14  & =& 7\\
+	\end{eqnarray*}	
+	\end{columns} 
+	
+	$\Rightarrow$ gcd(217, 84) = {\color{red}7} and  $7 = {\color{green} -5} \cdot 217 + {\color{green} 13} \cdot 84$\\
+
+	\end{itemize}
+	
+	\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{General Description of Extended Euclidean Algorithm} 
+	\begin{itemize}
+	\item   Initializations: $r_0=x$ and $r_1=y<x$\\
+	\hspace{3cm} $s_0=t_1=1$ and $s_1=t_0=0$\\[5ex]
+	\item Idea: Always keep $r_i= s_i x + t_i y$\\[5ex]
+	\item Update step:
+	 \begin{eqnarray*}
+	r_i &= & r_{i-2} - q_{i} r_{i-1} \\
+	s_i&=& s_{i-2} - s_{i-1}q_{i} \\
+	t_i &= &t_{i-2} -t_{i-1} q_i
+	\end{eqnarray*}
+	until $r_{n-1}=0$
+	\vspace{3mm}
+	\item Final result $gcd(x,y) =r_{n-2} = s_{n-2} x + t_{n-2} y$
+	\end{itemize}	
+
+
+
+	
+	\end{frame}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Chinese Remainder Theorem} 
+
+	
+\begin{theorem}
+ Given a positive integer $N$ that factors into $k$ coprime numbers as $N= n_1 \cdot n_2 \cdots n_k$ and a number $x \in\{0,\ldots, N-1\}$. \\[2ex]
+The association 
+\begin{eqnarray*}
+x \mod n_i &=& a_i , \qquad i \in \{1,\ldots, k\},
+\end{eqnarray*}
+describes a bijective mapping between the tuples $(a_1, \ldots, a_k)\in\{0,1,\ldots, n_1-1\}\times \{0,1,\ldots, n_2-1\} \times \cdots \times  \{0,1,\ldots, n_k-1\}$ and the integers $\{0,1,\ldots, N-1\}$. 
+\end{theorem}
+\vspace{3mm}
+\textit{Proof of uniqueness:} Consider $x',x \in \{0,1,\ldots, N-1\}$ such that:\\
+ $x \mod n_i =a _i =x' \mod n_i$ for all $i=1,\ldots, k$.\\
+  Then also $(x- x') \mod n_i = 0$ and since $n_1,\ldots, n_k$ are coprime:\\ $(x-x') \mod N =0$. 
+
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Ring $\mathbb{Z}_n$} 
+	\begin{itemize}
+	\item $\mathbb{Z}_n=\{0,1, \ldots, n-1\}$ and addition and multiplication modulo $n$\\[3ex]
+	\item $0$ is the additive neutral element and $1$ the multiplicative neutral element\\[3ex]
+	\item The additive inverse of $x \in \{0,1,\ldots, n-1\}$ is $-x=0$ if $x=0$ and  $-x=n-x$ else.\\[3ex]
+	\item The multiplicative inverse $x^{-1}\in \mathbb{Z}_n$, such that $x^{-1} \cdot x =1 \mod n$, does not necessarily exist for all elements $x\in \mathbb{Z}_n$ 
+	\end{itemize}
+\begin{lemma}
+An element $x\in \mathbb{Z}_n$ has a multiplicative inverse $x^{-1}$ if, only if, gcd$(x,n)=1$.
+\end{lemma}
+
+\textit{Proof:}
+From the extended Euclidean Algorithm, if gcd$(x,n)=1$, then  $\exists a, b$ s.t.  $ ax+ bn =1$ $\quad \Longrightarrow \quad  a x \mod n= 1$ and  $a=x^{-1}$ in  $\mathbb{Z}_n$.\\[1.4ex]
+
+If gcd$(x,n)=g>1$,  then $x= g x' $ and $n = g n'$ for positive integers $x',n'$.  \\For an arbitrary $a \in \mathbb{Z}_n$: \\
+$a x  = (a x') g = \lfloor ax' / n' \rfloor  n+ c g$ where $c=a x' \mod n'$. Since $g >1$ and $c < n'$, $gc \mod n \neq 1$ and thus $a$ cannot be the desired inverse $x^{-1}$. 
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Field $\mathbb{Z}_p$ for $p$ prime} 
+	\begin{itemize}
+	\item $\mathbb{Z}_n^*$ denotes the set of all invertible elements (w.r.t. the multiplication) of $\mathbb{Z}_n$\\[3ex]
+	\item For $p$ a prime number, $\mathbb{Z}_p^*= \mathbb{Z}_p \backslash \{0\}$\\[3ex]
+\item For $x \in \mathbb{Z}_n^*$, one can find $x^{-1}$ using the extended Euclidean algorithm\\[3ex]
+
+	\end{itemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Solving Modular Linear Equations} 
+	Linear equation:	\vspace{2mm}
+	
+	\begin{equation*}
+	ax + b= 0 \mod n 
+	\end{equation*}
+		\vspace{2mm}
+		
+	$\to$ find $a^{-1}$ using extended Euclidean algorithm and calculate:
+	\begin{equation*}
+	x= -a^{-1} \cdot b .
+	\end{equation*}
+	\vspace{5mm}
+	
+	Run time is $(\log(n))^2$ due to the ext. Euclidean algorithm
+\end{frame}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Fermat's Little Theorem (1640)} 
+	
+	\begin{theorem}
+	For any prime number $p$ and $x \in \mathbb{Z}_p^*$: 
+	\begin{equation*}
+	x^{p-1}=1 \mod p,
+	\end{equation*}
+	and thus $x^{p-2} = x^{-1} \mod p$. 
+	\end{theorem}
+	\vspace{2mm}
+	
+	\textit{Proof based on combinatorics:} 
+	\begin{itemize}
+	\item Consider all $x^p$ strings of length $p$ over a set of  $x$  characters\\[2ex]
+	\item Exactly $x$ strings consist of only 1 character (e.g., AAAAAAAA or BBBBBBBB)\\[2ex]
+	\item All other strings can be partitioned into families of $p$ strings that can all be obtained from each other by cyclic shifts
+	(e.g., BAAAAAAA, ABAAAAAA, AABAAAAA, ...) 
+	\item Therefore $x^p -x$ is divisible by $p$ and $x^p-x \mod p =0$
+	\end{itemize}
+	\vspace{5mm}
+	
+	Calculation of $x^{p-2}$ is less efficient than extended Euclidean algorithm
+	\end{frame}
+	
+	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Generating Large Random Primes with Fermat's Theorem} 
+	
+	Wish to generate a random prime with $1000$ bits\\[3ex]
+	\begin{enumerate}
+	\item Randomly choose an integer in the interval $[2^{1000}, 2^{1001}-1]$\\[3ex]
+	\item Check whether $2^{p-1}=1 \mod p$. If yes, keep $p$, otherwise repeat step 1. \\[3ex]
+	\end{enumerate}
+	Probability that the chosen value $p$ is not a prime is $\leq 2^{-60}$. 
+	
+	\end{frame}
+	
+		%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Cyclic Groups and Order of Elements} 
+	\begin{itemize}
+	\item For any $g \in \mathbb{Z}_p^*$, let $<g>=\{1, g, g^2, \ldots, g^{p-2}\}$ be the  \emph{group generated by $g$}\\[3ex]
+	\item $|<g>|$ is called the order of $g$ (smallest $a>0$ s.t. $g^a=1 \mod p$) \\[3ex]
+	\item There exist  elements $g \in \mathbb{Z}_p^*$ of order $p-1$, i.e., generating the entire group $\mathbb{Z}_p^*$
+	\end{itemize}
+	\begin{theorem}[Lagrange]
+	For any $g \in \mathbb{Z}_p^*$, the order $|<g>|$ divides $p-1$
+	\end{theorem}
+
+	\end{frame}
+	
+			%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Euler's Theorem (1736)} 
+	
+	\begin{itemize}
+	\item  For any integer $n$, define $\varphi(n) = |\mathbb{Z}_n^*|$\\[3ex]
+	\item Notice that in particular,  for $p$ and $q$ prime numbers: 
+	\begin{equation*}
+	n = p \cdot q \qquad \Rightarrow  \qquad \varphi(n)= n - p - q +1= (p-1) \cdot (q-1)
+	\end{equation*}
+	\textit{Proof:}
+$\mathbb{Z}_n$ contains $n$ numbers: $p$ of them are multiples of $q$, and $q$ of them are multiples of $p$. There is only one number in common, $pq$
+	\end{itemize}
+	\vspace{5mm}
+	
+	\begin{theorem}
+	For any positive integer  $n$ and $x \in \mathbb{Z}_n^*$: 
+	\begin{equation*}
+	x^{\varphi(n)}=1 \mod n,
+	\end{equation*}
+	\end{theorem}
+	
+
+	\end{frame}
+	
+				%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Calculating  $e$-th Roots Modulo a Large Prime}
+	
+	\begin{itemize}
+	\item  If gcd$(e, p-1)=1$, then $x^{1/e}$ exists for any $x\in \mathbb{Z}_p$:
+	\begin{equation*}
+	x^{1/e} = x^d,
+	\end{equation*}
+	where $d= e^{-1} \mod p-1$ and can be found using the extended Euclidean algorithm\\[1.2ex]
+	
+	\textit{Proof:} 
+	\begin{equation*}(x^d)^{e} = x^{ d e} = x^{c (p-1) +1} =( x^{p-1})^c \cdot x =1^c  \cdot x = x \end{equation*}
+	\vspace{4mm}
+	
+	\item If gcd$(e, p-1)>1$, then not all elements of $x \in \mathbb{Z}_p$ have a $e$-th root
+	\end{itemize}
+	
+	\end{frame}
+						%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Quadratic Residues} 
+	
+	\begin{itemize}
+	\item  A number $x \in \mathbb{Z}_p$ is called \emph{quadratic residue} (Q.R.) if it is a square  of some other number in $\mathbb{Z}_p$\\[3ex]
+	\item Find the quadratic residues in $\mathbb{Z}_{13}$\\[15ex]
+	\item If $p$ is an odd integer, then $\mathbb{Z}_p$ has $\frac{p-1}{2}+1$ quadratic residues
+	\end{itemize}
+	\vspace{5mm}
+	
+	\begin{itemize}
+\item $x^{\frac{p-1}{2}}$ is called the Legendre symbol of $x$ over $p$. 	
+	\end{itemize}
+	\begin{theorem}
+	If $p$ is an odd prime, then $x \in \mathbb{Z}_p$ is a Q.R. if, and only if, $x^{\frac{p-1}{2}}=1 \mod p$
+	\end{theorem} 
+	Notice: $x^{p-1}=1$, so $x^{\frac{p-1}{2}} \in \{-1,1\} \mod p$
+
+	\end{frame}
+	
+	
+					%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Computing Square Roots Modulo $p$} 
+	
+	\begin{itemize}
+	\item  Let $p$ be a large prime number, so $p \mod 4 \in \{1,3\}$\\[3ex]
+	\item If $p \mod 4 =3$, then for any quadratic residue $c$ in $\mathbb{Z}_p$:
+	\begin{equation*}
+	\sqrt{c} = c^{\frac{p+1}{4}} \mod p
+	\end{equation*}
+	because $\left( c^{\frac{p+1}{4}}\right)^2 = c^{\frac{p+1}{2}}= c^{\frac{p-1}{2}} \cdot c = c$\\[4ex]
+	\item If $p \mod 4=1$, then there exists a slightly more complicated \emph{randomized} algorithm that finds the square-root with high probability
+	\end{itemize}
+	\end{frame}
+	
+						%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Solving Quadratic Equations Modulo $p$} 
+	
+	\begin{itemize}
+	\item Find zeros of $f(x)=a x^2 + bx +c \mod p$\\[5ex]
+	\item Use formula
+	\begin{equation*}
+	x_{1,2} = \frac{ - b \pm \sqrt{ b^2 - 4ac}}{2a}, 
+	\end{equation*}
+	\vspace{5mm}
+	
+	$\to $ Use the described algorithms to calculate the various parts
+	\end{itemize}
+	\end{frame}
+									%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Computing $e$-th  Roots for Large Composite Numbers $N$} 
+	
+	\begin{itemize}
+	\item  Let $N$ be a large composite integer\\[3ex]
+	\item Best algorithm to determine whether for some $c \in \mathbb{Z}_N$ the $e$-th root $c^{1/e}$ exists requires the factorization of $N$ into co-prime moduli \\
+	$\to$ calculate $e$-th root for each factor, and then combine the $e$-th roots together\\[4ex]
+	
+	\item Computing $e$-th roots modulo a prime number is easy but modulo a composite $N$ is as hard as factorization of $N$
+	\end{itemize}
+	\end{frame}
+				
+				
+						%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Easy Problems} 
+	
+	\begin{itemize}
+	\item  Find the inverse of $x$ in $\mathbb{Z}_n$ if it exists\\[4ex]
+	\item Find zeros of a polynomial $f(x)= a_d x^d+ a_{d-1} x^{d-1} + a_{d-2} x^{d-2} + \cdots + a_{1} x + a_0$ in $\mathbb{Z}_p$ \\
+	Running time is linear in the degree $d$
+	\end{itemize}
+
+	\end{frame}
+	
+					%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{A Hard Problem: Discrete Logarithms for Large Primes $p$} 
+	
+	\begin{itemize}
+	\item  Consider the function $x \mapsto g^x   \mod p$. It's inverse function is called the discrete logarithm: 
+	\begin{equation*}
+	\textnormal{Dlog}_g(a) = b \mod p \qquad \Longleftrightarrow  g^b=a \mod p.
+	\end{equation*}
+	 \vspace{4mm}
+	 
+	\item  Examples in $\mathbb{Z}_{13}$:  	\qquad $\textnormal{Dlog}_2(5)= 9\qquad \textnormal{Dlog}_2(3)= $? \\[4ex]
+	\item The discrete logarithm problem is hard in a finite cyclic group $\mathbb{Z}_p^*$ if forall ``efficient" algorithms $\mb{A}$: 
+	\begin{equation*}
+	\Pr_{G\in \mathbb{Z}_p^*,X\in \{1,\ldots, |<G>|\}}\left[ \mb{A}(G^X) = X\right] \textnormal{ is negligible}
+	\end{equation*}
+	This is the case for large prime numbers $p$ or on groups over eliptic curves (the latter is harder)\\[4ex]
+	\item Basis of the Diffie-Hellman public key encryption (the first public key encryption)
+	\end{itemize}
+ 
+	\end{frame}
+	
+						%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Discrete Logarithms and Collision Resistant Hash Functions} 
+	
+	\begin{itemize}
+	\item  Choose a large prime $p$ and consider $\mathbb{Z}_p^*$ and choose \emph{generators} $g,h \in \mathbb{Z}_p^*$ (i.e., $|<g>|=|<h>|=p-1$)\\[4ex]
+	\item Define the hash function 
+	\begin{equation*}
+H(x,y)= g^x  \cdot h^y, \qquad \mod p.
+	\end{equation*}
+	\end{itemize}
+	\begin{lemma} 
+	Finding a collision on the Hash function $H$ is as hard as solving the discrete logarithm problem Dlog$_{g}(h)$.
+	\end{lemma}
+	\textit{Proof:} Assume a collision $H(x,y)= H(x', y')$ (necessarily $x \neq x'$ and $y\neq y'$) Then: 
+	\begin{equation*}
+	\textnormal{Dlog}_{g}(h)= {\frac{x-x'}{y'-y}} \mod p-1. % because:
+	\end{equation*}
+%	\begin{equation*}
+%	g^{x} h^y = g^{x'} h^{y'} \mod p \quad \Longleftrightarrow \quad 	g^{x-x'}=  h^{y'-y} \mod p \quad \Longleftrightarrow \quad 	h =  g^{\frac{x-x'}{y'-y}}.
+%	\end{equation*}
+%	Thus, 
+	\end{frame}
+	
+							%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Another Hard Problem: Large Composite Integers-Factoring Problem} 
+	
+	\begin{itemize}
+	\item  Consider the set of composite integers of size $n$ bits:
+	\begin{equation*}
+	\mathbb{Z}_{(2)}(n) = \{ N =p \cdot q \qquad \textnormal{for two $n$-bit prime numbers } p, q\}.
+	\end{equation*} 
+	\vspace{5mm}
+	\item Finding the prime components $p, q$ of $N$ is hard when $p, q$ are $1024$ bit integers\\[5ex]
+	\item Given a polynomial $f(x)$ of degree $>1$ and a random $N \in \mathbb{Z}_{(2)}(n)$, it is hard to find $x \in\mathbb{Z}_N$ such that $f(x) =0 \mod N$\\
+	$\to$ the best known algorithm first factors $N$ into its moduli
+	\end{itemize}
+	\end{frame}
+	
+								%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+	
+\end{document}

@@ -1,0 +1,127 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2019-2020}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Examen : Complexit\'e et calculabilit\'e} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+
+\begin{itemize}
+\item Dur\'ee 2h.
+\item Manuscrits et documents autoris\'es. Les documents du voisin ne sont pas des documents autoris\'es. 
+\item La consultation d'un terminal  mobile (et notamment d'un t\'el\'ephone) est formellement interdite, quelle qu'en soit la raison.
+%\item Le barème est indicatif.
+\end{itemize}
+
+
+\begin{exo}{{\bf Machine de Turing}} 
+
+Soit $L$ le langage des mots formés sur l'alphabet $A =\{ (,) \}$ qui correspondent à un bon parenthésage.
+
+A titre d'exemple, le mot suivant appartient à $L$ :
+
+$$ w = ()(()((())()))$$
+\begin{enumerate}
+\item Construire une machine de Turing à deux bandes qui décide si un mot $x \in A^*$ appartient à $L$ ou pas.
+
+\item Donner une estimation de la complexité en temps et en espace de votre machine proposée.
+\end{enumerate}
+
+\end{exo}
+
+
+\begin{exo}{{\bf P, NP}}
+
+Les problèmes suivants sont-ils dans NP? dans P ? Justifier votre réponse.
+\begin{enumerate}
+\item 
+\begin{description}
+\item[Entrée :] Un graphe $G = (V, E)$.
+\item [Question :] Existe-t-il un cycle de longueur égale à 10 dans $G$~?
+\end{description}
+\item
+\begin{description}
+\item[Entrée :] Un graphe $G = (V, E)$, deux sommets $u$ et $v$ distincts de $G$ et un entier $k$.
+\item [Question :] Existe-t-il un chemin entre $u$ et $v$ de longueur inférieure ou égale à $k$ ?
+\end{description}
+\end{enumerate}
+\end{exo}
+
+
+
+\begin{exo}{{\bf Problème NP-complet: Le problème \emph{somme de sous-ensemble}} } 
+
+Soit $G = (V, E)$ un graphe, où $V$ est l'ensemble des sommets et $E$ l'ensemble des arêtes.
+\paragraph{Rappel.} Une couverture $S$ du graphe $G$ est un sous-ensemble de sommets tel
+que toutes les arêtes de $G$ sont incidentes à au moins un sommet de $S$. Etant donné un graphe $G = (V, E)$ et un entier $k$, le problème de décider s'il y a couverture $S$ d'au plus $k$ sommets de $G$ est un problème NP-complet.   
+
+Nous considérons le problème \emph{somme de sous-ensemble}:
+\begin{description}
+\item[Entrée :] un ensemble fini d'entiers $A = \{a_1,a_2,...,a_\ell\}$ et un entier $t \in \mathbb{N} $ 
+\item [Question :] Existe-t-il un sous-ensemble $X \subseteq A$ tel que $\Sigma_{a \in X}\,a = t$ ?
+\end{description}
+
+Considérons la transformation suivante:
+\begin{itemize}
+
+\item On se donne un graphe $G = (V,E)$ et un entier $k$.
+\item On numérote les sommets de $0$ à $n-1$ et des arêtes de $0$ à $m-1$. 
+\item On associe un entier $b_{i,j}$ pour chaque couple (arête, sommet): $b_{i,j} =1$ si l'arête $i$ est incidente au sommet $j$, et $b_{i,j} =0$ sinon.
+\item On construit l'ensemble $A$ de la façon suivante, avec une constante $b \geq 4$
+\begin{itemize}
+
+\item Pour chaque sommet $j$:$$a_j =b^m+\Sigma_{i=0}^{m-1}b_{i,j}b^i$$
+\item Pour chaque arête $j$ : est associé l'entier $b_j = b^j$ 
+\item L'ensemble $A$ contient alors $a_0,\dots,a_{n-1}$ et $b_0,\dots,b_{m-1}$. On construit l'entier $t$ : $$t = kb^m + 2\Sigma_{i=0}^{m-1} b^i$$  
+\end{itemize}
+\end{itemize}
+
+
+Questions:
+\begin{enumerate}
+\item Montrer que le problème \emph{somme de sous-ensemble} est dans la classe NP.
+\item Calculer l'instance du problème somme de sous-ensemble construite
+à partir de l'instance suivante de graphe~:
+\begin{center}
+\includegraphics[scale=0.3]{graph.png}
+\end{center}
+\item Montrer que si $G$ admet une couverture $S$ de cardinalité $k$ alors il existe un sous-ensemble $X \subseteq A$ tel que $\Sigma_{a \in X} a = t$
+\item Montrer que s' il existe un sous-ensemble $X \subseteq A$ tel que $\Sigma_{a \in X} a = t$ alors $G$ admet une couverture $S$ de cardinalité $k$
+\item Que peut-on conclure?
+\end{enumerate}
+
+
+
+
+\end{exo}
+
+\end{document}

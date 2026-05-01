@@ -1,0 +1,5544 @@
+%---------------------------------------------------------
+% Bibliotheque d'exercices
+%
+% octobre 2003 - version 4
+%
+%
+% Compilation  Arnaud Bodin
+%
+% Contribution
+%      Pierre-Yves Legall      Jean-Marc Hecart
+%      Jean-Francois Barraud   Jean-Marie Lescure
+%      Cecile Drouet           Vincent Guirardel
+%      Vincent Guirardel       Nicolas Marco
+%      Pascal Ortiz            Franz Ridde
+%      Sandrine Roussel        Marie-Helene Vignal
+%      Bertrand Monthubert     Francois Gourio
+%      Sylvain Maillot         Olivier Gineste
+%      Eliane Cousquer         Isabelle Liousse
+%      Cornelia Drutu          Arnaud Hilion
+%
+%---------------------------------------------------------
+
+%---------------------------------------------------------
+% Utilisation :
+%   * enregistrer ce fichier sous un autre nom,
+%   * ajouter les exercice desires,
+%   * modifier la presentation du document (module, numero
+%   de la feuille, annee,...)
+%   * compiler la feuille avec latex
+%
+%---------------------------------------------------------
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsfonts,amsmath,amssymb,graphicx}
+\usepackage[francais]{babel}
+\usepackage[latin1]{inputenc}
+\usepackage{answers}
+
+
+%---- Dimensions des marges ---
+\setlength{\paperwidth}{21cm} 
+\setlength{\paperheight}{29.7cm}
+\setlength{\evensidemargin}{0cm}
+\setlength{\oddsidemargin}{0cm} 
+\setlength{\topmargin}{-2.5cm}
+\setlength{\headsep}{0.7cm} 
+\setlength{\headheight}{1cm}
+\setlength{\textheight}{25cm} 
+\setlength{\textwidth}{17cm}
+
+%---- Ensemles : entiers, reels, complexes... ----
+\newcommand{\Nn}{\mathbb{N}}
+\newcommand{\Zz}{\mathbb{Z}}
+\newcommand{\Qq}{\mathbb{Q}}
+\newcommand{\Rr}{\mathbb{R}}
+\newcommand{\Cc}{\mathbb{C}}
+\newcommand{\Kk}{\mathbb{K}}
+\newcommand{\Hh}{\mathbb{H}}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\K}{\mathbb{K}}
+
+
+
+%---- Modifications de symboles -----
+\renewcommand {\epsilon}{\varepsilon}
+\renewcommand {\le}{\leqslant}
+\renewcommand {\ge}{\geqslant}
+\renewcommand {\leq}{\leqslant}
+\renewcommand {\geq}{\geqslant}
+
+\newcommand{\re}{\mathop{\mathrm{Re}}\nolimits}
+\newcommand{\im}{\mathop{\mathrm{Im}}\nolimits}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ssi}{\Leftrightarrow}
+\newcommand{\implique}{\Rightarrow}
+\newcommand{\vers}{\rightarrow}
+\newcommand{\donne}{\mapsto}
+\newcommand{\Card}{\text{Card\,}}
+\def \m {^{-1}}
+\def \Sup  {{\mathrm{Sup}}\: }
+\newcommand{\ens}[1]{\left\{ {#1} \right\}}
+
+\newcommand{\Par}[1]{\left({#1}\right)}
+\newcommand{\pgcd}{\text{pgcd}}
+\newcommand{\ppcm}{\text{ppcm}}
+\newcommand{\val}{\text{val}}
+\newcommand{\id}{\text{id}}
+\newcommand{\tr}{\text{tr}}
+
+\newcommand{\ch}{\mathop{\mathrm{ch}}\nolimits}
+\newcommand{\sh}{\mathop{\mathrm{sh}}\nolimits}
+\renewcommand{\tanh}{\mathop{\mathrm{th}}\nolimits}
+\newcommand{\Arcsin}{\mathop{\mathrm{Arcsin}}\nolimits}
+\newcommand{\Arccos}{\mathop{\mathrm{Arccos}}\nolimits}
+\newcommand{\Arctan}{\mathop{\mathrm{Arctan}}\nolimits}
+\newcommand{\Argsh}{\mathop{\mathrm{Argsh}}\nolimits}
+\newcommand{\Argch}{\mathop{\mathrm{Argch}}\nolimits}
+\newcommand{\Argth}{\mathop{\mathrm{Argth}}\nolimits}
+
+\newcommand{\Ker}{\mathop{\mathrm{Ker}}\nolimits}
+\newcommand{\rg}{\mathop{\mathrm{rg}}\nolimits}
+\newcommand{\Com}{\mathop{\mathrm{Com}}\nolimits}
+\newcommand{\Fr}{\mathop{\mathrm{Fr}}\nolimits}
+\newcommand{\diam}{\mathop{\mathrm{diam}}\nolimits}
+\newcommand{\absolue}[1]{\left| #1 \right|}
+\newcommand{\fonc}[5]{#1 : \begin{cases}#2 \rightarrow #3 \\ #4 \mapsto #5
+ \end{cases}}
+\newcommand{\transp}[1]{\sideset{^{t}}{}{\mathop{#1}}}
+
+%---- Structure Exercice -----
+\newtheorem{Exc}{Exercice}
+\Newassociation{correction}{Soln}{mycor}
+\Newassociation{indication}{Indi}{myind}
+%\newcommand{\precorrection}{~{\bf \footnotesize [Exercice corrig\'e]}}
+%\newcommand{\preindication}{~{\bf \footnotesize [Indication]}}
+\renewcommand{\Solnlabel}[1]{\bf \emph{Correction #1}}
+\renewcommand{\Indilabel}[1]{\bf \emph{Indication #1}}
+
+\def\exo#1{\futurelet\testchar\MaybeOptArgmyexoo}
+\def\MaybeOptArgmyexoo{\ifx[\testchar \let\next\OptArgmyexoo
+                        \else \let\next\NoOptArgmyexoo \fi \next}
+\def\OptArgmyexoo[#1]{\begin{Exc}[#1]\normalfont}
+\def\NoOptArgmyexoo{\begin{Exc}\normalfont}
+
+\newcommand{\finexo}{\end{Exc}}
+\newcommand{\flag}[1]{}
+
+\newtheorem{question}{Question}
+
+
+
+%---- Style de l'entete -----                     % -> à personnaliser <-
+\setlength{\parindent}{0cm}
+\newcommand{\entete}[1]
+{
+{\noindent
+  \textsf{Biblioth\`eque d'exercices}              % Université
+  \hfill \textbf{\textsf{#1}} \\                   % Vous pouvez remplacer #1 par l'année
+}{\noindent 
+   \textsf{L1-L2}                                     % Module
+   \hfill \textsf{}\\       % Numero de la feuille
+}
+\hrule
+\begin{center} 
+\textbf{\textsf{\Large 
+    Exercices d'Avignon     % TITRE
+}}
+\end{center}
+\hrule
+\vspace*{1cm}
+}
+
+
+\begin{document}
+
+%--- Gestion des corrections ---
+ \Opensolutionfile{mycor}[ficcorex]
+ \entete{Bonus}
+
+%------------------------------------------------------
+%------------------------------------------------------
+%--- Mettre les exercices ici ---
+%--- Les corrections sont automatiquement ajoutees ---
+
+
+\tableofcontents
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\part{Analyse (S1 mias 2002-2003)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Réels}
+
+\exo{ 1 , mozgova, 01/09/2005, 1-2, {}}
+ Soient $x$ et $y$ deux r\' eels tels que $0<x\leq 1\leq y$. Classer par
+ordre croissant~: $\sqrt{x}$, $x$, $x^2$, $\sqrt{y}$, $y$, $y^2$, $0$ et $1$.
+\finexo
+
+
+\exo{ 2 , mozgova, 01/09/2005, 1-2, {}}
+R\' esoudre dans $\Rr$
+\begin{enumerate}
+\item $\sqrt{1+x}=1-x$.
+\item $\sqrt{3x+1}-\sqrt{x+1}=1$.
+\item $\sqrt{4-x}>x+5$.
+\end{enumerate}
+
+\begin{correction}
+\begin{enumerate}
+\item
+\item
+Solution de l'équation $\sqrt{3x+1}-\sqrt{x+1}=1.$
+Le domaine de d\'{e}finition:  
+\[ \left\{
+\begin{array}{r} 3x+1 \geq 0 \\ x+1 \geq 0 \end{array} \right. \]
+
+$$\sqrt{3x+1}-\sqrt{x+1}=1 \ \ \ \Longleftrightarrow $$
+$$\sqrt{3x+1}=\sqrt{x+1}+1 \ \ \ \Longrightarrow$$ $$3x+1=x+1+2
+\sqrt{x+1} +1 \ \ \ \Longleftrightarrow$$ $$2x-1=2 \sqrt{x+1} \ \
+\ \Longrightarrow$$ On \'{e}l\`{e}ve les deux parties au carr\'{e} en
+rajoutant dans le domaine de d\'{e}finition la condition $2x-1
+\geq 0$ $$4x^2-4x+1=4x+4 \ \ \ \Longleftrightarrow$$ $$4x^2 - 8x
+-3=0$$ $$x_{1,2}=1 \pm \frac{\sqrt{7}}{2}$$  le domaine de
+d\'{e}finition:  \[ \left\{
+\begin{array}{rl} 3x+1 \geq 0 &  \\ x+1 \geq 0 &
+\Longleftrightarrow x \ge \frac{1}{2} \\ 2x-1 \geq 0 &
+\end{array} \right. \]
+Comme $x_{1}=1 - \frac{\sqrt{7}}{2} < \frac{1}{2}$ et $x_{2}=1 +
+\frac{\sqrt{7}}{2} >  \frac{1}{2}$, on obtient
+\\
+La r\'{e}ponse est : $x=1 + \frac{\sqrt{7}}{2}$.
+
+\item 
+Le domaine de d\'{e}finition: $4-x \geq 0$.
+
+On s\'{e}pare 2 cas: $x+5 < 0$ et $x+5 \geq 0$.
+\begin{enumerate}
+\item Si $x+5<0$, on a $\sqrt{4-x} >0 >x+5$ et donc
+l'in\'{e}galit\'{e} est toujours vraie pour les $x$ v\'{e}rifiant
+\[ \left\{
+\begin{array}{rl} 4-x \geq 0 & \\ & \Longleftrightarrow
+x < -5 \\ x+5 < 0 & \end{array} \right. \] Donc, $I_1= ] - \infty;
+-5 [$.
+\item Si $x+5 \geq 0$, $$\sqrt{4-x} >x+5 \ \ \
+\Longrightarrow$$ $$4-x > x^2 + 10x + 25 \ \ \
+\Longleftrightarrow$$ $$x^2 + 11x + 21 < 0 \ \ \
+\Longleftrightarrow$$ \hspace{6.7cm}$\frac{-11 -\sqrt{37}}{2} < x
+< \frac{-11 + \sqrt{37}}{2} $
+\\
+(le coefficient de $x^2$ \'{e}tant \'{e}gal \`{a} $1$, donc est positif).
+
+Donc, les solutions seront les $x$ v\'{e}rifiant
+\[ \left\{
+\begin{array}{r} x \in ] \frac{-11 -\sqrt{37}}{2};
+\frac{-11 + \sqrt{37}}{2} [ \\ x+5 \ge 0
+\end{array} \right. \]  Comme $
+\frac{-11 -\sqrt{37}}{2} < -5 < \frac{-11 + \sqrt{37}}{2}$, on
+obtient $I_2=] \frac{-11 -\sqrt{37}}{2}; \frac{-11 + \sqrt{37}}{2}
+[ \bigcap [-5; + \infty[ = [-5; \frac{-11 + \sqrt{37}}{2} [$.
+\end{enumerate}
+
+{\bf R\'{e}ponse:} $x \in I_1 \bigcup I_2= ] - \infty; -5 [
+\bigcup [-5; \frac{-11 + \sqrt{37}}{2}[= ]-\infty; \frac{-11 +
+\sqrt{37}}{2} [$.
+\end{enumerate}
+\end{correction}
+
+\finexo
+
+
+\exo{ 3 , mozgova, 01/09/2005, 1-2, {}}
+ Etablir les in\' egalit\' es suivantes, o\`u $a$, $b$ et $c$ sont des
+r\' eels.
+\begin{enumerate}
+\item $2ab\leq a^2+b^2$.
+\item $ab+bc+ca\leq a^2+b^2+c^2$. Dans quel cas y a-t-il \'egalit\'e?
+\end{enumerate}
+\finexo
+
+
+\exo{ 4 , mozgova, 01/09/2005, 1-2, {}}
+ Soient $a,b,c\in\Rr$. Montrer que $|a+b|=|a|+|b|$ si et seulement si
+$a$ et $b$ sont tous deux positifs ou tous deux n\' egatifs. En d\' eduire que
+$|a-b|=|a-c|+|b-c|$ si et seulement si $a\leq c\leq b$ ou $b\leq c\leq a$.
+\finexo
+
+
+\exo{ 5 , mozgova, 01/09/2005, 1-2, {}}
+ Montrer que :
+\begin{enumerate}
+\item $\forall (x, y)\in \Rr^2, E(x)+E(y)\leq E(x+y)\leq E(x)+E(y)+1$.
+\item $\forall x\in \Rr, 0\leq E(2x)-2E(x)\leq 1$.
+\item $\forall x\in \Rr, -2\leq 3E(2x)-2E(3x)\leq 1$.
+\end{enumerate}
+
+\begin{correction}
+La troisième question :
+ Par d\'{e}finition de la partie enti\`{e}re, on a
+$\forall x \in \mathbb{R}$ $$2x-1 < E(2x) \leq 2x \ \ \
+\Longleftrightarrow \ \ \ 6x-3 < 3E(2x) \leq 6x$$ $$3x-1 < E(3x)
+\leq 3x \ \ \ \Longleftrightarrow \ \ \ 6x-2 < 2E(3x) \leq 6x \ \
+\ \Longleftrightarrow \ \ \ -6x \leq -2E(3x) < -6x+2 $$ En faisant
+la somme des derni\`{e}res in\'{e}galit\'{e}s de chaque ligne, on obtient $$-3
+< 3E(2x) - 2E(3x) < 2.$$ Comme $3E(2x)-2E(3x)$ est un entier, on
+conclut que $$-2 \leq 3E(2x)-2E(3x) \leq 1.$$ 
+\end{correction}
+\finexo
+
+
+\exo{ 6 , mozgova, 01/09/2005, 1-2, {}}
+ Soit $I$ un intervalle ouvert non vide de $\Rr$. En utilisant
+l'axiome d'Archim\`ede, montrer que $I$ contient à la fois une infinit\'e de
+nombres rationnels et une infinit\' e de nombres irrationnels.
+
+\begin{correction}
+Il suffit de consid\'{e}rer le cas $I$ est ferm\'{e}.
+Soit $I=[a;b]$. Montrons que la question peut \^{e}tre
+ramen\'{e}e \`{a} trouver de tels nombres sur un intervalle $[0, c]$, $c
+\in \mathbb{R}^{+}$. Remarquons d'abord que
+\\
+(un nombre rationnel)+(un nombre rationnel)=(un nombre rationnel)
+\\
+et \\ (un nombre {\bf ir}rationnel)+(un nombre rationnel)=(un
+nombre {\bf ir}rationnel).
+\\
+C'est-\`{a}-dire, en ajoutant un nombre {\bf rationnel}, on ne change
+pas la rationalit\'{e} ou l'irrationalit\'{e} (trouvez vous-m\^{e}me des
+exemples montrant que ce n'est pas le cas pour les irrationnels:
+en ajoutant deux nombres irrationnels on peut obtenir un nombre
+rationnel comme un nombre irrationnel).
+
+Soit $a \in \mathbb{Q}$. Si on a trouv\'{e} une suite de nombres
+rationnels $(q_1, q_2, \dots, q_k, \dots ) \subset [0,b-a]$ et une
+suites de nombres irrationnels  $(r_1, r_2, \dots, r_k, \dots )
+\subset [0,b-a]$, alors les suites  $(q_1+a, q_2+a, \dots, q_k+a,
+\dots ) \subset [a,b]$ et  $(r_1+a, r_2+a, \dots, r_k+a, \dots )
+\subset [a,b]$; en plus, $q_i \ne q_j \Leftrightarrow q_i +a \ne
+q_j +a$, et de m\^{e}me pour $r_i$. Cela veut dire qu'une fois
+qu'on a trouv\'{e} des suites recherch\'{e}es sur l'intervalle
+$[0, b-a]$, on peut les ``transporter'' sur l'intervalle $[a,b]$
+parce que $a \in \mathbb{Q}$.
+
+Si $a \notin \mathbb{Q}$, il suffit de trouver un nombre rationnel
+$d \in ]a;b[$ (ce qui est toujours possible car les nombres
+rationnels d\'{e}coupent $\mathbb{R}$ en segments de longueurs
+aussi petites qu'on veut) et refaire les raisonnements
+pr\'{e}c\'{e}dents pour l'intervalle $[d;b] \subset [a;b]$.
+
+Donc, il reste \`{a} montrer comment trouver des suites $(q_1,
+q_2, \dots, q_k, \dots ), \ \ q_i \in \mathbb{Q} \ \ $ et $ \ \
+(r_1, r_2, \dots, r_k, \dots ),\ \ r_j \notin \mathbb{Q}$ sur un
+intervalle $[0;c]$. Par l'axiome d'Archim\`{e}de, $\exists n_0 \in
+\mathbb{N}$ tel que $\frac{1}{n_0} < c$. Donc, $\forall n \ge
+n_0,\ \ \  \frac{1}{n} < \frac{1}{n_0} < c$. Donc, la suite
+infinie des nombres rationnels sur l'intervalle $[0; c]$ est
+donn\'{e}e par exemple par $(\frac{1}{n_0}, \frac{1}{n_0+1}, \frac{1}{n_0+2},
+\dots)$. De même, par l'axiome d'Archim\`{e}de, $\exists m_0 \in
+\mathbb{N}$ tel que $\frac{\sqrt{2}}{m_0} < c$. Donc, $\forall
+m\ge m_0,\ \ \  \frac{\sqrt{2}}{m} < \frac{\sqrt{2}}{m_0} < c$.
+Comme $\forall m \in \mathbb{Z}^{\ast}, \ \frac{\sqrt{2}}{m}
+\notin \mathbb{Q}$, la suite infinie des nombres irrationnels sur
+l'intervalle $[0; c]$ est donn\'{e}e par $(\frac{\sqrt{2}}{m_0},
+\frac{\sqrt{2}}{m_0+1}, \frac{\sqrt{2}}{m_0+2}, \dots)$.
+\end{correction}
+
+
+\finexo
+
+
+\exo{ 7 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item
+ Soit $A=[-1, 0[\cup ]1, 2]$. L'ensemble $A$ est-il born\'e? D\' eterminer
+les bornes inf\' erieure et sup\' erieure de $A$ si elles existent. $A$
+admet-il un plus petit \' el\' ement, un plus grand \' el\' ement?
+
+\item M\^emes questions pour $B=]0, +\infty[$, $C=\{ {1\over n}; n\in {\Nn}^*\}$, $D=\{ {1\over 1+|x|}; x\in \Rr\}$ et $E=\{ \cos {2n\pi\over 7};
+n\in {\Zz}\}$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 8 , mozgova, 01/09/2005, 1-2, {}}
+Soient $A$ et $B$ deux parties non vides de $\Rr$.  On d\' efinit~:
+$$A+B=\{ x\in \Rr; \exists a\in A, \exists b\in B, x=a+b\} .$$
+\begin{enumerate}
+\item A quoi est \' egal $A+B$ dans le cas o\`u $A=[1, 3]$ et $B=[2, 4[$?
+dans le cas o\`u $A=]-\infty , 0]$ et $ B=[1, 2]$?
+
+\item On suppose $A$ et $B$ major\'es. Montrer que $A+B$ est major\'e, et
+que :$$\sup (A+B)=\sup A+\sup B .$$
+\end{enumerate}
+
+\begin{correction}
+$A \subset \mathbb{R}$ est major\'{e}e
+$\Longleftrightarrow \ \ \exists a_0 \in \mathbb{R}$ tel que $a \le a_0 \ \
+\forall a \in A.$ De même, $B \subset \mathbb{R}$ est major\'{e}e
+$\Longleftrightarrow \ \ \exists b_0 \in \mathbb{R}$ tel que $b \le b_0 \ \
+\forall b \in B.$ On a alors $\forall x \in A+B: \ \ x=a+b \le a_0
++ b_0 \ \Longrightarrow A+B$ est major\'{e}e par $a_0 + b_0$.
+
+Pour montrer que  $Sup\, (A+B) = Sup\,A + Sup\,B$, on va montrer 2
+in\'{e}galit\'{e}s:  $Sup\, (A+B) \le Sup\,A + Sup\,B$ et  $Sup\,
+(A+B) \ge Sup\,A + Sup\,B$.
+
+\underline{$Sup\, (A+B) \le Sup\,A + Sup\,B$.} $\ \ Sup \, A +
+Sup\, B$ est un majorant de $A+B$. Par d\'{e}finition $Sup\, (A+B)$
+est le plus petit de tous les majorants, donc $Sup\, (A+B) \le
+Sup\,A + Sup\,B$.
+
+\underline{$Sup\, (A+B) \ge Sup\,A + Sup\,B$.} On va utiliser la
+propri\'{e}t\'{e} caract\'{e}ristique de $Sup\, X$: $$\forall \epsilon >0 \
+\exists x \in X \ \ \mbox{tel que}\ \  Sup\,X - \epsilon < x \le
+Sup\,X.$$ On fixe un $\epsilon >0$ et on \'{e}crit cette propri\'{e}t\'{e}
+pour $Sup\, A$ et $\frac{\epsilon}{2}$, ensuite pour $Sup\,B$ et
+$\frac{\epsilon}{2}$: $$\exists a \in A \ \ \mbox{tel que}\ \
+Sup\,A - \frac{\epsilon}{2} < a \le Sup\,A.$$ $$\exists b \in B \
+\ \mbox{tel que}\ \ Sup\,B - \frac{\epsilon}{2} < b \le Sup\,B.$$
+En ajoutant les parties gauches de ces in\'{e}galit\'{e}s, on obtient
+$Sup\,A + Sup\,B - \epsilon < a + b$, et comme $A+B$ est major\'{e}
+par $Sup\,(A+B)$, on a $a+b \le Sup\,(A+B).$ On a donc $$Sup\,A +
+Sup\,B - \epsilon < a + b \le Sup\,(A+B),$$ c'est-\`{a}-dire, $\forall
+\epsilon > 0$ $$Sup\,A + Sup\,B - \epsilon < Sup\,(A+B).$$
+Montrons que cela implique $Sup\,A + Sup\,B \le Sup\,(A+B)$, en
+raisonnant par l'absurde. Supposons que $$Sup\,A + Sup\,B >
+Sup\,(A+B).$$ Posons $\epsilon_0=Sup\,A + Sup\,B -  Sup\,(A+B) >
+0$ et \'{e}crivons la propri\'{e}t\'{e} caract\'{e}ristique de $Sup\,(A+B)$ pour
+ce $\epsilon_0$: $\exists x \in A+B$ tel que $$Sup\,A + Sup\,B -
+\epsilon_0 < x \le Sup\,(A+B) \ \  \Longleftrightarrow$$ $$Sup\,A
++ Sup\,B - (Sup\,A + Sup\,B -  Sup\,(A+B)) < x \le Sup\,(A+B) \ \
+\Longleftrightarrow$$ $$Sup\,(A+B) < x \le Sup\,(A+B) \ \
+\Longrightarrow$$ $$Sup\,(A+B) < Sup\,(A+B)$$ ce qui un absurde,
+donc on a bien $$Sup\,A + Sup\,B \le Sup\,(A+B).$$
+\end{correction}
+
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Limites de suites}
+
+
+\exo{ 9 , mozgova, 01/09/2005, 1-2, {}}
+ Etudier la convergence des suites de terme g\' en\'eral $u_n$ d\'
+efinies ci-dessous.
+\begin{enumerate}
+\item $u_n={n^2+5n-7\over 2n^2-3};$
+\item $u_n=\sqrt{n+2}-\sqrt{n+1};$
+\item $u_n=n-\sqrt{(n+1)(n+2)};$
+\item $u_n={n+(-1)^n\over n-(-1)^n};$
+\item $u_n=\root 3
+\of{n^3+n+1}-\root 3 \of {n^3-n+1};$
+\item $u_n={\sin
+n\over n+1};$
+\item $u_n={n\sin^2 n-\cos ^3 n\over n^2+1};$
+\item $u_n=E\left(\left(
+{n\over n+1}\right)^{(-1)^n}\right).$
+\end{enumerate}
+\finexo
+
+
+\exo{ 10 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Soit $(u_n)$ une suite de nombres  r\' eels tels que les suites extraites
+$(u_{2n})$ et $(u_{2n+1})$ convergent vers une m\^eme limite. Montrer que la
+suite
+$(u_n)$ converge.
+
+\item et prouver un  \'enonc\'e analogue concernant $(u_{3n})$,
+$(u_{3n+1})$, $(u_{3n+2})$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 11 , mozgova, 01/09/2005, 1-2, {}}
+Soit $(u_n)$ une suite de nombres r\' eels strictement positifs.
+\begin{enumerate}
+\item On suppose qu'il existe $k\in ]0, 1[$ tel que
+$\displaystyle{\lim_{n\rightarrow \infty}{u_{n+1}\over u_n}=k}$. Montrer que
+$\displaystyle{\lim_{n\rightarrow\infty}u_n=0}$.
+
+\item On suppose qu'il existe $k>1$ tel que
+$\displaystyle{\lim_{n\rightarrow \infty}{u_{n+1}\over u_n}=k}$.
+Montrer que
+$\displaystyle{\lim_{n\rightarrow\infty}u_n=+\infty}$.
+
+\item Etudier la convergence des suites de terme g\' en\'eral $x^n$,
+${x^n\over n!}$.
+
+\item Chercher des exemples montrant que si
+$\displaystyle{\lim_{n\rightarrow \infty}{u_{n+1}\over u_n}=1}$, on ne peut pas
+conclure.
+\end{enumerate}
+\finexo
+
+
+\exo{ 12 , mozgova, 01/09/2005, 1-2, {}}
+ On consid\`ere la suite $(s_n)_{n\geq 1}$ d\' efinie par~:
+$$s_n=\sum_{k=1}^n{1\over k}.$$
+Montrer que $s_{2n}-s_n\geq {1\over 2}$ pour tout $n\geq 1$. En d\' eduire que
+la suite
+$(s_n)$ est divergente.
+\finexo
+
+
+\exo{ 13 , mozgova, 01/09/2005, 1-2, {}}
+ Montrer que la somme d'une suite convergente et d'une suite
+divergente est divergente.
+\finexo
+
+
+\exo{ 14 , mozgova, 01/09/2005, 1-2, {}}
+ On consid\`ere la suite de terme g\' en\' eral $u_n={1\over n}+\cos
+\left( {2n\pi\over 3}\right)$. Montrer que c'est une suite divergente. M\^eme
+question pour $v_n={(-1)^n n^2+n\over 3n^2+1}$.
+\finexo
+
+
+\exo{ 15 , mozgova, 01/09/2005, 1-2, {}}
+Soit $(u_n)_{n\in \Nn}$ une suite v\' erifiant la relation de r\'
+ecurrence~:
+$$u_{n+1}={1\over 2}(1+u_n^2).$$
+\begin{enumerate}
+\item Montrer que la suite  $(u_n)_{n\in \Nn}$ est croissante.
+
+\item Si  $(u_n)_{n\in \Nn}$ est convergente, quelle est sa limite?
+
+\item Montrer que si $-1\leq u_0\leq 1$, alors la suite  $(u_n)_{n\in {\Nn}}$ est convergente.
+
+\item Montrer que la suite   $(u_n)_{n\in \Nn}$ est divergente dans
+les autres cas.
+\end{enumerate}
+
+
+
+\begin{correction}
+\begin{enumerate}
+\item
+Il faut montrer que $u_{n+1}-u_n \ge 0 \ \
+\forall n \in \mathbb{N}$. On a $$u_{n+1}-u_n=\frac{1}{2} +
+\frac{u_n^2}{2}-u_n=\frac{1}{2}(u_n^2-2u_n+1)=\frac{1}{2}(u_n-1)^2
+\ge 0.$$
+
+\item En supposant $(u_n)_{n \in \mathbb{N}}$ convergente,
+posons $$\lim_{n \rightarrow + \infty}u_n=\lim_{n \rightarrow +
+\infty}u_{n+1}=l.$$ Alors $$\lim_{n \rightarrow +
+\infty}u_n^2=\lim_{n \rightarrow + \infty}u_n \cdot \lim_{n
+\rightarrow + \infty}u_n=l^2.$$ $$u_{n+1}= \frac{1}{2}(1+u_n^2) \
+\  \Longrightarrow \ \ \lim_{n \rightarrow +
+\infty}u_{n+1}=\lim_{n \rightarrow + \infty}(\frac{1}{2} +
+\frac{1}{2}u_n^2)=\frac{1}{2} + \frac{1}{2} \lim_{n \rightarrow +
+\infty}u_n^2$$ $$l=\frac{1}{2} + \frac{1}{2}l^2 \ \ \
+\Longleftrightarrow \ \ \ \frac{1}{2}(l-1)^2=0 \ \ \
+\Longleftrightarrow \ \ \ l=1.$$
+
+\item Il suffit de montrer que  $(u_n)_{n \in \mathbb{N}}$ est
+born\'{e}e. R\'{e}marquons que $u_n >0 \ \forall n \ge 1$.
+Montrons par r\'{e}currence que $u_n \le 1 \ \ \forall n
+\in \mathbb{N}$. $$-1 \le u_0 \le 1 \ \ \ \Longleftrightarrow \ \
+\ 0 \le u_0^2 \le 1 \ \ \ \Longrightarrow \ \ \ \frac{1}{2} \le
+\frac{1}{2} + \frac{1}{2}u_0^2 \le \frac{1}{2} + \frac{1}{2}\ \ \
+\Longrightarrow \ \ \ \frac{1}{2} \le u_1 \le 1$$ donc
+l'hypoth\`{e}se est vraie au rang $1$. Supposons qu'elle est vrai au
+rang $n: \ \ u_n \le 1$. \\
+ Alors $u_{n+1}=\frac{1}{2}(1+u_n^2)
+\le \frac{1}{2}(1+1)=1$, c'est-\`{a}-dire, l'hypoth\`{e}se est
+vraie au rang $n+1$, d'o\`{u} elle est vraie $\forall n \in
+\mathbb{N}$.
+
+\item Raisonnons par l'absurde: supposons qu'il existe un $u_0$ tel
+que $|u_0|>1$ la suite $(u_n)_{n \in \mathbb{N}}$ est convergente.
+Comme $u_1=\frac{1}{2}(1+u_0^2)=\frac{1}{2}(1+|u_0|^2) >
+\frac{1}{2}+ \frac{1}{2}=1$ et la suite est croissante, on a $u_n
+> 1 \ \ \forall n \ge 1$. Posons $\epsilon = u_1 -1 > 0$. Pour cet
+$\epsilon$, par d\'{e}finition de la limite, $\exists n_0 \in
+\mathbb{N}$ tel que $\forall n \ge n_0$ $$|u_n - \lim_{n
+\rightarrow + \infty}u_n| < \epsilon=u_1 - 1.$$ $$\mbox{Comme 7.2}
+\ \Longrightarrow \ \lim_{n \rightarrow + \infty}u_n=1, \ \
+\mbox{on a } \ \ \ |u_n - 1| < u_1 -1 $$ et comme $u_n
+> 1$ on a, $$u_n - 1 < u_1 - 1$$ d'ou
+$u_n < u_1 \ \ \forall n \ge n_0$, ce qui contredit le fait que la
+suite est croissante. 
+\end{enumerate}
+\end{correction}
+
+\finexo
+
+
+\exo{ 16 , mozgova, 01/09/2005, 1-2, {}}
+ Pour tout entier $n$ non nul, on pose~:
+$$u_n=\sum_{k=1}^n{1\over k^2}, \quad v_n= u_n+{1\over n}.$$ Montrer que les
+suites $(u_n)_{n\geq 1}$ et $(v_n)_{n\geq 1}$ sont adjacentes. Que peut-on en
+d\' eduire?
+
+\begin{correction}
+\begin{enumerate}
+\item
+Montrons que $(u_n)_{n \ge 1}$ est croissante:
+$$u_{n+1}-u_n=\sum_{k=1}^{n+1}\frac{1}{k^2} -
+\sum_{k=1}^{n}\frac{1}{k^2}=\frac{1}{(n+1)^2}>0.$$ Montrons
+que $(v_n)_{n \ge 1}$ est d\'{e}croissante:
+$$v_{n+1}-v_n=u_{n+1}+\frac{1}{n+1}-u_n-\frac{1}{n}=(u_{n+1}-u_n)+
+\big(\frac{1}{n+1}- \frac{1}{n} \big)=\frac{1}{(n+1)^2} -
+\frac{1}{n(n+1)}=\frac{1}{n+1} \big(\frac{1}{n+1} - \frac{1}{n}
+\big) <0.$$
+
+\item $$\lim_{n \rightarrow + \infty}(u_n - v_n)=\lim_{n \rightarrow
++ \infty} \big(u_n - (u_n + \frac{1}{n}) \big)= -\lim_{n
+\rightarrow + \infty} \frac{1}{n}=0.$$
+
+\item Bilan : les suites $(u_n)_{n \ge 1}$ et
+$(v_n)_{n \ge 1}$ sont adjacentes, donc, convergent vers une
+m\^{e}me limite. 
+\end{enumerate}
+\end{correction}
+
+\finexo
+
+
+\exo{ 17 , mozgova, 01/09/2005, 1-2, {}}
+Soient  $(u_n)_{n\in \Nn}$ et  $(v_n)_{n\in \Nn}$ deux suites
+convergentes, de limites respectives $\ell_1$ et $\ell_2$. On suppose que
+$\ell_1<\ell_2$. Montrer qu'alors il existe un entier $n_0$ tel que pour tout
+$N\geq n_0$, on a~: $u_n<v_n$.
+
+\begin{correction}
+Fixons un $\epsilon > 0$ tel que $l_1 + \epsilon <
+l_2 - \epsilon.$ Comme $l_1 + \epsilon < l_2 - \epsilon \ \
+\Longleftrightarrow \ \ \epsilon < \frac{l_2 - l_1}{2}$  et $l_2 -
+l_1 > 0$, un tel $\epsilon $ existe (on peut prendre, par exemple,
+$\epsilon=\frac{l_2 - l_1}{4}.$ Alors, pour cet $\epsilon$, $$
+\hspace{7cm} \exists n_1 \in \mathbb{N} \ \ \mbox{tel que} \ \
+\forall n \ge n_1 \ \ |u_n - l_1|< \epsilon \ \Longleftrightarrow
+\ l_1 - \epsilon < u_n < l_1 + \epsilon$$ $$\hspace{7cm} \exists
+n_2 \in \mathbb{N} \ \ \mbox{tel que} \ \ \forall n \ge n_2 \ \
+|v_n - l_2|< \epsilon \ \Longleftrightarrow \ l_2 - \epsilon < v_n
+< l_2 + \epsilon$$ \hspace{7cm} Alors $\ \ \forall n \ge
+n_0:=max\,(n_1,n_2)$, on a $$\hspace{8cm} u_n < l_1 + \epsilon < l_2
+- \epsilon < v_n.$$ 
+\end{correction}
+
+\finexo
+
+
+\exo{ 18 , mozgova, 01/09/2005, 1-2, {}}
+Soit $(u_n)_{n\in \Nn}$ une suite r\' eelle. On d\' efinit une
+suite
+$(v_n)_{n\in \Nn}$ par la formule~:
+$$v_n=u_{n+1}-u_n.$$
+\begin{enumerate}
+\item Calculer la somme~:
+$$\sum_{k=0}^nv_k.$$
+
+\item On pose $u_n={n(n+1)(n+2)\over 6}$. Calculer $v_n$. En d\' eduire la
+valeur de la somme~:
+$$\sum_{k=0}^nk^2.$$
+
+\item Trouver un polyn\^ome $P$ de degr\' e 4 tel que $P(X+1)-P(X)=X^3$.
+En d\' eduire la valeur de la somme~:
+$$\sum_{k=0}^n k^3.$$
+
+\item Calculer la valeur des sommes~:
+$$\sum_{k=1}^n \ln \left( 1+{1\over n}\right)\quad{\rm et}\quad \sum_{k=0}^n
+k.k!$$
+\end{enumerate}
+
+
+\begin{correction}
+\begin{enumerate}
+\item
+$$\sum_{k=0}^{n}v_k=(u_1 - u_0) + (u_2 - u_1) +
+\dots + (u_n - u_{n-1}) + (u_{n+1}- u_n)=u_{n+1}- u_0.$$
+
+{\bf 2.} $$v_n=u_{n+1}-u_n = \frac{(n+1)(n+2)(2(n+1)+1)}{6}
+ - \frac{n(n+1)(2n+1)}{6}= \frac{n+1}{6} \big((n+2)(2n+3)-n(2n+1)
+ \big)=$$
+
+$$\frac{n+1}{6} \big(2n^2+3n+4n+6-2n^2-n \big)= \frac{n+1}{6}
+\big(6n+6 \big)=(n+1)^2$$ d'o\`{u} $$\sum_{k=0}^{n}k^2=\sum_{k=1}^{n}k^2 =
+\sum_{k=1}^{n}v_{k-1}=u_n-u_0= \frac{n(n+1)(2n+1)}{6} -
+\frac{0}{6}= \frac{n(n+1)(2n+1)}{6}.$$
+
+{\bf 3.} Posons $P(x)=ax^4+bx^3+cx^2+dx+e$ et trouvons ses
+coefficients en utilisant $P(x+1)-P(x)=x^3$. On a
+$$a(x+1)^4+b(x+1)^3+c(x+1)^2+d(x+1)+e - (ax^4+bx^3+cx^2+dx+e) =
+x^3$$ $$(a-a)x^4+ (4a+b-b)x^3 + (6a+3b+c-c)x^2 + (4a+3b+2c+d-d)x +
+(a+b+c+d+e-e)=x^3$$ Deux polyn\^{o}mes sont \'{e}gaux si et seulement
+si leurs coefficients sont \'{e}gaux, d'o\`{u} les \'{e}quations sur $a,b,c,d$:  \[
+\left\{
+\begin{array}{r} 4a=1 \\ 6a+3b=0  \\ 4a+3b+2c=0 \\
+a+b+c+d=0  \end{array} \right. \] Remarquons qu'il n'y a pas de
+conditions sur $e$ ce qui est logique car $e$ dispara\^{\i}t dans
+$P(x+1)-P(x)$.  Cela veut dire qu'on peut prendre $e$ quelconque,
+par exemple, $e=0$.
+\[ \left\{
+\begin{array}{r} a=\frac{1}{4} \\ b=-\frac{1}{2}  \\ c=\frac{1}{4} \\
+d=0  \end{array} \right. \] Donc, $$P(x)=\frac{1}{4}x^4 -
+\frac{1}{2}x^3 + \frac{1}{4}x^2  = \frac{1}{4}x^2 \big( x^2 - 2x +
+1 \big)=\big( \frac{x(x-1)}{2} \big)^2 $$ et $$P(x+1)-P(x)=
+x^3,$$ d'o\`{u} $$\sum_{k=0}^{n}k^3 =
+\sum_{k=0}^{n}\big(P(k+1)-P(k) \big)=P(n+1)-P(0)= P(n+1)=
+\frac{n^2(n+1)^2}{4}.$$
+
+{\bf 4.}
+$$\sum_{k=1}^{n}\ln(1+\frac{1}{k})=\sum_{k=1}^{n}\ln(\frac{k+1}{k})=
+\sum_{k=1}^{n}(\ln(k+1) - \ln k)=\ln(n+1)-\ln 1= \ln(n+1).$$
+
+$$ \sum_{k=0}^{n}k \cdot
+k!=\sum_{k=0}^{n}(k+1-1)k!=\sum_{k=0}^{n}((k+1)k!-k!)=\sum_{k=0}^{n}
+((k+1)!-k!)=(n+1)!.$$ 
+\end{enumerate}
+\end{correction}
+
+\finexo
+
+
+\exo{ 19 , mozgova, 01/09/2005, 1-2, {}}
+ Soit  $(a_n)_{n\in \Nn}$ une suite d\' ecroissante qui tend vers
+$0$.
+\begin{enumerate}
+\item Montrer que la suite   $(a_n)_{n\in \Nn}$ est \`a termes
+positifs ou nuls.
+
+\item On d\' efinit une suite  $(b_n)_{n\in \Nn}$ en posant
+$\displaystyle{b_n=\sum_{k=0}^n(-1)^ka_k}$. Montrer que les suites extraites
+$(b_{2n})_{n\in \Nn}$ et  $(b_{2n+1})_{n\in \Nn}$ sont adjacentes. En
+d\' eduire que la suite  $(b_n)_{n\in \Nn}$ est convergente.
+\end{enumerate}
+
+\begin{correction}
+\begin{enumerate}
+\item Raisonnons pas absurde: supposons qu'il existe
+un $a_k < 0$. Alors, $\forall n \ge k$ on a $a_n \le a_k < 0$.
+Posons $\epsilon = -a_k
+>0$. Comme $$\lim_{n \rightarrow + \infty}a_n=0,$$ pour cet
+$\epsilon \ \ \exists n_0 \in \mathbb{N}$ tel que $\forall  n >
+n_0$ on a $|a_n|< \epsilon=-a_k$. Posons $n_1=max\,(n_0;k)$. Alors
+$\forall n > n_1 \ge k$ on a $|a_n|=-a_n < -a_k=\epsilon \ \ \
+\Longleftrightarrow \ \ a_n > a_k \ $ ce qui contredit le fait que
+la suite est d\'{e}croissante.
+
+\item Comme la suite $(a_n)_{n \in \mathbb{N}}$ est
+d\'{e}croissante, $a_p - a_{p-1} \le 0 \ \ \forall p \in \mathbb{N}$.
+Donc $$b_{2n+2}-b_{2n}=\sum_{k=0}^{2n+2}(-1)^{k}a_k -
+\sum_{k=0}^{2n}(-1)^{k}a_k =
+%\sum_{k=0}^{2n+2}(a_{2k}-a_{2k-1}) -
+%\sum_{k=0}^{2n}(a_{2k}-a_{2k-1})=
+a_{2n+2} - a_{2n+1} \le 0$$ ce qui
+veut dire que la suite $(b_{2n})_{n \in \mathbb{N}}$ est
+d\'{e}croissante.
+
+$$b_{2n+3} - b_{2n+1}=(b_{2n+2}-a_{2n+3})-(b_{2n} -
+a_{2n+1})=(b_{2n+2}-b_{2n})- a_{2n+3}+a_{2n+1}=$$ $$a_{2n+2} -
+a_{2n+1}- a_{2n+3}+a_{2n+1}=a_{2n+2} - a_{2n+3} \ge 0$$ donc la suite
+$(b_{2n+1})_{n \in \mathbb{N}}$ est croissante.
+
+Ensuite, $$\lim_{n \rightarrow + \infty}(b_{2n+2}-
+b_{2n+1})=\lim_{n \rightarrow + \infty}a_n=0$$ donc les suites
+extraites $(b_{2n})_{n \in \mathbb{N}}$ et $(b_{2n+1})_{n \in
+\mathbb{N}}$ sont bien adjacentes, donc, convergent vers une
+m\^{e}me limite. On peut en conclure que la suite
+$(b_{n})_{n \in \mathbb{N}}$ converge vers la m\^{e}me limite.
+\end{enumerate}
+\end{correction}
+
+\finexo
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Fonctions : limites et continuité}
+
+
+
+\exo{ 20 , mozgova, 01/09/2005, 1-2, {}}
+  Donner des intervalles de $\Rr$ sur lesquels la fonction
+partie enti\`ere est constante. Donner les plus grands tels intervalles au sens
+de l'inclusion. La fonction partie enti\`ere est-elle croissante,
+d\'ecroissante? La repr\' esenter graphiquement.
+\finexo
+
+
+\exo{ 21 , mozgova, 01/09/2005, 1-2, {}}
+ Calculer les limites suivantes si elles existent~:
+\begin{enumerate}
+\item $\displaystyle{\lim_{x\rightarrow 2} {x^3-3x-2\over x^2-4}}$.
+
+\item $\displaystyle{\lim_{x {\rightarrow} 3}{x^2-x-6\over
+x^2-9}\cos
+\pi x}$.
+
+\item $\displaystyle{\lim_{x\rightarrow 0}{x\over a}E\left(
+{b\over x}\right)}$ o\`u $a, b>0$.
+
+\item $\displaystyle{\lim_{x\rightarrow +\infty} (x+2^x)^{1\over x}}$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 22 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Soit $f~: [0, +\infty[\rightarrow \Rr$ une fonction 
+croissante
+et n\' egative. Montrer que $f$ a une limite finie $\ell$ en $+\infty$ et que
+$ \ell =\sup \{ f(x); x\geq 0\}$.
+
+\item Soit  $f~: \Rr\rightarrow \Rr$ un fonction croissante; montrer
+qu'elle admet en tout point $x\in \Rr$ un limite \` a gauche et une limite
+\` a droite. Donner un exemple d'une telle fonction n'ayant pas de limite en
+$0$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 23 , mozgova, 01/09/2005, 1-2, {}}
+Pour chacune des fonctions suivantes, donner son ensemble de d\'efinition 
+dire si elle est prolongeable par continuit\' e sur $\Rr$.
+\begin{enumerate}
+\item $f(x)=\cos \left({1\over x}\right)$;
+\item $f(x)=\sin x\sin\left( {1\over x}\right)$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 24 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Montrer que toute application
+continue d'un segment dans lui-m\^eme admet un point
+fixe (i.e. il existe $x$ tel que $f(x)=x$).
+
+\emph{Indication :} on utilisera la fonction $g=f-Id$.
+
+\item Soit $f~: \Rr\rightarrow \Rr$ une fonction continue et
+born\' ee. Montrer qu'elle a un point fixe~: il existe $x_0\in \Rr$ tel que
+$f(x_0)=x_0$.
+
+\item Soit $f~: \Rr\rightarrow \Rr$ une fonction continue et p\'
+eriodique. Montrer qu'elle est born\' ee. En d\' eduire qu'elle admet un point
+fixe.
+\end{enumerate}
+\finexo
+
+
+\exo{ 25 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Soit $f~: [0, +\infty [\rightarrow \Rr$ une fonction continue
+qui admet une limite finie $\ell$ en $+\infty$. Montrer que $f$ est 
+born\'ee sur
+$[0, +\infty[$.
+
+\item Soit $f:\Rr_+\rightarrow {\Rr}_+$ continue telle que la limite de $f$ en $+\infty$
+existe et soit nulle; prouver que, pour tout $a\geq 0$,
+il existe $b\geq a$ en lequel $f$ atteint son maximum sur
+$[a, +\infty [$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 26 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f~: I\rightarrow \Rr$ une fonction continue ($I$ intervalle).
+Que pensez-vous des  affirmations suivantes (on justifiera avec soin chaque
+r\'eponse, soit en utilisant des r\'esultats du cours soit en construisant
+des contre-exemples)~:
+\begin{enumerate}
+\item l'image d'un intervalle est un intervalle;
+
+\item l'image d'un intervalle ouvert est un intervalle ouvert;
+
+\item l'image d'un intervalle ferm\'e est un intervalle ferm\'e;
+
+\item l'image d'un intervalle born\'e est un intervalle born\'e;
+
+\item l'image d'un intervalle ferm\'e born\'e est un intervalle 
+ferm\'e born\'e.
+\end{enumerate}
+\finexo
+
+
+\exo{ 27 , mozgova, 01/09/2005, 1-2, {}}
+Soit  $f$ la fonction d\' efinie sur $\Rr$ par~: $\forall
+x\in \Rr, f(x)=x-E(x)$.
+\begin{enumerate}
+\item  Montrer que~: $\forall x\in \Rr, 0\leq f(x)<1$.
+
+\item  Montrer que la fonction $f$ est p\' eriodique,
+donner ``sa'' p\' eriode.
+
+\item Faire une repr\' esentation graphique de $f$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 28 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f~: \Rr\rightarrow \Rr$ une fonction continue. Montrer
+qu'au moins une des trois situations suivantes se produit~:
+\begin{enumerate}
+\item[(i)] $f$ admet un point fixe $x\in \Rr$;
+\item[(ii)] $\displaystyle{\lim_{x\rightarrow +\infty} f(x)=+\infty }$;
+\item[(iii)] $\displaystyle{\lim_{x\rightarrow -\infty} f(x)=-\infty }$.
+
+\emph{Indication :} on utilisera la fonction $g=f-Id$.
+\end{enumerate}
+
+
+\begin{correction}
+Supposons que $f$ n'admette pas de point fixe $x \in
+\mathbb{R}$, c'est-\`{a}-dire $\nexists x_0$ tel que $g(x_0)=0$.
+
+{\it Alors $\nexists (x_1; x_2) \in \mathbb{R}^2$ tels que $g(x_1)
+\le 0$ et $g(x_2) \ge 0$.}
+\begin{quotation}
+(En effet, supposons le contraire: $\exists (x_1; x_2) \in
+\mathbb{R}^2$ tels que $g(x_1) \le 0$ et $g(x_2) \ge 0$; on peut
+supposer $x_1 < x_2$. Alors la fonction $g$ est continue sur
+$[x_1;x_2]$ et $0 \in [g(x_1), g(x_2)]$. Comme l'image continue
+d'un intervalle est un intervalle, $g(x_1) \in Im\, g,\ g(x_2) \in Im\,
+g \ \ \ \Longrightarrow [g(x_1), g(x_2)] \subset Im\, g \ \ \
+\Longrightarrow 0 \in Im\, g$. Donc, par le th\'{e}or\`{e}me des valeurs
+int\'{e}rmediaires, $\exists x_0 \in \mathbb{R}$ tel que $g(x_0)=0$,
+ce qui contredit la supposition que $\nexists x_0$ tel que
+$g(x_0)=0$).
+\end{quotation}
+
+Cela veut dire que $\forall x \in \mathbb{R}$,
+
+$\displaystyle{\mbox{soit} \ \ \ g(x) \ge 0 \ \ \
+\Longleftrightarrow \ \ \ f(x) \ge x \ \ \ \Longrightarrow \lim_{x
+\rightarrow +\infty} f(x) \ge \lim_{x \rightarrow +\infty} x =
++\infty \ \ \ \Longrightarrow \lim_{x \rightarrow +\infty} f(x)  =
++\infty,}$
+
+$\displaystyle{\mbox{soit} \ \ \ g(x) \le 0 \ \ \
+\Longleftrightarrow \ \ \ f(x) \le x \ \ \ \Longrightarrow \lim_{x
+\rightarrow -\infty} f(x) \le \lim_{x \rightarrow -\infty} x =
+-\infty \ \ \ \Longrightarrow \lim_{x \rightarrow -\infty} f(x)  =
+-\infty.}$ 
+\end{correction}
+
+\finexo
+
+
+\exo{ 29 , mozgova, 01/09/2005, 1-2, {}}
+ Montrer qu'une fonction p\' eriodique de $\Rr$ dans $\Rr$
+ayant une limite quand $x$ tend vers $+\infty$ est constante sur $\Rr$.
+
+
+\begin{correction}
+Raisonnons par l'absurde. Soit $p$ la p\'{e}riode de
+$f$. Supposons $\exists x_1,\ x_2 \in \mathbb{R}$ tel que $f(x_1)
+\ne f(x_2)$ (supposons par exemple $f(x_1) > f(x_2)$). Posons $\epsilon
+= f(x_1) - f(x_2) > 0$. Comme $\displaystyle{\lim_{x \rightarrow +
+\infty}} f(x)=l$, pour cet $\epsilon$ $$\exists x_0 \in \mathbb{R}
+\mbox{ tel que   } \forall x \ge x_0 \mbox{   on a   } |f(x) - l|<
+\frac{\epsilon}{2}.$$ Par l'axiome d'Archim\`{e}de, $\exists n_1,\
+n_2 \in \mathbb{N}$ tels que $x_1 + n_1 p > x_0$ et $x_2 + n_2 p >
+x_0$. On a alors $$|f(x_1)-l|=|f(x_1+n_1p)-l|<\frac{\epsilon}{2} \
+\ \ \ \  \mbox{  et } \ \ \ \ \
+|f(x_2)-l|=|f(x_2+n_2p)-l|<\frac{\epsilon}{2},$$ d'o\`{u}
+$$\epsilon= f(x_1) - f(x_2) =| f(x_1) - f(x_2)|=|f(x_1)-\, l+l -
+f(x_2)| \le | f(x_1) -\, l|+|l - f(x_2)|=| f(x_1)- \,l|+|f(x_2) -l|<
+\frac{\epsilon}{2}+\frac{\epsilon}{2}=\epsilon$$ on a obtenu
+$\epsilon < \epsilon$ ce qui est une contradiction.
+\end{correction}
+
+\finexo
+
+
+\exo{ 30 , mozgova, 01/09/2005, 1-2, {}}
+On consid\`ere la fonction $g$ d\'efinie sur l'intervalle $J_1=]{\pi\over
+\ln 3}, {\pi\over\ln 2}[$ par~: $$g(x)=\ln\left ( -{\sin (x\ln 2)\over \sin
+(x\ln 3)}\right ) .$$ Calculer les limites de $g$ aux bornes de $J_1$,
+d\'emontrer que l'image de $J_1$ par $g$ est $\Rr$.
+
+\begin{correction}
+ $\ln 3 > 1 > \ln 2 > \frac{1}{2} \ \ \
+\Longrightarrow \ \ \ \frac{\pi}{\ln 3} < \pi < \frac{\pi}{\ln 2}
+< 2\pi.$ Donc, $\forall x$ tel que $\frac{\pi}{\ln 3} < x <
+\frac{\pi}{\ln 2}$ on a $$0 < \frac{\pi}{\ln 3} \ln 2< x\, \ln 2 <
+\frac{\pi}{\ln 2} \ln 2=\pi \ \ \ \ \ \Longrightarrow \ \ \
+\sin(x\, \ln 2)>0 \ \ \ \ \ \mbox{ et } $$ $$\pi = \frac{\pi}{\ln
+3} \ln 3< x\, \ln 3 < \frac{\pi}{\ln 2} \ln 3< 2\pi \ \ \ \ \
+\Longrightarrow \ \ \ \sin(x\, \ln 3)<0 \ \ \ \ \ \ \ \ \ \ $$ (on
+a utilis\'{e} $\frac{\ln 3}{\ln 2} < 2$ parce que $\ln 3 < \ln 4=2
+\ln 2.$) Donc, $f(x):= -\frac{\sin(x\, \ln 2)}{\sin(x\, \ln 3)}
+>0$ pour $\frac{\pi}{\ln 3} < x <
+\frac{\pi}{\ln 2}$, donc $g(x)=\ln \bigl( f(x) \bigr)$ est
+d\'{e}finie correctement pour $x \in ]\frac{\pi}{\ln 3};
+\frac{\pi}{\ln 2}[$.
+
+La fonction $g(x)$ est continue sur $]\frac{\pi}{\ln 3};
+\frac{\pi}{\ln 2}[$ parce que le d\'{e}nominateur $\sin(x\,\ln 3)
+\ne 0$ sur $]\frac{\pi}{\ln 3}; \frac{\pi}{\ln 2}[$. Ensuite,
+comme $$\displaystyle{\lim_{x \rightarrow {\frac{\pi}{\ln
+3}}^{+}}}f(x)=0 \ \ \ \mbox{ et } \ \ \ \displaystyle{\lim_{x
+\rightarrow {\frac{\pi}{\ln 2}}^{-}}}f(x)=+\infty$$ on a
+$$\displaystyle{\lim_{x \rightarrow {\frac{\pi}{\ln 3}}^{+}}}g(x)=
+\displaystyle{\lim_{x \rightarrow {\frac{\pi}{\ln
+3}}^{+}}}\ln(f(x))=-\infty \ \ \ \mbox{ et } \ \ \
+\displaystyle{\lim_{x \rightarrow {\frac{\pi}{\ln
+3}}^{+}}}g(x)=\displaystyle{\lim_{x \rightarrow {\frac{\pi}{\ln
+2}}^{-}}}\ln(f(x))=+\infty.$$ Donc le th\'{e}or\`eme des valeurs int\'{e}rmediaires implique
+que l'image de $]\frac{\pi}{\ln
+3}; \frac{\pi}{\ln 2}[$ par $g$ est $\ln \bigl(  ]0; +\infty [
+\bigr)=\mathbb{R}$.
+\end{correction}
+
+\finexo
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Dérivabilité}
+
+
+\exo{ 31 , mozgova, 01/09/2005, 1-2, {}}
+Soit $\alpha >0$ et $f_\alpha$ la fonction d\' efinie sur $\Rr^*$
+par~:
+$f_\alpha (x)=|x|^\alpha$. Dites \`a quelle condition sur $\alpha$ elle se
+prolonge en une fonction  d\' erivable sur $\Rr$.
+\finexo
+
+
+\exo{ 32 , mozgova, 01/09/2005, 1-2, {}}
+Dans les cas suivants, donner l'ensemble de d\'efinition de la fonction
+$f$, l'ensemble des points o\`u elle est d\' erivable, et calculer sa 
+d\' eriv\'
+ee en chacun de ces points:
+\begin{enumerate}
+\item $f(x)=\ln(1+x+x^2)$;
+\item $f(x)=\ln (\cos x)$;
+\item $f(x)=\exp\left( {x^2+3x+2\over x+1}\right).$
+\end{enumerate}
+\finexo
+
+
+\exo{ 33 , mozgova, 01/09/2005, 1-2, {}}
+ Comment construire une boite de volume donn\'e, parall\'el\'epip\' edique
+rectangle, \`a fond carr\' e, sans couvercle, avec la plus grande \' economie
+de mat\' eriau possible (la boite est donc ``ouverte'', sans couvercle)?
+\finexo
+
+
+\exo{ 34 , mozgova, 01/09/2005, 1-2, {}}
+ Soit $P$ un polyn\^ome \`a coefficients r\'eels. On veut montrer que l'\'
+equation  l'\'equation
+$P(x)= e^x$, d'inconnue
+$x\in \Rr$, n'admet qu'un nombre fini de solutions.
+\begin{enumerate}
+\item Montrer que si $n$ et $k\geq 1$ sont deux entiers naturels, si l'\'
+equation
+$P^{(n)}(x)=e^x$ a au moins $k$ solutions, alors l'\' equation
+$P^{(n+1)}(x)=e^x$ a au moins $k-1$ solutions.
+
+\item En d\' eduire que l'\' equation $P(x)= e^x$ a au plus ${\rm deg}P+1$
+solutions. Conclure.
+\end{enumerate}
+
+
+\begin{correction}
+\begin{enumerate}
+\item
+Il suffit de montrer qu'entre deux racines de
+$P^{(n)}(x) - e^x = 0$ il existe toujours une racine de
+$P^{(n+1)}(x) - e^x=0$. Soient $x_1 < x_2 < \dots < x_k$ des
+racines de $P^{(n)}(x) - e^x = 0$. Posons $f(x)=P(x) - e^x$ et
+consid\'{e}rons la restriction de $f(x)$ au segment $[x_1;
+x_2]$. C'est une fonction continue et $f(x_1)=f(x_2)=0$. Donc, par
+le th\'{e}or\`{e}me des accroissements finis, il existe un $y \in
+]x_1;x_2[$ tel que $f'(y)=0$. Comme $f'(x)=P^{(n+1)}(x) - e^x$, on
+voit que $y$ est racine de $P^{(n+1)}(x) - e^x=0$. En faisant
+le m\^{e}me raisonnement pour les segments $[x_2; x_3],\ [x_3;
+x_4],\, \dots,\, [x_{k-1}; x_k]$, on va trouver $(k-1)$ (autant
+que des segments) racines de $P^{(n+1)}(x) - e^x=0$.
+
+\item D\'{e}rivons $deg\, P$ fois l'\'{e}quation $P(x)=e^x$, on
+va se retrouver avec l'equation $const=e^x$. Comme $e^x$ est une
+bijection entre $\mathbb{R}$ et $]0; + \infty[$, cette
+\'{e}quation admet au plus une solution. En remontant par le 1),
+on conclut que $P^{(deg\, P-1)}(x)=e^x$ admet au plus deux
+solutions, $P^{(deg\, P-2)}(x)=e^x$ admet au plus trois solutions,
+etc. Donc, $P(x)=e^x$ admet au plus $(deg\, P+1)$ solutions, donc,
+un nombre fini.
+\end{enumerate}
+\end{correction}
+
+\finexo
+
+
+\exo{ 35 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item D\' eterminer une fonction polynomiale de degr\' e 2, $P$,
+telle que, si on d\' efinit sur $]-1, 1[$ une fonction $f$ par~: $f(x)=\ln
+(1+x)-P(x)$, alors $f(0)=f'(0)=f''(0)=0$.
+
+\item
+  \begin{enumerate}
+  \item Montrer que~: $\forall x\in ]-{1\over 2}, {1\over 2}[,
+|f'(x)|\leq 2x^2$.
+
+  \item En d\' eduire que~: $\forall x\in ]-{1\over 2}, {1\over 2}[, |\ln
+(1+x)-P(x)|\leq 2|x|^3$.
+
+  \item En d\' eduire si elle existe la valeur de~:
+$\displaystyle{\lim_{x\rightarrow 0} {\ln (1+x)-x\over x^2}}$.
+  \end{enumerate}
+Quelle autre m\' ethode (plus rapide) connaissez-vous pour calculer cette
+limite?
+\end{enumerate}
+
+
+\begin{correction}
+\begin{enumerate}
+\item Cherchons $P(x)$ sous la forme $P(x)=ax^2 + bx
++c$. On a $$f(x)=\ln(1+x) - ax^2 -bx -c \ \ \ \Longrightarrow \ \
+\ f(0)=-\,c \ \ \ \mbox{  et comme  } \ \ \ f(0)=0 \ \ \
+\Longrightarrow \ \ \ c=0$$ $$ f'(x)=\frac{1}{1+x}-2ax - b \ \ \
+\Longrightarrow \ \ \ f'(0)=1-\,b \ \ \ \mbox{  et comme  } \ \ \
+f'(0)=0 \ \ \ \Longrightarrow \ \ \ b=1$$
+$$f''(x)=-\frac{1}{(1+x)^2}-2a  \ \ \ \Longrightarrow \ \ \
+f''(0)=-1-2a \ \ \ \mbox{  et comme  } \ \ \ f''(0)=0 \ \ \
+\Longrightarrow \ \ \ a=-\frac{1}{2}.$$ Donc
+$P(x)=-\frac{x^2}{2}+x$.
+
+\item
+  \begin{enumerate}
+  \item Comme $-\frac{1}{2}< x < \frac{1}{2}\ \ \
+\Longrightarrow \ \ \ \frac{2}{3} < \frac{1}{x+1} < 2$, alors \\
+$$\big| f'(x) \big|= \bigg| \frac{1}{1+x}+2\cdot\bigl(
+-\frac{1}{2} \bigr )x-1 \bigg|= \bigg|\frac{1}{1+x}+x-1 \bigg|=
+\bigg| \frac{1+x^2-1}{1+x} \bigg|= \bigg| \frac{x^2}{x+1} \bigg|
+=x^2 \bigg| \frac{1}{1+x} \bigg| <2x^2.$$
+
+  \item Appliquons le th\'{e}or\`{e}me de Rolle \`{a} la
+fonction $f(x)=\ln(1+x) -P(x)$ sur le segment $[0;x]$ avec $0 < x
+< \frac{1}{2}$ : il existe un point $\xi \in ]0;x[$ tel que
+$$f(x)-f(0)=f'(\xi)(x-0) \ \ \Longleftrightarrow \ \
+f(x)=f'(\xi)x.$$ Donc, 2.a $\Longrightarrow \ \
+|\ln(1+x)-P(x)|=|f(x)|=|f'(\xi)x| \le 2x^2 |x|=2|x|^2 |x|=2|x|^3$.
+
+  \item Comme $\ln(1+x)-x= \ln(1+x)-\frac{x^2}{2}+\frac{x^2}{2}
+-x=\ln(1+x)-P(x)-\frac{x^2}{2}$, on a $$\lim_{x \rightarrow 0}
+\frac{\ln(1+x) - x}{x^2}=\lim_{x \rightarrow 0} \frac{\ln(1+x)
+-P(x)-\frac{x^2}{2}}{x^2}=\lim_{x \rightarrow 0} \biggl(
+\frac{\ln(1+x) -P(x)}{x^2}- \frac{1}{2}\biggr)=-\frac{1}{2} +
+\lim_{x \rightarrow 0} \frac{\ln(1+x) -P(x)}{x^2}.$$ Pour calculer
+$\displaystyle{\lim_{x \rightarrow 0} \frac{\ln(1+x)
+-P(x)}{x^2}}$, on utilisera le ``th\'{e}or\`{e}me des gendarmes'':
+$|\ln(1+x)-P(x)| \le 2|x|^3 \ \ \Longrightarrow $
+$$-2|x|=-2\frac{|x|^3}{|x|^2}=-2\frac{|x|^3}{x^2} \le
+\frac{\ln(1+x) -P(x)}{x^2} \le
+2\frac{|x|^3}{x^2}=2\frac{|x|^3}{|x|^2}=2|x|.$$ Comme
+$\displaystyle{\lim_{x \rightarrow 0}}
+-2|x|=0=\displaystyle{\lim_{x \rightarrow 0}}\,2|x|$, on conclut
+que $\displaystyle{\lim_{x \rightarrow 0}} \frac{\ln(1+x) -
+x}{x^2}=-\frac{1}{2}$. Une m\'{e}thode plus rapide serait d'appliquer
+deux fois la r\`{e}gle de l'H\^{o}spital:$$\lim_{x \rightarrow 0}
+\frac{\ln(1+x) - x}{x^2}=
+%\lim_{x \rightarrow 0} \frac{\ln(1+x) -
+%x}{x^2}=
+\lim_{x \rightarrow 0} \frac{\frac{1}{1+x} -
+1}{2x}=\lim_{x \rightarrow 0}
+\frac{-\frac{1}{(1+x)^2}}{2}=-\frac{1}{2}.$$
+  \end{enumerate}
+\end{enumerate}
+\end{correction}
+
+\finexo
+
+
+\exo{ 36 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Chercher $\displaystyle{\lim_{x\rightarrow 0}{\cos x-1\over
+x^2}}$.
+
+\item Soit $n\geq 1$ un entier. Chercher 
+$\displaystyle{\lim_{x\rightarrow
+0}{\exp x-\sum_{k=0}^n {x^k\over k!}\over x^{n+1}}}$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 37 , mozgova, 01/09/2005, 1-2, {}}
+On pose, pour tout $x\in \Rr^*$, $f(x)=\sqrt{1-{\sin x\over x}}$.
+\begin{enumerate}
+\item Montrer que $f$ est continue sur $\Rr^*$ et admet un 
+prolongement par continuit\'e en $0$
+dont on justifiera soigneusement l'existence.
+
+\item
+  \begin{enumerate}
+  \item Montrer que $f$ est d\'erivable en tout point de 
+$\Rr^*$ et calculer $f'$ en ces
+points.
+
+  \item Montrer l'existence et d\'eterminer la valeur de 
+$\displaystyle{\lim_{x\rightarrow 0^+}f'(x)}$ et
+en d\'eduire que $f$ est d\'erivable \`a droite en $0$.
+
+  \item  D\'eduire \`a l'aide d'une propri\'et\'e de parit\'e sur 
+$\Rr^*$ que $f$ est d\'erivable \`a
+gauche en $0$ sans \^etre d\'erivable.
+  \end{enumerate}
+\end{enumerate}
+
+
+\begin{correction}
+\begin{enumerate}
+\item
+La
+fonction $x \rightarrow \frac{\sin x}{x}$ est bien d\'{e}finie sur $\mathbb{R}^{+}$,
+continue \'{e}tant le quotient de deux fonctions continues. Pour la
+prolonger par continuit\'{e} en $x=0$, calculons
+$\displaystyle{\lim_{x \rightarrow 0}\sqrt{1-\frac{\ sin
+x}{x}}=\sqrt{1-1}=0 }$. Donc, la fonction $F(x)$ d\'{e}finie par
+\[  F(x)=\bigg\{
+\begin{array}{rl} f(x)=\sqrt{1-\frac{\ sin x}{x}}, & \mbox{ si }
+x \in \mathbb{R}^{\ast} \\ 0, & \mbox{ si } x=0
+\end{array}   \] est continue sur $\mathbb{R}$.
+
+\item
+  \begin{enumerate}
+  \item
+ $\forall x \in \mathbb{R}^{+}$, les fonctions $x \rightarrow
+\frac{1}{x},\ \ x \rightarrow \sin x$ et $x \rightarrow \sqrt{x}$
+sont d\'{e}rivables et $1-\frac{\sin x}{x} >0$, donc, la fonction $x \rightarrow
+\sqrt{1-\frac{\ sin x}{x}}$ est d\'{e}rivable sur ce domaine
+\'{e}tant la compos\'{e} de fonctions d\'{e}rivables.
+$$f'(x)=
+%\frac{\frac{\sin x}{x}- \cos x}{2x \sqrt{1-\frac{\sin x
+%}{x}}}
+\frac{\sin x- x \cos x}{2x^2
+\sqrt{1-\frac{\sin x }{x}}}
+$$
+
+ \item Pour calculer $\displaystyle{\lim_{x \rightarrow
+0^+}f'(x)}$, r\'{e}\'{e}crivons (pour $x > 0$) $$f'(x)=
+%\frac{\frac{\sin x}{x}- \cos x}{2x
+%\sqrt{1-\frac{\sin x }{x}}}=
+\frac{\sin x- x \cos x}{2x^2
+\sqrt{1-\frac{\sin x }{x}}}= \frac{1}{2}\  \frac{\sin x- x \cos
+x}{x^3} \ \frac{1}{\frac{1}{x} \sqrt{1-\frac{\sin x }{x}} }=
+\frac{1}{2}\  \frac{\sin x- x \cos x}{x^3} \ \frac{1}{
+\sqrt{\frac{x - \sin x }{x^3}} }$$
+
+En appliquant la r\`{e}gle de l'H\^{o}spital dans une
+demi-voisinage de $0$ \`{a} droite, on a
+
+$$\lim_{x \rightarrow 0^+} \frac{\sin x - x \cos x}{x^3}=\lim_{x
+\rightarrow 0^+} \frac{\cos x - (\cos x -x \sin x)}{3x^2}=\lim_{x
+\rightarrow 0^+} \frac{x\sin x}{3x^2}=\frac{1}{3}\lim_{x
+\rightarrow 0^+} \frac{\sin x}{x}=\frac{1}{3} $$ et $$\lim_{x
+\rightarrow 0^+} \frac{x -\sin x}{x^3}=\lim_{x \rightarrow 0^+}
+\frac{1 - \cos x}{3x^2}=\lim_{x \rightarrow 0^+} \frac{\sin
+x}{6x}=\frac{1}{6}$$ d'o\`{u} $$\lim_{x \rightarrow 0^+}f'(x)=
+\frac{1}{2} \cdot \frac{1}{3} \cdot \frac{1}{\sqrt{\frac{1}{6}}
+}=\frac{1}{\sqrt{6}}$$ (on a utilis\'{e} le fait que les trois
+limites existent).
+
+Donc, la limite $\displaystyle{\lim_{x \rightarrow 0^+}f'(x)}$
+existe. Alors, d'apr\`es un th\'{e}or\`{e}me du cours, la fonction $f$
+est d\'{e}rivable en droite en $0$ et cette limite donne la
+d\'{e}riv\'{e}e \`{a} droite de la fonction $f(x)$ en $0$:
+$$\displaystyle{  f'_+(0)=\lim_{x \rightarrow 0^+}f'(x) }$$
+
+ \item Comme $$f'(-x)=\frac{\frac{\sin (-x)}{-x}- \cos
+(-x)}{-2x \sqrt{1-\frac{\sin (-x) }{-x}}} = -\frac{\frac{\sin
+x}{x}- \cos x}{2x \sqrt{1-\frac{\sin x }{x}}}=-f'(x)$$ on voit que
+$$\displaystyle{  f'_-(0)=\lim_{x \rightarrow 0^-}f'(x)= -\lim_{x
+\rightarrow 0^+}f'(x) = -f'_+(0)  }$$ et comme
+$\displaystyle{\frac{1}{\sqrt{6}} \ne -\frac{1}{\sqrt{6} }}$, on
+conclut que $f'_+(0) \ne f'_-(0)$, donc, la fonction $f$ n'est pas
+d\'{e}rivable en $0$.
+  \end{enumerate}
+\end{enumerate}
+\end{correction}
+
+\finexo
+
+
+\exo{ 38 , mozgova, 01/09/2005, 1-2, {}}
+Etudier la d\' erivabilit\' e des applications suivantes (\'
+eventuellement prolong\' ees par continuit\' e)~:
+\begin{enumerate}
+\item $f(x)=\ln (1+|x|);$
+\item $f(x)=\sqrt{|x|};$
+\item $f(x)={x\over \ln x};$
+\end{enumerate}
+
+
+\begin{correction}
+\begin{enumerate}
+\item
+La fonction $x \rightarrow 1+|x|$ est continue,
+$\forall x \in \mathbb{R} \ \ \ 1+|x| \ge 1 >0$ donc la fonction
+$f(x)=\ln(1+|x|)$ est bien d\'{e}finie et continue sur
+$\mathbb{R}$.
+
+$\forall x > 0, \ \ \ln(1+|x|)=\ln(1+x)$ est d\'{e}rivable sur
+$\mathbb{R}^{+}$, \'{e}tant la compos\'{e}e de fonctions derivables.
+De m\^{e}me, $\forall x < 0, \ \ \ln(1+|x|)=\ln(1-x)$ est
+d\'{e}rivable sur $\mathbb{R}^{-}$.
+
+En $x=0$ on a $$f'_+(0)=\lim_{a \rightarrow 0^+}
+\frac{\ln(1+|0+a|)-\ln(1+0)}{a}=\lim_{a \rightarrow 0^+}
+\frac{\ln(1+|a|)}{a}=\lim_{a \rightarrow 0^+}
+\frac{\ln(1+a)}{a}= \ln'(1)=\frac{1}{1}=1$$
+%\lim_{a \rightarrow 0^+} \frac{1}{a}\ln(1+a)=$$
+%$$\lim_{a \rightarrow 0^+} \ln(1+a)^{\frac{1}{a}}=\ln \biggl(
+%\lim_{a \rightarrow 0^+}(1+a)^{\frac{1}{a}}\biggr)=\ln e =1$$
+
+
+De m\^{e}me $$f'_-(0)=\lim_{a \rightarrow 0^-}
+\frac{\ln(1+|a|)}{a}=\lim_{-a \rightarrow 0^+}
+-\frac{\ln(1+(-a))}{-a}=\ \big|\  \mbox{posons}\ \  b=-a \ \big| \
+= -\lim_{b \rightarrow 0^+} \frac{\ln(1+b)}{b} =-1$$ On a donc
+$f'_+(0) \ne f'_-(0)$, donc, $f(x)=\ln(1+|x|)$ n'est pas
+d\'{e}rivable en $0$.
+
+\item $\forall x \in \mathbb{R} \ \ |x| \ge 0$, donc, la
+fonction $f(x)=\sqrt{|x|}$ est bien d\'{e}finie sur $\mathbb{R}$
+et continue sur $\mathbb{R}$.
+
+$\forall x > 0,\ f(x)=\sqrt{|x|}=\sqrt{x}$ et $\forall x<0,\ \
+f(x)=\sqrt{|x|}=\sqrt{-x}$ sont d\'{e}rivables
+\'{e}tant les compos\'{e}es de fonctions d\'{e}rivables.
+
+En $x=0$ on a $$f'_+(0)=\lim_{a \rightarrow 0^+}
+\frac{\sqrt{|0+a|}-\sqrt{|0|}}{a}=\lim_{a \rightarrow 0^+}
+\frac{\sqrt{a}}{a}=\lim_{a \rightarrow 0^+}
+\frac{1}{\sqrt{a}}=+\infty$$ donc, $f(x)=\sqrt{|x|}$ n'est pas
+d\'{e}rivable en $0$.
+
+\item $f(x)=\displaystyle{\frac{x}{\ln x}}$ est d\'{e}finie
+pour $x \in ]0;1[ \cup ]1 ; +\infty[$; dans ce domaine elle est
+d\'{e}rivable (\'{e}tant le quotient de fonctions
+d\'{e}rivables). Voyons si on peut la prolonger par
+continuit\'{e} en $x=1$. On a $$\lim_{x
+\rightarrow 1}f(x)= \ \big|\ \mbox{posons}\ \ x=1+h \ \big| \ =
+\lim_{h \rightarrow 0} \,\frac{1+h}{\ln(1+h)}=\frac{1}{+\infty},$$
+donc on ne peut  pas la prolonger par
+continuit\'{e} en $x=1$.
+
+Par contre, en $x=0$, en appliquant la r\`{e}gle de l'H\^{o}spital
+dans une demi-voisinage de $0$ on a
+$$\displaystyle{\lim_{x
+\rightarrow 0^+}f(x)= \lim_{x
+\rightarrow 0^+}\frac{x}{\ln x}=\lim_{x
+\rightarrow 0^+}\frac{1}{\frac{1}{x}}=0},$$ donc $f$ est prolongeable par
+continuit\'{e} en $x=0$; et comme $$\displaystyle{\lim_{x
+\rightarrow 0^+}f(x)=\frac{f(x)-f(0)}{x-0}=\lim_{x
+\rightarrow 0^+}\frac{f(x)}{x}=\lim_{x
+\rightarrow 0^+}\frac{1}{\ln x}=0,}$$
+donc le prolongement est d\'{e}rivable à droite en $0$.
+\end{enumerate}
+\end{correction}
+
+\finexo
+
+
+\exo{ 39 , mozgova, 01/09/2005, 1-2, {}}[Th\'eor\`eme des accroissements finis g\'en\'eralis\'es]
+ On consid\`ere deux fonctions, $f$ et
+$g$ continues sur un segment $[a, b]$ et d\' erivable sur $]a, b[$.
+Montrer qu'il existe un r\'eel $c$ de $]a, b[$ tel que le
+d\'eterminant suivant soit nul~:
+$$\left|\begin{matrix}f(b)-f(a)& f^\prime(c)\cr g(b)-g(a)&
+g^\prime(c)\cr\end{matrix}\right|$$
+{\sl (On utilisera la fonction $h$ d\'efinie sur $[a, b]$ par~: 
+$h(t)=(f(b)-f(a))g(t)-(g(b)-g(a))f(t)$)}
+
+ On donnera une interpr\'etation g\'eom\'etrique de ce
+th\'eor\`eme en tra\c cant la courbe param\'etr\'ee
+$x\rightarrow (f(x), g(x))$.
+
+
+\begin{correction}
+
+ S\'{e}parons deux cas: $g'$ s'annule ou ne
+s'annule pas sur $[a;b]$.
+
+Si $g'$ ne s'annule pas sur $[a;b]$, alors, par le
+th\'{e}or\`{e}me de Rolle $g(b) \ne g(b)$. Consid\'{e}rons la
+fonction $$\varphi(x):=f(x)-B\, g(x)$$ ou $B \in \mathbb{R}$ est
+une constante. Alors, $\forall B \in \mathbb{R}$, la fonction
+$\varphi(x)$ qui lui correspond est continue sur $[a;b]$ et
+d\'{e}rivable sur $]a;b[$ (parce que $f(x)$ et $g(x)$ les sont).
+Choisissons un $B$ de telle fa\c{c}on que la fonction $\varphi$
+v\'{e}rifie la condition $\varphi(a)=\varphi(b)$ du
+th\'{e}or\`{e}me de Rolle. On a alors $$f(a)-B\, g(a)=f(b)-B\,
+g(b) \ \ \ \ \  \Longleftrightarrow \ \  \ \ \ B\, =
+\frac{f(b)-f(a)}{g(b)-g(a)}.$$ Appliquons le th\'{e}or\`{e}me de
+Rolle: $\exists c \in ]a;b[$ tel que $\varphi'(c)=0.$ On a alors
+$$\varphi'(c)=f'(c)-B\, g'(c)=f'(c) -
+\frac{f(b)-f(a)}{g(b)-g(a)}g'(c)=0 \ \ \ \ \ \Longleftrightarrow \
+\ \ \ \  \frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c)}{g'(c)}.$$
+
+Si $g'$ s'annule sur $]a;b[$, c'est-\`{a}-dire $\exists c \in
+]a;b[$ tel que $g'(c)=0$, on a soit $g(b)-g(a)=0$ (et dans ce cas
+l'affirmation est \'{e}vidente), soit $g(b)-g(a) \ne 0$, et \`{a} ce
+moment on peut proc\'{e}der comme avant (trouver une constante $B$
+etc).
+
+{\it R\'{e}marque.} Cette t\'{e}chnique de d\'{e}monstration est classique et peut s'adapter \`{a}
+nombre d'autres exercices. C'est pour cela que je l'ai utilis\'{e}e. Pour \'{e}tablir la d\'{e}monstration
+sugg\'{e}r\'{e}e par l'\'{e}nonc\'{e} (cf. feuille 4), v\'{e}rifier simplement que $h(a)=h(b)$ et appliquer
+le th\'{e}or\`eme de Rolle \`{a} $h$ sur $[a;b]$.
+
+{\bf Signification g\'{e}ometrique:} Si la courbe parametr\'{e}e $x \rightarrow (f(x);g(x))$
+joint deux points $A =(f(x_A);g(x_A))$ et $B=(f(x_B);g(x_B))$ du plan (supposons par
+exemple $x_A < x_B$), alors il existe un
+point $C$ de la courbe (correspondant au param\`etre $x_C \in ]x_A; x_B[$ ) en lequel
+la tangente est colin\'{e}aire au vecteur $AB$.
+\end{correction}
+
+
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Examen : Janvier 2003 }
+
+
+\exo{ 40 , mozgova, 01/09/2005, 1-2, {}}
+ On fixe un r\' eel $\alpha \in [0, 1]$. On d\' efinit alors deux suites
+de r\' eels $(u_n)$ et $(v_n)$ par~:
+$$\forall n\in  \Nn, u_n={E(2^n\alpha )\over 2^n}\quad{\rm et}\quad
+v_n=u_n+{1\over 2^n}.$$
+\begin{enumerate}
+\item
+  \begin{enumerate}
+  \item  Montrer que~: $\forall n\in \Nn, u_n\leq \alpha < v_n$.
+
+  \item En d\' eduire que~: $\forall n\in \Nn, |u_n-\alpha|\leq
+v_n-u_n\quad {\rm et}\quad |v_n-\alpha|\leq v_n- u_n$.
+
+  \item La suite de terme g\' en\'eral $(v_n-u_n)$ est-elle convergente?
+Conclure en ce qui concerne la convergence \' eventuelle de $(u_n)$ et $(v_n)$.
+  \end{enumerate}
+
+\item
+  \begin{enumerate}
+  \item  Soit $n\in \Nn$. Justifier que~:
+$2E(2^n\alpha )\leq 2^{n+1}\alpha <2E(2^n\alpha)+2$.
+
+  \item En d\' eduire que si $n\in \Nn$~:
+  \begin{itemize}
+  \item soit $u_{n+1}=u_n$ et $v_{n+1}=v_n-{1\over 2^{n+1}}$;
+  \item soit $u_{n+1}=u_n+{1\over 2^{n+1}}$ et $v_{n+1}=v_n$.
+  \end{itemize}
+
+  \item On d\' efinit alors pour chaque $n\in \Nn$:
+$a_{n+1}=2^{n+1}(u_{n+1}-u_n)$ .  Justifier que cette suite est \`a
+valeurs dans $\{ 0, 1\}$ et que si on pose $a_0=u_0$ :
+$$\forall n\in \Nn, u_n=a_0+{a_1\over 2}+\dots +{a_n\over 2^n} .$$
+La suite $(a_n)_{n\in \Nn}$ s'appelle le d\'eveloppement dyadique de
+$\alpha$.
+  \end{enumerate}
+\item Dites si les suites $(a_n)$ suivantes sont les d\' eveloppements
+dyadiques d'un $\alpha\in [0, 1]$, et si oui dites \`a quoi est \' egal
+$\alpha$.
+  \begin{enumerate}
+  \item  On suppose que tous les termes de $(a_n)$ sont nuls sauf:
+$a_1=a_3=a_4=1$.
+
+  \item $a_0=0$ et tous les autres termes de la suite sont \' egaux \` a 1.
+  \end{enumerate}
+\end{enumerate}
+\finexo
+
+
+\exo{ 41 , mozgova, 01/09/2005, 1-2, {}}
+On consid\`ere la fonction d\' efinie sur $\Rr^*$ par~: $f(x)=x^2\sin
+{1\over x}$.
+\begin{enumerate}
+\item Montrer que $f$ est prolongeable par continuit\' e en $0$. Soit $g$
+son prolongement.
+
+\item $g$ est-elle d\' erivable en $0$?
+
+\item Calculer la d\' eriv\' ee de $g$ sur $\Rr^*$.
+
+\item La d\'eriv\'ee de $g$ est-elle continue en $0$?
+\end{enumerate}
+\finexo
+
+
+\exo{ 42 , mozgova, 01/09/2005, 1-2, {}}
+On d\' efinit $f~: \Rr\rightarrow \Rr$ par~: $f(x)={x^2-1\over
+x^2+3}$.
+\begin{enumerate}
+\item  
+  \begin{enumerate}
+  \item  La fonction $f$ est-elle paire?
+  \item Montrer que $f_{|[0, +\infty [}$ est strictement croissante.
+  \item $f$ a-t-elle une limite en $+\infty$?
+  \item Faire la repr\' esentation
+graphique de $f$ dans un rep\`ere orthonorm\' e.
+ \end{enumerate} 
+
+\item  $f$ est-elle born\' ee? Si oui, donner ses bornes inf\' erieure et
+sup\' erieure, et s'ils existent son maximum, minimum.
+
+\item   
+  \begin{enumerate}
+  \item Calculer $f'$.
+  \item Montrer que~: $\forall x\in \Rr, 3|x|\leq 3+x^2$.
+  \item En d\' eduire que~: $\forall x\in \Rr, |f'(x)|\leq {8\over 9}$.
+  \item Montrer que~: $\forall x, y\in \Rr, |f(x)-f(y)|\leq {8\over
+9}|x-y|$.
+ \end{enumerate} 
+
+\item  On d\' efinit une suite $(u_n)$ par~: $u_0=0$ et~: $\forall n\in
+\Nn, u_{n+1}=f(u_n)$.
+  \begin{enumerate}
+  \item Montrer que $f([-1, 0])\subset [-1, 0]$. En d\' eduire que $(u_n)$ est
+\`a valeurs dans $[-1, 0]$.
+  \item Justifier que les suites $(u_{2n})$ et $(u_{2n+1})$ sont monotones de
+sens inverses. Justifier qu'elles sont convergentes.
+  \item En utilisant 3.d, montrer que~: $\forall n\in \Nn,
+|u_{2n}-u_{2n+1}|\leq \left( {8\over 9}\right)^{2n}$.
+  \item En d\' eduire que $(u_n)$ converge.
+  \end{enumerate}
+\end{enumerate}
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Examen : Septembre 2003}
+
+
+
+\exo{ 43 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f : \R \longrightarrow \R$ d\'efinie par :
+
+$\bullet$ \quad $f(x) = e^x-x$\quad si $x<0$  ,\medskip
+
+$\bullet$ \quad $f(x) = \cos^2\pi x$ \quad si $x\in [0,1]$ ;\medskip
+
+$\bullet$ \quad $f(x) = 1 + {\ell n x\over x}$ \quad si $x> 1$ .
+
+\textsl{Première partie}
+
+\begin{enumerate}
+\item Etudier la continuit\'e de la fonction $f$.
+
+\item Etudier la d\'erivabilit\'e de la fonction $f$.
+
+\item Etudier les variations de la fonction $f$. On pr\'ecisera ce qui se passe en
+$-\infty$, $0$,
+${1\over 4}$ , ${1\over 2}$ ,  ${3\over 4}$ , $1$, $e$, $+\infty$.
+
+\item Construire (approximativement) la courbe repr\'esentative de $f$
+dans un rep\`ere
+orthonorm\'e. On repr\'esentera soigneusement ce qui se passe au
+voisinage des points $0$,
+${1\over 4}$, ${1\over 2}$, ${3\over 4}$, $1$, $e$ (trac\'e de demi-tangentes).
+\end{enumerate}
+
+\textsl{Deuxième partie}
+
+\begin{enumerate}
+\item On rappelle que $e\geq 2, 7$. Montrer que $f\big(]1,+\infty[) \subset ] 1, e[$.
+
+\item 
+  \begin{enumerate}
+  \item Montrer que : $\forall x>1$, $\;f'(x) <1$.
+  \item En d\'eduire que : $\forall x>1$ , \quad $1<f(x) < x$.
+  \end{enumerate}
+
+\item On consid\`ere une suite $(x_n)_{n\in \N}$ d\'efinie par son premier
+terme $x_0\geq 1$ et
+qui v\'erifie :  $\forall n \ge 0\quad x_{n+1} = f(x_n)$.
+  \begin{enumerate}
+  \item Montrer que $(x_n)_{n\in \N}$ est d\'ecroissante.
+  \item Montrer que $(x_n)_{n\in \N}$ converge vers $1$.
+  \end{enumerate}
+
+\item 
+  \begin{enumerate}
+  \item Soit $x\leq 0$. Justifier que $f(x) \geq 1$.
+  \item En d\'eduire que toute suite $(x_n)_{n\in \N}$ d\'efinie
+par : $x_0 \leq 0$,  $\forall n\geq 0$ ,  $x_{n+1} = f(x_n)$
+converge vers $1$.
+ \end{enumerate}
+\end{enumerate}
+
+
+\textsl{Troisième partie}
+
+
+\begin{enumerate}
+\item Justifier que $f([0,1])\subset [0,1]$.
+
+\item Calculer la d\'eriv\'ee en $1$ de la fonction $g$ d\'efinie par : $g(x) =
+\cos^2\pi x$.
+
+   En utilisant la d\'efinition de la d\'eriv\'ee, en d\'eduire qu'il existe
+$\varepsilon
+>0$ tel que :$$\forall x \in ] 1-\varepsilon, 1+\varepsilon[\; \quad
+>|g(x) -1 | \leq
+{1\over 2} |x-1|\; .$$
+
+\item 
+  \begin{enumerate}
+  \item  Montrer que : $\forall x\in ]1-\varepsilon, 1]\;, $
+$f(x) \in [0,1]$\quad et\quad $|f(x)-1| \leq {1\over 2} |x-1|$.
+ 
+  \item En d\'eduire : $\forall x\in ]1-\varepsilon,1]$ , \quad $f(x) \in
+]1-\varepsilon,1]$.
+  \end{enumerate}
+
+\item En d\'eduire que toute suite $(x_n)_{n\in \N}$ d\'efinie par : 
+$x_0 \in ]1-\varepsilon, 1]$ ;$\forall n\geq 0$ ,  $x_{n+1} = f(x_n)$
+   converge vers $1$.
+\end{enumerate}
+\finexo
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\part{Analyse (S1 mias 2003-2004)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Réels}
+
+
+\exo{ 44 , mozgova, 01/09/2005, 1-2, {}}
+Soient $x$ et $y$ deux r\' eels.
+\begin{enumerate}
+\item Simplifier $\sqrt{x^2}$.
+\item Supposons $0<x\leq 1\leq y$. Classer par
+ordre croissant~: $\sqrt{x}$, $x$, $x^2$, $\sqrt{y}$, $y$, $y^2$, $0$ et $1$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 45 , mozgova, 01/09/2005, 1-2, {}}
+ Repr\'esenter l'allure des graphes des fonctions suivantes :
+$x \mapsto x^2$, $x \mapsto x^3$, $x \mapsto \sqrt{x}$, $x \mapsto {1\over x}$,
+$x \mapsto \ln x$, $x \mapsto {\rm e}^x$, $x \mapsto |x|$, $x \mapsto E(x)$.
+\finexo
+
+
+\exo{ 46 , mozgova, 01/09/2005, 1-2, {}}
+ $a$ et $b$ \'etant deux r\'eels strictement positifs, montrer
+qu'on a les in\'egalit\'es suivantes entre moyennes harmonique, g\'eom\'etrique
+et arithm\'etique : 
+$$ {2 \over {{1\over a}+{1\over b}}} \le \sqrt{ab} \le {a+b \over 2} \, . $$
+\finexo
+
+
+\exo{ 47 , mozgova, 01/09/2005, 1-2, {}}
+ $(a,b) \in \Nn^{*2}$. A quelle condition a-t-on
+$\sqrt{a}+\sqrt{b} \in {\Qq}$ ?
+\finexo
+
+
+\exo{ 48 , mozgova, 01/09/2005, 1-2, {}}
+ Montrer que pour $n \in \Nn^*$, 
+${1 \over {\sqrt{n^2+4}+\sqrt{n^2+3}}} \le {1 \over 2n}$.
+\finexo
+
+
+\exo{ 49 , mozgova, 01/09/2005, 1-2, {}}
+Etablir les in\' egalit\' es suivantes, o\`u $a$, $b$ et $c$ sont des
+r\' eels.
+\begin{enumerate}
+\item $2ab\leq a^2+b^2$.
+\item  $ab+bc+ca\leq a^2+b^2+c^2$. Dans quel cas y a-t-il \'egalit\'e?
+\end{enumerate}
+\finexo
+
+
+\exo{ 50 , mozgova, 01/09/2005, 1-2, {}}
+R\'esoudre dans $\Rr$ :
+\begin{enumerate}
+\item $2<|x-1|<3$.
+\item $|x-1|<|x-2|$.
+\item $|x-1|<x$.
+\item $(x^2-2x+1)^3 \le 1$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 51 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item D\'eterminer $E(x)$ pour
+$ x = 1 +  \left( {1\over 2}\right)^2  +  \left(
+{1\over 3} \right)^2 + \cdots  +  \left( {1\over 2003} \right)^2
+$
+\item Soit $x \in \Rr$ une solution de
+l'in\'{e}galit\'{e} $E(x)^2 - x E(x) 
++3 \leq 0 .$ Montrer que $x \geq 4,75$.
+\end{enumerate}
+\finexo
+
+\exo{ 52 , mozgova, 01/09/2005, 1-2, {}}
+ Soient $x \in \Rr$ et $p \in \Nn^*$. Montrer que~:
+\begin{enumerate}
+\item $\sum\limits_{i=0}^{p-1} E \big( x+{i \over p} \big) = E(px)$.
+\item $E \big( {E(px) \over p} \big) = E(x)$.
+\end{enumerate}
+\finexo
+
+
+
+\exo{ 53 , mozgova, 01/09/2005, 1-2, {}}
+ Soient $(a_i)_{i \in I}$ et $(b_i)_{i \in I}$ deux familles
+de nombres r\'eels. Montrer que~:
+$$ \big| \sup_{i \in I}(a_i) - \sup_{i \in I}(b_i) \big|
+   \le \sup_{i \in I} |a_i-b_i| \; . $$
+\finexo
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Limites de suites}
+
+
+
+\exo{ 54 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item $u_n=\frac{n+(-1)^n}{n-(-1)^n}$ ;
+\item $u_n=n-\sqrt{(n+1)(n+2)}$ ;
+\item $u_n=\frac{n\sin^2n-\cos^3n}{n^2+1}$ ;
+\item $u_n=E\left(\big(\frac{n}{n+1}\big)^{(-1)^n}\right)$ ;
+\item $u_n=\frac{10000n}{n^2+1}$ ;
+\item $u_n=\frac{\sqrt[3]{n^2}\sin n!}{n+1}$ ;
+\item $u_n=2^{n+1}+(-2)^n\sin(n)$ ;
+\item $u_n=\cos\Big(\frac{a}{2}\Big)\cdot\cos\Big(\frac{a}{2^2}\Big)
+                 \cdots\cos\Big(\frac{a}{2^n}\Big)$ ;
+\item $u_n=\big(1+\frac{x}{n}\big)^n  \;\; (x\in\R) $ ;
+\end{enumerate}
+\finexo
+
+
+\exo{ 55 , mozgova, 01/09/2005, 1-2, {}}
+Soit $x_n=\frac{n}{n+1}$, $n\in\N$.
+Montrer que $\lim\limits_{n\rightarrow +\infty} x_n=1$. 
+Pour $\varepsilon>0$, donner explicitement $N(\varepsilon)\in\N$ tel que : 
+$\forall \, n\in\N$, $n\ge N(\varepsilon) \; \; \Longrightarrow
+ \; \; |x_n-1| < \varepsilon$.
+\finexo
+
+
+\exo{ 56 , mozgova, 01/09/2005, 1-2, {}}
+\'Etudier la convergence de la suite de terme g\'en\'eral 
+$$x_n=1+\frac{1}{2^2}+\frac{1}{3^2}+\cdots+\frac{1}{n^2}$$
+(on ne demande pas la limite). On pourra remarquer que pour $n\ge 2$, on a
+$\frac{1}{n^2}<\frac{1}{n-1}-\frac{1}{n}$.
+\finexo
+
+
+\exo{ 57 , mozgova, 01/09/2005, 1-2, {}}
+
+En utilisant le crit\`ere de Cauchy, montrer que la suite de 
+terme g\'en\'eral 
+$$x_n=1+\frac{1}{2}+\frac{1}{3}+\cdots+\frac{1}{n}$$
+diverge.
+(on pourra essayer de minorer $x_{2n}-x_n$)
+\finexo
+
+
+
+\exo{ 58 , mozgova, 01/09/2005, 1-2, {}}
+Soient deux suites $(x_n)$ et $(y_n)$.
+\begin{enumerate}
+\item On suppose $(x_n)$ convergente et $(y_n)$ divergente.  
+Que pouvez-vous dire
+sur la convergence de $(x_n+y_n)$ ? M\^eme question pour $(x_n \cdot y_n)$.
+Donner un exemple pour chaque situation possible.
+\item On suppose maintenant $(x_n)$ convergente vers $0$
+et $(y_n)$ arbitraire. Que peut-on dire de 
+$$\lim\limits_{n\rightarrow +\infty} (x_n\cdot y_n) ?$$
+Donner un exemple pour chaque situation possible.
+\end{enumerate}
+\finexo
+
+
+\exo{ 59 , mozgova, 01/09/2005, 1-2, {}}
+Montrer que les suites de terme g\'en\'eral $u_n$ d\'efinies ci-dessous
+sont divergentes.
+\begin{enumerate}
+\item $ u_n=\frac{(-1)^n}{n}+\cos(n\pi)$ ; 
+\item $u_n=(-1)^n$ ;
+\item $u_n=\frac{n+(-1)^nn^2}{E\big(n^2+\frac{3}{n}\big)}$ ;
+\item $u_n=E\big(\cos(\pi(1/4+n))\big)$. 
+\end{enumerate}
+\finexo
+
+
+\exo{ 60 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Soit $(u_n)_{n\ge 0}$ une suite dont les deux sous-suites :
+$(u_{2k})_{k\ge 0}$ et $(u_{2k+1})_{k\ge 0}$ convergent vers une m\^eme
+limite. Montrer que la suite $(u_n)_{n\ge 0}$ est convergente.
+\item On consid\`ere une suite $(u_n)_{n\ge 0}$ dont les deux sous-suites :
+$(u_{2k})_{k\ge 0}$ et $(u_{3k})_{k\ge 0}$ sont convergentes.
+Prouver que ces deux suites extraites ont la m\^eme limite.
+Peut-on affirmer que la suite $(u_n)_{n\ge 0}$ est convergente ?
+\end{enumerate}
+\finexo
+
+
+\exo{ 61 , mozgova, 01/09/2005, 1-2, {}}
+Soit $(a_n)_{n\ge 0}$ une suite r\'eelle born\'ee v\'erifiant :
+$\forall n\in\N^*$, $2a_n \le a_{n-1}+a_{n+1}$. Montrer que
+$(a_n)$ est convergente.
+\finexo
+
+
+\exo{ 62 , mozgova, 01/09/2005, 1-2, {}}
+\'Etudier la convergence de la suite de terme g\'en\'eral $u_n$
+d\'efinie
+ci-dessous (on ne demande pas de pr\'eciser sa limite, si elle existe) :
+$$u_n=\Big(1-\frac{1}{2}\Big)\Big(1-\frac{1}{4}\Big)\ldots
+     \Big(1-\frac{1}{2^n}\Big).$$ 
+\finexo
+
+
+\exo{ 63 , mozgova, 01/09/2005, 1-2, {}}
+On associe \`a une suite $(u_n)_{n\ge 1}$
+la suite $(s_n)_{n\ge 1}$ de terme g\'en\'eral : 
+$$s_n=\frac{u_1+u_2+\cdots+u_n}{n}=\frac{1}{n}\sum\limits_{k=1}^nu_k \, .$$
+\begin{enumerate}
+\item On suppose $\lim\limits_{n\rightarrow +\infty} u_n=0$.
+\'Etablir que :
+$\forall\varepsilon>0 \, , \; \exists N\in\N$ tel que
+$\forall n>N$, 
+$|s_n| < \frac{1}{n}\Big|\sum\limits_{k=1}^Nu_k\Big|
+ +\frac{\varepsilon}{2}$.
+Que peut-on en conclure ?
+\item Prouver que la r\'eciproque est fausse. 
+(On poura consid\'erer la suite $\big((-1)^n\big)_{n\ge 1}$)
+\item Plus g\'en\'eralement, si 
+$\lim\limits_{n\rightarrow +\infty} u_n=l\in\R$, 
+que peut-on dire de la suite $(s_n)_{n\ge 1}$ ?
+\item Si $\lim\limits_{n\rightarrow +\infty} u_n=+\infty$,
+que peut-on dire de la suite $(s_n)_{n\ge 1}$ ?
+\end{enumerate}
+\finexo
+
+
+\exo{ 64 , mozgova, 01/09/2005, 1-2, {}}
+Soit $(u_n)_{n\ge 1}$ la suite d\'efinie par : 
+
+$u_1=\sqrt{2}$, $u_2=\sqrt{2+\sqrt{2}}$, $\ldots$,
+$u_n=\underbrace{\sqrt{2+\sqrt{2+\cdots+\sqrt{2}}}}_{n \, \; \mbox{\scriptsize termes}}$.
+
+\begin{enumerate}
+\item Ecrire la formule de r\'ecurrence $u_{n+1}=f(u_n)$
+d\'efinissant $(u_n)_{n\ge 1}$.
+\item Etudier la convergence de $(u_n)_{n\ge 1}$ et pr\'eciser
+sa limite \'eventuelle. 
+{\it \scriptsize (Indication : on pourra soit \'etudier $f$ sur un intervalle
+ad\'equat, soit montrer par r\'ecurrence que cette suite est croissante et 
+major\'ee par $2$)}
+\end{enumerate}
+\finexo
+
+
+\exo{ 65 , mozgova, 01/09/2005, 1-2, {}}
+\'Etudier la suite d\'efinie par $u_0=\frac{1}{3}$ et
+$u_{n+1}=(1-u_n)^2$. On montrera qu'elle est divergente.
+\finexo
+
+
+\exo{ 66 , mozgova, 01/09/2005, 1-2, {}}
+\'Etudier la suite d\'efinie par $u_0=\frac{1}{2}$ et
+$u_{n+1}=u_n-u_n^2$. Pr\'eciser sa limite.
+\finexo
+
+
+\exo{ 67 , mozgova, 01/09/2005, 1-2, {}}
+Montrer qu'une suite (de nombres r\'eels)
+monotone admettant une sous-suite convergente
+est convergente.
+\finexo
+
+
+\exo{ 68 , mozgova, 01/09/2005, 1-2, {}}
+Soit $(u_n)_{n\in\N}$ une suite r\'eelle \`a termes strictement
+positifs telle que :
+$\lim\limits_{n\rightarrow+\infty}\frac{u_{n+1}}{u_n}=\frac{1}{2}$.
+\begin{enumerate}
+\item \'Ecrire la d\'efinition formelle $(\varepsilon,n_0)$ de la
+convergence de $\frac{u_{n+1}}{u_n}$ vers $\frac{1}{2}$.
+\item \`A l'aide d'un choix judicieux du nombre r\'eel $\varepsilon$,
+montrer que : 
+
+$\exists p\in\N \;\;$ tel que $\;\;\forall n\in\N$, $n\ge p \; \Longrightarrow \;
+ \frac{1}{4}<\frac{u_{n+1}}{u_n}<\frac{3}{4}$.
+
+
+\item En d\'eduire qu'\`a partir du rang $p$,
+$(u_n)$ est d\'ecroissante. Que peut-on dire au sujet de la
+convergence de $(u_n)$ ?
+\item A l'aide de l'\'egalit\'e (\'evidente) :
+$u_n=u_0\cdot\frac{u_1}{u_0}\cdot\frac{u_2}{u_1}\cdot\cdots\cdot
+     \frac{u_{n-1}}{u_{n-1}}\cdot\frac{u_n}{u_{n-1}}$,
+montrer que 
+pour $n\ge p$, on a
+$u_n\le \Big(u_0\cdot\frac{u_1}{u_0}\cdot\cdots\cdot\frac{u_p}{u_{p-1}}\Big)
+ \cdot \Big(\frac{3}{4}\Big)^{n-p}$.
+En d\'eduire $\lim\limits_{n\rightarrow +\infty} u_n$.
+\item Application. On donne la suite $(u_n)_{n\in\N}$,
+d\'efinie par $u_n=\frac{n^\alpha}{2^n}$, 
+o\`u $\alpha$ est un entier naturel donn\'e.
+Calculer $\frac{u_{n+1}}{u_n}$ et montrer que $(u_n)$ v\'erifie
+les hypoth\`eses de l'exercice. 
+\end{enumerate}
+\finexo
+
+
+\exo{ 69 , mozgova, 01/09/2005, 1-2, {}}
+Soient $x_0$ et $y_0$ deux r\'eels tels que $0<x_0<y_0$.
+On d\'efinit par r\'ecurrence deux suites $(x_n)_{n\ge 0}$ et $(y_n)_{n\ge 0}$ en posant :
+$\forall \, n \ge 1 \, , \; \; \;
+ x_{n+1}=\frac{x_n+y_n}{2} \; \mbox{ et } \; y_{n+1}=\sqrt{x_{n+1}y_n} \, .$
+\begin{enumerate}
+\item Montrer que les suites $(x_n)_{n\ge 0}$ et $(y_n)_{n\ge 0}$
+sont bien d\'efinies et sont adjacentes.
+\item En posant $x_0=y_0\cos\varphi$
+avec $\varphi\in\big]0;\frac{\pi}{2}\big[$, 
+d\'eterminer
+la limite commune de ces deux suites.
+\end{enumerate}
+\finexo
+
+
+\exo{ 70 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Montrer que pour $n\in\N$, 
+$(2+\sqrt{2})^n+(2-\sqrt{2})^n \in \N$.
+\item D\'eterminer 
+$\lim\limits_{n\rightarrow +\infty} \sin\big[\pi(2+\sqrt{2})^n\big]$.
+\end{enumerate}
+\finexo
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Fonctions : limites et continuité}
+
+
+\exo{ 71 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f: \mathbb{R} \to \mathbb{R} \ $ telle que 
+$\forall (x,y) \in \mathbb{R}^2$,
+$|f(x)-f(y)|=|x-y|$. Montrer que $f$ est continue.
+\finexo
+
+
+\exo{ 72 , mozgova, 01/09/2005, 1-2, {}}
+D\'{e}terminer (lorsqu'elles existent) les limites
+suivantes, sans calculatrice :
+\begin{enumerate}
+\item $\lim_{x \to \infty}\, \frac{x}{a}E(\frac{b}{x}), \ \mbox{
+o\`{u}} \  a,b > 0$ ;
+\item $\lim_{x \to 0}\, (\cos x)^{x^2}$ ;
+\item $\lim_{x \to 1}\, \frac{x^2-x}{x-1+\ln x}$ ;
+\item $ \lim_{x \to 0}(\tan x)^{\tan (2x)}$ ;
+\item $\lim_{x \to +\infty} \left(4\frac{\tan x}{x} \right)^{\frac{1}{x}}$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 73 , mozgova, 01/09/2005, 1-2, {}}
+ La fonction $g$ est d\'{e}finie par
+$$g(x)=\frac{x^2 + |x|}{x^2 - |x|}.$$ Pr\'{e}ciser son ensemble de
+d\'{e}finition. \'{E}tudier le comportement de $g$ au voisinage des
+points $-1$, $\, 0$ et $1$. Peut-elle \^{e}tre prolong\'{e}e par
+continuit\'{e} en certains points?
+\finexo
+
+
+\exo{ 74 , mozgova, 01/09/2005, 1-2, {}}
+\'{E}tudier la continuit\'{e} de $f(x)= \left(  E(x) + E(-x) \right) 
+\sin x \ $ sur $\mathbb{R}$. 
+\finexo
+
+
+\exo{ 75 , mozgova, 01/09/2005, 1-2, {}}
+\'{E}tudier la continuit\'{e} de  la fonction $f$ définie par 
+$\frac{\ln(1+x^2)}{x}$ si $x<0$ et par $\frac{\cos x}{e^x}$ si $x \ge 0$. 
+\finexo
+
+
+\exo{ 76 , mozgova, 01/09/2005, 1-2, {}}
+Trouver toutes les fonctions $f: \mathbb{R} \to \mathbb{R}$ 
+continues telles que $\forall (x,y) \in \mathbb{R}^2, \ 
+f(x+y)=f(x) + f(y)$. 
+\finexo
+
+
+\exo{ 77 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item
+Montrer que deux fonctions continues sur $\mathbb{R}$ qui 
+co\"{i}ncident sur $\mathbb{Q}$ sont \'{e}gales. 
+
+\item 
+  \begin{enumerate}
+  \item Soit $f: [0 \, ;  +\infty [ \to \mathbb{R}$ une fonction 
+croissante et n\'{e}gative. Montrer que $f$ a une limite finie $l$ 
+en $+\infty$ et que $l=\sup \{ f(x) \, ; x \ge 0  \}$. 
+ 
+  \item Soit $f: \mathbb{R} \to \mathbb{R}$ une fonction croissante ; 
+montrer qu'elle admet en tout point $x \in \mathbb{R}$ une limite 
+\`{a} gauche et une limite \`{a} droite. Donner un exemple d'une 
+telle fonction n'ayant pas de limite en $0$. 
+  \end{enumerate}
+\end{enumerate}
+\finexo
+
+
+\exo{ 78 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f: \mathbb{R} \to \mathbb{R}$ continue sur $\mathbb{R}$ 
+telle que $$\lim_{x \to +\infty} f(x) \ \ \mbox{et} \ \ \lim_{x 
+\to -\infty} f(x)$$ existent. Montrer que $f$ est born\'{e}e sur 
+$\mathbb{R}$. Atteint-elle ses bornes? 
+\finexo
+
+
+\exo{ 79 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item  Montrer que toute application continue d'un segment dans 
+lui-m\^{e}me admet un point fixe (i.e. il existe $x$ tel que 
+$f(x)=x$). ({\it Indication: on utilisera la fonction} $g=f - 
+Id$). 
+ 
+\item  Soit $f: \mathbb{R} \to \mathbb{R}$ une fonction continue et 
+born\'{e}e. Montrer qu'elle a un point fixe. 
+ 
+\item  Soit $f: \mathbb{R} \to \mathbb{R}$ une fonction continue et 
+p\'{e}riodique. Montrer qu'elle est born\'{e}e. En d\'{e}duire 
+qu'elle admet un point fixe.
+\end{enumerate}
+\finexo
+
+
+\exo{ 80 , mozgova, 01/09/2005, 1-2, {}}
+ Soit la fonction $f$ d\'{e}finie par
+$$f(x)=\frac{x^x}{ \left( E(x) \right)^{E(x)}}.$$ 
+
+Les suites $(u_n)$ et $(v_n)$ sont d\'{e}finies sur $\mathbb{N}$ par 
+$u_n=n$ et $v_n=n+\frac{1}{2}$. Calculer $\lim\limits_{n \to
+\infty} f(u_n)$ et $\lim\limits_{n \to \infty} f(v_n).$ Que peut-on
+conclure
+ pour $\lim\limits_{x \to \infty} f(x)  \ ?$
+\finexo
+
+
+\exo{ 81 , mozgova, 01/09/2005, 1-2, {}}
+\'{E}tudier la continuit\'{e} de $f(x)= \sqrt{x} - E(\sqrt{x})$. 
+\finexo
+
+
+\exo{ 82 , mozgova, 01/09/2005, 1-2, {}}
+Montrer qu'une fonction $f$ d\'{e}finie sur un intervalle ferm\'e $[ a, b
+]$ de $\mathbb{R}$, qui est monotone et prend toutes les valeurs entre  $f(a)$
+et $f(b)$, est continue sur $[a, b]$.
+\finexo
+
+
+\exo{ 83 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f: [0, +\infty[ \to \mathbb{R}$ d\'{e}finie par  \[ f(x)=
+\left\{
+\begin{array}{lll} 0 & \mbox{si} \ x \notin \mathbb{Q} &
+ \\ \frac{1}{p+q} & \mbox{si} \ x=\frac{p}{q} \in \mathbb{Q} &
+(\mbox{avec} \ \frac{p}{q} \ \mbox{forme irr\'{e}ductible)}
+\end{array} \right. \]
+
+En quels points de $\mathbb{R}$ $\  f$ est-elle continue?
+
+\finexo
+
+
+\exo{ 84 , mozgova, 01/09/2005, 1-2, {}}
+On consid\`{e}re la fonction $g$ d\'{e}finie sur l'intervalle 
+$J=]\frac{\pi}{\ln 3}; \frac{\pi}{\ln 2}[$ par $$g(x)=\ln 
+\biggl( \frac{\sin(x\, \ln 2)}{\sin(x\, \ln 3)} \biggr).$$ 
+Calculer les limites de $g$ aux bornes de $J$, d\'{e}montrer que 
+l'image de $J$ par $g$ est $\mathbb{R}$. 
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Dérivabilité}
+
+\exo{ 85 , mozgova, 01/09/2005, 1-2, {}}
+Parmi les fonctions suivantes, lesquelles sont d\'erivables en $0$ ?
+\begin{enumerate}
+\item $f(x)=x$ ;
+\item $f(x)=|x|$ ;
+\item $f(x)=\sqrt{x}$ ;
+\item $f(x)=\cos x$ ;
+\item $f(x)=E(x)$ ;
+\item $f(x)=\frac{\sin x}{x}$ ;
+\item $f(x)=|x-2|$ ;
+\end{enumerate}
+\finexo
+
+
+\exo{ 86 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item D\'eterminer tous les couples de r\'eels $(a,b)$ tels que la fonction 
+$g$ d\'efinie par 
+ \[ g(x)= \left\{ {\renewcommand{\arraystretch}{1.5}\begin{array}{ll} 
+ax^2-x+2 & \mbox{si} \ x \le 1 
+ \\ {\displaystyle\frac{b}{x}} & \mbox{si} \ x>1 
+\end{array}} \right. \] 
+soit continue en $1$; d\'erivable en $1$.
+
+\item On pose ici : $a=1$ et $b=-1$. Calculer, si elle existe, la valeur de 
+$\lim\limits_{x \to 1} g'(x)$, puis tracer $C_g$, 
+la courbe repr\'esentative de $g$.
+
+\item La fonction $g$ est-elle d\'erivable en $1$ ? Pourquoi ?
+
+\item Comment se manifeste graphiquement le r\'esultat obtenu pour la valeur 
+de $\lim\limits_{x \to 1} g'(x)$ ?
+\end{enumerate}
+\finexo
+
+
+\exo{ 87 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f$ d\'erivable en $x \in \mathbb{R}$, calculer $\lim\limits_{h \to 0}
+ \frac{f(x+3h)-f(x-h)}{h}$.
+\finexo
+
+
+\exo{ 88 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f: [-1,1] \to \mathbb{R}$ d\'efinie par $\frac{\sqrt{1+x^2} - \sqrt{1 - x^2}}{x}$
+si $x \ne 0 $ et $f(0)=0$.
+\'Etudier la continuit\'e et la d\'erivabilit\'e de $f$ sur $[-1,1]$. Montrer que $f$ est $C^1$ sur $]-1,1[$.
+\finexo
+
+
+\exo{ 89 , mozgova, 01/09/2005, 1-2, {}}
+D\'emontrer que la d\'eriv\'ee d'une fonction paire est impaire 
+et la d\'eriv\'ee d'une fonction impaire est paire. 
+Expliquer le sens g\'eometrique de ce fait.
+\finexo
+
+
+\exo{ 90 , mozgova, 01/09/2005, 1-2, {}}
+D\'eterminer $f'(a)$ pour $f(x)=(x-a) \varphi(x)$, o\`u la fonction $\varphi$ 
+est continue en $a$. Application : d\'eterminer $f'(1)$ pour $f(x)=(x-1)(x-2) \dots (x-1000)$. 
+\finexo
+
+
+\exo{ 91 , mozgova, 01/09/2005, 1-2, {}}
+D\'{e}terminer les limites suivantes en utilisant la r\`{e}gle de
+L'Hospital :
+$$ a) \lim_{x \to 1}\frac{x^3-2x^2-x+2}{x^3-4x+3}\ ; \ \ \ \ \  
+b) \lim_{x \to 0} \frac{1- \cos x}{x^2} \ ; \ \ \ \ \ 
+c) \lim_{x \to 1} \frac{(x^2 -1)x}{|x-1|} \ ; \ \ \ \ \ 
+d) \lim_{x \to +\infty} \frac{x^2 + 3x +2}{(x+2) \ln(x+1)} \ ;$$
+
+$$ e) \lim_{x \to 0}(\cos 2x)^{\frac{3}{x^2}} \ ; \ \ \ \ \ 
+f) \lim_{x \to 0} \frac{x \sin x}{1 - \cos x}\ ; \ \ \ \ \ 
+g) \lim_{x \to +\infty} x \sin \frac{1}{x} \ ; \ \ \ \ 
+h) \lim_{x \to 0} \frac{\ln(1+x)}{x} \ ;$$ 
+
+$$ i) \lim_{x \to 0} \frac{\sqrt{\cos x} -1}{x} \ ; \ \ \ \ \ 
+j) \lim_{x \to 0} \left( \frac{1}{\sin^2(x)} - 
+\frac{1}{x^2}  \right) \ . $$
+\finexo
+
+
+\exo{ 92 , mozgova, 01/09/2005, 1-2, {}}
+Appliquer la formule des accroissements finis \`a $f(x)=\ln ( |\ln x|)$ entre $k$ et $k+1$ ($k \in \mathbb{N}^{\ast} \setminus \{ 1 \}$). En d\'eduire que $$\sum_{k=2}^{n}\frac{1}{k \ln k} > \ln (\ln (n+1)) - \ln (\ln 2)),$$ puis la valeur de $\lim\limits_{n \to +\infty} \sum\limits_{k=2}^{n} \frac{1}{k \ln k}$. 
+\finexo
+
+
+\exo{ 93 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f$ une fonction $2$ fois d\'erivable sur $[a,b]$ telle que $f(a)=f(b)=0$,
+et soit $x_0 \in ]a,b[$. 
+\begin{enumerate}
+\item D\'eterminer le r\'eel $K$ tel que la fonction $\varphi$, d\'efinie sur $[a,b]$ par : $\varphi(t)=f(t) - K(t-a)(t-b)$ s'annule au point $x_0$.
+
+\item En appliquant le th\'eor\`eme de Rolle \`a la fonction $\varphi$ sur $[a, x_0]$, puis sur $[x_0, b]$ ($K$ ayant la valeur trouv\'ee au 1.), d\'emontrer qu'il existe un $c \in ]a,b[$ tel que : $f(x_0)=\frac{(x_0 - a)(x_0 - b)}{2} f''(c)$. 
+\end{enumerate}
+\finexo
+
+
+\exo{ 94 , mozgova, 01/09/2005, 1-2, {}}
+Soit une fonction continue sur $[a,b]$ et $n$ fois d\'erivable sur $]a,b[$. Sachant que $f$ s'annule en $n+1$ valeurs r\'eelles {\it distinctes} dans $[a,b]$, montrer qu'il existe $c \in ]a,b[$ tel que $f^{(n)}(c)=0$ ($n \in \mathbb{N}^{\ast}$).
+\finexo
+
+
+\exo{ 95 , mozgova, 01/09/2005, 1-2, {}}
+Soient $f$ et $g$ deux fonctions de classe $C^2$ sur $[a,b]$, telles que $f(a)=g(a)$ et $f(b)=g(b)$ et $\forall x \in [a,b]$, $f''(x) \le g''(x)$. 
+D\'emontrer que $\forall x \in [a,b], \ \  g(x) \le f(x)$. 
+\finexo
+
+
+\exo{ 96 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f: [0,1] \to \mathbb{R}$ de classe $C^1$ telle que $\forall x \in [0,1]$, $f'(x) > 0$. 
+\begin{enumerate}
+\item Montrer que $\exists \lambda >0$ tel que $\forall x \in [0,1], 
+\ f'(x) \ge \lambda$.
+
+\item Si $f(0)=0$, montrer que $\forall x \in [0,1], \ f(x) \ge \lambda x$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 97 , mozgova, 01/09/2005, 1-2, {}}
+On pose, pour tout $x \in \mathbb{R}^{\ast}$, $\ f(x)=\sqrt{1 - \frac{\sin x}{x}}$.
+\begin{enumerate}
+\item Montrer que $f$ est continue sur $\mathbb{R}^{\ast}$ et admet un prolongement par continuit\'e en $0$ dont on justifiera soigneusement l'existence. 
+
+\item
+  \begin{enumerate}
+  \item Montrer que $f$ est d\'erivable en tout point de $\mathbb{R}^{\ast}$ et calculer $f'$ en ces points.
+
+  \item Montrer l'existence et d\'eterminer la valeur de $\lim\limits_{x \to 0} f'(x)$ et en d\'eduire que $f$ est d\'erivable \`a droite en $0$.
+
+  \item D\'eduire \`a l'aide d'une propri\'et\'e de parit\'e sur $\mathbb{R}^{\ast}$ que $f$ est d\'erivable \`a gauche en $0$ sans \^etre d\'erivable.
+  \end{enumerate}
+\end{enumerate}
+\finexo
+
+
+\exo{ 98 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item $\ln (1 + |x|)$ ;
+\item $f(x)=\sqrt{|x|}$ ;
+\item $f(x)=\frac{x}{\ln x}$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 99 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f$ fonction d\'efinie sur $\mathbb{R}$ par 
+$f(x)=e^{-\frac{1}{x}}$ si $x>0$ et $f(x)=0$ si $x \le 0$.
+\begin{enumerate}
+\item D\'emontrer que $f$ est d\'erivable sur $\mathbb{R}$
+(en particulier en $x=0$).
+
+\item \'Etudier l'existence de $f''(0)$.
+
+\item D\'emontrer par r\'ecurrence sur $n$ que que pour tout $x > 0$, $f^{(n)}(x)=
+\frac{P_n(x)}{x^{2n}} e^{-\frac{1}{x}}$ ou $P_n$ est un polyn\^ {o}me dont on 
+pr\'ecisera le degr\'e. Donner $P_1$ et $P_2$.
+
+\item Montrer alors que $f$ est de classe $C^{\infty}$ sur $\mathbb{R}$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 100 , mozgova, 01/09/2005, 1-2, {}}
+Soit $P$ un polyn\^ome \`a coefficients r\'eels. On veut montrer que 
+l'\'equation $P(x)=e^x$, d'inconnue $x \in \mathbb{R}$, n'admet qu'un nombre fini de solutions. 
+\begin{enumerate}
+\item Soit $n$ un entier naturel. Montrer que si l'\'equation $P^{(n)}(x)=e^x$ a au moins $k$ solutions ($k \in \mathbb{N}^{\ast}$), alors l'\'equation $P^{(n+1)}(x)=e^x$ a au moins $k-1$ solutions.
+
+\item  En d\'eduire que l'\'equation $P(x)=e^x$ a au plus $deg \, P + 1$ solutions. Conclure.
+\end{enumerate}
+\finexo
+
+
+\exo{ 101 , mozgova, 01/09/2005, 1-2, {}}
+Sous quel angle se coupent les courbes $y=x^2$ et $x=y^2$?
+\finexo
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Examen : Janvier 2004}
+
+
+\exo{ 102 , mozgova, 01/09/2005, 1-2, {}}
+Soit $(a_n)_{n\in\N}$ une suite de nombres r\'eels strictement positifs
+telle que :
+$$(*)\quad \quad
+\lim\limits_{n\rightarrow +\infty} \big( \sqrt{a_{n+1}}-\sqrt{a_n}\big) = 
+ +\infty.$$
+\begin{enumerate}
+\item
+  \begin{enumerate}
+  \item Justifier qu'il existe $N_1\in\N$ tel que : 
+$\forall \; n\ge N_1$, $\sqrt{a_{n+1}}-\sqrt{a_n} \ge 1$.
+   \item Montrer que : 
+$\forall \; n\ge N_1$, $a_n \ge (n-N_1)^2$. 
+\item Quel est le comportement de la suite 
+$\Big(\displaystyle\frac{a_n}{n}\Big)_{n\ge 1}$ ? 
+\end{enumerate}
+\item Soit $(u_n)_{n\ge 1}$ d\'efinie par :
+$$\forall n\ge 1, \qquad \displaystyle u_n=\sum\limits_{k=1}^n \frac{1}{k^2}.$$
+\begin{enumerate}
+\item V\'erifier que $(u_n)_{n\ge 1}$ est strictement croissante.
+\item Montrer que $\forall \; n\ge 2$, $\frac{1}{n^2}\le\frac{1}{n-1}-\frac{1}{n}$.
+\item En d\'eduire un majorant de $(u_n)_{n\ge 1}$ puis
+que $(u_n)_{n\ge 1}$ converge.
+\end{enumerate}
+\item On associe \`a la suite $a=(a_n)_{n\in\N}$ la suite
+$\big(b_n(a)\big)_{n\in\N}$ d\'efinie par : \\
+ $$\forall \; n\in\N, \qquad \displaystyle b_n(a)=\sum_{k=0}^n \frac{1}{a_k}.$$ 
+\begin{enumerate}
+\item Justifier que $\big(b_n(a)\big)_{n\in\N}$ est strictement
+croissante.
+\item En prenant pour $N_1$ la m\^eme notation qu'en question 1),
+montrer que : 
+$$\forall n>N_1, \qquad b_n(a)\le b_{N_1}(a)+u_{n-N_1}.$$
+\item En d\'eduire un majorant de $\big(b_n(a)\big)_{n\in\N}$
+puis que $\big(b_n(a)\big)_{n\in\N}$ est convergente.
+\end{enumerate}
+\item
+\begin{enumerate}
+\item Dites si la condition $(*)$ est v\'erifi\'ee lorsque : \\
+\noindent $\bullet$ $a_n=n!$ \\
+\noindent $\bullet$ $a_n=n2^n$ 
+\item Qu'en conclure en ce qui concerne les suites : \\
+\noindent $\bullet$ $\bigg(\sum\limits_{k=0}^n \frac{1}{k!}\bigg)_{n\in\N}$ \\
+\noindent $\bullet$ $\bigg(\sum\limits_{k=1}^n \frac{1}{k2^k}\bigg)_{n\in\N^*}$
+\end{enumerate}
+\item
+\begin{enumerate}
+\item La suite $a=(a_n)_{n\in\N}$ d\'efinie par
+$a_n=(n+1)^2$ v\'erifie-t-elle $(*)$ ?
+\item Que dire de la suite $\big(b_n(a)\big)_{n\in\N}$ qui lui est
+associ\'ee ?
+\item Conclusion : la condition $(*)$ est-elle \'equivalente \`a la
+convergence de la suite $\big(b_n(a)\big)_{n\in\N}$ ?
+\end{enumerate}
+\end{enumerate}
+\finexo
+
+
+\exo{ 103 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R\rightarrow\R$ d\'efinie par :
+$$
+f(x)=\left\{\begin{array}{lll}
+    \ln(x+\sqrt{1+x^2}) & \mbox{si} & x\le 0 \\
+    \displaystyle 2 \cdot \frac{x-\ln(1+x)}{x} & \mbox{si} & x>0
+  \end{array}\right. $$
+\begin{enumerate}
+\item $f$ est-elle continue ?
+\item $f$ est-elle d\'erivable ?
+\item Calculer $\lim\limits_{x\rightarrow -\infty} (x+\sqrt{1+x^2})$.
+  En d\'eduire $\lim\limits_{-\infty} f$.
+\item Calculer $\lim\limits_{+\infty} f$.
+\item
+  \begin{enumerate}
+  \item Calculer pour $x>0$ : $f'(x)$.
+  \item On d\'efinit $g:\R_+\rightarrow\R$ par : $g(x)=(1+x)\ln(1+x)-x$.
+  V\'erifier que : $\forall \; x>0$, $f'(x)>0$ $\Longleftrightarrow$
+  $g(x)>0$.
+  \item Montrer que : $\forall \; x>0$, $g'(x)>0$.
+  \item En d\'eduire que : $\forall \; x>0$, $g(x)>0$ puis que :
+  $\forall \; x \ge 0$, $f'(x)>0$.
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \item Calculer pour $x<0$ : $f'(x)$.
+  \item Faire le tableau de variation de $f$.
+  \item Tracer la courbe repr\'esentative de $f$.
+  \end{enumerate}
+\item
+  \begin{enumerate}
+  \item Calculer $\lim\limits_{-\infty} f'$.
+  \item En d\'eduire la valeur de $\displaystyle
+  \lim\limits_{x\rightarrow -\infty} \frac{f(x)}{x}$.
+  \end{enumerate}
+\end{enumerate}
+\finexo
+
+
+\exo{ 104 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R\rightarrow\R$ telle que : 
+pour toute suite r\'eelle $(u_n)_{n\in\N}$ v\'erifiant
+$\lim\limits_{n\rightarrow +\infty} u_n=+\infty$, alors la suite
+$\big(f(u_n)\big)_{n\in\N}$ est convergente.
+\begin{enumerate}
+\item Soient $(u_n)_{n\in\N}$ et $(v_n)_{n\in\N}$ deux suites
+tendant vers $+\infty$. Montrer que les suites 
+$\big(f(u_n)\big)_{n\in\N}$ et $\big(f(v_n)\big)_{n\in\N}$
+ont m\^eme limite finie. \\
+{\it Indication : on construira une suite $(w_n)_{n\in\N}$
+dont $(u_n)_{n\in\N}$ et $(v_n)_{n\in\N}$ sont des suites
+extraites.} \\
+D\'esormais, on note $l=\lim\limits_{n\rightarrow +\infty} f(n)$.
+\item Montrer que $l=\lim\limits_{+\infty} f$. \\
+{\it Indication : supposer que ce n'est pas le cas et construire
+une suite $(u_n)_{n\in\N}$ telle que 
+$\lim\limits_{n\rightarrow +\infty} u_n = +\infty$ et
+telle que
+$\big(f(u_n)\big)_{n\in\N}$ ne converge pas vers $l$.}
+\end{enumerate}
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\part{Algèbre (S1 mias 2003-2004)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Nombres complexes}
+
+
+\exo{ 105 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Simplifier les expressions suivantes et exprimer le r\'esultat
+sous forme cart\'esienne :
+$$(2+3i)(4-5i)+(2-3i)(4+5i) \, ; \quad 
+ \frac{4+5i}{-2+i} \, ; \quad
+ {\rm e}^{i\pi} \, ; \quad
+ {\rm e}^{-i\frac{\pi}{2}} \, .$$
+\item Donner module et argument des nombres suivants :
+$$-3 \, ; \quad 
+ -i \, ; \quad
+ 1+i\sqrt{3} \, ; \quad
+ \frac{1+i}{1-i} \, ; \quad
+ \bigg(\frac{1-i\sqrt{3}}{1+i}\bigg)^4 \, .$$
+\end{enumerate}
+\finexo
+
+
+\exo{ 106 , mozgova, 01/09/2005, 1-2, {}}
+Simplifier lex expressions suivantes ($\alpha\in\R$, $n\in\N^*$) :
+$$\frac{1+i\tan\alpha}{1-i\tan\alpha} \; ; \quad
+ \frac{(1+2i)^2-(2-i)^3}{(1-i)^3+(2+i)^2} \; ; \quad 
+ (1+\cos\alpha+i\sin\alpha)^n \, .$$
+\finexo
+
+
+\exo{ 107 , mozgova, 01/09/2005, 1-2, {}}
+Pour $z \neq 2i$, on pose : 
+$\phi(z)=\frac{z-3+i}{2i-z}$.
+\begin{enumerate}
+\item D\'eterminer $\{z\in\C \; | \; \phi(z) \in \R \}$.
+\item D\'eterminer $\{z\in\C \; | \; {\rm arg}(\phi(z))=-\frac{\pi}{2} [\pi] \}$.
+\item D\'eterminer $\{z\in\C \; | \; |\phi(z)|=2 \}$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 108 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Donner la liste des racines cubiques de l'unit\'e. Calculer leur somme.
+\item Donner la liste des racines huiti\`emes de l'unit\'e.
+\item Soit $n\in\N^*$. Montrer que la somme des racines $n^{\mbox{i\`emes}}$ de l'unit\'e est nulle.
+\end{enumerate}
+\finexo
+
+
+\exo{ 109 , mozgova, 01/09/2005, 1-2, {}}
+Trouver les racines carr\'ees de $-4$, $i$, $1-i$ et $3+4i$.
+\finexo
+
+
+\exo{ 110 , mozgova, 01/09/2005, 1-2, {}}
+Soient $n\in\N$ et $x\in\R$.
+Exprimer sous forme simple : 
+$\sum\limits_{k=0}^n \cos(kx)$.
+\finexo
+
+
+\exo{ 111 , mozgova, 01/09/2005, 1-2, {}}
+Montrer que 
+$S=\cos\frac{\pi}{17}+\cos\frac{3\pi}{17}+\cdots+\cos\frac{15\pi}{17} 
+ \in \Q$.
+\finexo
+
+
+\exo{ 112 , mozgova, 01/09/2005, 1-2, {}}
+R\'esoudre dans $\C$ les \'equations suivantes :
+\begin{enumerate}
+\item $\overline{2iz}=2z$ ;
+\item $z^2-(3+2i)z+5+i=0$ ;
+\item ${\rm e}^z=1+i\sqrt{3}$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 113 , mozgova, 01/09/2005, 1-2, {}}
+D\'eterminer les lieux de points suivants :
+$$ \mbox{a) } \; |z|<2 \, ; \quad \quad
+   \mbox{b) } \; |z-1-i|\le 1 \, . $$
+\finexo
+
+
+\exo{ 114 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item] Soit $A$ et $B$ deux points distincts d'affixes $a$ et $b$.
+Donner une CNS portant sur l'affixe $z$ du point $M$ pour qu'on
+ait $M \in (AB)$.
+\item D\'eterminer les nombres $z\in\C$ tels que les points 
+d'affixes respectives
+$z$,$z^2$ et $z^4$ soient align\'es.
+\end{enumerate}
+\finexo
+
+
+\exo{ 115 , mozgova, 01/09/2005, 1-2, {}}
+Soient $z_1$ et $z_2$ deux nombres complexes tels que 
+$|z_1|<1$ et $|z_2|=1$. 
+Montrer que
+$\frac{z_2-z_1}{1-\bar{z_1}z_2}$ est de module 1.
+\finexo
+
+
+\exo{ 116 , mozgova, 01/09/2005, 1-2, {}}
+Soient $A$, $B$ et $C$ trois points d'affixes respectives $a$, $b$ et $c$. 
+Montrer que $ABC$ forme un triangle \'equilat\'eral
+$ssi$ $a+jb+j^2c=0$.
+ (On rappelle que $j$ d\'esigne classiquement
+la racine cubique de l'unit\'e de partie imaginaire strictement positive.)
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Ensembles}
+
+
+\exo{ 117 , mozgova, 01/09/2005, 1-2, {}}
+Soient $E=\{a,b\}$ et $F=\{1;2;3\}$. Dresser la liste de toutes les
+applications de $E$ dans $F$, puis celles de $F$ dans $E$.
+Dire lesquelles sont injectives, ou surjectives, ou bijectives.
+Dresser \'egalement la liste des \'el\'ements de
+${\cal P}(E)$ et ${\cal P}(F)$.
+\finexo
+
+
+
+
+\exo{ 118 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:E\rightarrow F$, $A\subset E$ et $B\subset F$.
+Montrer que $f(A\cap f^{-1}(B))=f(A)\cap B$.
+\finexo
+
+
+\exo{ 119 , mozgova, 01/09/2005, 1-2, {}}
+Soient $E$ et $F$ deux ensembles, ${\rm card}(E)=p$, ${\rm card}(F)=n$.
+Compter :
+\begin{enumerate}
+\item le nombre d'applications de $E$ dans $F$ ;
+\item le nombre d'applications injectives de $E$ dans $F$ ;
+\item le nombre d'applications strictement croissantes de $E$ dans $F$
+(on supposera $E$ et $F$ munis d'un ordre total).
+\end{enumerate} 
+\finexo
+
+
+\exo{ 120 , mozgova, 01/09/2005, 1-2, {}}
+\`A toute partie $A$ de $E$, on associe l'application
+$\varphi_A:E\rightarrow\{0\, ;1\}$, appel\'ee fonction caract\'eristique
+de $A$, d\'efinie par :\\
+$\forall x\in A$, $\varphi_A(x)=1$ et $\forall x\in E\setminus A$,
+$\varphi_A(x)=0$.
+
+Au moyen de $\varphi_A$ et $\varphi_B$, expliciter les fonctions
+caract\'eristiques de $\complement_EA$, $A\cap B$, $A\cup B$
+et $A\setminus B$ (si $B\subset A$).
+\finexo
+
+
+\exo{ 121 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E$ un ensemble de cardinal $n$. Montrer que ${\cal P}(E)$
+a $2^n$ \'el\'ements. 
+{(Indication : montrer que $A\mapsto\varphi_A$ est une bijection
+de ${\cal P}(E)$ dans ${\cal A}(E,\{0\, ;1\})$, l'ensemble des applications
+de $E$ dans $\{0\, ;1\}$)}
+\finexo
+
+
+\exo{ 122 , mozgova, 01/09/2005, 1-2, {}}
+Montrer que :
+\begin{enumerate}
+\item $(A\cap B)\cup C=(A\cup C)\cap(B\cup C)$ ;
+\item $\complement_E(A\cup B)=\complement_EA \cap \complement_EB$ ;
+\item $(A\cup B)\cap C=(A\cap C)\cup(B\cap C)$ ;
+\item $\complement_E(A\cap B)=\complement_EA \cup \complement_EB$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 123 , mozgova, 01/09/2005, 1-2, {}}
+Montrer par contraposition les assertions suivantes, $E$ \'etant
+un ensemble :
+\begin{enumerate}
+\item $\forall A,B\in{\cal P}(E)$, $(A\cap B=A\cup B)\Rightarrow A=B$ ;
+\item $\forall A,B,C\in{\cal P}(E)$, $(A\cap B=A\cap C \mbox{ et }
+A\cup B=A\cup C) \Rightarrow B=C$.
+\end{enumerate}
+\finexo
+
+
+
+
+
+\exo{ 124 , mozgova, 01/09/2005, 1-2, {}}
+
+Soit $f:\N\rightarrow\N$ d\'efinie par
+$f(n)=n$ si $n$ est pair, $f(n)=(n+1)/2$ si $n$ est impair.
+\'Etudier l'injectivit\'e et la surjectivit\'e de $f$.
+\finexo
+
+
+
+\exo{ 125 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:E\rightarrow F$ une application. Montrer que :
+\begin{enumerate}
+\item $f$ injective $\Longleftrightarrow$ $\exists h:F\rightarrow E$
+telle que $h\circ f={\rm Id}_E$ ;
+\item $f$ surjective $\Longleftrightarrow$ $\exists k:F\rightarrow E$
+telle que $f\circ k={\rm Id}_F$.
+\end{enumerate}
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Groupes, anneaux, corps}
+
+
+
+
+\exo{ 126 , mozgova, 01/09/2005, 1-2, {}}
+Sur $\R$, on d\'efinit la loi $*$ par :
+$a * b = a+b+ab$. 
+Montrer que $*$ est une loi interne, associative, commutative et
+poss\'edant un \'el\'ement neutre. 
+Montrer que $(\R\setminus\{-1\},*)$ est un groupe.
+R\'esoudre l'\'equation $2*3*x*5=5*3$.
+\finexo
+
+
+
+
+\exo{ 127 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f$ un morphisme de groupes de $(G,\,\circ)$ dans $(G',\,\bot)$.
+On note $e'$ l'\'el\'ement neutre de $(G',\,\bot)$.
+Montrer que $\{x\in G \; | \; f(x)=e'\}$ et $\{f(x) \; | \; x\in G\}$
+sont des groupes. On les appelle respectivement noyau et image de
+$f$, et on les note ${\rm Ker}(f)$ et ${\rm Im}(f)$.
+\finexo
+
+
+\exo{ 128 , mozgova, 01/09/2005, 1-2, {}}
+Montrer que tout sous-groupe de $\Z$ est du type $n\Z$, pour un certain
+$n\in\N$. 
+{ (Indication : utiliser la division euclidienne.)}
+\finexo
+
+
+\exo{ 129 , mozgova, 01/09/2005, 1-2, {}}
+Soit $G$ un groupe, et $H$ un sous-groupe. On d\'efinit
+sur $G$ une relation $\Gamma \subset G\times G$ en posant :\\[1ex]
+$$(x,y)\in\Gamma \; \Longleftrightarrow \; xy^{-1}\in H.$$
+
+Montrer que c'est une relation d'\'equivalence, et d\'efinir une
+bijection entre $H$ et la classe d'\'equivalence de chaque \'el\'ement
+de $G$. En d\'eduire que le nombre d'\'el\'ements de $H$ divise
+celui de $G$.
+\finexo
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Interrogation 1}
+
+
+
+\exo{ 130 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E$ un ensemble. Montrer que pour toutes parties  
+$A$, $B$, $C$ de $E$, on a :
+$$ A\cup (B-C) = (A\cup B)- (\complement_EA \cap C) $$
+
+\begin{correction}
+Rappelons que pour toutes parties $A$, $B$ et $C$ de $E$, on a 
+$\complement_E\complement_EA=A$ et
+$A\cup(B\cap C)=(A\cup B)\cap(A\cup C)$. On obtient alors :
+\begin{eqnarray*}
+(A\cup B)- (\complement_EA \cap C) & = & 
+        (A\cup B) \cap \complement_E (\complement_EA \cap C) \\
+  & = & (A\cup B) \cap (\complement_E\complement_EA \cup \complement_EC) \\
+  & = & (A\cup B) \cap (A \cup \complement_EC) \\
+  & = & A \cup (B \cap \complement_EC) \\
+  & = & A \cup (B-C) \\
+\end{eqnarray*}
+\end{correction}
+\finexo
+
+
+\exo{ 131 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R^2 \rightarrow \R^2$ d\'efinie par
+$f(x,y)=(2x+y,x+y)$. 
+
+$f$ est-elle injective ? surjective ? bijective ? 
+
+Soit $A=\{(2;1)\}$ et $B=\{(x,y)\in\R^2 \; | \; y=0\}$ deux parties de $\R^2$.
+D\'eterminer $f(B)$, $f^{-1}(A)$,
+$f(\R^2)$ et $f^{-1}(\R^2)$.
+
+\begin{correction}
+Soit $(u,v)\in\R^2$ : alors
+$$ f(x,y) = (u,v) \Leftrightarrow \left\{ \begin{array}{lcl}
+   2x+y & = & u \\ x+y & = & v \end{array} \right.
+   \Leftrightarrow \left\{ \begin{array}{lcl} x & = & u-v \\
+   y & = & 2v-u \end{array} \right. $$
+Donc pour tout $(u,v)\in\R^2$, il EXISTE un UNIQUE couple $(x,y)\in\R^2$
+tel que $f(x,y)=(u,v)$. Cela signifie \`a la fois que $f$ est
+injective ET surjective. Donc $f$ est bijective.
+Donc on peut imm\'ediatement dire que $f(\R^2)=\R^2$ (c'est la surjectivit\'e)
+et $f^{-1}(\R^2)=\R^2$ (ce qui est toujours vrai pour une application
+quelconque !
+
+
+On a vu que $f$ est bijective, et sa r\'eciproque, notons-la $f^{-1}$,
+est donn\'ee par $f(x,y)=(x-y,2y-x)$. De sorte que
+$f^{-1}(A)=\{f^{-1}(2;1)\}=\{(2-1;2-2)\}$ est le singleton $(1;0)$. \\
+$B=\{(x,0) \; | \; x\in\R\}$, donc
+$f(B)=\{f(x,0) \; | \; x\in\R\}=\{(2x,x) \; | \; x\in\R\}
+ =\{(x,y)\in\R^2 \; | \; y=x/2$ : c'est la droite d'\'equation $x-2y=0$.
+\end{correction}
+\finexo
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Interrogation 2}
+
+
+\exo{ 132 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E$ un ensemble. Si $A$ et $B$ sont deux parties de $E$,
+montrer que
+$$ (A\cup B)-(A\cap B) = (A-B) \cup (B-A) \, . $$ 
+
+\begin{correction}
+\begin{enumerate}
+\item[{$\subset$}] Soit $x\in (A\cup B)-(A\cap B)$, i.e.
+$x\in A\cup B$ et $x\notin A\cap B$. \\
+Si $x\in A$, alors $x\notin B$, car
+$x\in B \Rightarrow x\in A\cap B$ : contradiction.
+Donc $x\in A-B$, donc $x\in (A-B) \cup (B-A)$. \\
+De m\^eme, si $x\in B$, alors $x\notin A$, car
+$x\in A \Rightarrow x\in A\cap B$ : contradiction.
+Donc $x\in B-A$, donc $x\in (A-B) \cup (B-A)$.
+\item[{$\supset$}]
+Si $x\in A-B$, alors $x\in A \Rightarrow x\in A\cup B$,
+et $x\notin B \Rightarrow x\notin A\cap B$
+(car $x\in A\cap B \Rightarrow x\in B$).
+Donc $x\in (A\cup B)-(A\cap B)$. D'o\`u
+$A-B \subset (A\cup B)-(A\cap B)$. \\
+On a de la m\^eme mani\`ere $B-A \subset (A\cup B)-(A\cap B)$.
+Donc la r\'eunion $(A-B) \cup (B-A) \subset (A\cup B)-(A\cap B)$.
+\end{enumerate}
+\end{correction}
+
+\finexo
+
+
+\exo{ 133 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:E\rightarrow F$ une application, et $A\subset E$.
+Montrer que $A \subset f^{-1}(f(A))$. Montrer qu'il y a \'egalit\'e
+si $f$ est injective. Donner un contre-exemple \`a l'\'egalit\'e
+lorsque $f$ n'est pas injective.
+
+\begin{correction}
+Soit $x\in A$ : alors $f(x)\in f(A)$, donc $x\in f^{-1}(f(A))$.
+Ainsi on a $A \subset f^{-1}(f(A))$. \\
+Supposons $f$ injective, et soit $x\in f^{-1}(f(A))$.
+Alors $f(x)\in f(A)$, donc $\exists \, a\in A$ tel que $f(x)=f(a)$.
+Mais $f$ est injective, donc $x=a$, donc $x\in A$.
+D'o\`u $f^{-1}(f(A)) \subset A$. Il y a donc \'egalit\'e. \\
+Consid\'erons $f:\R\rightarrow\R$ d\'efinie par $f(x)=x^2$
+et soit $A=[0;1]$ : $f(A)=[0;1]$ et $f^{-1}(f(A))=f^{-1}([0;1])=[-1;1]$,
+donc $A \neq f^{-1}(f(A))$.
+\end{correction}
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\part{Algèbre (S2 sm 2002-2003)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Espaces et sous-espaces vectoriels, somme, suppl\'ementaire}
+
+
+\exo{ 134 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Montrer que l'ensemble ${\cal F}(\R,\R)$
+des fonctions de $\R$ dans $\R$ est un $\R$-espace vectoriel.
+\item Les sous-ensembles suivants de ${\cal F}(\R,\R)$
+sont-ils des sous-espaces vectoriels ?
+\begin{enumerate}
+\item L'ensemble des fonctions born\'ees.
+\item L'ensemble des fonctions non born\'ees.
+\item L'ensemble des fonctions continues.
+\item L'ensemble des fonctions positives.
+\item L'ensemble des fonctions qui s'annulent en 0.
+\item L'ensemble des fonctions p\'eriodiques.
+\item L'ensemble des fonctions qui tendent vers 0 en $+\infty$.
+\item L'ensemble des fonctions $f$ continues telles que
+$\int_0^1 f(x)dx=0$.
+\end{enumerate}
+\end{enumerate}
+\finexo
+
+
+\exo{ 135 , mozgova, 01/09/2005, 1-2, {}}
+On consid\`ere $\R^{\N}$, l'espace vectoriel (sur $\R$) des suites r\'eelles.
+Dites lesquels, parmi les sous-ensembles suivants, sont des sous-espaces
+vectoriels :
+\begin{enumerate}
+\item $\{ \mbox{suites r\'eelles born\'ees} \}$
+\item $\{ \mbox{suites r\'eelles convergentes} \}$
+\item $\{ (u_n) \in \R^{\N} \; | \; u_0=a \}, \; a \in \R$
+\item $\{ (u_n) \in \R^{\N} \; | \; u_{n+1}=3 \, u_n \}$
+\item $\{ (u_n) \in \R^{\N} \; | \; u_{n+2}=u_{n+1}-u_n \}$
+\item[e) ] $\{ (u_n) \in \R^{\N} \; | \; u_{n+1}=u_n^2 \}$
+\end{enumerate}
+\finexo
+
+
+\exo{ 136 , mozgova, 01/09/2005, 1-2, {}}
+On consid\`ere le $\R$-espace vectoriel $\R[X]$ des polyn\^omes \`a
+coefficients r\'eels. 
+\begin{enumerate}
+\item $\R_3[X]  = \{ P \in \R[X] \; | \; {\rm deg}(P) \le 3 \}$ 
+est-il un sous-espace vectoriel ?
+\item $E = \{ P \in \R[X] \; | \; {\rm deg}(P) = 3 \}$
+est-il un sous-espace vectoriel ?
+\item D\'eterminer le plus petit sous-espace vectoriel de $\R[X]$
+contenant $E$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 137 , mozgova, 01/09/2005, 1-2, {}}
+Parmi
+les sous-ensembles suivants, trouver ceux qui sont des sous-espaces
+vectoriels :
+\begin{flushleft}\begin{tabular}{l}
+$E_1=\{(x,y)\in\R^2 \, ; \, x^2+y^2=1\}$ \\
+$E_2=\{(x,y)\in\R^2 \, ; \, x+y=1\}$ \\
+$E_3=\{(x,y)\in\R^2 \, ; \, 2x+y=0\}$ \\
+$E_4=\{(x,y,z)\in\R^3 \, ; \, x=y=2z\}$ \\
+$E_5=\{(x,y,z)\in\R^3 \, ; \, x=0\}$ \\
+$E_6=E_4\cup E_5$ \\
+$E_7=E_4\cap E_5$ \\
+$E_8=\{(x,y,z,t)\in\R^4 \, ; \, x+y-z=0 \mbox{ et } x=t\}$ \\
+$E_9=\{P\in\R_2[X] \, ; \, P(3)=0\}$ \\
+$E_{10}=\{P\in\R[X] \, ; \, d^{\circ}P \ge 2\}$ \\
+\end{tabular}\end{flushleft}
+\finexo
+
+
+\exo{ 138 , mozgova, 01/09/2005, 1-2, {}}
+Les
+ensembles suivants, munis de l'addition et de la multiplication par
+un r\'eel, sont-ils des espaces vectoriels ?
+\begin{enumerate}
+\item $E=\{ (x,y,z) \in \R^3 \; | \; x-y+2z=0 \}$ ;
+\item $E=\{ (x,y,z) \in \R^3 \; | \; x-y+2z=1 \}$ ;
+\item $E=\{ (x,y,z) \in \R^3 \; | \; \left\{ \begin{array}{l}
+  x-y+z=0 \\ x+y-z=0 \end{array} \right. \}$ ;
+\item $E=\{ (x,y,z) \in \R^3 \; | \; \left\{ \begin{array}{l}
+  x-y+z=0 \\ x+y-z=1 \end{array} \right. \}$ ;
+\item L'ensemble des matrices $2 \times 5$ \`a coefficients r\'eels ;
+\item $\R_2[X]$ l'ensemble des polyn\^omes \`a coefficients r\'eels
+de degr\'e au plus $2$ ;
+\item L'ensemble des polyn\^omes \`a coefficients r\'eels
+de degr\'e exactement $2$ ;
+\item $E=\{ P(X) \in \R^2[X] \; | \; P'(1)=0 \}$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 139 , mozgova, 01/09/2005, 1-2, {}}
+Soit
+$E$ un espace vectoriel, $F$ et $G$ deux sous-espaces vectoriels.
+\begin{enumerate}
+\item Montrer que $F+G$ et $F \cap G$ sont des espaces vectoriels.
+\item $F \cup G$ est-il un espace vectoriel ?
+\end{enumerate}
+\finexo
+
+
+\exo{ 140 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Soit ${\cal F}(\R,\R)$ l'espace vectoriel des
+fonctions de $\R$ dans $\R$.
+Montrer que les sous-ensembles ${\cal F}_p(\R,\R)$
+(fonctions paires) et ${\cal F}_i(\R,\R)$ (fonctions impaires)
+sont des sous-espaces vectoriels suppl\'ementaires
+dans ${\cal F}(\R,\R)$.
+\item Expliciter la d\'ecomposition de la fonction exponentielle
+sous la forme $f+g$ avec $f\in{\cal F}_p(\R,\R)$ et
+$g\in{\cal F}_i(\R,\R)$. Idem avec $h(x)=x^4+2x^3-1$, et
+$k(x)=\sin(x^2)-2\cos(x^3)$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 141 , mozgova, 01/09/2005, 1-2, {}}
+Soit
+$F=\{(x,y,z)\in\R^3 \, | \, x+y+z=0\}$ et
+$G=\{(x,y,z)\in\R^3 \, | \, x-y=0 \mbox{ et } z=0\}$. Montrer
+que $F$ et $G$ sont deux sous-espaces vectoriels suppl\'ementaires
+de $\R^3$.
+\finexo
+
+
+\exo{ 142 , mozgova, 01/09/2005, 1-2, {}}
+Soit
+$F=\{(x,y,z)\in\R^3 \, | \, x+y+z=0\}$,
+$G=\{(x,y,z)\in\R^3 \, | \, x=y=z\}$.
+\begin{enumerate}
+\item Montrer que $F$ et $G$ sont des sous-espaces vectoriels
+de $\R^3$. D\'eterminer la dimension de $F$ et celle de $G$.
+\item Montrer que $\R^3=F \oplus G$.
+\item Montrer que 
+$$ H=\{(x_1,x_2,\ldots,x_n)\in\R^n \, | \, x_1+x_2+\cdots+x_n=0\} $$
+est un sous-espace vectoriel de $\R^n$. Quelle est sa dimension ?
+D\'eterminer un suppl\'ementaire de $H$ dans $\R^n$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 143 , mozgova, 01/09/2005, 1-2, {}}
+Soit
+$E_1$ le sous-espace vectoriel de $\R^4$ engendr\'e par $(1;2;0;1)$
+et $(0;1;1;3)$. Soit $E_2$ le sous-espace vectoriel de $\R^4$
+engendr\'e par $(1;1;1;0)$.
+\begin{enumerate}
+\item D\'eterminer $E_1\cap E_2$.
+\item Donner une base de $E_1+E_2$.
+\end{enumerate}
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Applications lin\'eaires, image et noyau}
+
+
+\exo{ 144 , mozgova, 01/09/2005, 1-2, {}}
+Parmi les applications suivantes, indiquer lesquelles sont lin\'eaires
+et lesquelles ne le sont pas : \\
+\begin{tabular}{ll}
+$f_1 : \R \rightarrow \R \, , \; x \mapsto 3x$ &
+$f_5 : \R^2 \rightarrow \R^2 \, , \; (x,y) \mapsto (x+y \, , \, xy)$ \\
+$f_2 : \R \rightarrow \R \, , \; x \mapsto 3x+2$ &
+$f_6 : \R^2 \rightarrow \R^3 \, , \; (x,y) \mapsto (x+y \, , \, x-y \, , \, 2x)$ \\
+$f_3 : \R \rightarrow \R \, , \; x \mapsto {\rm ln}(x)$ &
+$f_7 : \R^3 \rightarrow \R^2 \, , \; (x,y,z) \mapsto (x+y \, , \, z \, , \, x+1)$ \\
+$f_4 : \R \rightarrow \R \, , \; x \mapsto |x| $ &
+$f_8 : \R^2 \rightarrow \R \, , \; (x,y) \mapsto x {\rm e}^y$ \\
+\end{tabular}
+\finexo
+
+
+\exo{ 145 , mozgova, 01/09/2005, 1-2, {}}
+Soient
+${f :}{\R^3}{\rightarrow}{\R^3}, {(x,y,z)}{\mapsto}{(x \, , \, y \, , \, 0)}$, 
+$${g :}{\R^2}{\rightarrow}{\R^3}, {(x,y)}{\mapsto}{(x-y \, , \, x+y \, , \, x+2y)} \; \mbox{ et } \;
+   {h :}{\R^3}{\rightarrow}{\R}{(x,y,z)}{\mapsto}{x-3y+2z} \, . $$
+\begin{enumerate}
+\item Montrer que $f$, $g$ et $h$ sont lin\'eaires.
+\item D\'eterminer noyau et image dans chaque cas.
+\end{enumerate}
+\finexo
+
+
+\exo{ 146 , mozgova, 01/09/2005, 1-2, {}}
+Soit $(e_1,e_2,e_3,e_4)$ la base canonique de $\R^4$
+et $f$ l'application lin\'eaire de $\R^4$ dans lui-m\^eme
+d\'efinie par
+$f(e_1)=3e_1+e_2+e_3+e_4$,
+$f(e_2)=e_1+e_2-e_3+e_4$,
+$f(e_3)=e_1-e_2+e_3-e_4$ et
+$f(e_4)=e_1+e_2-e_3+e_4$.
+\begin{enumerate}
+\item Calculer $f(x,y,z,t)$ pour $(x,y,z,t) \in \R^4$.
+\item D\'eterminer ${\rm Ker}(f)$.
+\item Soit $F={\rm Vect}(e_3,e_4)$. $F$ et ${\rm Ker}(f)$
+sont-ils suppl\'ementaires ?
+\end{enumerate}
+\finexo
+
+
+\exo{ 147 , mozgova, 01/09/2005, 1-2, {}}
+Montrer que les applications usuelles suivantes : sym\'etrie,
+projection, homoth\'etie, rotation sont lin\'eaires.
+D\'eterminer leur image et noyau.
+\finexo
+
+
+\exo{ 148 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E_1$ la droite de $\R^2$ engendr\'ee par $(1;1)$,
+$E_2$ celle engendr\'ee par $(1;-1)$. Exprimer :
+\begin{enumerate}
+\item la projection suivant $E_1$ parall\`element \`a $E_2$ ;
+\item la projection suivant $E_2$ parall\`element \`a $E_1$ ;
+\item la sym\'etrie par rapport \`a $E_1$ parall\`element \`a $E_2$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 149 , mozgova, 01/09/2005, 1-2, {}}
+Soient $F$ et $G$ deux sous-espaces vectoriels de $E$.
+Montrer que l'application :
+$$ \begin{array}{rcccc}
+   s & : & F \times G & \rightarrow & E \\
+     &   & (x,y)      & \mapsto     & x+y \\
+   \end{array} $$
+est lin\'eaire. Montrer ensuite que :
+\begin{enumerate}
+\item $s$ est injective ssi $F \cap G = \{0\}$ ;
+\item $s$ est surjective ssi $F+G=E$ ;
+\item $s$ est un isomorphisme ssi $F\oplus G=E$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 150 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E$ un espace vectoriel, et $f$ un endomorphisme de $E$.
+\begin{enumerate}
+\item Montrer que
+${\rm Ker}(f)={\rm Ker}(f^2) \Leftrightarrow {\rm Ker}(f) \cap {\rm Im}(f)
+ =\{0\}$.
+\item Montrer que
+${\rm Im}(f)={\rm Im}(f^2) \Leftrightarrow {\rm Ker}(f) + {\rm Im}(f)
+ =E$.
+\item Montrer que si $E$ est de dimension finie, on a
+$$ {\rm Ker}(f)={\rm Ker}(f^2) \Leftrightarrow {\rm Im}(f)={\rm Im}(f^2)
+   \Leftrightarrow {\rm Ker}(f) \oplus {\rm Im}(f)=E \, . $$
+(votre enseignant de TD pourra vous donner des contre-exemples en
+dimension infinie)
+\end{enumerate}
+\finexo
+
+
+\exo{ 151 , mozgova, 01/09/2005, 1-2, {}}
+On consid\`ere l'\'equation diff\'erentielle
+$$ (E) \quad x^2y''(x)+2xy'(x)-12y(x)=0 $$
+et l'application
+$ {\varphi : }{\R_3[X]}{\rightarrow}{\R[X]}, {P(X)}{\mapsto}{X^2
+   P''(X)+2XP'(X)-12P(X)} $
+\begin{enumerate}
+\item Montrer que $\varphi$ est un endomorphisme de $\R_3[X]$.
+Calculer 
+les images par $\varphi$ des vecteurs de la
+base $(1,X,X^2,X^3)$.
+\item D\'eterminer ${\rm Ker}(\varphi)$.
+\item Donner une solution particuli\`ere (non nulle)
+$y_0$ de $E$.
+\item R\'esoudre $(E)$ sur $]0;+\infty[$ (indication :
+poser $y(x)=y_0(x) z(x)$).
+\end{enumerate}
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Famille libre, g\'en\'eratrice, base, dimension}
+
+\exo{ 152 , mozgova, 01/09/2005, 1-2, {}}
+Consid\'erons un espace vectoriel. La famille compos\'ee du seul vecteur nul 
+est-elle libre ?
+\finexo
+
+
+\exo{ 153 , mozgova, 01/09/2005, 1-2, {}}
+Montrer
+que les vecteurs $(1,1)$, $(-1,1)$ et $(1,2)$ de $\R^2$ sont deux
+\`a deux ind\'ependants.
+
+Montrer que ces vecteurs sont li\'es, et trouver une combinaison
+lin\'eaire nulle non triviale entre ces vecteurs.
+\finexo
+
+
+\exo{ 154 , mozgova, 01/09/2005, 1-2, {}}
+Donner
+un exemple d'une famille de 3 vecteurs $(u_1,u_2,u_3)$ de $\R^3$
+qui soit li\'ee, mais telle que $u_1$ ne s'exprime pas comme
+combinaison lin\'eaire de $u_2$ et $u_3$.
+\finexo
+
+
+\exo{ 155 , mozgova, 01/09/2005, 1-2, {}}
+On
+consid\`ere les vecteurs $u_1=(1,-1,1)$, $u_2=(0,1,1)$, $u_3=(1,1,3)$
+et $u_4=(1,0,1)$ de $\R^3$. Montrer que $(u_1,u_2,u_4)$ forme
+une base de $\R^3$ et d\'eterminer les coordonn\'ees du vecteur
+$u_3$ dans cette base.
+\finexo
+
+
+\exo{ 156 , mozgova, 01/09/2005, 1-2, {}}
+Dans l'espace vectoriel $\R^5$, on consid\`ere les vecteurs
+$U,V_1,V_2,V_3,V_4,V_5$ d\'efinis par
+$U=(0;0;-2;2;2)$, $V_1=(1;0;1;1;0)$,
+$V_2=(1;1;0;2;0)$, $V_3=(1;1;2;3;1)$,
+$V_4=(1;1;3;0;2)$ et $V_5=(0;1;0;0;3)$.
+Existent-ils des r\'eels $x_1,x_2,x_3,x_4,x_5$ tels que
+$$ U = x_1V_1+x_2V_2+x_3V_3+x_4V_4+x_5V_5 \; ? $$
+Sont-ils d\'etermin\'es de mani\`ere unique ? Expliquer pourquoi.
+\finexo
+
+
+\exo{ 157 , mozgova, 01/09/2005, 1-2, {}}
+Montrer
+que $\R_2[X]$ admet pour base la famille $(1,X,X^2)$.
+Montrer que la famille $(1,X+1,X^2+X+1)$ est \'egalement une base
+de $\R_2[X]$.
+\finexo
+
+
+\exo{ 158 , mozgova, 01/09/2005, 1-2, {}}
+Donner
+une base des sous-espaces vectoriels de $\R^3$ suivants :
+\begin{enumerate}
+\item $E=\{ (x,y,z) \in \R^3 \; | \; x-y+2z=0 \}$ ;
+\item $E=\{ (x,y,z) \in \R^3 \; | \; \left\{ \begin{array}{l}
+  x-y+z=0 \\ x+y-z=0 \end{array} \right. \}$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 159 , mozgova, 01/09/2005, 1-2, {}}
+Soit
+$F$ le sous-espace vectoriel de $\R^3$ engendr\'e par les vecteurs
+$v_1=(0;1;2)$ et $v_2=(1;2;3)$.
+\begin{enumerate}
+\item[1.] Quelle est la dimension de $F$ ?
+\item[2.] Donner une condition n\'ecessaire et suffisante pour
+que $(x,y,z)$ soit un \'el\'ement de $F$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 160 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Montrer que la famille
+$$ \big\{ (1;1;1;0) \, , \; (1;0;1;1) \, , \; (1;0;0;1) \big\} $$
+est libre dans $\R^4$. Est-ce une base ?
+\item Soient 
+\begin{eqnarray*}
+{\cal B}_1 & = & \big\{ (1;1;1), \, (1;-1;1), \, (1;1;-1) \big\} \\
+{\cal B}_2 & = & \big\{ (1;1;0), \, (1;0;1), \, (0;1;1) \big\} \\
+\end{eqnarray*}
+Montrer que ${\cal B}_1$ et ${\cal B}_2$ sont des bases de $\R^3$ ;
+exprimer le vecteur $X=(x;y;z)$ dans la base ${\cal B}_1$ et
+dans la base ${\cal B}_2$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 161 , mozgova, 01/09/2005, 1-2, {}}
+Soit $(u,v,w)$ trois vecteurs d'un $\K$-espace vectoriel $E$.
+Si $(u,v,w)$ est libre, que peut-on dire de :
+$(u,u+v,u+v+w)$ ; $(u+v,v+w,u+w)$ ; $(u-v,v-w,w-u)$ ?
+Et si $(u,v,w)$ est li\'ee ?
+\finexo
+
+
+\exo{ 162 , mozgova, 01/09/2005, 1-2, {}}
+Soit (pour $n\in\N$) $f_n:\R\rightarrow\R$ la fonction d\'efinie par
+$f_n(x)={\rm e}^{nx}$.
+Montrer que pour tout $n\in\N$,
+$(f_0,\ldots,f_n)$ est une famille libre dans l'espace
+vectoriel des fonctions r\'eelles de la variable r\'eelle.
+\finexo
+
+
+\exo{ 163 , mozgova, 01/09/2005, 1-2, {}}
+Soit $n \in \N$ et 
+$\R_n[X]$ l'espace vectoriel des polyn\^omes
+de degr\'e $\le n$. Soit $(P_0,\ldots,P_n)$ une famille de
+$(n+1)$ polyn\^omes
+telle que ${\rm deg}(P_i)=i$ pour $0 \le i \le n$ (donc $P_0$
+est un polyn\^ome constant non nul).
+Montrer que $(P_0,\ldots,P_n)$ est une base de $\R_n[X]$.
+\finexo
+
+
+\exo{ 164 , mozgova, 01/09/2005, 1-2, {}}
+Soient les polyn\^omes de degr\'e 3 suivants :
+$P_0=(X-1)(X-2)(X-3)$,
+$P_1=X(X-2)(X-3)$,
+$P_2=X(X-1)(X-3)$,
+$P_3=X(X-1)(X-2)$.
+Montrer que $(P_0,P_1,P_2,P_3)$ est une base de $\R_3[X]$.
+\finexo
+
+
+\exo{ 165 , mozgova, 01/09/2005, 1-2, {}}
+{\it (Polyn\^omes d'interpolation de Lagrange)} \hspace{1em}
+Soient $(a_0,\ldots,a_n)\in\R^{n+1}$ et
+$(l_0,\ldots,l_n)\in\R^{n+1}$. 
+Introduisons la notation suivante pour $0 \le i \le n$ : 
+$$ (X-a_0)\ldots\widehat{(X-a_i)}\ldots(X-a_n)
+   =\frac{(X-a_0)\ldots\ldots(X-a_n)}{X-a_i} \, . $$ 
+Autrement dit,
+le terme sous le chapeau n'appara\^{\i}t pas dans la liste.
+A titre d'exemple, 
+$(X-a_0)\ldots\widehat{(X-a_2)}\ldots(X-a_4)=(X-a_0)(X-a_1)(X-a_3)(X-a_4)$.
+Avec ce m\^eme principe de notation, posons 
+$$ P_i(X)=\frac{(X-a_0)\ldots\widehat{(X-a_i)}\ldots(X-a_n)}{(a_i-a_0)\ldots\widehat{(a_i-a_i)}\ldots(a_i-a_n)} \, . $$
+Finalement, soit $P(X)=\sum_{i=0}^n \; l_i\cdot  P_i(X)$.
+\begin{enumerate}
+\item Calculer $P(a_i)$ (pour $0 \le i \le n$). 
+\item Montrer que la famille $(P_0,\ldots,P_n)$ est une base de
+$\R_n[X]$.
+\end{enumerate}
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Matrices : g\'en\'eralit\'es}
+
+
+\exo{ 166 , mozgova, 01/09/2005, 1-2, {}}
+On consid\`ere les matrices :
+$ A=\left(\begin{array}{rrr} 1&2&1 \end{array}\right) , \;
+   B=\left(\begin{array}{r} 1\\-1\\0 \end{array}\right) , \; $
+$$ C=\left(\begin{array}{rr} 1&-1\\0&1 \end{array}\right) , \;
+   D=\left(\begin{array}{rrr} 0&1&-1\\1&1&0\\0&1&0 \end{array}\right) , \;
+   E=\left(\begin{array}{rr} 1&0\\0&1\\-1&-1 \end{array}\right) \; 
+   \mbox{ et } \;
+   F=\left(\begin{array}{rrr} 1&1&0\\0&1&1 \end{array}\right) \, . $$
+\begin{enumerate}
+\item Effectuer tous les produits de ces matrices deux \`a deux
+lorsqu'ils existent.
+\item Calculer si possible $A+2B$, $2A+\transp{B}$, $\transp{A}+3B$,
+$EFC$, $EFD$, $FEC$, $ADB$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 167 , mozgova, 01/09/2005, 1-2, {}}
+On consid\`ere dans ${\cal M}_n(\R)$ les matrices $A$ et $B$
+d\'efinies par $A=(a_{ij})_{1 \le i,j \le n}$ avec
+$a_{ij}=i+j$ et $B=(b_{ij})_{1 \le i,j \le n}$ avec
+$b_{ij}=i-j$. Calculer le terme g\'en\'eral des matrices
+$C=A-B$ et $D=AB$.
+\finexo
+
+
+\exo{ 168 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f$ l'application lin\'eaire de $\R^4$ dans $\R^3$ d\'efinie par :
+$f(x,y,z,t)=(x+t,x+y+t,y+z+t)$.
+\begin{enumerate}
+\item Ecrire la matrice $A$ de $f$ relativement aux bases
+canoniques $\{e_1,e_2,e_3,e_4\}$ de $\R^4$ et
+$\{e_1',e_2',e_3'\}$ de $\R^3$.
+\item Calculer la matrice $B$ de $f$ dans les bases
+$\{u_1,u_2,u_3,u_4\}$ de $\R^4$ et $\{v_1,v_2,v_3\}$ de $\R^3$
+d\'efinies par
+$u_1=e_1+e_2+e_3+e_4 \; ; \; u_2=e_1+e_2+e_3 \; ; \;
+   u_3=e_1+e_2 \; ; \; u_4=e_1 \; ; $
+$ v_1=e_3' \; ; \; v_2=e_2'+e_3' \; ; \;
+   v_3=e_1'+e_2'+e_3' \, . $
+\end{enumerate}
+\finexo
+
+
+\exo{ 169 , mozgova, 01/09/2005, 1-2, {}}
+Montrer que les applications suivantes sont lin\'eaires. D\'eterminer
+leur noyau et leur image et \'ecrire dans chaque cas la matrice
+correspondante rapport\'ee aux bases canoniques.
+\begin{enumerate}
+\item $f : \R^3 \rightarrow \R^3 \, ; \; (x,y,z) \mapsto (x,y,0)$
+\item $g : \R^2 \rightarrow \R^3 \, ; \; (x,y) \mapsto (x-y,x+y,x+2y)$
+\item $h : \R^3 \rightarrow \R \, ; \; (x,y,z) \mapsto x-3y+2z$
+\item $\theta : \R^3[X] \rightarrow \R^3[X] \, ; \; P \mapsto P'$
+(polyn\^ome d\'eriv\'e).
+\end{enumerate}
+\finexo
+
+
+\exo{ 170 , mozgova, 01/09/2005, 1-2, {}}
+Soient $f$, $g$ et $h$ les applications lin\'eaires de $\R^3$ dans
+$\R^2$ ou de $\R^2$ dans $\R^3$ repr\'esent\'ees par les matrices respectives, dans les bases
+canoniques :
+$$ A=\left( \begin{array}{ccc} -1 & 1 & 0 \\ 1 & 1 & 2 \end{array} \right)
+   , \;
+   B=\left( \begin{array}{ccc} 1 & 0 & 1 \\ 2 & 1 & 0 \end{array} \right) 
+   , \;
+   C=\left( \begin{array}{cc} 2&3\\-1&0\\1&2 \end{array} \right) \, . $$
+\begin{enumerate}
+\item Calculer l'image d'un vecteur $X=(x,y,z)$ par
+les applications suivantes :
+$f$ ; $g$ ; $f+g$ ; $2g$ et $f+2g$.
+\item Ecrire, lorsqu'elles ont un sens, les matrices dans les bases
+canoniques des applications suivantes : $f+h$ ; $f \circ g$ ; $f \circ h$ ; $h \circ f$ ;
+$g \circ h$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 171 , mozgova, 01/09/2005, 1-2, {}}
+Soit
+$A=\frac{1}{3}\left(\begin{array}{rrr} 2&-1&-1\\-1&2&-1\\-1&-1&2
+ \end{array}\right)$
+consid\'er\'ee comme matrice d'un endomorphisme de $\K^3$.
+En d\'eterminer l'image et le noyau. Montrer qu'il s'agit d'un
+projecteur.
+\finexo
+
+
+\exo{ 172 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E=F \oplus F'$, avec $F \neq 0$ et $F' \neq 0$.
+Prendre une base ${\cal B}$ de $F$, une base ${\cal B}'$ de $F'$
+et notons ${\cal C}$ la base de $E$ obtenue par "r\'eunion"
+de ${\cal B}$ et ${\cal B}'$. Notons $P$ le projecteur (de $E$)
+sur $F$ parall\`element \`a $F'$, et $S$ la sym\'etrie par rapport
+\`a $F$ parall\`element \`a $F'$. Donner les matrices
+$M_{\cal C}(P)$ et $M_{\cal C}(S)$ ainsi que le polyn\^ome
+caract\'eristique de $P$ et de $S$.
+\finexo
+
+
+\exo{ 173 , mozgova, 01/09/2005, 1-2, {}}
+Soit $L : \R^3 \rightarrow \R^3$ l'application lin\'eaire d\'efinie
+par $L(x,y,z) = ( x+2y-z \, , \, y+z \, , \, x+y-2z)$.
+\begin{enumerate}
+\item Ecrire la matrice associ\'ee \`a $L$ dans la base canonique
+de $\R^3$.
+\item Trouver une base et d\'eterminer la dimension de chacun des
+sous-espaces vectoriels suivants : ${\rm Ker}(L)$, ${\rm Im}(L)$ et
+${\rm Ker}(L) \cap {\rm Im}(L)$.
+\item D\'eterminer $L \circ L = L^2$ et $L \circ L \circ L = L^3$.
+Quelle est la matrice de $L^{16}$ dans la base canonique ?
+\end{enumerate}
+\finexo
+
+
+\exo{ 174 , mozgova, 01/09/2005, 1-2, {}}
+Soit $u : \R^4 \rightarrow \R^3$ lin\'eaire, de matrice
+$\left( \begin{array}{cccc} -11 & 7 & 0 & 3 \\ 0 & 1 & 11 & 2 \\ 1 & 0 & 7 & 1 \end{array} \right)$
+dans les bases canoniques de $\R^4$ et $\R^3$.
+\begin{enumerate}
+\item Quel est le rang de $u$ ? Donner une base de ${\rm Im}(u)$.
+\item Calculer ${\rm dim}\big({\rm Ker}(u) \big)$. Donner une base de ${\rm Ker}(u)$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 175 , mozgova, 01/09/2005, 1-2, {}}
+Soit l'application $\varphi : \R_3[X] \rightarrow \R_3[X]$ d\'efinie
+par $\varphi(P)(X)=P(X+2)-P(X)$.
+\begin{enumerate}
+\item Montrer que $\varphi$ est un endomorphisme de $\R_3[X]$.
+\item D\'eterminer la matrice de $\varphi$ dans la base canonique
+de $\R_3[X]$.
+\item D\'eterminer ${\rm Ker}(\varphi)$ et ${\rm Im}(\varphi)$.
+\item D\'eterminer $P\in\R_3[X]$ tel que $\varphi(P)=X(X+1)$
+et $P(1)=0$, puis \'ecrire $P$ comme produit de facteurs du premier
+degr\'e.
+\item  Donner une expression condens\'ee de la valeur de la somme
+$$ 1 . 2 + 3 . 4 + 5 . 6 + \ldots + (2n+1)(2n+2) \, . $$
+\end{enumerate}
+\finexo
+
+
+\exo{ 176 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E=R^4$, $f_1=(1,1,1,0)$, $f_2=(0,0,0,1)$ et
+$E_1$ le sous-espace vectoriel de $E$ engendr\'e par $f_1$ et $f_2$.
+\begin{enumerate}
+\item Donner la matrice (dans la base canonique) de la projection orthogonale sur $E_1$.
+\item Donner la matrice (dans la base canonique) de la sym\'etrie orthogonale par rapport \`a $E_1$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 177 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f$ l'endomorphisme de $\R^2$ ({\it i.e.} l'application lin\'eaire de $\R^2$ dans $\R^2$)
+de matrice $\left( \begin{array}{cc} 1 & - \sqrt{3} \\ \sqrt{3} & 1 \end{array}
+\right)$ dans la base canonique ${\cal B}=(i,j)$ de $\R^2$.
+\begin{enumerate}
+\item Quel est l'angle entre les vecteurs $i$ et $f(i)$ ?
+\item Quel est l'angle entre les vecteurs $j$ et $f(j)$ ?
+\item D\'ecrire $f$ comme la compos\'ee (commutative) de deux transformations simples.
+\end{enumerate}
+\finexo
+
+
+\exo{ 178 , mozgova, 01/09/2005, 1-2, {}}
+Soient $A=\left(\begin{array}{ccc} 1&0&1\\0&0&0\\1&0&1 \end{array}\right)$
+et
+$B=\left(\begin{array}{ccc} 1&1&1\\1&1&1\\1&1&1 \end{array}\right)$.
+Calculer $A^p$ et $B^p$ ($p\in\N$). 
+\finexo
+
+
+\exo{ 179 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E$ un espace vectoriel sur $\R$ de dimension $3$.
+Soit $f$ un endomorphisme de $E$ tel que $f^2 \neq 0$ et $f^3=0$.
+Soit $x\in E$ n'appartenant pas \`a ${\rm Ker}(f^2)$.
+\begin{enumerate}
+\item Pr\'eciser pourquoi $x\neq 0$, $f(x)\neq 0$, $f^2(x)\neq 0$,
+$f^3(x)=0$.
+\item Montrer que $\{x,f(x),f^2(x)\}$ est une base de $E$.
+\item Quelle est la matrice de $f$ dans la base $\{x,f(x),f^2(x)\}$
+de $E$ (dans cet ordre) ?
+\end{enumerate}
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Matrices : rang, changement de base, inversion}
+
+
+\exo{ 180 , mozgova, 01/09/2005, 1-2, {}}
+D\'eterminer le rang des matrices suivantes :
+$$ A=\left(\begin{array}{rrr} 1&2&1\\-1&0&1\\3&2&2 \end{array}\right) , \;
+B=\left(\begin{array}{rrr} 2&0&-1\\-1&1&2\\1&1&1 \end{array}\right) , \;
+C=\left(\begin{array}{rrr} 1&2&1\\1&0&-1\\0&a&1 \end{array}\right) \;
+(a\in\R) \, . $$
+\finexo
+
+
+\exo{ 181 , mozgova, 01/09/2005, 1-2, {}}
+Soit l'application lin\'eaire $T:\R^3 \rightarrow \R^2$ donn\'ee par :
+$$ (x,y,z) \mapsto (x+2y+3z,4x+y+2z) \, . $$
+\begin{enumerate}
+\item Ecrire la matrice de $T$ dans les bases canoniques
+${\cal E}=\{e_1,e_2,e_3\}$ et ${\cal V}=\{v_1,v_2\}$
+de $\R^3$ et $\R^2$.
+\item Soit $f_1=e_1+e_2$, $f_2=e_1-e_2$, $f_3=e3$, $w_1=v_1-v_2$ et
+$w_2=2v_1+v_2$.
+\begin{enumerate}
+\item[$\bullet$] V\'erifier que ${\cal F}=\{f_1,f_2,f_3\}$ et
+${\cal W}=\{w_1,w_2\}$ sont
+des bases respectivement de $\R^3$ et $\R^2$.
+\item[$\bullet$] Ecrire les matrices de passage $P_{{\cal E}{\cal F}}$,
+$P_{{\cal F}{\cal E}}$, $P_{{\cal V}{\cal W}}$
+et $P_{{\cal W}{\cal V}}$.
+\item[$\bullet$] Donner la matrice de $T$ dans les nouvelles
+bases ${\cal F}=\{f_1,f_2,f_3\}$ et ${\cal W}=\{w_1,w_2\}$.
+\end{enumerate}
+\end{enumerate}
+\finexo
+
+
+\exo{ 182 , mozgova, 01/09/2005, 1-2, {}}
+Soit $L : \R^3 \rightarrow \R^3$ l'application lin\'eaire d\'efinie
+par $L(x,y,z) = (x+2y+2z \, , \, 2x+y-2z \, , \, 2x-2y+z)$.
+\begin{enumerate}
+\item Ecrire la matrice associ\'ee \`a $L$ dans la base
+canonique ${\cal B}_1 = (e_1,e_2,e_3)$.
+\item Soit ${\cal B}_2 = (e_1+e_2 \, , \, e_1-e_2+2e_3 \, , \, e_1-e_2-e_3)$ :
+montrer que ${\cal B}_2$ est une base de $\R^3$, et trouver les
+matrices de passage $P_{{\cal B}_1 , {\cal B}_2}$ et
+$P_{{\cal B}_2 , {\cal B}_1}$.
+\item Quelle est la matrice de $L$ dans la base ${\cal B}_2$ ?
+\end{enumerate}
+\finexo
+
+
+\exo{ 183 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E=\R_3[X]$ l'espace vectoriel des polyn\^omes \`a coefficients
+r\'eels de degr\'e $\le 3$.
+Soient ${\cal B}_1=(1,X,X^2,X^3)$ et
+${\cal B}_2 = (1 \, , \, X-1 \, , \, (X-1)^2 \, , \, (X-1)^3)$ deux
+bases de $E$.
+Ecrire la matrice de passage de ${\cal B}_1$ \`a ${\cal B}_2$, ainsi que la
+matrice de passage de ${\cal B}_2$ \`a ${\cal B}_1$.
+\finexo
+
+
+\exo{ 184 , mozgova, 01/09/2005, 1-2, {}}
+Soit $a$, $b$ et $c$ trois r\'eels. On consid\`ere l'application
+lin\'eaire $f$ de $\R^3$ dans $\R^3$, de matrice
+dans la base canonique ${\cal B}=(e_1,e_2,e_3)$ de $\R^3$ :
+$$ A = \left( \begin{array}{ccc} a & b & c \\ b & c & a \\ c & a & b \end{array} \right) \, . $$
+\begin{enumerate}
+\item Soit ${\cal B}'=(e_1+e_2+e_3 \, , \, e_2 \, , \, e_3)$ :
+trouver la matrice de passage de ${\cal B}$ \`a ${\cal B}'$.
+\item Soit $u=\left( \begin{array}{c} 1 \\ -1 \\ 4 \end{array} \right)$ (coordonn\'ees dans ${\cal B}$) :
+quelles sont les composantes de $u$ dans la base ${\cal B}'$ ?
+\item Quelle est la matrice de $f$ dans la base ${\cal B}'$ ?
+\end{enumerate}
+\finexo
+
+
+\exo{ 185 , mozgova, 01/09/2005, 1-2, {}}
+Soit
+$D = \left( \begin{array}{ccc} \lambda_1 & & 0 \\ & \ddots & \\ 0 & & \lambda_n
+\end{array} \right)$
+matrice diagonale $n \times n$, avec $\lambda_i \in \R$.
+A quelle condition $D$ est-elle inversible ? Calculer alors $D^{-1}$.
+\finexo
+
+
+\exo{ 186 , mozgova, 01/09/2005, 1-2, {}}
+Inverser, lorsque c'est possible, les matrices suivantes :
+$$ A = \left( \begin{array}{ccc} 3 & - 1 & 2 \\ 1 & 0 & 3 \\ 4 & 0 & 2 \end{array} \right) \, , \quad
+   B = \left( \begin{array}{cc} 5 & 4 \\ 6 & 5 \end{array} \right) \, , \quad
+   C = \left( \begin{array}{cc} \ch t & \sh t \\ \sh t & \ch t \end{array} \right) 
+\mbox{ et } \, D = \left( \begin{array}{cccc} 1 & 1 & 1 & 1 \\ 1 & 1 & -1 & -1 \\ 1 & -1 & 1 & -1 \\ 1 & -1 & -1 & 1 \end{array} \right) \, . $$
+\finexo
+
+
+\exo{ 187 , mozgova, 01/09/2005, 1-2, {}}
+Soit $A = \left( \begin{array}{ccc} 1 & 2 & 0 \\ 0 & 1 & 3 \\ 0 & 0 & 1 \end{array} \right)$.
+\begin{enumerate}
+\item Calculer $(A-I)^n$ pour tout $n \ge 1$.
+\item En d\'eduire $A^n$ pour tout $n \ge 1$.
+\item Montrer que $A$ est inversible et calculer $A^{-1}$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 188 , mozgova, 01/09/2005, 1-2, {}}
+Soit $A$ une matrice carr\'ee inversible.
+Montrer que $\transp{A}$ est inversible, et exprimer son inverse
+en fonction de celui de $A$.
+\finexo
+
+
+\exo{ 189 , mozgova, 01/09/2005, 1-2, {}}
+Pour tout r\'eel $t$, on consid\`ere la matrice carr\'ee d'ordre
+quatre suivante :
+$$ R(t)=\left(\begin{array}{cccc}
+  {\rm e}^t & 2t{\rm e}^t & (t^2-4t){\rm e}^t & 2+2(t-1){\rm e}^t \\
+  0         & {\rm e}^t   & t{\rm e}^t        & {\rm e}^t-1 \\
+  0         & 0           & {\rm e}^t         & 0 \\
+  0         & 0           & 0                 & 1 \\
+  \end{array}\right) \, . $$
+\begin{enumerate}
+\item Montrer que pour tout r\'eel $t$ et tout r\'eel $s$,
+on a $R(t)R(s)=R(t+s)$.
+\item Soit $t$ un r\'eel. Montrer que la matrice $R(t)$
+est inversible, et calculer son inverse.
+\end{enumerate}
+\finexo
+
+
+\exo{ 190 , mozgova, 01/09/2005, 1-2, {}}
+Soit $A=\left(\begin{array}{ccc} 0&1&1\\1&0&1\\1&1&0 \end{array}\right)$.
+\begin{enumerate}
+\item Trouver deux r\'eels $\alpha$ et $\beta$ tels que
+$A^2=\alpha I_3+\beta A$.
+\item En d\'eduire que $A$ est inversible et donner son inverse.
+\end{enumerate}
+\finexo
+
+
+\exo{ 191 , mozgova, 01/09/2005, 1-2, {}}
+Soit $A$ une matrice carr\'ee v\'erifiant la relation
+$2A^5-A^4+7A^2-3A+I=0$, o\`u $I$ est la matrice identit\'e de
+m\^eme taille que $A$. Montrer que $A$ est inversible,
+et exprimer $A^{-1}$ en fonction de $A$ (et de ses puissances).
+\finexo
+
+
+\exo{ 192 , mozgova, 01/09/2005, 1-2, {}}
+Soient $A,B \in {\cal M}_n(\K)$ telles que $AB=A+B$.
+Montrer que $A$ et $B$ commutent.
+{\it [Indication : Calculer $(I-A)(I-B)$]}
+\finexo
+
+
+\exo{ 193 , mozgova, 01/09/2005, 1-2, {}}
+Soit $\varphi$ l'endomorphisme de $\R^4$ d\'etermin\'e relativement
+\`a la base canonique par la matrice
+$$ A=\left(\begin{array}{rrrr} 2&0&1&-1\\-7&3&1&5\\-4&-6&-11&-1\\4&-6&-7&-5
+   \end{array}\right) \, . $$
+D\'eterminer le noyau de $\varphi$.
+\finexo
+
+
+\exo{ 194 , mozgova, 01/09/2005, 1-2, {}}
+Montrer que la matrice
+$ M=\left(\begin{array}{rrrr} 1&3&-1&4\\2&5&-1&3\\0&4&-3&1\\-3&1&-5&-2
+   \end{array}\right) $
+est r\'eguli\`ere, et calculer son inverse.
+\finexo
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Matrices : r\'esolution de syst\`emes}
+
+
+\exo{ 195 , mozgova, 01/09/2005, 1-2, {}}
+Discuter selon $m\in\R$ la possibilit\'e du syst\`eme d'inconnues
+$(x,y,z)\in\R^3$
+$$ \left\{\begin{array}{ccccccc}
+   mx & + & 2my & + & 2mz & = & 1 \\
+   2x & + & (2-m)y & + & 2z & = & 0 \\
+   2x & + & 2y & + & (2+m)z & = & 0 \\
+   \end{array}\right. $$
+et le r\'esoudre effectivement en cas de possibilit\'e.
+\finexo
+
+
+\exo{ 196 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item R\'esoudre le syst\`eme :
+$$ \left\{ \begin{array}{ccccccc}
+   x & + & 3y & - & z & = & 1 \\
+   x & - & y & + & 2z & = & -2 \\
+   2x & - & 4y & + & 2z & = & 1 \\
+   x & + & y & - & 3z & = & -1 \\
+   \end{array} \right. $$
+\`a l'inconnue $(x,y,z) \in \R^3$.
+\item Discuter, selon $(a,b)\in\R^2$ la possibilit\'e du nouveau
+syst\`eme d\'eduit du pr\'ec\'edent en conservant les premiers
+membres et en rempla\c{c}ant les seconds :
+$$ \left| \begin{array}{c} 1 \\ -2 \\ 1 \\ -1 \end{array} \right.
+   \quad \mbox{ par } \quad
+   \left| \begin{array}{c} 1 \\ a \\ 1 \\ b \end{array} \right. $$
+et le r\'esoudre effectivement dans le cas de possibilit\'e.
+\end{enumerate}
+\finexo
+
+
+\exo{ 197 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item R\'esoudre le syst\`eme :
+$$ \left\{ \begin{array}{ccccccccc}
+   x & + & 2y & + & 3z & + & 4t & = & 0 \\
+   2x & + & 3y & + & 4z & + & 5t & = & 0 \\
+   3x & + & 4y & + & 5z & + & 6t & = & 0 \\
+   4x & + & 5y & + & 6z & + & 7t & = & 0 \\
+\end{array} \right. $$
+d'inconnues $(x,y,z,t) \in \R^4$.
+\item Discuter la possibilit\'e de r\'esolution (et r\'esoudre
+si possible) du syst\`eme d\'eduit du pr\'ec\'edent en rempla\c{c}ant
+le membre de droite :
+$$ \left| \begin{array}{c} 0 \\ 0 \\ 0 \\ 0 \end{array} \right.
+   \quad \mbox{ par } \quad
+   \left| \begin{array}{r} X \\ Y \\ Z \\ T \end{array} \right.
+   \quad \mbox{ puis par } \quad
+   \left| \begin{array}{r} 1 \\ a \\ a^2 \\ a^3 \end{array} \right. $$
+o\`u $(X,Y,Z,T)\in\R^4$ et $a\in\Q$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 198 , mozgova, 01/09/2005, 1-2, {}}
+Discuter, selon $(a,b)\in\R^2$ le rang puis discuter selon
+$(a,b,X,Y,Z,T)\in\R^6$ la possibilit\'e du syst\`eme :
+$$ \left\{ \begin{array}{ccccccccc}
+   2x  & - & 4y & + & z  & + & at & = & X \\
+   -2x & + & 7y &   &    & - & 3t & = & Y \\
+   x   & - & 5y & + & 4z & + & 3t & = & Z \\
+   -x  & + & 3y & + & z  & + & bt & = & T \\
+   \end{array} \right. $$
+\`a l'inconnue $(x,y,z,t)\in\R^4$ et le r\'esoudre effectivement
+dans le cas o\`u le syst\`eme est possible mais n'est pas un
+syst\`eme de Cramer.
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{D\'eterminant et inversion de matrices}
+
+
+\exo{ 199 , mozgova, 01/09/2005, 1-2, {}}
+Calculez le d\'eterminant des matrices suivantes :
+$$ A=\left( \begin{array}{rrr} 1&-2&3\\3&1&-5\\-8&3&6\end{array}\right)
+   \, , \quad
+   B=\left( \begin{array}{rrr} 0&1&1\\1&0&1\\1&1&0\end{array}\right)
+   \, , \quad
+   C=\left( \begin{array}{rrr} 2&1&1\\1&2&1\\1&1&2\end{array}\right)
+   \, , $$
+$$ D=\left( \begin{array}{rrr} 0&-1&1\\1&2&-3\\1&1&-2\end{array}\right)
+   \, , \quad
+   E=\left( \begin{array}{rrrr} 0&1&1&1\\1&0&1&1\\1&1&0&1\\1&1&1&0\end{array}
+     \right) \, , \quad
+   F=\left( \begin{array}{rrr} 1&1&-1\\2&0&2\\3&-2&7\\4&5&-6\end{array}
+     \right) \, .
+$$
+Avez-vous une remarque \`a faire ?
+Pr\'ecisez les matrices qui sont inversibles.
+\finexo
+
+
+\exo{ 200 , mozgova, 01/09/2005, 1-2, {}}
+Inversez, lorsque c'est possible, les matrices
+suivantes :
+$$ A=\left(\begin{array}{rr} -1&2\\2&1\end{array}\right) \, , \quad
+   B=\left(\begin{array}{rrr} 1&1&-3\\2&16&1\\0&0&4\end{array}\right) \, , \quad
+   C=\left(\begin{array}{rrr} -3&4&1\\1&2&0\\1&1&3\end{array}\right) \, , \quad
+   D=\left(\begin{array}{rrr} -2&1&5\\1&1&4\\0&3&3\end{array}\right) \, . $$
+\finexo
+
+
+\exo{ 201 , mozgova, 01/09/2005, 1-2, {}}
+Pour chaque affirmation suivante, dites si elle est vraie
+ou fausse. Dans le cas o\`u elle est fausse, donnez 
+un contre-exemple et essayez de la corriger si possible. 
+\begin{enumerate}
+\item $\forall \; (A,B) \in M_n(\R)^2$, 
+           ${\rm det}(A+B)={\rm det}(A)+{\rm det}(B)$ ;
+\item $\forall \; (A,B) \in M_n(\R)^2$,
+           ${\rm det}(AB)={\rm det}(BA)$ ;
+\item $\forall \; (A,B) \in M_n(\R)^2$,
+           ${\rm det}(AB)={\rm det}(A) \times {\rm det}(B)$ ;
+\item $\forall \; A \in M_n(\R)$,
+           ${\rm det}(\transp{A})={\rm det}(A)$ ;
+\item $\forall \; A \in M_n(\R)$, $\forall \; \lambda \in \R$,
+           ${\rm det}(\lambda A)=\lambda .{\rm det}(A)$ ;
+\item$\forall \; A \in M_n(\R)$, $\forall P \in M_n(\R)$ inversible,
+           ${\rm det}(P^{-1}AP)={\rm det}(A)$.
+\end{enumerate}
+Recommencez l'exercice en rempla\c{c}ant le d\'eterminant par
+la trace.
+\finexo
+
+
+\exo{ 202 , mozgova, 01/09/2005, 1-2, {}}
+Soit $n\in\N^*$ un entier impair, et $A \in M_n({\R})$ une matrice
+antisym\'etrique. Montrez que $A$ n'est pas inversible.
+Est-ce encore vrai pour $n$ pair ?
+\finexo
+
+
+\exo{ 203 , mozgova, 01/09/2005, 1-2, {}}
+Soit $P \in M_n({\R})$ telle que $\transp{P}P=I_n$.
+Quelles valeurs peut prendre ${\rm det}(P)$ ?
+\finexo
+
+
+\exo{ 204 , mozgova, 01/09/2005, 1-2, {}}
+Montrez que les d\'eterminants ci-dessous sont nuls :
+$$ \left|\begin{array}{rrr}1&1&1\\a&b&c\\b+c&c+a&a+b\end{array}\right|
+   \; , \quad \quad \quad
+   \left|\begin{array}{rrr}1&\cos(x)&\cos(2x)\\\cos(x)&\cos(2x)&\cos(3x)\\
+                           \cos(2x)&\cos(3x)&\cos(4x)\end{array}\right|
+   \; . $$
+\finexo
+
+
+\exo{ 205 , mozgova, 01/09/2005, 1-2, {}}
+Deux matrices $A$ et $B$ sont telles que :
+$$ AB=\left(\begin{array}{rr}5&11\\11&25\end{array}\right)
+   \quad \mbox{et} \quad
+   BA=\left(\begin{array}{rr}x&14\\14&y\end{array}\right) \, . $$
+En utilisant trace et d\'eterminant, trouvez $x$ et $y$.
+\finexo
+
+
+\exo{ 206 , mozgova, 01/09/2005, 1-2, {}}
+Calculez les d\'eterminants suivants :
+$$ D_1=\left|\begin{array}{rrrr}a&b&c&d\\-a&b&c'&d'\\-a&-b&c&d''\\
+                                -a&-b&-c&-d\end{array}\right| \, ; \quad
+   D_2=\left|\begin{array}{ccc}a-b-c&2a&2a\\2b&b-c-a&2b\\2c&2c&c-a-b
+             \end{array}\right| \, ; \quad
+   D_3=\left|\begin{array}{rrrr}a&x&x&b\\x&a&b&x\\x&b&a&x\\b&x&x&a
+             \end{array}\right| \, . $$
+\finexo
+
+
+\exo{ 207 , mozgova, 01/09/2005, 1-2, {}}
+Calculez le d\'eterminant suivant d'ordre $n+1$.
+$$ \left|\begin{array}{cccccc}a_n&a_{n-1}&a_{n-2}&\cdots&a_1&a_0\\
+                              -1&x&0&\cdots&\cdots&0\\
+                              0&-1&x&0&&\vdots\\
+                              \vdots&0&-1&\ddots&\ddots&\vdots\\
+                              \vdots&\vdots&&\ddots&\ddots&0\\
+                              0&0&0&\cdots&-1&x
+          \end{array}\right| $$
+\finexo
+
+
+\exo{ 208 , mozgova, 01/09/2005, 1-2, {}}
+Soient $(x_i)_{i=1,\ldots,n}$ et $(y_j)_{j=1,\ldots,n}$ des scalaires.
+Calculez le d\'eterminant $\Delta_n$ de la matrice de terme g\'en\'eral
+$1+x_iy_j$.
+\finexo
+
+
+\exo{ 209 , mozgova, 01/09/2005, 1-2, {}}
+D\'eveloppez le d\'eterminant
+$$ D=\left|\begin{array}{rrrr}1&a&b&ab\\1&a'&b&a'b\\1&a&b'&ab'\\
+                              1&a'&b'&a'b'\end{array}\right| \, . $$
+Vous trouverez $D=(a'-a)^2(b'-b)^2$.
+\finexo
+
+
+\exo{ 210 , mozgova, 01/09/2005, 1-2, {}}
+Soient $(a_i)_{i=1,\ldots,n}$ des scalaires et $D_n$
+le d\'eterminant suivant :
+$$ D_n=\left|\begin{array}{ccc}1&\cdots&1\\a_1&\cdots&a_n\\
+       \vdots&&\vdots\\a_1^{n-1}&\cdots&a_n^{n-1}\end{array}\right| \, . $$
+\begin{enumerate}
+\item Montrez que pour tout polyn\^ome $P$ de la forme
+$P(X)=X^{n-1}+\alpha_{n-1}X^{n-2}+\cdots+\alpha_1X+\alpha_0$, \\
+on a 
+$$ D_n=\left|\begin{array}{ccc}1&\cdots&1\\a_1&\cdots&a_n\\
+       \vdots&&\vdots\\a_1^{n-2}&\cdots&a_n^{n-2}\\
+       P(a_1)&\cdots&P(a_n)\end{array}\right| \, . $$
+\item En d\'eduire, en choisissant $P$ comme il faut,
+           que $D_n=\prod\limits_{i=1}^{n-1} (a_n-a_i) \; \cdot \; D_{n-1}$.
+\item En d\'eduire (par r\'ecurrence) $D_n$.
+\end{enumerate}
+\finexo
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\part{Analyse (S4 mias 2003-2004)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Intégrales impropres}
+
+
+\exo{ 211 , mozgova, 01/09/2005, 1-2, {}}
+Calculer les int\'egrales ou primitives suivantes : 
+$$ I=\int_0^1 \frac{x+1}{{\rm e}^x}dx \; ; \quad
+   J=\int_2^3 \ln(x^2-1)dx \; ; \quad
+   K=\int \frac{2x-1}{x^2+x+1}dx \; ; \quad
+   L=\int \ln(x)dx \; ; \quad
+   M=\int \frac{dx}{\sin x} \; . $$
+\finexo
+
+
+\exo{ 212 , mozgova, 01/09/2005, 1-2, {}}
+Soient $I$, $J$ deux intervalles de $\R$,
+$\alpha$, $\beta$ : $I\rightarrow J$ deux fonctions d\'erivables,
+et $f:J\rightarrow \R$ continue. On pose
+$$ F(x)=\int_{\alpha(x)}^{\beta(x)} f(t)dt \, . $$
+Montrer que $F$ est d\'erivable, et calculer sa d\'eriv\'ee.
+\finexo
+
+
+\exo{ 213 , mozgova, 01/09/2005, 1-2, {}}
+Soient $f,g:[a,b]\rightarrow\R$ continues. Montrer l'in\'egalit\'e
+de Cauchy-Schwartz :
+$$ \left| \int_a^b f(x)g(x)dx \right| \le 
+   \sqrt{\int_a^b f^2(x)dx} \sqrt{\int_a^b g^2(x)dx} \, . $$
+Traiter le cas d'\'egalit\'e.
+\finexo
+
+
+\exo{ 214 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:[a,b]\rightarrow\C$ continue. Montrer l'in\'egalit\'e
+suivante : 
+$$ \left| \int_a^b f(x)dx \right| \le
+   \int_a^b |f(x)|dx \, . $$
+Traiter le cas d'\'egalit\'e.
+\finexo
+
+
+\exo{ 215 , mozgova, 01/09/2005, 1-2, {}}
+A l'aide de changements de variables, calculer les int\'egrales
+suivantes :
+\begin{enumerate}
+\item $\displaystyle I_1=\int_1^5 \sqrt{2x-1}\, dx$ ;
+\item $\displaystyle I_2=\int_0^3 \frac{dx}{\sqrt{25-3x}}$ ; 
+\item $\displaystyle I_3=\int_1^2 \frac{dx}{x(1+\ln x)}$ ; 
+\item $\displaystyle I_4=\int_0^4 \frac{dx}{1+\sqrt{x}}$ ; 
+\item $\displaystyle I_5=\int_0^1 x^2\sqrt{1+x^3}\, dx$ ; 
+\item $\displaystyle I_6=\int_{\ln 3}^{\ln 8} \sqrt{{\rm e}^x+1}\, dx$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 216 , mozgova, 01/09/2005, 1-2, {}}
+Etudier la convergence des int\'egrales suivantes :
+\begin{enumerate}
+\item $\displaystyle \int_{-1}^1 \frac{dx}{x^2}$ ; 
+\item $\displaystyle \int_0^1 \frac{\ln(1+x)}{x}\, dx$ ; 
+\item $\displaystyle \int_0^1 x^\alpha \ln x \, dx$ ; 
+\item $\displaystyle \int_0^1 \frac{\ln x}{1+x}\, dx$ ; 
+\item $\displaystyle \int_0^1 \frac{dx}{\sqrt{1-x^4}}$ ; 
+\item $\displaystyle \int_0^1 \frac{dx}{x^3-5x^2}$. 
+\end{enumerate}
+\finexo
+
+
+\exo{ 217 , mozgova, 01/09/2005, 1-2, {}}
+Calculer 
+$\displaystyle \int_0^{3\pi /2} \frac{\displaystyle dx}{\displaystyle (2+\cos x)^2}$.
+(On prendra garde \`a \^etre rigoureux dans les calculs)
+\finexo
+
+\exo{ 218 , mozgova, 01/09/2005, 1-2, {}}
+Les int\'egrales suivantes sont-elles convergentes ?
+Si oui, les calculer. 
+\begin{enumerate}
+\item $\displaystyle \int_1^{+\infty} \frac{dx}{x\sqrt{4x^2+x}}$ ; 
+\item $\displaystyle \int_0^{+\infty} \frac{x^2\, dx}{\sqrt{x^5+1}}$ ; 
+\item $\displaystyle \int_e^{+\infty} \frac{dx}{x\ln x}$ ; 
+\item $\displaystyle \int_e^{+\infty} \frac{dx}{x(\ln x)^2}$ ; 
+\item $\displaystyle \int_1^{+\infty} \frac{\ln x}{x^\alpha} \, dx$ ($\alpha\in\R$) ; 
+\item $\displaystyle \int_0^{+\infty} \frac{1+x}{1+x^2}\, dx$. 
+\end{enumerate}
+\finexo
+
+
+\exo{ 219 , mozgova, 01/09/2005, 1-2, {}}
+Etudier la convergence des int\'egrales suivantes 
+\begin{enumerate}
+\item $\displaystyle \int_0^{+\infty} {\rm e}^{-x^2}\, dx$ ; 
+\item $\displaystyle \int_0^{+\infty} \frac{x}{{\rm e}^x-1}\, dx$ ; 
+\item $\displaystyle \int_{-\infty}^{+\infty} \frac{dx}{(1+{\rm e}^x)(1+{\rm e}^{-x})}$ ; 
+\item $\displaystyle \int_0^{+\infty} x^{\alpha-1}{\rm e}^{-x}\, dx$ ($\alpha\in\R$).
+\end{enumerate}
+\finexo
+
+
+\exo{ 220 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R\rightarrow\R$ une fonction continue p\'eriodique telle que
+$\int_0^{+\infty} f(t)dt$ converge. Montrer que $f$ est constante.
+\finexo
+
+
+\exo{ 221 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R\rightarrow\R$ une fonction continue telle que
+$\lim\limits_{x\rightarrow +\infty}f(x)=l$ et 
+$\lim\limits_{x\rightarrow -\infty}f(x)=l'$.
+\begin{enumerate}
+\item D\'eterminer
+$\lim\limits_{B\rightarrow +\infty} \; \displaystyle \int_B^{B+1} f(x)dx$ et
+$\lim\limits_{A\rightarrow -\infty} \; \displaystyle \int_A^{A+1} f(x)dx$.
+\item Montrer que les int\'egrales
+$\displaystyle \int_0^{+\infty} \Big( f(x+1)-f(x) \Big) dx$ et
+$\displaystyle \int_{-\infty}^0 \Big( f(x+1)-f(x) \Big) dx$ sont convergentes.
+\item Montrer que 
+$\displaystyle \int_{-\infty}^{+\infty} \Big( f(x+1)-f(x) \Big) dx=l-l'$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 222 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R_+\rightarrow\R$ uniform\'ement continue sur $\R_+$
+telle que $\displaystyle \int_0^{+\infty} f(x)dx$ converge.
+Montrer que $\lim\limits_{x\rightarrow +\infty} f(x)=0$.
+\finexo
+
+
+\exo{ 223 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R_+\rightarrow\R$ de classe $\mathcal{C}^1$ telle que :
+\begin{enumerate}
+\item $\int_0^{+\infty} f(x)dx$ converge
+\item $x\mapsto \int_x^{x+1} f'{}^2(t)\, dt$ soit born\'ee sur $\R_+$.
+\end{enumerate}
+D\'eterminer $\lim\limits_{x\rightarrow +\infty} f(x)$.
+\finexo
+
+
+\exo{ 224 , mozgova, 01/09/2005, 1-2, {}}[Int\'egrales de Bertrand]
+\begin{enumerate}
+\item Montrer que 
+$\displaystyle \int_2^{+\infty} \frac{dt}{t^\alpha(\ln t)^\beta}$ converge
+ssi $\alpha >1$ ou ($\alpha=1$ et $\beta >1$).
+\item Montrer que
+$\displaystyle \int_0^{1/2} \frac{dt}{t^\alpha(\ln t)^\beta}$ converge
+ssi $\alpha <1$ ou ($\alpha=1$ et $\beta >1$).
+\end{enumerate}
+\finexo
+
+
+\exo{ 225 , mozgova, 01/09/2005, 1-2, {}}
+Convergence et calcul (le cas \'ech\'eant) de
+$\displaystyle \int_0^{\pi/2} \ln(\sin x)dx$.
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Intégrales et équivalents}
+
+\exo{ 226 , mozgova, 01/09/2005, 1-2, {}}
+On pose, pour $n\ge 1$ : $\displaystyle I_n=\int_1^{+\infty} {\rm e}^{-x^n}dx$. 
+\begin{enumerate}
+\item Poser le changement de variable $u=x^n$.
+\item Soit $A\ge 1$. Montrer que 
+$\displaystyle\int_1^A \frac{{\rm e}^{-u}}{u}u^{1/n}du \quad 
+ \xrightarrow[n\rightarrow +\infty]{} \quad
+ \int_1^A \frac{{\rm e}^{-u}}{u}du$.
+\item En d\'eduire un \'equivalent de $I_n$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 227 , mozgova, 01/09/2005, 1-2, {}}
+Posons, pour $\alpha >0$, $\displaystyle f(\alpha)=\int_1^{+\infty} \frac{{\rm e}^{-\alpha t}}{\sqrt{t}}dt$.
+\begin{enumerate}
+\item Trouver $h:]0;+\infty[\rightarrow\R$ telle que 
+$\displaystyle h'(u) \underset{u \rightarrow +\infty}{\sim} \frac{{\rm e}^{-u}}{\sqrt{u}}$.
+\item Donner un \'equivalent de $f(\alpha)$ quand $\alpha\rightarrow +\infty$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 228 , mozgova, 01/09/2005, 1-2, {}}
+Soit une application $f:\R_+\rightarrow\R$ continue, d\'ecroissante, telle
+que $\int_0^{+\infty} f(x)dx$ converge.
+Montrer que 
+$$ h \; \cdot \; \sum_{n=1}^{+\infty} \; f(nh) \quad 
+   \xrightarrow[h\rightarrow 0^+]{} \quad \int_0^{+\infty} f(x)dx \, . $$ 
+\finexo
+
+
+\exo{ 229 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Discuter la convergence des trois int\'egrales 
+$\displaystyle\int_0^{+\infty} \sin(x^2)dx$,
+$\displaystyle\int_0^{+\infty} \sin^2(x)dx$ et
+$\displaystyle\int_0^{+\infty} {\rm e}^{ix^2}dx$.
+\item Donner un \'equivalent de $\displaystyle\sum_{k=1}^n \frac{1}{\sqrt{k}}$
+quand $n\rightarrow +\infty$.
+\item Donner un \'equivalent de $\displaystyle I_n=\int_\pi^{n\pi} \frac{|\sin u|}{\sqrt{u}}du$.
+\item Donner un \'equivalent de 
+$\displaystyle\int_0^x |\sin(t^2)|dt$ quand $x\rightarrow +\infty$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 230 , mozgova, 01/09/2005, 1-2, {}}
+Soit une application $f:]0;+\infty[\rightarrow\R$ continue.
+On suppose que $\lim\limits_{x\rightarrow 0}f(x)=a$ et 
+$\lim\limits_{x\rightarrow +\infty}f(x)=b$.
+Montrer que pour $\alpha,\beta>0$, l'int\'egrale
+$$ J(\alpha,\beta)=\int_0^{+\infty} \frac{f(\alpha t)-f(\beta t)}{t} \, dt $$
+est convergente, et exprimer sa valeur en fonction de $\alpha$, $\beta$,
+$a$ et $b$.
+\finexo
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Normes, continuité des fonctions de plusieurs variables}
+
+\exo{ 231 , mozgova, 01/09/2005, 1-2, {}}
+D\'eterminer toutes les normes sur $\R$.
+\finexo
+
+
+\exo{ 232 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E=\mathcal{C}^1([0;1],\R)$. On d\'efinit, pour $f\in E$ :
+$$ \|f\|_{\mathcal{C}^1} = |f(0)|+\sup_{t\in [0;1]} |f'(t)| \, . $$
+Montrer que $\|\cdot\|_{\mathcal{C}^1}$ est une norme sur $E$.
+\finexo
+
+
+\exo{ 233 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E=\mathcal{C}^0([0;1],\R)$. On d\'efinit, pour $f\in E$ :
+$$ \|f\|_1=\int_0^1 |f(t)| \, dt \, , \quad\quad
+   \|f\|_\infty=\sup_{t\in [0;1]} |f(t)| \, . $$
+\begin{enumerate}
+\item Montrer que $\|\cdot\|_1$ et $\|\cdot\|_\infty$ sont des
+normes sur $E$.
+\item Montrer qu'elles ne sont pas \'equivalentes.
+\end{enumerate}
+\finexo
+
+
+\exo{ 234 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E=\{f\in\mathcal{C}^1([0;1],\R) \; | \; f(0)=0\}$.
+Posons, pour $f\in E$ :
+$$ N_1(f)=\sup\limits_{t\in [0;1]} |f(t)+f'(t)| \, , \quad\quad
+   N_2(f)=\|f\|_\infty+\|f'\|_\infty \, . $$
+Montrer que $N_1$ et $N_2$ sont deux normes \'equivalentes sur $E$.
+\finexo
+
+
+\exo{ 235 , mozgova, 01/09/2005, 1-2, {}}
+Soit $P\in\R[X]$. Montrer qu'il existe une norme sur $\R[X]$
+telle que la suite $(X^n)_{n\in\N}$ converge vers $P$.
+\finexo
+
+
+\exo{ 236 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Donner des exemples d'intervalles de $\R$
+qui sont ouverts (resp. ferm\'es) pour la topologie de $\R$.
+\item Dites si les ensembles suivants sont ouverts ou ferm\'es : \\[3mm]
+{\renewcommand{\arraystretch}{1.3} \begin{tabular}{lll}
+$A=\{1/n \, , \; n\in\N^*\}$ &
+$B=\{z\in\C \; | \; 1<|z|<2\}$ &
+$C=\{(x,\sin(1/x)) \; | \; x\in\R^*\}$ \\
+$D=C\cup\big(\{0\}\times [-1;1]\big)$ &
+$E=\{(x,y)\in\R^2 \; | \; y\in\Z\}$ &
+$F=\{(x,y)\in\R^2 \; | \; y^2\le |x|\}$ \\
+\end{tabular}}\\[0mm]
+\item Soit $I$ un intervalle ferm\'e de $\R$ et
+$f:I\rightarrow\R$ une fonction continue.
+Montrer que $\{(x,f(x)) \, , \; x\in I\}$ est un ferm\'e de $\R^2$.
+\item Soit $I$ un intervalle ouvert de $\R$ et
+$f:I\rightarrow\R$ une fonction continue.
+L'ensemble $\{(x,f(x)) \, , \; x\in I\}$ est-il un ouvert de $\R^2$ ?
+\end{enumerate}
+\finexo
+
+
+\exo{ 237 , mozgova, 01/09/2005, 1-2, {}}
+Soit $A$, $B$ deux sous-ensembles non vides de $\R^n$. On d\'efinit
+$$ A+B=\{a+b \; ; \; (a,b)\in A\times B\} \, . $$
+\begin{enumerate}
+\item Montrer que si $A$ est ouvert ou $B$ est ouvert,
+alors $A+B$ est ouvert.
+\item Montrer que si $A$ et $B$ sont born\'es, alors $A+B$ est born\'e.
+\item Montrer que si $A$ est compact et $B$ est ferm\'e, alors
+$A+B$ est ferm\'e.
+\end{enumerate}
+\finexo
+
+
+\exo{ 238 , mozgova, 01/09/2005, 1-2, {}}
+Soit $\K=\R \mbox{ ou } \C$,
+et $\| \; \|$ la norme associ\'ee au produit scalaire (ou hermitien)
+canonique sur $\K^n$.
+Pour $A\in\mathcal{M}_n(\K)$, notons
+$$ \| A \|_s=\sup_{x\neq 0 \, , \; x\in\K^n} \frac{\|Ax\|}{\|x\|} 
+   \quad\mbox{ et }\quad \| A \|_2=\sqrt{{\rm tr}(A^*A)} \, . $$
+\begin{enumerate}
+\item Montrer que $\| \; \|_s$ est bien d\'efinie et est une norme sur 
+$\mathcal{M}_n(\K)$. 
+\item Montrer que $\| \; \|_2$ est une norme pr\'ehilbertienne
+sur $\mathcal{M}_n(\K)$. 
+\item Montrer que $\| A\cdot B \|_s \le \| A \|_s \cdot \| B \|_s$ 
+pour tous $(A,B)\in\mathcal{M}_n(\K)$.
+\item Montrer que $\| A \|_s=\sup\limits_{\|x\|=\|y\|=1} |\langle x,Ay \rangle |$.
+\item Montrer que $\gamma(A)=\sup\limits_{\|x\|=1} |\langle x,Ax \rangle |$
+est une norme sur $\mathcal{M}_n(\C)$. Qu'en est-il sur $\mathcal{M}_n(\R)$ ?
+\end{enumerate}
+\finexo
+
+
+\exo{ 239 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E=\mathcal{M}_n(\K)$ l'espace vectoriel (sur $\K=\R \mbox{ ou } \C$)
+des matrices carr\'ees d'ordre $n$ \`a coefficients dans $\K$.
+Pour toute matrice $A\in E$, on d\'efinit :
+$N(A)=\max\limits_{1\le i\le n} \Big(\sum\limits_{j=1}^n |a_{ij}|\Big)$.
+\begin{enumerate}
+\item Montrer que $N$ est une norme sur $E$. 
+\item Montrer que $N$ v\'erifie la propri\'et\'e :
+$N(A\cdot B)\le N(A)N(B)$, $\forall \, (A,B)\in E^2$.
+\item En d\'eduire que $\forall \, A\in E$, $\forall \, k\in\N^*$,
+$N(A^k)\le N(A)^k$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 240 , mozgova, 01/09/2005, 1-2, {}}
+Soit $N$ une norme sur $\R^n$ et $N'$ une norme sur $\R^p$.
+Une application $f:\R^n\rightarrow\R^p$ est dite lipschitzienne
+s'il existe $k\in\R_+$ tel que
+$$ \forall \, (x,y)\in\R^n\times\R^n \, , \;\;
+   N'(f(y)-f(x)) \le k N(y-x) \, . $$
+\begin{enumerate}
+\item Montrer que si $f:\R^n\rightarrow\R^p$ est lipschitzienne,
+alors $f$ est continue sur $\R^n$.
+\item Montrer que cette d\'efinition est ind\'ependante du
+choix des normes $N$ et $N'$.
+\end{enumerate}
+\noindent{\footnotesize \it (On admettra dans cet exercice, si
+on ne l'a pas encore vu, l'\'equivalence de toutes les normes
+en dimension finie.)}
+\finexo
+
+
+\exo{ 241 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E$ un espace vectoriel norm\'e, et $K$ un compact de $E$.
+\begin{enumerate}
+\item Soit $F$ est espace vectoriel norm\'e et $f:E\rightarrow F$
+une application continue. Montrer que $f(K)$ est compact.
+\item Soit $f:E\rightarrow\R$ une application continue.
+Montrer que $f$ est born\'ee sur $K$ et atteint ses bornes.
+\end{enumerate}
+\finexo
+
+
+\exo{ 242 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E$ un espace vectoriel norm\'e de dimension finie,
+$A$ une partie ferm\'ee de $E$, et $x\in E$. On pose
+$d(x,A)=\inf\{\|x-a\| \, , \; a\in A\}$.
+\begin{enumerate}
+\item Montrer que $d(x,A)$ est atteinte :
+$\exists \, a\in A$ tel que $d(x,A)=\|x-a\|$.
+\item Montrer que $x\mapsto d(x,A)$ est lipschitzienne.
+En d\'eduire qu'elle est continue.
+\end{enumerate}
+\finexo
+
+
+\exo{ 243 , mozgova, 01/09/2005, 1-2, {}}
+Soit $(E,\| \, \|)$ un espace vectoriel norm\'e, et 
+$A$ une partie compacte (non vide) de $E$.
+Soit $f:A\rightarrow A$ telle que
+$\|f(x)-f(y)\| < \|x-y\|$ $\forall \, (x,y)\in A^2$, $x\neq y$.
+Montrer que $f$ a un unique point fixe dans $A$. \\
+{\footnotesize \it Indication : montrer que $x\in A\mapsto\|x-f(x)\|$
+admet un minimum sur $A$.}
+\finexo
+
+
+\exo{ 244 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Soient $E$, $F$ deux espaces vectoriels norm\'es,
+$f \, , \; g : E\rightarrow F$ deux applications continues.
+Montrer que $\{x\in \; | \; f(x)=g(x)\}$ est un ferm\'e de $E$.
+\item Soit $E$ un espace vectoriel norm\'e et soient 
+$f \, , \; g : E\rightarrow\R$ continues. Montrer que
+$\{x\in \; | \; f(x)\le g(x)\}$ est un ferm\'e de $E$
+et que
+$\{x\in \; | \; f(x)<g(x)\}$ est un ouvert de $E$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 245 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R^2\rightarrow\R$ d\'efinie par $f(0,0)=1$ et
+$f(x,y)=(x^2+y^2)^x$ si $(x,y)\neq (0,0)$. Montrer que
+$f$ est continue sur $\R^2$.
+\finexo
+
+
+\exo{ 246 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R^2\setminus\{(0,0)\}\rightarrow\R$ d\'efinie par
+$\displaystyle f(x,y)=\frac{xy}{x^2+y^2}$. Pour $\lambda\in\R$, on pose
+$g_\lambda(x)=f(x,\lambda x)$. D\'eterminer
+$\lim\limits_{x\rightarrow 0} g_\lambda(x)$.
+En d\'eduire que $f(x,y)$ n'a pas de limite en $(0,0)$.
+\finexo
+
+
+\exo{ 247 , mozgova, 01/09/2005, 1-2, {}}
+Montrer que l'application
+$f:\R^2\rightarrow\R$ d\'efinie par
+$$ f(0,0)=0 \quad\mbox{ et }\quad f(x,y)=\frac{x^2y^2}{x^2+y^4}
+   \mbox{ si } (x,y)\neq (0,0) $$
+est continue.
+\finexo
+
+
+\exo{ 248 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E=\mathcal{C}^0([0;1],\R)$, muni des normes 
+$N_1(f)=\int_0^1|f(t)|dt$ et $N_\infty(f)=\sup_{t\in [0;1]}|f(t)|$.
+Soit $u:E\rightarrow E$ d\'efinie par $u(f)(x)=\int_0^x tf(t)dt$.
+\begin{enumerate}
+\item Montrer que $u\in {\cal L}(E)$.
+\item Montrer que $u:(E,N_\infty)\rightarrow(E,N_1)$ est continue.
+D\'eterminer la norme de $u$ associ\'ee \`a $N_\infty$ et $N_1$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 249 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E=\{f\in\mathcal{C}^1([0;1],\R) \; | \; f(1)=0\}$,
+et $\|f\|=\sup_{t\in[0;1]}|f'(t)|$.
+D\'efinissons $u:E\rightarrow\R$ par
+$u(f)=\int_0^1 f(t)dt$.
+\begin{enumerate}
+\item Montrer que $\| \, \|$ est une norme sur $E$.
+\item Montrer que $u:(E,\|\,\|)\rightarrow\R$ est une forme
+lin\'eaire continue. Pr\'eciser sa norme.
+\item D\'eterminer les \'el\'ements de $f$ v\'erifiant :
+$|u(f)|=\|f\|/2$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 250 , mozgova, 01/09/2005, 1-2, {}}
+On munit $\C[X]$ de la norme
+$\Big\|\sum\limits_{i=0}^n a_i \, X^i\Big\|=\max\limits_{0\le i\le n}|a_i|$.
+Soit $x_0\in\C$. L'application
+$\varphi_{x_0}~:~\C[X]\rightarrow\C$ d\'efinie par $\varphi_{x_0}(P)=P(x_0)$
+est-elle continue ?
+\finexo
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Dérivabilité des fonctions de plusieurs variables, dérivées partielles}
+
+\exo{ 251 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Soit $g:\R\rightarrow\R$ une fonction d\'erivable.
+Montrer que $f:\R^2\rightarrow\R$ d\'efinie par
+$\displaystyle f(x,y)=\frac{g(xy)}{1+y^2}$
+admet des d\'eriv\'ees partielles \`a l'ordre 1.
+Les calculer en fonction de $g$ et $g'$.
+\item Soit $\varphi$ une fonction continue. Montrer que
+$f:\R^2\rightarrow\R$ d\'efinie par 
+$\displaystyle f(x,y)=\int_{x-y}^{x+y} \varphi(t)dt$
+admet des d\'eriv\'ees partielles \`a l'ordre 1 ; les calculer
+en fonction de $\varphi$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 252 , mozgova, 01/09/2005, 1-2, {}}
+Soit $g:\R^2\rightarrow\R$ d\'efinie par $g(u,v)=0$
+si $uv=0$ et $g(u,v)=1$ si $uv \neq 0$.
+\begin{enumerate}
+\item Montrer que $g$ admet des d\'eriv\'ees partielles premi\`eres
+en $(0,0)$ et n'est pas continue en $(0,0)$.
+\item Montrer que la fonction $h:\R^2\rightarrow\R$ d\'efinie par
+$h(x,y)=g(x^2+y^2,x^2+y^2)$ n'admet pas de d\'eriv\'ees partielles
+en $(0,0)$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 253 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R^2\rightarrow\R$ d\'efinie par
+$$ f(x,y)=\frac{x|y|}{\sqrt{x^2+y^2}} \mbox{ si } (x,y)\neq (0,0)
+   \, , \quad f(0,0)=0 \, . $$
+Montrer que $f$ est continue sur $\R^2$. En quels points $f$ admet-elle
+une d\'eriv\'ee partielle par rapport \`a $x$ ?
+M\^eme question pour $\partial f / \partial y$.
+\finexo
+
+
+\exo{ 254 , mozgova, 01/09/2005, 1-2, {}}
+On consid\`ere les fonctions $f$ et $g$ d\'efinies pour $x\in\R$ par
+$$ f(x)=\bigg(\int_0^x {\rm e}^{-t^2}dt\bigg)^2 \, ; \quad
+   g(x)=\int_0^1 \frac{{\rm e}^{-x^2(1+t^2)}}{1+t^2} dt \, . $$
+\begin{enumerate}
+\item Montrer que $f$ et $g$ sont de classe $\mathcal{C}^1$ sur $\R$.
+Donner les expressions de $f'(x)$ et $g'(x)$.
+\item Montrer que l'on a, pour tout $x\in\R$,
+$f'(x)+g'(x)=0$ et d\'eterminer 
+$\lim_{x\rightarrow +\infty} f(x)+g(x)$.
+En d\'eduire que
+$$ \int_0^{+\infty} {\rm e}^{-t^2} dt = \frac{\sqrt{\pi}}{2} \, . $$
+\end{enumerate}
+\finexo
+
+
+\exo{ 255 , mozgova, 01/09/2005, 1-2, {}}
+Soit $\varphi:\R^2\rightarrow\R$ continue.
+\begin{enumerate}
+\item Montrer qu'on peut d\'efinir une fonction
+$f:\R^2\rightarrow\R$ par
+$$ f(x,y)=\int_0^x \bigg( \int_0^y \varphi(s,t) dt \bigg) ds \, . $$
+\item Montrer que $f$ admet des d\'eriv\'ees partielles d'ordre 1
+et les calculer.
+\item Montrer que $\partial f / \partial x$ admet une d\'eriv\'ee
+partielle par rapport \`a la variable $y$, que
+$\partial f / \partial y$ admet une d\'eriv\'ee partielle par rapport
+\`a la variable $x$, et que
+$$ \frac{\partial}{\partial y} \Big( \frac{\partial f}{\partial x} \Big)
+   =\frac{\partial}{\partial x} \Big( \frac{\partial f}{\partial y} \Big)
+   =\varphi \, . $$
+\end{enumerate}
+\finexo
+
+
+\exo{ 256 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item
+\begin{enumerate}
+\item Montrer que la fonction $(t\mapsto \sin t / t)$ se prolonge
+sur $\R$ tout entier en une fonction continue $g$.
+\item Montrer que pour tout $y\ge 0$, l'int\'egrale
+$$ f(y) = \int_0^{+\infty} {\rm e}^{-yt}g(t)dt 
+        = \int_0^{+\infty} {\rm e}^{-yt} \frac{\sin t}{t} dt $$
+est convergente. On d\'efinit ainsi une fonction $f:[0;+\infty[\rightarrow\R$.
+\item Pour $n\in\N^*$, on d\'efinit
+$f_n:[0;+\infty[\rightarrow\R$ par
+$$ f_n(y)=\int_0^n {\rm e}^{-yt}g(t) dt \, . $$
+Montrer que $f_n$ est continue.
+\item Montrer \`a l'aidre d'une int\'egration par parties que
+$$ \forall \; y \in [0;+\infty[ \, , \;
+   \forall \; n\in\N^* \, , \quad
+   \left| \int_n^{+\infty} {\rm e}^{-yt}\frac{\sin t}{t} dt \right|
+   \le \frac{3}{n} \, . $$
+En d\'eduire que $(f_n)$ converge uniform\'ement vers $f$ sur l'intervalle
+$[0;+\infty[$, et que $f$ est continue.
+\end{enumerate}
+\item
+\begin{enumerate}
+\item Montrer que $f_n$ est de classe $\mathcal{C}^1$ sur $[0;+\infty[$
+et exprimer $f_n'(y)$ \`a l'aide d'une int\'egrale.
+\item Montrer que pour $y>0$, l'int\'egrale
+$$ F(y) = \int_0^{+\infty} - {\rm e}^{-yt} \sin t dt $$
+est convergente. Montrer que pour tout $a>0$, $(f_n')$ converge
+uniform\'ement sur l'intervalle $[a;+\infty[$ vers la fonction
+$f$ ainsi d\'efinie. En d\'eduire que $f$ est d\'erivable en tout
+point de $]0;+\infty[$, et que 
+$f'(y)=F(y)$ pour $y>0$.
+\item Calculer $F(y)$. En d\'eduire qu'il existe une constante $K$
+telle que
+$$ \forall \; y\in ]0;+\infty[ \, , \quad
+    f(y)=K-\arctan y \, . $$
+\item Montrer que $\lim_{y\rightarrow +\infty} f(y)=0$.
+En d\'eduire la valeur de $K$.
+\item D\'eduire de ce qui pr\'ec\`ede la valeur de l'int\'egrale
+$$ \int_0^{+\infty} \frac{\sin t}{t} dt \, . $$
+\end{enumerate}
+\end{enumerate}
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\part{Algèbre (S4 sm 2003-2004)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Formes lin\'eaires, dualit\'e}
+
+
+
+\exo{ 257 , mozgova, 01/09/2005, 1-2, {}}
+Parmi les applications suivantes, indiquer lesquelles sont lin\'eaires.
+Lorsqu'elles sont lin\'eaires, d\'eterminer leur noyau. \\
+\begin{tabular}{ll}
+$f_1 : \R \rightarrow \R \, , \; x \mapsto -x$ &
+$f_5 : \R^2 \rightarrow \R^2 \, , \; (x,y) \mapsto (x^2y \, , \, x-y)$ \\
+$f_2 : \R \rightarrow \R \, , \; x \mapsto 2x-2$ &
+$f_6 : \R^2 \rightarrow \R^3 \, , \; (x,y) \mapsto (x-y \, , \, x \, , \, x+2y)$
+ \\
+$f_3 : \R \rightarrow \R \, , \; x \mapsto \sqrt{x}$ &
+$f_7 : \R^3 \rightarrow \R^2 \, , \; (x,y,z) \mapsto (x+y+z \, , \, x+1 \, , \, x+z)
+$ \\
+$f_4 : \R \rightarrow \R \, , \; x \mapsto |x| $ &
+$f_8 : \R^2 \rightarrow \R \, , \; (x,y) \mapsto x-y$ \\
+\end{tabular}
+\finexo
+
+
+\exo{ 258 , mozgova, 01/09/2005, 1-2, {}}
+Soit $F=\{(x,y,z)\in\R^3 \; | \; x+y+z=0\}$,
+$G=\{(x,y,z)\in\R^3 \; | \; x=y=z\}$.
+\begin{enumerate}
+\item D\'eterminer les dimensions de $F$ et $G$.
+\item Montrer que $\R^3=F\oplus G$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 259 , mozgova, 01/09/2005, 1-2, {}}
+Soit ${\cal S}=\{A\in M_n(\R) \; | \; \transp{A}=A\}$
+et ${\cal A}=\{A\in M_n(\R) \; | \; \transp{A}=-A\}$.
+Montrer que ${\cal S}\oplus {\cal A}=M_n(\R)$.
+\finexo
+
+
+\exo{ 260 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Montrer que ${\rm tr}:M_n(\R)\rightarrow\R$ est une forme
+lin\'eaire.
+\item Donner un suppl\'ementaire de ${\rm Ker}({\rm tr})$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 261 , mozgova, 01/09/2005, 1-2, {}}
+Soit $(e_1,e_2,e_3)$ la base canonique de $\R^3$
+et $f:\R^3\rightarrow\R$ l'unique application lin\'eaire
+telle que 
+$f(e_1)=2$, $f(e_2)=0$ et $f(e_3)=-1$.
+Trouver une base et une \'equation de ${\rm Ker}(f)$.
+\finexo
+
+
+\exo{ 262 , mozgova, 01/09/2005, 1-2, {}}
+Soit $F$ le sous-espace vectoriel de $\R^3$ engendr\'e
+par les vecteurs $u_1=(0;1;2)$ et $u_2=(1;2;3)$.
+\begin{enumerate}
+\item Quelle est la dimension de $F$ ?
+\item Donner une \'equation de $F$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 263 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R^2\rightarrow\R^3$ d\'efinie par 
+$f(x,y)=(x+2y,2x-y,y-x)$.
+\begin{enumerate}
+\item $f$ est-elle lin\'eaire ?
+\item D\'eterminer une base de ${\rm Im}(f)$.
+Quel est le rang de $f$ ?
+\item D\'eterminer une \'equation de ${\rm Im}(f)$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 264 , mozgova, 01/09/2005, 1-2, {}}
+D\'eterminer de deux mani\`eres (\'el\'ementairement, et
+en utilisant la formule matricielle du cours)
+la base duale de chacune des bases ci-dessous :
+\begin{enumerate}
+\item $(u_1,u_2,u_3)$ base de $\R^3$, o\`u
+$u_1=(1;0;0)$, $u_2=(2;1;0)$ et $u_3=(-3;2;1)$.
+\item $(f_1,f_2)$ base de $(\R^2)^*$, o\`u
+$f_1(x,y)=x+2y$ et $f_2(x,y)=2x+5y$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 265 , mozgova, 01/09/2005, 1-2, {}}
+Trouver la base duale de chacune des bases suivantes :
+\begin{enumerate}
+\item $(u_1,u_2)$ base de $E$, o\`u 
+$E=\R^2$, $u_1=(2;1)$ et $u_2=(1;1)$.
+\item $(f_1,f_2)$ base de $E^*$, o\`u
+$E=\R^2$, $f_1(x,y)=5x-6y$ et $f_2(x,y)=-4x+5y$. 
+\item $(u_1,u_2,u_3)$ base de $E$, o\`u
+$E=\R^3$, $u_1=e_1$, $u_2=2e_1+e_2$ et $u_3=3e_2+e_3$
+($(e_1,e_2,e_3)$ d\'esignant la base canonique de $\R^3$).
+\item $(f_1,f_2,f_3)$ base de $E^*$, o\`u
+$E=\R^3$ et $f_1$, $f_2$, $f_3$ sont les uniques 
+formes lin\'eaires v\'erifiant :
+$$ \begin{array}{llllll}
+   f_1(e_1)=1 \, , \; & f_1(e_2)=1 \, , \; & f_1(e_3)=-1 \, , \;
+   & f_2(e_1)=-4 \, , \; & f_2(e_2)=-5 \, , \; & f_2(e_3)=6 \, , \; \\
+   f_3(e_1)=-3 \, , \; & f_3(e_2)=-3 \, , \; & f_3(e_3)=4 \, . &&&
+   \end{array} $$
+($(e_1,e_2,e_3)$ d\'esignant la base canonique de $\R^3$).
+\item $(u_1,u_2,u_3,u_4)$ base de $E$, o\`u
+$E=\R^4$, $u_1=(1;1;1;1)$, $u_2=(1;1;-1;-1)$, $u_3=(1;-1;1;-1)$ et
+$u_4=(1;-1;-1;1)$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 266 , mozgova, 01/09/2005, 1-2, {}}
+Rappelons que $\R_2[X]$ d\'esigne l'espace vectoriel (r\'eel)
+des polyn\^omes de degr\'e inf\'erieur ou \'egal \`a 2.
+Consid\'erons $P_0(X)=(X-1)(X-2)$, $P_1(X)=X(X-2)$ et $P_2(X)=X(X-1)$.
+Montrer que $(P_0,P_1,P_2)$ est une base de $\R_2[X]$. \\
+{\small \it (Indication : Trouver une famille de formes lin\'eaires
+$(f_0,f_1,f_2)$ sur $\R_2[X]$ telles que $f_i(P_j)=\delta_{i,j}$)}
+\finexo
+
+
+\exo{ 267 , mozgova, 01/09/2005, 1-2, {}}
+Soit $H=\{(x,y,z)\in\R^3 \; | \; x+y-z=0\}$,
+$u_1=(2;1;0)$, $u_2=(1;0;2)$ et $u_3=(0;0;1)$.
+Donner une \'equation de $H$ dans la base $(u_1,u_2,u_3)$.
+\finexo
+
+
+\exo{ 268 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E$ un espace vectoriel de dimension finie, et
+$p\in{\cal L}(E)$ tel que $p^2=p$.
+\begin{enumerate}
+\item Montrer que $E={\rm Im}(p)\oplus {\rm Ker}(p)$.
+\item Montrer qu'il existe une base ${\cal B}$ de $E$
+dans laquelle $p$ admette pour matrice la matrice par blocs
+$\left( \begin{array}{cc} I_r & 0 \\ 0 & 0 \end{array} \right)$,
+o\`u $r={\rm rg}(p)$.
+\item En d\'eduire que ${\rm tr}(p)={\rm rg}(p)$.
+\end{enumerate}
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Formes quadratiques, espaces euclidiens}
+
+\exo{ 269 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E$ un $\R$-espace vectoriel de dimension 5, ${\cal B}$
+une base de $E$ et $(x_1,\ldots,x_5)$ les coordonn\'ees
+d'un vecteur dans cette base.
+Soit $Q$ la forme quadratique d\'efinie en coordonn\'ees par
+$$ Q(x)=2x_1^2+2x_2^2+2x_3^2+4x_1x_2+5x_2x_3-x_2x_4+4x_1x_3-x_2x_5
+        +x_3x_4+2x_3x_5-x_4x_5 \, . $$
+\begin{enumerate}
+\item D\'eterminer $M_{\cal B}(Q)$.
+\item D\'eterminer le rang et la signature de $Q$. $Q$ est-elle d\'eg\'en\'er\'ee ?
+\item Donner une base $Q$-orthogonale.
+\end{enumerate}
+\finexo
+
+
+\exo{ 270 , mozgova, 01/09/2005, 1-2, {}}
+D\'eterminer le rang et la signature des formes quadratiques suivantes :
+\begin{enumerate}
+\item $E=\R^3$, $Q(x)=2x^2+2y^2-z^2+zx+zy$.
+\item $E=\R^2$, $Q(x)=x^2+3xy+y^2$.
+\item $E=\R^3$, $Q(x)=(x_2-x_1)^2+(x_3-x_1)^2+(x_3-x_2)^2$.
+\item $E=\R^3$, $Q(x)=x^2+y^2+z^2-4(yz+zx+xy)$.
+\item $E=\R^4$, $Q(x)=x^2+y^2-3t^2+5xy-3xt+2yt-7zt$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 271 , mozgova, 01/09/2005, 1-2, {}}
+Soit 
+$M=\left(\begin{array}{ccc} 1 & 0 & 2 \\ 0 & 3 & 0 \\ 0 & 0 & 2 
+         \end{array}\right) \in M_3(\R)$ 
+et 
+$X=\left(\begin{array}{c} x \\ y \\ z \end{array}\right) \in \R^3$.
+On consid\`ere la forme quadratique $Q(X)=\transp{X}MX$.
+\begin{enumerate}
+\item D\'eterminer la matrice de $Q$ dans la base canonique de $\R^3$.
+\item D\'ecomposer $Q$ en somme de carr\'es et en d\'eduire qu'elle
+est d\'efinie positive.
+\end{enumerate}
+\finexo
+
+
+\exo{ 272 , mozgova, 01/09/2005, 1-2, {}}[Le d\'eterminant vu comme forme quadratique]
+\begin{enumerate}
+\item Montrer que ${\rm det}:M_2(\R)\rightarrow\R$ est une forme quadratique.
+\item Donner sa matrice dans la base canonique de $M_2(\R)$.
+\item D\'eterminer le rang et la signature de ${\rm det}$.
+\item D\'eterminer la forme polaire associ\'ee au d\'eterminant.
+\end{enumerate}
+\finexo
+
+
+\exo{ 273 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E$ un $\R$-espace vectoriel de dimension $n$, ${\cal B}$
+une base de $E$ et $Q$ une forme quadratique sur $E$. \\
+On note $A=M_{\cal B}(Q)$, et pour $x\in E$, on note 
+$X=M_{\cal B}(x)$. \\
+Montrer que $x\in {\rm Ker}(Q) \Longleftrightarrow X \in {\rm Ker}(A)$.
+\finexo
+
+
+\exo{ 274 , mozgova, 01/09/2005, 1-2, {}}
+D\'ecomposer en carr\'es :
+\begin{enumerate}
+\item $Q(x,y,z,t)=xy+yz+zt+tx$
+\item $Q(x,y,z,t)=yz+xz+xy+(x+y+z)t+\beta t^2$
+\item $Q(x,y,z)=11x^2+10y^2+6z^2-8yz+4xz-12xy$
+\item $Q(x,y,z,t)=9x^2-6y^2-8z^2+6xy+18xt+8yz+12yt-4zt$
+\item $Q(x,y,z)=x^2+y^2+z^2+2yz\cos\alpha+2xz\cos\beta+2xy\cos\gamma$
+\end{enumerate}
+\finexo
+
+
+\exo{ 275 , mozgova, 01/09/2005, 1-2, {}}
+Soit $E=\R_2[X]$ l'espace vectoriel des polyn\^omes r\'eels
+de degr\'e inf\'erieur ou \'egal \`a 2. On d\'efinit
+$${Q :}{E}{\rightarrow}{\R}, \quad {aX^2+bX+c}{\mapsto}{\Delta=b^2-4ac} \, . $$
+\begin{enumerate}
+\item Montrer que $Q$ est une forme quadratique.
+\item Exprimer sa forme polaire en coordonn\'ees dans la base canonique 
+${\cal B}_c$.
+\item D\'eterminer $M_{{\cal B}_c}(Q)$. V\'erifier que $Q$ est non d\'eg\'en\'er\'ee.
+\item Appliquer l'algorithme de Gauss \`a $Q$ et d\'eterminer sa
+signature.
+\end{enumerate}
+\finexo
+
+
+\exo{ 276 , mozgova, 01/09/2005, 1-2, {}}
+Soit $A\in GL_n(\R)$.
+Montrer que toute forme quadratique repr\'esent\'ee par
+$\transp{A}\cdot A$ est d\'efinie positive.
+\finexo
+
+
+\exo{ 277 , mozgova, 01/09/2005, 1-2, {}}
+Soit $Q$ une forme quadratique positive sur $E$ (espace vectoriel de
+dimension finie), et $\phi$ sa forme polaire.
+\begin{enumerate}
+\item D\'emontrer l'in\'egalit\'e de Cauchy-Schwartz :
+$|\phi(x,y)| \le \sqrt{Q(x)}\sqrt{Q(y)}$ \\ 
+{\it (Indication : d\'evelopper $\phi(x+ty,x+ty)$, $t\in\R$)}.
+\item En d\'eduire que si $Q(x)=0$, alors $x\in {\rm Ker}(Q)$.
+\item Traiter le cas d'\'egalit\'e dans l'in\'egalit\'e de
+Cauchy-Schwartz (question 1).
+\end{enumerate}
+\finexo
+
+
+\exo{ 278 , mozgova, 01/09/2005, 1-2, {}}
+Rang et signature de
+$Q(x)=\sum\limits_{1 \le i,j \le n} \omega_{i,j} x_i x_j$, \\
+o\`u
+$\omega_{i,j}=\int_a^b f_i(t)f_j(t)dt$
+et $(f_i)_{1\le i\le n}$ est une famille libre de
+$\mathcal{C}^0([a,b],\R)$.
+\finexo
+
+
+\exo{ 279 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Montrer que $(A,B)\mapsto {\rm tr}(\transp{A}\cdot B)$
+d\'efinit un produit scalaire sur $M_n(\R)$.
+\item Montrer que $(f,g)\mapsto\int_0^1f(t)g(t)dt$
+d\'efinit un produit scalaire sur $\mathcal{C}^0([0,1],\R)$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 280 , mozgova, 01/09/2005, 1-2, {}}
+Soit $(E,\langle \, , \, \rangle)$ un espace euclidien, et
+$\| \, \|$ la norme associ\'ee. Soient $(x,y)\in E^2$. \\
+Montrer que 
+$\| x+y \|=\| x \| + \| y \| \; \Leftrightarrow \;
+ x=0 \mbox{ ou } \exists \; \alpha\in\R_+ \; \mbox{ tq } \; y=\alpha x$.
+\finexo
+
+
+\exo{ 281 , mozgova, 01/09/2005, 1-2, {}}
+Soit $(E,\langle \, , \, \rangle)$ un espace euclidien, et
+$\| \, \|$ la norme associ\'ee. 
+\begin{enumerate}
+\item D\'emontrer l'identit\'e du parall\'elogramme :
+si $(x,y)\in E^2$,
+$$ \|x+y\|^2+\|x-y\|^2=2(\|x\|^2+\|y\|^2) \, .  $$
+\item D\'emontrer l'\'egalit\'e de la m\'ediane :
+si $(x,a,b)\in E^3$,
+$$ \left\| x-\frac{a+b}{2}\right\| = \frac{\|x-a\|^2+\|x-b\|^2}{2}
+   -\frac{1}{4}\|a-b\|^2 \, . $$
+\end{enumerate}
+\finexo
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Continuit\'e des fonctions de plusieurs variables}
+
+
+\exo{ 282 , mozgova, 01/09/2005, 1-2, {}}
+Dites si les ensembles suivants sont ouverts, ferm\'es, born\'es, compacts : \\
+$A=\R^2\setminus\{(0,0)\}$,
+$B=\{(x,y)\in\R^2 \; | \; x\in\Z \mbox{ ou } y\in\Z\}$,
+$C=\{\frac{1}{n} \, , \; n\in\N^*\} \cup \{0\}$.
+\finexo
+
+
+\exo{ 283 , mozgova, 01/09/2005, 1-2, {}}
+Soit $D=\{(x,y)\in\R^2 \; | \; x=0 \mbox{ ou } y=0 \mbox{ ou } |y|=x^2\}$.
+On d\'efinit $f:\R^2\rightarrow\R$ par
+$f(x,y)=1$ si $(x,y)\in D$ et $f(x,y)=0$ si $(x,y)\notin D$.
+\begin{enumerate}
+\item Faire un dessin et repr\'esenter $D$.
+\item Dites en quels points de $\R^2$ la fonction $f$ est continue.
+\end{enumerate}
+\finexo
+
+
+\exo{ 284 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R^2\setminus\{(0,0)\}\rightarrow\R$ d\'efinie par
+$\displaystyle f(x,y)=\frac{xy}{x^2+y^2}$. Pour $\lambda\in\R$, on pose
+$g_\lambda(x)=f(x,\lambda x)$. D\'eterminer
+$\lim\limits_{x\rightarrow 0} g_\lambda(x)$.
+En d\'eduire que $f(x,y)$ n'a pas de limite en $(0,0)$.
+\finexo
+
+
+\exo{ 285 , mozgova, 01/09/2005, 1-2, {}}
+Etudier la continuit\'e des applications suivantes :
+$${f_1:}{\R^2}{\rightarrow}{\R}, \quad {(x,y)\neq (0,0)}{\mapsto}{\displaystyle\frac{xy}{\sqrt{x^2+y^2}}},\quad {f_1(0,0)}={0} \, ; \quad\quad\quad 
+   {f_2:}{\R^2}{\rightarrow}{\R}, \quad{(x,y)\neq (0,0)}{\mapsto}{\displaystyle\frac{xy^3}{x^2+y^2}}{f_2(0,0)}={0} \, ; $$
+$$ {f_3:}{\R^2}{\rightarrow}{\R}, \quad{(x,y)\neq (0,0)}{\mapsto}{\displaystyle\frac{x^2y^2}{x^4+y^2}}{f_3(0,0)}={0} \, ; \quad\quad\quad 
+   {f_4:}{\R^2}{\rightarrow}{\R}, \quad{(x,y)\neq (0,0)}{\mapsto}{\displaystyle\frac{xy}{x^2+2y^2-2xy}}{f_4(0,0)}={0} \, . $$
+\finexo
+
+
+\exo{ 286 , mozgova, 01/09/2005, 1-2, {}}
+Soit la fonction $f:\R^2\rightarrow\R$ d\'efinie par
+$$ f(0,0)=0 \quad \mbox{ et } \quad
+   f(x,y)=\frac{x^n-y^n}{x^4+3y^4-3x^2y^2} 
+   \;\mbox{ si }\; (x,y)\neq (0,0) \, . $$
+Etudier la continuit\'e de $f$ suivant les valeurs de $n\in\N^*$.
+\finexo
+
+
+\exo{ 287 , mozgova, 01/09/2005, 1-2, {}}
+On consid\`ere la fonction $g:\R^*\times\R\rightarrow\R$
+d\'efinie par $g(x,y)=x\arctan(y/x)$. Montrer que $g$ admet un
+prolongement continu sur $\R^2$.
+\finexo
+
+
+\exo{ 288 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Montrer que la fonction $\varphi:\R\rightarrow\R$ d\'efinie
+par $\displaystyle\varphi(t)=\frac{{\rm e}^t-1}{t}$ si $t\neq 0$ et $\varphi(0)=1$
+est continue sur $\R$.
+\item En d\'eduire que la fonction $f:\R^*\times\R\rightarrow\R$
+d\'efinie par $\displaystyle f(x,y)=\frac{{\rm e}^{xy}-1}{x}$ se prolonge en une
+fonction continue sur $\R^2$.
+\end{enumerate}
+\finexo
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{D\'eriv\'ees partielles, diff\'erentielle, extremums}
+
+
+
+\exo{ 289 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Calculer la d\'eriv\'ee de la fonction
+$f(x,y)={\rm e}^{x^2+y^2}$ au point $(1,0)$ suivant
+le vecteur $(1,1)$.
+\item Calculer la d\'eriv\'ee de la fonction
+$f(x,y,z)=x^2-3yz+5$ au point $(1,2,1)$ suivant le
+vecteur $(1,1,1)$.
+\item Calculer la d\'eriv\'ee de la fonction
+$f(x,y,z)=xy+yz+zx$ au point $(1,2,3)$ suivant le
+vecteur $(3,4,12)$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 290 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Montrer que $\R^p\rightarrow\R$, $(x_1,\ldots,x_p)\mapsto x_1$
+est diff\'erentiable sur $\R^p$.
+\item Montrer que 
+$\R^p\rightarrow\R$, $(x_1,\ldots,x_p)\mapsto {\rm e}^{x_1}$
+est diff\'erentiable sur $\R^p$.
+\end{enumerate}
+On calculera dans chaque cas la diff\'erentielle de l'application.
+\finexo
+
+
+\exo{ 291 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R^2\rightarrow\R$ d\'efinie par $f(x,y)=x^2-y{\rm e}^x$.
+\begin{enumerate}
+\item Justifier que $f$ est diff\'erentiable sur $\R^2$.
+\item Calculer les d\'eriv\'ees partielles de $f$, sa diff\'erentielle
+et sa matrice jacobienne.
+\end{enumerate}
+\finexo
+
+
+\exo{ 292 , mozgova, 01/09/2005, 1-2, {}}
+Calculer $df(1,1)$ si $f(x,y)=x/y^2$.
+\finexo
+
+
+\exo{ 293 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R\rightarrow\R$ d\'erivable.
+Calculer les d\'eriv\'ees partielles de : \\[1ex]
+\hspace*{1mm} \hfill
+$ g(x,y)=f(x+y) \, ; \quad h(x,y)=f(x^2+y^2) \, ; \quad k(x,y)=f(xy) \, . $
+\finexo
+
+
+\exo{ 294 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R\rightarrow\R$ d\'erivable en $a\in\R$.
+Montrer que $f$ est diff\'erentiable en $a$, et exprimer
+la diff\'erentielle $df(a)$ \`a l'aide de la d\'eriv\'ee $f'(a)$.
+\finexo
+
+
+\exo{ 295 , mozgova, 01/09/2005, 1-2, {}}
+Soient $f:\R^n\rightarrow\R$ et $g:\R^n\rightarrow\R$ deux
+fonctions diff\'erentiables. En utilisant des propri\'et\'es
+de la diff\'erentielle, montrer que
+$\nabla(fg)=f\cdot\nabla g+g\cdot\nabla f$.
+\finexo
+
+
+\exo{ 296 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R^2\rightarrow\R$ une fonction $\mathcal{C}^2$.
+On pose $g(x,y)=f(x^2-y^2,2xy)$.
+Calculer $\Delta(g)$ en fonction de $\Delta(f)$.
+\finexo
+
+
+\exo{ 297 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R^2\rightarrow\R$ diff\'erentiable sur $\R^2$
+et $\alpha\in\R$. On dit que $f$ est homog\`ene de degr\'e $\alpha$
+si 
+$ \forall \, (x,y)\in\R^2 \, , \; \forall \, r>0 \, , \quad
+   f(rx,ry)=r^\alpha f(x,y) \, . $
+Montrer que 
+$$ x\frac{\partial f}{\partial x}(x,y)+y\frac{\partial f}{\partial y}(x,y)
+   = \alpha f(x,y) \, . $$
+\finexo
+
+
+\exo{ 298 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R^3\rightarrow\R^2$ de classe $\mathcal{C}^1$, et
+$g:\R^2\rightarrow\R^2$ d\'efinie par
+$g(u,v)=(\cos u+\sin v,\sin u+\cos v,{\rm e}^{u-v})$.
+\begin{enumerate}
+\item Montrer que $g$ est de classe $\mathcal{C}^1$.
+\item Supposons que 
+$Jac(f)(1,1,1)=\left(\begin{array}{ccc} 1 & 3 & 4 \\ 2 & -1 & 3 \end{array}\right)$.
+D\'eterminer $dg$ au point $(\pi/2,\pi/2)$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 299 , mozgova, 01/09/2005, 1-2, {}}
+\begin{enumerate}
+\item Soit $f:\R^2\rightarrow\R^3$ d\'efinie par 
+$f(x,y)=(\cos x+\sin y,-\sin x+\cos y,2\sin x\cos y)$.
+Calculer $Jac(f)(x,y)$.
+\item Soit $g:\R^3\rightarrow\R$, $g(u,v,w)=u^2+v^2+w$.
+Calculer $Jac(g)(u,v,w)$.
+\item Calculer $Jac(g\circ f)(x,y)$ de 2 mani\`eres :
+en explicitant $g\circ f$ et \`a l'aide d'un produit de matrices.
+\end{enumerate}
+\finexo
+
+
+\exo{ 300 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R^2\rightarrow\R^2$, $(r,\theta)\mapsto(r\cos\theta,r\sin\theta)$
+et $g:\R^2\rightarrow\R$, $(x,y)\mapsto x^2+y^2+xy$.
+\begin{enumerate}
+\item Exprimer $\frac{\partial g\circ f}{\partial r}$ et
+$\frac{\partial g\circ f}{\partial \theta}$
+\`a l'aide de
+$\frac{\partial g}{\partial x}$ et
+$\frac{\partial g}{\partial y}$, $r$ et $\theta$.
+\item Calculer explicitement 
+$\frac{\partial g\circ f}{\partial r}$ et
+$\frac{\partial g\circ f}{\partial \theta}$.
+\item Retrouver le r\'esultat \`a l'aide des matrices jacobiennes.
+\end{enumerate}
+\finexo
+
+
+\exo{ 301 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f(x,y)=(x^2+y^2)^x$ pour $(x,y)\neq(0,0)$ et $f(0,0)=1$.
+Montrer que $f$ est continue sur $\R^2$.
+Calculez les d\'eriv\'ees partielles et la diff\'erentielle de $f$,
+aux points o\`u elles existent.
+\finexo
+
+
+\exo{ 302 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R^2\rightarrow\R$ d\'efinie par
+$f(0,0)=0$ et $f(x,y)=\frac{x^4+y^3}{x^2+y^2}$.
+$f$ est-elle diff\'erentiable en $(0,0)$ ?
+{\footnotesize \it (On pourra calculer la d\'eriv\'ee de $f$
+suivant un vecteur $(\alpha,\beta)$)}
+\finexo
+
+
+\exo{ 303 , mozgova, 01/09/2005, 1-2, {}}
+On d\'efinit la fonction $f:\R^2\rightarrow\R$
+par $f(x,y)=\frac{x^3-y^3}{x^2+y^2}$ si $(x,y)\neq(0,0)$
+et $f(0,0)=0$. Montrer que 
+$\frac{\partial f}{\partial x}(x,y)$ et $\frac{\partial f}{\partial y}(x,y)$
+existent en tout point de $\R^2$ et que $f$ est continue
+mais pas diff\'erentiable en $(0,0)$.
+\finexo
+
+
+\exo{ 304 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R^2\rightarrow\R$ d\'efinie par
+$f(x,y)=\frac{x^2y+xy^2}{x^2+y^2}$ si $(x,y)\neq(0,0)$
+et $f(0,0)=0$.
+Montrer que $f$ est continue en $(0,0)$ et admet des d\'eriv\'ees
+partielles dans toutes les directions,
+mais n'y est pas diff\'erentiable.
+\finexo
+
+
+\exo{ 305 , mozgova, 01/09/2005, 1-2, {}}
+Soit la fonction $f:\R^2\rightarrow\R$ d\'efinie par
+$$ f(0,0)=0 \quad \mbox{ et } \quad
+   f(x,y)=\frac{x^n-y^n}{x^4+3y^4-3x^2y^2}
+   \;\mbox{ si }\; (x,y)\neq (0,0) \, . $$
+Etudier la continuit\'e et la diff\'erentiabilit\'e de $f$ 
+suivant les valeurs de $n\in\N^*$.
+\finexo
+
+
+\exo{ 306 , mozgova, 01/09/2005, 1-2, {}}
+Soient $U=\{(x,y)\in\R^2 \; | \; x>0\}$ et
+$V=]0;+\infty[\times]-\pi/2;\pi/2[$.
+On d\'efinit la fonction
+$$ \Psi : V \rightarrow \R^2 \, , \quad
+   (r,\theta) \mapsto (r\cos\theta,r\sin\theta) \, . $$
+\begin{enumerate}
+\item Montrer que $U$ et $V$ sont deux ouverts de $\R^2$.
+\item Montrer que $\Psi$ est de classe $\mathcal{C}^1$ et bijective
+de $V$ sur $U$. D\'eterminer $\Psi^{-1}$.
+\item Soit $f:U\rightarrow\R$ de classe $\mathcal{C}^1$ sur $U$.
+On pose $F(r,\theta)=f\circ\Psi(r,\theta)=f(r\cos\theta,r\sin\theta)$.
+Montrer que $F$ est de classe $\mathcal{C}^1$ sur $U$ et
+calculer $\frac{\partial F}{\partial r}$ et $\frac{\partial F}{\partial\theta}$
+en fonction de
+$\frac{\partial f}{\partial x}$ et $\frac{\partial f}{\partial y}$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 307 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f$ la fonction d\'efinie sur $\R^2$ par $f(x,y)=x^2-xy^2$.
+Montrer que $(0,0)$ est le seul point critique de $f$,
+et qu'il n'est pas un extremum local. 
+\finexo
+
+
+\exo{ 308 , mozgova, 01/09/2005, 1-2, {}}
+D\'eterminer les points critiques et la nature des points
+critiques de l'application suivante :
+$$ f:\R^2\rightarrow\R^2 \, , \quad f(x,y)=x^3+3xy^2-15x-12y \, . $$
+$f$ admet-elle un extremum global ?
+
+
+% sol : 4 points critiques : A=(-2,-1) B=(-1,-2) C=(1,2) D=(2,1)
+% A=max loc B=col C=col D=min loc
+% f(x,0) peut prendre toute valeur => pas d'extremum global
+\finexo
+
+
+\exo{ 309 , mozgova, 01/09/2005, 1-2, {}}
+Trouvez les points critiques des fonctions suivantes et d\'eterminez
+si ce sont des minima locaux, des maxima locaux ou des points selle.
+\begin{enumerate}
+\item $f(x,y)=x^3+6x^2+3y^2-12xy+9x$ ;
+\item $f(x,y)=\sin x+y^2-2y+1$ ;
+\item $f(x,y,z)=\cos 2x \cdot \sin y+z^2$ ;
+\item $f(x,y,z)=(x+y+z)^2$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 310 , mozgova, 01/09/2005, 1-2, {}}
+Calculer les extrema sur $\R^2$ des fonctions suivantes :
+$$ f(x,y)=x^4+y^4-4xy \, ; \quad
+   g(x,y)=x^3+y^3 \, ; \quad
+   h(x,y)={\rm e}^{x\sin y} \, . $$
+\finexo
+
+
+\exo{ 311 , mozgova, 01/09/2005, 1-2, {}}
+Ecrire la formule de Taylor d'ordre 2 pour chacune des
+fonctions suivantes au point $(x_0,y_0)$ donn\'e :
+\begin{enumerate}
+\item $f(x,y)=\sin(x+2y)$, $(x_0,y_0)=(0,0)$ ;
+\item $f(x,y)={\rm e}^{-x^2-y^2}\cos(xy)$, $(x_0,y_0)=(0,0)$ ;
+\item $f(x,y)={\rm e}^{(x-1)^2}\cos y$, $(x_0,y_0)=(1,0)$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 312 , mozgova, 01/09/2005, 1-2, {}}
+Soit $f:\R^2\rightarrow\R$ la fonction d\'efinie par
+$f(x,y)=x^3-3x(1+y^2)$.
+\begin{enumerate}
+\item Etudier les extrema locaux de $f$.
+\item Soit $D=\{(x,y)\in\R^2 \; | \; x^2+y^2\le 1\}$.
+Montrer que $f$ a un maximum $M$ et un minimum $m$ sur $D$.
+\item Soit $(x,y)\in D$. Montrer que si $f(x,y)=M$ ou
+$f(x,y)=m$, alors $x^2+y^2=1$.
+\item Etudier la fonction $t\mapsto f(\cos t,\sin t)$.
+En d\'eduire les valeurs de $M$ et $m$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 313 , mozgova, 01/09/2005, 1-2, {}}
+Etudier localement en $(2,1,1)$ la fonction
+$f(x,y,z)=x+y^2+\frac{1}{2}z^4-xyz+\frac{3}{4}(x-2)^2$. \\
+{\footnotesize \it (Indication : on pourra faire un changement de variables 
+pour se ramener en $(0,0,0)$.)}
+\finexo
+
+
+\exo{ 314 , mozgova, 01/09/2005, 1-2, {}}
+Soit $\varphi:\R^2\rightarrow\R^2$ d\'efinie par
+$\varphi(r,\theta)=(r\cos\theta,r\sin\theta)$.
+Soit $U$ un ouvert de $\R^2\setminus\{(0,0)\}$ et
+$f:U\rightarrow\R$ de classe $\mathcal{C}^2$.
+Posons $g=f\circ\varphi$ et 
+$\Delta f=\frac{\partial^2 f}{\partial x^2}+\frac{\partial^2 f}{\partial y^2}$.
+Exprimer $(\Delta f) \circ \varphi$ en fonction de $g$ et de ses d\'eriv\'ees
+partielles d'ordre $\le 2$.
+\finexo
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{\'Equations diff\'erentielles}
+
+\exo{ 315 , mozgova, 01/09/2005, 1-2, {}}
+R\'esoudre les \'equations suivantes (sur $\K=\R$) :
+\begin{enumerate}
+\item $y'=y+x$ avec $y(0)=1$ ;
+\item $y'-3y=x^2$ ;
+\item $y'=\cos x+y$ ;
+\item $(1+x^2)y'+xy+x=0$ ;
+\end{enumerate}
+\finexo
+
+
+\exo{ 316 , mozgova, 01/09/2005, 1-2, {}}
+Chercher des solutions (r\'eelles) sur le plus grand intervalle possible 
+de
+\begin{enumerate}
+\item $y'=\frac{y}{x}+x\arctan x$ ;
+\item $t^2x'+x=1$ ;
+\item $tx'-\alpha x=0$ ($\alpha\in\R$).
+\end{enumerate}
+\finexo
+
+
+\exo{ 317 , mozgova, 01/09/2005, 1-2, {}}
+R\'esoudre les syst\`emes diff\'erentiels suivant :
+\begin{enumerate}
+\item $\left\{\begin{array}{lcl} x' & = & x+y \\ y' & = & 3x-y 
+\end{array}\right. \quad\mbox{avec } x(0)=2
+\mbox{ et } y(0)=-2$, sur $\K=\R$ ou $\C$.
+\item $\left\{\begin{array}{lcl} x' & = & -y+t \\ y' & = & x+2t 
+\end{array}\right.$, sur $\K=\R$.
+\item $X'=AX$, o\`u 
+$A=\left(\begin{array}{rrr} 1&2&5 \\ -1&0&1 \\ 1&1&0 \end{array}\right)$,
+sur $\K=\R$ ou $\C$..
+\item $\left\{\begin{array}{lcl} x' & = & 2x+2y+2z \\ y' & = & x+3y+2z \\
+z' & = & -x-y-z \end{array}\right.$ 
+avec $x(0)=1$, $y(0)=2$ et $z(0)=-1$, sur $\K=\R$.
+\item $\left\{\begin{array}{lcl} x_1' & = & 2x_1-x_2-4{\rm e}^{-t}
++2{\rm e}^t \\
+x_2' & = & x_1+x_3+3{\rm e}^t \\
+x_3' & = & -x_1+x_2+x_3+2{\rm e}^{-t}-{\rm e}^t 
+\end{array}\right.$, sur $\K=\R$.
+\item $\left\{\begin{array}{lcl} x_1' & = & -x_1 \\ x_2' & = & x_1-x_2+x_3 \\
+x_3' & = & x_1-2x_2+2x_3 \end{array}\right.$, sur $\K=\R$ ou $\C$.
+\item $\left\{\begin{array}{lcl} x' & = & 4x+6y \\ y' & = & -3x-5y \\
+z' & = & -3x-6y-5z \end{array}\right.$, sur $\K=\R$ ou $\C$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 318 , mozgova, 01/09/2005, 1-2, {}}
+R\'esoudre les \'equations suivantes :
+\begin{enumerate}
+\item $y''+4y'+3y=0$ ;
+\item $y''-y=x^3+x^2$ ;
+\item $y''-2y'+y={\rm e}^x$ ;
+\item $y''+2y'+y=2x^2\sh x$ ;
+\item $\frac{1}{2}x''+2x=\tan t$, sur $I=]-\pi/2;\pi/2[$ et $\K=\R$ ;
+\item $x''-2x'+5x=16t\ch t\sin 2t$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 319 , mozgova, 01/09/2005, 1-2, {}}
+R\'esoudre, sur $\K=\R$ ou $\C$ : 
+$x^{(4)}-x^{(3)}-x'+x=0$.
+\finexo
+
+
+\exo{ 320 , mozgova, 01/09/2005, 1-2, {}}
+Rechercher des solutions d\'eveloppables en s\'eries enti\`eres
+en 0 des \'equations suivantes :
+\begin{enumerate}
+\item $tx''+3x'-4t^3x=0$ ;
+\item $t^2x''-(4t+t^3)x'+6x=0$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 321 , mozgova, 01/09/2005, 1-2, {}}
+R\'esoudre, \`a l'aide d'un changement de variable :
+$tx''+\frac{1}{2}x'+x=0$.
+\finexo
+
+
+\exo{ 322 , mozgova, 01/09/2005, 1-2, {}}
+R\'esoudre dans $\K=\R$ l'\'equation
+$tx''+2x'+tx=0$, en posant $y=tx$.
+\finexo
+
+
+\exo{ 323 , mozgova, 01/09/2005, 1-2, {}}
+Consid\'erons, sur $]0;+\infty[$, l'\'equation $(E)$ : $x^2y''+xy'-4y=4x^2$, et
+soit $y=f(x)$ une solution de $(E)$. 
+Pour $x>0$, on pose le
+changement de variable $x={\rm e}^t$.
+On pose $F(t)=f({\rm e}^t)$.
+\begin{enumerate}
+\item Montrer que $F$ est solution de $(E')$ : $F''-4F=4{\rm e}^{2t}$.
+\item Int\'egrer $(E')$. En d\'eduire $f$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 324 , mozgova, 01/09/2005, 1-2, {}}
+On consid\`ere l'\'equation d'Euler $(E)$ : 
+$ax^2y''+bxy'+cy=0$, o\`u $(a,b,c)\in\R^3$.
+\begin{enumerate}
+\item Que devient $(E)$ par le changement de variable $t=\ln |x|$ ?
+\item Chercher si $(E)$ admet des solutions de la forme $x^r$.
+\item Int\'egrer $x^2y''+3xy'+y=1+x^2$.
+\item Int\'egrer $x^2y''+xy'-4y=4x^2$.
+\end{enumerate}
+\finexo
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Examen : Juin 2004}
+
+\exo{ 325 , mozgova, 01/09/2005, 1-2, {}}
+On consid\`ere, sur $\R^3$,  la forme quadratique 
+$q(x_1,x_2,x_3)=x_1^2+2x_1x_2+4x_1x_3-2x_2x_3$.
+\begin{enumerate}
+
+\item Donner la matrice de $q$ dans la base canonique.
+\item Effectuer la d\'ecomposition en carr\'es de Gauss.
+\item Donner rang et signature de $q$.
+\item Trouver une base $q$-orthogonale.
+On notera $(u_1,u_2,u_3)$ cette base.
+\item Donner ${\rm Mat}_{(u_1,u_2,u_3)}(q)$.
+\end{enumerate}
+
+
+\begin{correction}
+\begin{enumerate}
+\item Notons $(e_1,e_2,e_3)$ la base canonique de $\R^3$.
+Alors 
+{${\rm Mat}_{(e_1,e_2,e_3)}(q)=\left(\begin{array}{ccc}
+ 1 & 1 & 2 \\ 1 & 0 & -1 \\ 2 & -1 & 0 \end{array}\right)$.}
+\item 
+${\renewcommand{\arraystretch}{1.3}\begin{array}[t]{rcl}
+x_1^2+2x_1x_2+4x_1x_3-2x_2x_3 & = &
+\big[ x_1^2+2x_1x_2+4x_1x_3 \big] - 2x_2x_3 \\
+& = & \big[ (x_1+x_2+2x_3)^2 - (x_2+2x_3)^2 \big] - 2x_2x_3 \\
+& = & (x_1+x_2+2x_3)^2 - x_2^2 - 4x_3^2 - 4x_2x_3 - 2x_22x_3 \\
+& = & (x_1+x_2+2x_3)^2 - \big[ x_2^2+6x_2x_3 \big] - 4x_3^2 \\
+& = & (x_1+x_2+2x_3)^2 - \big[ (x_2+3x_3)^2 - 9x_3^2 \big] - 4x_3^2 \\
+& = & (x_1+x_2+2x_3)^2 - (x_2+3x_3)^2 +5x_3^2   \\
+\end{array}}$ \\
+\indent Donc $q=\varphi_1^2-\varphi_2^2+5\varphi_3^2$. \\[.1ex]
+\item signature = $(2,1)$ et rang = $3$. \\[.1ex]
+\item L'algorithme de Gauss assure que les formes lin\'eaires
+$(\varphi_1,\varphi_2,\varphi_3)$ sont ind\'ependantes. \\
+Elles forment donc une base de l'espace dual $(\R^3)^*$. 
+Soit $(u_1,u_2,u_3)$ la base duale de $(\varphi_1,\varphi_2,\varphi_3)$. \\
+Notons $P={\rm Mat}_{(e_1,e_2,e_3)}(u_1,u_2,u_3)$ et
+$Q={\rm Mat}_{(e_1*,e_2*,e_3*)}(\varphi_1,\varphi_2,\varphi_3)$.
+On a $P=\transp{Q^{-1}}$ (formule du cours). \\
+D'apr\`es la question 2), on a 
+$Q=\left(\begin{array}{ccc} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 2 & 3 & 1
+ \end{array}\right)$.
+Calculons son inverse :
+$$ Q\cdot \left(\begin{array}{c} x \\ y \\ z \end{array}\right) 
+        = \left(\begin{array}{c} x' \\ y' \\ z' \end{array}\right)
+   \Leftrightarrow
+   \left\{\begin{array}{lcl} x & = & x' \\ x+y & = & y' \\ 2x+3y+z & = & z'
+          \end{array}\right.
+   \Leftrightarrow
+   \left\{\begin{array}{rcl} x & = & x' \\ y & = & -x'+y' \\
+          z & = & x'-3y'+z' \end{array}\right.
+   \Leftrightarrow
+   Q^{-1}\cdot \left(\begin{array}{c} x' \\ y' \\ z' \end{array}\right)
+             = \left(\begin{array}{c} x \\ y \\ z \end{array}\right) $$
+On en d\'eduit que
+$Q^{-1}=\left(\begin{array}{rrr} 1 & 0 & 0 \\ -1 & 1 & 0 \\ 1 & -3 & 1 
+        \end{array}\right)$,
+d'o\`u
+$P=\left(\begin{array}{rrr} 1 & -1 & 1 \\ 0 & 1 & -3 \\ 0 & 0 & 1
+   \end{array}\right)$. \\
+Donc
+$u_1=\left(\begin{array}{rrr} 1 \\ 0 \\ 0 \end{array}\right)$,
+$u_2=\left(\begin{array}{rrr} -1 \\ 1 \\ 0 \end{array}\right)$ et
+$u_3=\left(\begin{array}{rrr} 1 \\ -3 \\ 1 \end{array}\right)$.
+\item Il vient imm\'ediatement que
+${\rm Mat}_{(u_1,u_2,u_3)}(q)=\left(\begin{array}{rrr}
+       1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 5 \end{array}\right)$.
+\end{enumerate}
+\end{correction}
+\finexo
+
+
+\exo{ 326 , mozgova, 01/09/2005, 1-2, {}}
+R\'esoudre sur $\R$ le syst\`eme diff\'erentiel
+$$ (E) \quad \left\{ \begin{array}{lcl}
+   x' & = & 2x+y+4{\rm e}^t \\
+   y' & = & -(3x+2y)+4 \\
+   \end{array} \right. $$
+
+\begin{correction}
+Il s'agit d'un syst\`eme diff\'erentiel lin\'eaire d'ordre 1
+\`a coefficients constants : 
+$$ X'=AX+B(t) \quad \mbox{avec} \quad
+A=\left(\begin{array}{rr} 2 & 1 \\ -3 & -2 \end{array}\right)
+\quad \mbox{et} \quad
+B(t)=\left(\begin{array}{c} 4{\rm e}^t \\ 4 \end{array}\right) \, . $$
+{\begin{enumerate}
+\setlength{\itemindent}{1.8mm}
+\item R\'esolvons l'\'equation homog\`ene $X'=AX$. \\[1ex]
+${\rm det}(A-\lambda I_2)=
+ \left|\begin{array}{cc} 2-\lambda & 1 \\ -3 & -2-\lambda \end{array}\right|=
+ (2-\lambda)((-2-\lambda)+3=\lambda^2-1=(\lambda-1)(\lambda+1)$ \\
+$A$ admet 2 valeurs propres distinces : $1$ et $-1$. Elle est donc
+diagonalisable. Cherchons une base de vecteurs propres. \\[2ex]
+$A\left(\begin{array}{c} x \\ y \end{array}\right)=
+  \left(\begin{array}{c} x \\ y \end{array}\right) \Leftrightarrow
+ \left\{\begin{array}{rcl} 2x+y&=&x \\ -3x-2y&=&y \end{array}\right.
+ \Leftrightarrow y=-x \Leftrightarrow
+ \left(\begin{array}{c} x \\ y \end{array}\right)=
+ x\left(\begin{array}{c} 1 \\ -1 \end{array}\right)$ \\
+$A\left(\begin{array}{c} x \\ y \end{array}\right)=
+ -\left(\begin{array}{c} x \\ y \end{array}\right) \Leftrightarrow
+ \left\{\begin{array}{rcl} 2x+y&=&-x \\ -3x-2y&=&-y \end{array}\right.
+ \Leftrightarrow y=-3x \Leftrightarrow
+ \left(\begin{array}{c} x \\ y \end{array}\right)=
+ x\left(\begin{array}{c} 1 \\ -3 \end{array}\right)$ \\[1ex]
+Si on appelle $u=\left(\begin{array}{r} 1 \\ -1 \end{array}\right)$
+et   $v=\left(\begin{array}{r} 1 \\ -3 \end{array}\right)$,
+alors $Au=u$ et $Av=-v$.
+Posons $\varphi_1(t)={\rm e}^t u$ et $\varphi_2(t)={\rm e}^{-t} v$. \\
+D'apr\`es un r\'esultat du cours,
+on a ${\cal S}_H={\rm Vect}(\varphi_1,\varphi_2)$. \\[.1ex]
+\item Cherchons une solution particuli\`ere de $X'=AX+B(t)$
+sous la forme $\varphi_0(t)=\alpha_1(t)\varphi_1(t)+\alpha_2(t)\varphi_2(t)$, \\
+avec $\alpha_1$ et $\alpha_2$ d\'erivables. 
+\\[1ex]
+${\renewcommand{\arraystretch}{1.3}\begin{array}{rcl}
+ \varphi_0'(t)=A\varphi_0(t)+B(t) & \Leftrightarrow &
+   \alpha_1'(t)\varphi_1(t)+\alpha_2'\varphi_2(t) = B(t) \\
+& \Leftrightarrow &
+  \left\{\begin{array}{rcl}
+  \alpha_1'{\rm e}^t+\alpha_2'{\rm e}^{-t} & = & 4{\rm e}^t \\
+  -\alpha_1'{\rm e}^t-3\alpha_2'{\rm e}^{-t} & = & 4 
+  \end{array}\right. \quad \Leftrightarrow \quad
+  \left\{\begin{array}{rcl}
+  2\alpha_1'{\rm e}^t & = & 12{\rm e}^t+4 \\
+  -2\alpha_2'{\rm e}^{-t} & = & 4({\rm e}^t+1) \end{array}\right. \\
+& \Leftrightarrow & 
+  \left\{\begin{array}{rcl}
+  \alpha_1'(t) & = & 6+2{\rm e}^{-t} \\
+  \alpha_2'(t) & = & -2{\rm e}^t-2{\rm e}^{2t} \end{array}\right.
+  \quad \Leftarrow \quad
+  \left\{\begin{array}{rcl}
+  \alpha_1(t) & = & 6t-2{\rm e}^{-t} \\
+  \alpha_2(t) & = & -2{\rm e}^t-{\rm e}^{2t} \end{array}\right.
+\end{array}}$ \\
+Donc $\varphi_0(t)=(6t{\rm e}^t-2)u-(2+{\rm e}^t)v$ est une solution
+particuli\`ere. \\[.1ex]
+\item On en d\'eduit l'ensemble des solutions de $(E)$ : \\[1ex]
+ \hfill
+${\cal S}=\varphi_0+{\cal S}_H=
+ \Big\{ t\in\R \mapsto (6t{\rm e}^t-2+\lambda{\rm e}^t)
+ \left(\begin{array}{r} 1 \\ -1 \end{array}\right) -
+ (2+{\rm e}^t+\mu{\rm e}^{-t}) 
+ \left(\begin{array}{r} 1 \\ -3 \end{array}\right) \; , \;
+ (\lambda,\mu)\in\R^2 \Big\}$
+\hfill 
+\end{enumerate}}
+\end{correction}
+\finexo
+
+
+\exo{ 327 , mozgova, 01/09/2005, 1-2, {}}
+ Soit $f:\R^2\rightarrow\R$ d\'efinie par 
+$f(x,y)=xy\,{\rm e}^{-(x^2+y^2)}$. 
+
+\begin{enumerate}
+\item De quelle classe $f$ est-elle ?
+\item Calculer $df(1,1)\cdot(h,k)$ 
+(pour $(h,k)\in\R^2$ quelconque) et ${\rm Jac}(f)(1,1)$.
+\item D\'eterminer les points critiques de $f$.
+\item $f$ admet-elle des extrema locaux ?
+\item Etudier la fonction $t\mapsto t{\rm e}^{-t}$ sur $[0;+\infty[$
+(variations et limite en $+\infty$).
+\item En d\'eduire que $f$ est born\'ee sur $\R^2$.
+\item D\'eterminer minimum et maximum de $f$ sur $\R^2$.
+\end{enumerate}
+
+
+\begin{correction}
+\begin{enumerate}
+\item Les applications $(x,y)\mapsto x^2+y^2$, $(x,y)\mapsto xy$
+et $u\mapsto {\rm e}^{-u}$ sont $\mathcal{C}^\infty$, donc $f$ est $\mathcal{C}^\infty$.
+\item
+${\renewcommand{\arraystretch}{1.5}\begin{array}[t]{lclclclcl}
+ \frac{\partial f}{\partial x}(x,y) & = & 
+   y{\rm e}^{-(x^2+y^2)}+xy(-2x){\rm e}^{-(x^2+y^2)} & = &
+   \big( y-2x^2y \big) {\rm e}^{-(x^2+y^2)} & \Rightarrow & 
+  \frac{\partial f}{\partial x}(1,1) & = & -{\rm e}^{-2} \\
+ \frac{\partial f}{\partial y}(x,y) & = &
+   x{\rm e}^{-(x^2+y^2)}+xy(-2y){\rm e}^{-(x^2+y^2)} & = &
+   \big( x-2xy^2 \big) {\rm e}^{-(x^2+y^2)} & \Rightarrow &
+  \frac{\partial f}{\partial x}(1,1) & = & -{\rm e}^{-2}
+  \end{array}}$ \\[1ex]
+Donc $df(1,1)\cdot (h,k)=-{\rm e}^{-2}(h+k)=-\frac{h+k}{{\rm e}^2}$ et
+${\rm Jac}(f)_{(1,1)}=\left(\begin{array}{rr} -{\rm e}^{-2} & -{\rm e}^{-2}
+ \end{array}\right)$.
+\item
+${\renewcommand{\arraystretch}{1.5}
+ \left\{\begin{array}{rcl} \frac{\partial f}{\partial x}(x,y)&=&0 \\
+    \frac{\partial f}{\partial y}(x,y) & = & 0 \end{array}\right.
+  \Leftrightarrow
+  \left\{\begin{array}{rcl} y&=&2x^2y \\ x&=&2xy^2 \end{array}\right.
+  \Leftrightarrow
+  \left\{\begin{array}{rcl} y&=&0 \\ x&=&0 \end{array}\right. \mbox{ ou }
+  \left\{\begin{array}{rcl} y&\neq&0 \\ y&=&2x^2y \\ x&=&2xy^2 \end{array}
+    \right.
+  \Leftrightarrow
+  \left\{\begin{array}{rcl} x&=&0 \\ y&=&0 \end{array}\right. \mbox{ ou }
+  \left\{\begin{array}{rcl} 2x^2&=&1 \\ 2y^2&=&1 \end{array}\right.}$ \\
+Il y a donc 5 points critiques :
+$(0,0)$, $\Big(\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}\Big)$,
+      $\Big(\frac{1}{\sqrt{2}},-\frac{1}{\sqrt{2}}\Big)$,
+      $\Big(-\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}\Big)$,
+      $\Big(-\frac{1}{\sqrt{2}},-\frac{1}{\sqrt{2}}\Big)$.
+\item Calculons les d\'eriv\'ees partielles secondes : \\[1ex]
+$\frac{\partial^2 f}{\partial x^2}(x,y)={\rm e}^{-(x^2+y^2)}
+  \big[ -4xy-2x(y-2x^2y) \big]=2xy\,{\rm e}^{-(x^2+y^2)}
+  \big[ -3+2x^2 \big]$ \\[.5ex]
+$\frac{\partial^2 f}{\partial x \partial y}(x,y)={\rm e}^{-(x^2+y^2)}
+  \big[ 1-2x^2-2y(y-2x^2y) \big]={\rm e}^{-(x^2+y^2)}
+  \big[ 1 - 2(x^2+y^2)+4x^2y^2 \big]={\rm e}^{-(x^2+y^2)}
+  (1-2x^2)(1-2y^2)$ \\[.5ex]
+$\frac{\partial^2 f}{\partial x^2}(x,y)={\rm e}^{-(x^2+y^2)}
+  \big[ -4xy-2y(x-2xy^2) \big]=2xy\,{\rm e}^{-(x^2+y^2)}
+  \big[ -3+2y^2 \big]$ \\[1ex]
+Les 5 hessiennes sont donc respectivement : \\[1ex]
+ \hfill
+      $H_1=\left(\begin{array}{rr} 0&1 \\ 1&0 \end{array}\right)$,
+      $H_2=\left(\begin{array}{rr} -2/{\rm e}&0 \\ 0&-2/{\rm e} \end{array}\right)$,
+      $H_3=\left(\begin{array}{rr} 2/{\rm e}&0 \\ 0&2/{\rm e} \end{array}\right)$,
+      $H_4=\left(\begin{array}{rr} 2/{\rm e}&0 \\ 0&2/{\rm e} \end{array}\right)$ et
+      $H_5=\left(\begin{array}{rr} -2/{\rm e}&0 \\ 0&-2/{\rm e} \end{array}\right)$. 
+\hfill  \\[2ex]
+${\rm det}(H_1)<0$, donc $(0,0)$ n'est pas un extremum local. \\
+${\rm det}(H_2)>0$ et ${\rm tr}(H_2)<0$, donc 
+  $\Big(\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}\Big)$ est un maximum local. \\
+${\rm det}(H_3)>0$ et ${\rm tr}(H_3)>0$, donc
+  $\Big(\frac{1}{\sqrt{2}},-\frac{1}{\sqrt{2}}\Big)$ est un minimum local. \\
+${\rm det}(H_4)>0$ et ${\rm tr}(H_4)>0$, donc
+  $\Big(-\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}\Big)$ est un minimum local. \\
+${\rm det}(H_5)>0$ et ${\rm tr}(H_5)<0$, donc
+  $\Big(-\frac{1}{\sqrt{2}},-\frac{1}{\sqrt{2}}\Big)$ est un maximum local. \\[1ex]
+Un extremum local \'etant un point critique, $f$ n'admet pas d'autres
+extrema locaux. \\[.1ex]
+\item 
+\begin{minipage}[t]{8cm}
+$g(t)=t{\rm e}^{-t}$ est $\mathcal{C}^\infty$ sur $\R$ \\
+$g'(t)={\rm e}^{-t}(1-t)>0 \Leftrightarrow t<1$ \\
+$g(0)=0$, $g(1)=1/{\rm e}$ et $\lim\limits_{t\rightarrow +\infty} t{\rm e}^{-t}=0$ \\
+D'o\`u le tableau de variations ci-contre :
+\end{minipage}
+\hspace{2em}
+\begin{tabular}[t]{c||lcccr}
+$t$     & $0$ &            & $1$         &             & $+\infty$ \\ \hline\
+$g'(t)$ &     & +          & $0$         & -           &           \\ \hline
+        &     &            & $1/{\rm e}$ &             &           \\ 
+$g(t)$  &     & $\nearrow$ &             & $\searrow$  &           \\ 
+        & $0$ &            &             &             & $0$       \\ 
+\end{tabular} \\[.1ex]
+\item Rappelons que $(|x|-|y|)^2=x^2+y^2-2|xy| \ge 0$,
+donc $|xy| \le (x^2+y^2)/2$. \\
+D'o\`u $|f(x,y)| \le \frac{1}{2} (x^2+y^2){\rm e}^{-(x^2+y^2)}$. \\
+Or d'apr\`es la question $5)$, $\forall\, t\ge 0$, $t{\rm e}^{-t} \le 1/e$. \\
+Donc $\forall\, (x,y)\in\R^2$, 
+$|f(x,y)| \le \frac{1}{2}\frac{1}{{\rm e}}=1/(2{\rm e})$ : 
+$f$ est born\'ee sur $\R^2$.
+On a : $\forall\, (x,y)\in\R^2$, $-1/(2{\rm e}) \le f(x,y) \le 1/(2{\rm e})$.
+\item Le maximum global de $f$ sur $\R^2$ est en particulier
+un maximum local, donc un extremum local, donc une valeur critique. \\
+Or $f(0,0)=0$, 
+$f\Big(\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}\Big)=\frac{1}{2{\rm e}}$,
+$f\Big(\frac{1}{\sqrt{2}},-\frac{1}{\sqrt{2}}\Big)=-\frac{1}{2{\rm e}}$,
+$f\Big(-\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}\Big)=-\frac{1}{2{\rm e}}$,
+$f\Big(-\frac{1}{\sqrt{2}},-\frac{1}{\sqrt{2}}\Big)=\frac{1}{2{\rm e}}$. \\
+Donc le maximum global de $f$ sur $\R^2$ vaut
+$\displaystyle\max\limits_{\scriptsize \R^2} (f) = \frac{1}{2{\rm e}}$ et est 
+atteint en
+$\Big(\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}\Big)$ et en
+$\Big(-\frac{1}{\sqrt{2}},-\frac{1}{\sqrt{2}}\Big)$. \\
+De m\^eme, le minimum global de $f$ sur $\R^2$ 
+vaut 
+$\displaystyle\min\limits_{\scriptsize \R^2} (f) = - \frac{1}{2{\rm e}}$ et est 
+atteint en
+$\Big(\frac{1}{\sqrt{2}},-\frac{1}{\sqrt{2}}\Big)$ et en
+$\Big(-\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}\Big)$.
+
+\end{enumerate}
+\end{correction}
+\finexo
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Examen : Juin 2004 (bis)}
+
+\exo{ 328 , mozgova, 01/09/2005, 1-2, {}}
+Soit $\alpha\in\R$.
+Consid\'erons la forme quadratique
+$$ q(x_1,x_2,x_3)=x_1^2+5x_2^2+\alpha x_3^2-2x_1x_2+8x_2x_3 \, . $$
+\begin{enumerate}
+\item Effectuer la d\'ecomposition en carr\'es de Gauss.
+\item Pour quelles valeurs de $\alpha$ la forme
+quadratique $q$ est-elle
+un produit scalaire ?
+\end{enumerate}
+\finexo
+
+
+\exo{ 329 , mozgova, 01/09/2005, 1-2, {}}
+R\'esoudre l'\'equation diff\'erentielle
+$$ (E) \quad y''-2y'+y=6x{\rm e}^x $$
+\finexo
+
+
+\exo{ 330 , mozgova, 01/09/2005, 1-2, {}}
+ Soit $f:\R^2\rightarrow\R$ une fonction diff\'erentiable sur $\R^2$.
+On pose, pour $t\in\R$ : 
+$$g(t)=f(\cos t,\sin t) \, . $$
+\begin{enumerate}
+\setlength{\itemindent}{1.8mm}
+\item Calculer $g'(t)$ en fonction de $t$,
+$\displaystyle\frac{\partial f}{\partial x}$ et $\displaystyle\frac{\partial f}{\partial y}$.
+
+\vspace{2ex}
+\noindent Dans la suite du probl\`eme, on prendra
+$f(x,y)=x^2+3y^2-2xy-1$.
+
+\vspace{2ex}
+\item De quelle classe $f$ est-elle ?
+\item D\'eterminer les points critiques de $f$.
+\item Etudier les extrema locaux de $f$.
+\item On consid\'ere la forme quadratique 
+$Q(x,y)=x^2+3y^2-2xy$. Lui appliquer la d\'ecomposition en carr\'es de Gauss.
+\item[6)] En d\'eduire le minimum de $f$ sur $\R^2$.
+$f$ admet-elle un maximum sur $\R^2$ ?
+\end{enumerate}
+\finexo
+
+
+
+%--- Fin des exercices ---
+%------------------------------------------------------
+%------------------------------------------------------
+
+%--- Gestion des corrections ---
+
+ \ \newpage
+ \setcounter{page}{1}
+ \entete{Corrections}
+
+ \Closesolutionfile{mycor}
+ \Readsolutionfile{mycor}
+
+
+
+\end{document}
+\endinput
+

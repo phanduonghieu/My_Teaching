@@ -1,0 +1,97 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN//2.0">
+<HTML>
+<!-- Copyright University of Edinburgh -->
+<!-- Version 1.3 -->
+<!-- tasks/list1a.html -->
+
+<HEAD>
+<TITLE>Examples of using the ls command</TITLE>
+</HEAD>
+
+<BODY>
+<H1>Examples of using the <SAMP>ls</SAMP> command</H1>
+
+<P>To list the contents of the current directory:</P>
+
+<PRE WIDTH=80>   <STRONG>ls</STRONG>
+   README        bago.hlp      helpex.hlp   hyperhelp
+   app-defaults  helpex        hoh.hlp
+</PRE>
+
+<P>This lists the contents of the current directory.
+File and directory names are listed in columns in
+alphabetical order.</P>
+
+<HR>
+
+<P>To list each file's type and
+<A HREF="../glossary/gi.html#inodenumber">inode number</A>:</P>
+
+<PRE WIDTH=80>   <STRONG>ls -Fi</STRONG>
+     6752 Mail/         102574 SGML/         147215 UNIX_tips/
+   172802 Xapps/         51200 bin/           44801 dead.letter
+    44802 mbox           44809 test*         102733 tmp/
+</PRE>
+
+<P>This lists the contents of the current directory. Directories
+are shown with a trailing '/'; files which have access
+permissions that 
+<A HREF="under_perm2.html">allow the file to be executed</A>
+are shown with a trailing '*'.</P>
+
+<HR>
+
+<P>To list the contents of a directory using 
+<A HREF="defining.html">wildcard</A> characters:</P>
+
+<PRE WIDTH=80>   <STRONG>ls *.txt</STRONG>
+   udi1.txt           wais_x500_www.txt
+</PRE>
+
+<P>This lists each file in the current directory which has
+the filename extension <SAMP>*.txt</SAMP>.</P>
+
+<HR>
+
+<P>To list files in another directory:</P>
+
+<PRE WIDTH=80>   <STRONG>ls ../Mail</STRONG>
+</PRE>
+
+<P>This lists the contents of the directory <SAMP>Mail</SAMP>
+which is at the same level in the directory hierarchy as
+the current directory.</P>
+
+<HR>
+
+<P>To list each subdirectory and its contents,
+repeating this <A HREF="../glossary/gr.html#recursion">recursion</A>:</P>
+
+<PRE WIDTH=80>   <STRONG>ls -R uunet</STRONG>
+   MetaCard    README      README.ftp
+
+   uunet/MetaCard:
+   BLURB.txt  BUGS.txt   FAQ.txt    README.mc  metacard
+
+   uunet/MetaCard/metacard:
+   Makefile      XCmdGlue.c    XTtemplate.c  XtTemplate.c  mc       mchelp
+   README.ext    XCmdGlue.h    XtGlue.c      external.c    mcXThelp mchome
+   XCmdFuncs.c   XCmdNames.h   XtGlue.h      external.h    mcdemo   mctools
+</PRE>
+
+<P>This will recursively list the contents of each
+subdirectory there is below the directory <SAMP>uunet</SAMP>.</P>
+
+<!--Footer-->
+<HR>
+<ADDRESS>
+<A HREF="../index.html"><IMG SRC="../Images/weetop.gif" ALT="[Home]"></A>
+<A HREF="http://fly.cc.etf.hr/cgi-bin/unixhelp_search"><IMG SRC="../Images/weesearch.gif" ALT="[Search]"></A>
+<A HREF="../index/index.html"><IMG SRC="../Images/weeindex.gif" ALT="[Index]"></A>
+ This site maintained by
+<A HREF="mailto:ivac@fly.cc.etf.hr">ivac@fly.cc.etf.hr</A>
+
+</ADDRESS>
+
+</BODY>
+</HTML>

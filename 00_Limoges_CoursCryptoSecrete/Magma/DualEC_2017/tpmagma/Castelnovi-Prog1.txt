@@ -1,0 +1,18 @@
+
+//Ouvrir magma avec la commande sh magma dans le terminal placé dans le dossier .../Magma-Linux
+
+
+//Paramètres du système
+
+p := 115792089210356248762697446949407573530086143415290314195533631308867097853951;
+F := FiniteField(p);
+a := F!-3;
+b := F!0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b;
+E := EllipticCurve([a, b]);
+
+n := #E;
+"n premier? ", IsPrime(n);
+
+P := Random(E);
+k := Random(n - 1) + 1; // car 0 <= Random(n) <= n, donc 1 <= k <= n
+Q := k*P;

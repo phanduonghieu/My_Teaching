@@ -1,0 +1,369 @@
+<HTML>
+<HEAD>
+   <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-2">
+   <TITLE>APOP na Fly.cc.fer.hr</TITLE>
+</HEAD>
+<BODY BGCOLOR="#FFFFFF">
+
+<H1>
+<CENTER>APOP na <FONT COLOR="#000080">Fly.cc.fer.hr</FONT>-ju</H1></H1></CENTER>
+&nbsp<BR>
+&nbsp<BR>
+
+<IMG SRC=../../images/flynet.gif align=left>
+
+&nbsp;&nbsp;&nbsp; Na radost sviju nam korisnika računala <FONT COLOR="#000080">fly.cc.fer.hr</FONT>
+koji su se prilično ugodno/neugodno iznenadili porukom: <I>"APOP authorisation
+required"</I>. Napisao se i ovaj tekst.
+
+<P>Inace ovaj tekst je pomalo neobičan jer sadrži mnoge citate. U osnovi
+ovo je zanimljiviji i malo izmjenjen oblik rasprave u vezi APOP-a koja
+je bila vođena na newsima u hr.org.fer grupi.
+
+<P>Ovdje možete naći odgovore na slijedeća pitanja:
+<BR>&nbsp;
+<UL>
+<LI>
+<A HREF="#Sto_je_APOP">Što je uopće APOP</A></LI>
+
+<LI>
+<A HREF="#Programi_za_APOP">Programi koji podržavaju APOP autorizaciju</A></LI>
+
+<LI>
+<A HREF="#Valja_li_APOP">Valja li što APOP i da li je rasprostranjen</A></LI>
+
+<LI>
+<A HREF="#APOP_i_UNIX">A što sa ljubiteljima UNIX-a</A></LI>
+
+<LI>
+<A HREF="#APOP_i_MS_Outlook">Ipak... kako bilo kako citati mail koristeći
+M$ Outlook</A></LI>
+
+<UL>
+<LI>
+<A HREF="#Konfiguracija_IMAP">Postupak za čitanje E-mail poruka koristeći
+M$ Outlook i IMAP</A></LI>
+
+<LI>
+<A HREF="#Ako_se_IMAP_ne_uspije_konfigurirati">Odgovori na pitanja ako
+niste uspješno konfigurirali M$ Outlook za čitanje preko IMAP-a</A></LI>
+</UL>
+
+<LI>
+<A HREF="#Na_kraju">I na kraju svega (nije vremenska prognoza nego...)</A></LI>
+
+<LI>
+<A HREF="#Podesavanje_passworda">Kako podesiti APOP password (vjerojatno
+prilično bitno)</A></LI>
+
+<LI>
+<A HREF="#Slanje_maila">Kako slati mail preko modemskih ulaza (samo za
+Eudoru)</A></LI>
+</UL>
+
+<H3>
+<A NAME="Sto_je_APOP"></A>Što je uopće APOP?</H3>
+APOP koristi malo drugačiji način autorizacije od klasičnog POP3-ja i nije
+podržan od svih Mail readera (npr. rasprostranjen (prisilno uglavnom) M$
+Outlook nema opciju kojom biste ga mogli natjerati da čita koristeći APOP,
+barem ne verzije uključivši onu koja se šalje sa Win98).
+
+<P>Inače: <I>"<FONT COLOR="#800000">apop protokol ima samo Eudora mailreader,
+jer Qualcomm (tvorac tog mailera) je i osmislio apop kao prosirenje protokola,
+glede vece sigurnosti.</FONT>"</I> (Zlatko Calusic)
+
+<P>Naravno, vas svijet nije srušen, i ovo nije metoda kako natjerati ljude
+da čitaju mail isključivo OnLine (kako bi netko nevješt mogao pomisliti).
+Ima drugih jednako kvalitetnih OffLine Mail readera koji to podržavaju
+(da, nisu od M$, možete pisati gosp. Billu Gatesu možda on odluči u novoj
+verziji to podržati... do daljnjeg, na njega ne možete računati (barem
+ne u vezi ovog).
+<H3>
+<A NAME="Programi_za_APOP"></A>Programi koji podržavaju APOP autorizaciju:</H3>
+<I>"<FONT COLOR="#004000">Postoji dosta readera za Win koji podrzavaju
+APOP osim Eudore:</FONT></I>
+<BR><I><FONT COLOR="#004000"><A HREF="http://www.ritlabs.com/the_bat/index.html">http://www.ritlabs.com/the_bat/index.html
+The Bat!</A></FONT></I>
+<BR><I><FONT COLOR="#004000"><A HREF="http://www.pegasus.usa.com/">http://www.pegasus.usa.com/
+Pegasus Mail</A></FONT></I>
+<BR><I><FONT COLOR="#004000"><A HREF="http://www.southsoft.com/">http://www.southsoft.com/
+SouthSoft, Inc.</A></FONT></I>
+<BR><I><FONT COLOR="#004000"><A HREF="http://207.115.144.206/mcs/calypso/indexMain.htm">http://207.115.144.206/mcs/calypso/indexMain.htm
+Calypso Email Client</A></FONT></I>
+
+<P><I><FONT COLOR="#004000">a postoji i Java applet koji se moze trositi
+iz Web Browsera:</FONT></I>
+<BR><I><FONT COLOR="#004000"><A HREF="http://www.cs.miami.edu/~burt/projects/Archive/popper">http://www.cs.miami.edu/~burt/projects/Archive/popper</A></FONT></I>
+<BR><I><FONT COLOR="#004000"><A HREF="http://www.cs.miami.edu/~burt/projects/Archive/popper/popper.html">http://www.cs.miami.edu/~burt/projects/Archive/popper/popper.html</A></FONT></I>
+
+<P><I><FONT COLOR="#004000">A pronasao sam i 4-5 servera (sigurno ih ima
+vise) tako da nije bas nerasprostranjen. Takoder je APOP i opisan u RFC
+1939 tako da ga je lako ispravno implementirati. Za Outlook postoji i nekakav
+MAPI koji omogucuje koristenje APOP, neznam tocno adresu ali potrazi na
+<A HREF="http://www.dejanews.com/">http://www.dejanews.com</A>: mapi apop
+outlook </FONT>"</I> (Iva Cabric)
+<H3>
+<A NAME="Valja_li_APOP"></A>Valja li što APOP i da li je rasprostranjen?</H3>
+<I>..."<FONT COLOR="#004000"> A ako sumnjas 'da je apop nesto rasprostranjen'
+pogledaj koliko clienta/servera trosi Distributed Password Authentication
+od MS-a.</FONT>"</I> (Iva Cabric)
+<H3>
+<A NAME="APOP_i_UNIX"></A>A što sa ljubiteljima UNIX-a?</H3>
+<I>"<FONT COLOR="#800000">Sretni korisnici Unix strojeva za cuclanje maila
+mogu koristiti proslavljeni fetchmail, koji podrzava vise protokola i autentikacija
+nego sto ja imam prstiju na rukama i nogama. :)</FONT>"</I> (Zlatko Calusic)
+Naravno, ljudi ne vole samo fetchmail, zato postoji još programa koji ga
+koriste i podržavaju pod unix-om. To su gnus, MH i derivati i XFMail, također
+možete koristiti fetchmail i onda čitati iz čega želite...
+<H3>
+<A NAME="APOP_i_MS_Outlook"></A>Ipak... kako bilo kako citati mail koristeći
+M$ Outlook?</H3>
+Dakle, ipak, odlučili ste da nipošto ne želite mijenjati svoj E-mail program.
+Ionako je M$ stavio u win95 (OSR2) i u Win98, ne može se obrisati, pa da
+barem nečemu posluži. Dobro.
+
+<P>Jedna od mogućnosti je da skinete program postman <A
+HREF="http://fly.cc.fer.hr/~hypnos/postman/">http://fly.cc.fer.hr/~hypnos/postman/</A>.
+Gdje su i upute kako konfigurirati bilo koji program da moze citati mail
+putem APOP-a.
+
+<P><FONT COLOR="#000080">Fly.cc.fer.hr</FONT> podžava IMAP. Ono što je
+dobro i M$ podržava IMAP.
+<BR>Ono što je loše jest to što je IMAP malo drugačiji i... napredniji
+od POP3-a pa će vam trebati malo vremena da se naviknete.
+
+<P>Prva stvar koju ćete vjerojatno primjetiti kod IMAP-a jest ta da možete
+čitati mail odmah iz nekoliko mailbox-ova. Čime će jamčno biti oduševljeni
+koristici raznih filter programa. Također, ono na što se treba naviknuti
+je da IMAP ima neki čudan poriv da je stalno spojen sa serverom (što neobično
+djeluje na Hangup odmah nakon skidanja pošte). I naravno, ostaje nam treća
+stvar, a ta je da je njegova želja skidati samo headere, pa će on lako
+skinuti i ostatak kad na mail kliknete (što je teže ako ste se otkačili
+s Net-a 8-) ). Ipak... dobro sinhronizira pročitane i nepročitane poruke
+sa serverom čime postaje prilično drugačiji od onoga što do sada koristite.
+
+<P>Uglavnom, sve ovo ste pročitali, slegnuli ramenima i rekli si: "a što
+sad... ajd', daj to. Ali kako da radi?"
+
+<P><A NAME="Konfiguracija_IMAP"></A>Da biste podesili Outlook (primjer
+je za Outlook Express pod Win98, ali vjerojatno je identično i za sve ostale
+verzije) da prima koristeći IMAP potrebno je kliktati redom 8-)
+<BR>[Dummy user mode <B>on</B>]:
+<OL>
+<LI>
+(meni) <U>T</U>ools</LI>
+
+<LI>
+(odaberite) <U>A</U>ccounts...</LI>
+
+<LI>
+(gumb) <U>A</U>dd ></LI>
+
+<LI>
+(odaberite) <U>M</U>ail...</LI>
+
+<LI>
+(upišite vaše ime i prezime u prostor za upis, pritisnite Enter kad ste
+gotovi)</LI>
+
+<LI>
+(upišite vašu E-mail adresu u prostor za upis, pritisnite Enter kad ste
+gotovi)</LI>
+
+<LI>
+(kod "<I>My incoming mail server is a</I>" odaberite) IMAP (ponuđeno je
+POP3)</LI>
+
+<LI>
+(kod "<I>Incoming main (POP3 or IMAP) server:</I>" upišite): fly.cc.fer.hr</LI>
+
+<LI>
+(kod "<I>Outgoing mail (SMTP) server:</I>" upišite naziv mail servera vašeg ISP-a
+kojeg koristite za spajanje na Internet (npr. mail.t-com.hr, mail.iskon.hr,
+mail.vip.hr, mail.vodatel.hr, mail.xnet.hr, ...) </LI>
+
+<LI>
+(odaberite (već odabrano)) Log on using:</LI>
+
+<LI>
+(kod "<I>IMAP account name</I>" upišite vaš login)</LI>
+
+<LI>
+(kod "<I>Password</I>" upišite vaš password (da, pojavljuju se zvjezice
+****))</LI>
+
+<LI>
+(Pritisnite Enter kad ste zavrsili točku 10, 11, 12)</LI>
+
+<LI>
+(Pod "<I>Internet mail <U>a</U>ccount name</I>" upišite nešto po čemu ćete
+pamtiti to i pritisnite Enter) Fly</LI>
+
+<LI>
+(Odaberite način spajanja na Internet i zatim pritisnite Enter, vjerojatno
+će vam trebati slijedeći) I will establish my Internet connection <U>m</U>anualy</LI>
+
+<LI>
+((Poruka počinje sa Congratulations), pritisnite Enter)</LI>
+</OL>
+<A NAME="Ako_se_IMAP_ne_uspije_konfigurirati"></A>
+
+<P>Ako niste uspjeli pokušajte slijedeće:
+<UL>
+<LI>
+Nakon što pritisnete tipku <I>Enter </I>trebate pustiti tipku da bi računalo
+shvatilo da ste pritisnuli</LI>
+
+<LI>
+Nemate tipku <I>Enter</I>:</LI>
+
+<UL>
+<LI>
+Ne piše uvijek <I>Enter</I>, možda piše <I>enter</I> (da to je ista tipka)</LI>
+
+<LI>
+Na nekim računalima ne piše uopće <I>Enter</I> već je nacrtana strelica
+koja liči na &lt;-I</LI>
+
+<LI>
+Na nekim računalima postoji tipka na kojoj piše <I>Return </I>ili <I>return</I>
+to je isto</LI>
+</UL>
+
+<LI>
+Imate dvije tipke <I>Enter</I>:</LI>
+
+<UL>
+<LI>
+pokušajte prvo koristiti onu koja je pored slova, a ako vam ona ne radi
+pokušajte koristiti onu pored brojki</LI>
+</UL>
+
+<LI>
+Nemate program Win98:</LI>
+
+<UL>
+<LI>
+Imate program Windows 98 (r) ili Windows 98 (tm) ili samo Windows 98 -
+da, to je isti program</LI>
+</UL>
+
+<LI>
+Nemate Win98, već Win95 ili Windows 95:</LI>
+
+<UL>
+<LI>
+pravite se kao da imate Win98 i pokušajte postupak</LI>
+</UL>
+
+<LI>
+Nemate uopće Windowse već UNIX-oidni sistem:</LI>
+
+<UL>
+<LI>
+Instalirajte Win98. Sa njima se automatski instalira M$ Outlook Expres
+i za njega su ova uputsta napisana. Pročitajte mail i potom možete obrisati
+Win98. Postupak slobodno ponavljajte prilikom svakog čitanja E-mail-a</LI>
+</UL>
+
+<LI>
+Na vaše računalo se ne može instalirati Win98:</LI>
+
+<UL>
+<LI>
+Prodajte računalo. Sa novcem koji vam je preostao i novcem koji zaradite
+(ukoliko je potrebno još novaca nakon što prodate računalo) kupite računalo
+na koje možete instalirati Win98. (napravite postupak u prethodnoj točki).
+Prodajte novo računalo. Otkupite staro računalo. Ovaj postupak ponavljajte
+prilikom svakog čitanja E-mail-a</LI>
+</UL>
+
+<LI>
+Na monitoru nema slike kad ga upalite</LI>
+
+<UL>
+<LI>
+Pročitajte upute koje ste dobili uz monitor</LI>
+</UL>
+
+<LI>
+Ne radi vam monitor, računalo, tastatura ili bilo koji hardverski dio potreban
+za čitanje E-mail-a</LI>
+
+<UL>
+<LI>
+Pročitajte upute od tog dijela računala, ako ga nemate, ili ako to ne pomaže
+ili ako ne znate jezik (ili čitati) odnesite serviseru</LI>
+</UL>
+
+<LI>
+Nemate telefon</LI>
+
+<UL>
+<LI>
+Pokušajte otići kod susjeda koji ga ima ili kod prijatelja. Eventualno
+se raspitajte u svojem gradu ili nekom većem gradu kako biste mogli nabaviti
+telefon</LI>
+</UL>
+
+<LI>
+Ne znate što je to uopće E-mail</LI>
+
+<UL>
+<LI>
+To nije važno ako samo pratite ove upute. Ako ste ih detaljno pratili vjerujem
+da ćete bez problema pročitati vaš E-mail.</LI>
+</UL>
+
+<LI>
+I dalje ne možete koristiti E-mail</LI>
+
+<UL>
+<LI>
+Pošaljite o tome E-mail poruku na adresu <A HREF="mailto:helpdesk@fly.cc.fer.hr">helpdesk@fly.cc.fer.hr</A></LI>
+</UL>
+</UL>
+
+<H3>
+<A NAME="Na_kraju"></A>I na kraju svega (nije vremenska prognoza nego...)</H3>
+<I>" <FONT COLOR="#004000">Za kraj:</FONT></I>
+<BR><I><FONT COLOR="#004000">nisam sve ovo pisao samo Zlatku nego i ostalima
+koji ce me gnjaviti, takoder nisam stavio APOP zato da bih nekoga zaje*
+i provodio diktaturu.</FONT>"</I>
+<BR>(Iva Cabric)
+
+<P>Dosta informacija je i na ovome linku. Vjerujem da volite engleski...
+<A HREF="http://www.cis.ohio-state.edu/hypertext/faq/usenet/LANs/mail-protocols/faq.html">
+   http://www.cis.ohio-state.edu/hypertext/faq/usenet/LANs/mail-protocols/faq.html
+</A>
+
+<P>Na vama dragi korisnici ostaje koji program ćete odabrati... ovdje ih
+je nekoliko... također pitanja u vezi sigurnosti/korisnosti su se isto
+javila, a na vama ostaje da odlučite...
+<BR>Naravno... ako ste odlučili da vam je lakše čitati mail s <FONT COLOR="#000080">pinus.cc.fer.hr</FONT>-a
+možete na fly-u napraviti datoteku u svome home direktoriju (onaj u kojem
+ste kad napišete samo 'cd'). Nazovite ju '.forward' i u nju napišite e-mail
+adresu na koju želite da se mail šalje u prvu liniju. I to je sve.
+
+<P><A NAME="Podesavanje_passworda"></A><B>Password za apop se postavlja,
+a i mijenja, pomoću naredbe <FONT COLOR="#800040"><FONT SIZE=+2>popauth</FONT></FONT>
+koja se nalazi u /usr/local/bin, ako vam već nije u path-u.</B>
+
+<P><A NAME="Slanje_maila"></A>
+Ukoliko želite slati mail pomoću Eudore preko modemskih ulaza dodajte:
+<P>
+UsePOPSend=1
+<P>
+u file EUDORA.INI pod [Settings]. To će omogućiti korištenje XTND XMIT
+naredbe za slanje maila.
+
+Ukoliko želite slati mail pomoću modemskih ulaza iz Windowsa (95/98/NT/...)
+možete downloadati program sa: http://fly.srk.fer.hr/~hypnos/postman/ i
+uživati kako vam program lijepo radi.
+<P>
+<DIV ALIGN=right></DIV>
+
+<DIV ALIGN=right>Ugodan rad!&nbsp;&nbsp; <I>Sinisa Tomic </I>(<A HREF="mailto:mioc@fly.cc.fer.hr">mioc@fly.cc.fer.hr</A>)</DIV>
+
+</BODY>
+</HTML>

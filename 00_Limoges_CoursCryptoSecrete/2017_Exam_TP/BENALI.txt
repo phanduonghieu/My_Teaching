@@ -1,0 +1,62 @@
+//E est une bijection:
+//il suffit de montrer que E est injective et que les deux ensembles de départ 
+//et d'arrivé ont le même cardinal:
+// Card((Z/n²Z)*)=phi(n²)=n phi(n)=Card(Z/nZ)card(Z/nZ)*
+//pour l'injectivité on montre que si E(m,r)=E(m',r') alors m=m' mod N et r=r' mod N
+//pour m'=0 et r' =1 on a E(m,r)=(1+N)^m * r^N = 1
+// donc si (1+N)^m * r^N = 1 alors on a l'injectivité.
+//on élevant a la puissance phi(N) on a le résultats car r^(N*phi(N))=1. d'ou l'injectivité.
+// donc E est une bijection.
+
+// Pailler.
+P:=RandomPrime(256);
+Q:=RandomPrime(256);
+N:=P*Q;
+Pailler:=function(m)
+	r:=Random(N-1);
+	temp:=1+N;
+	exp2:=N^2;
+	temp1:=Modexp(temp,m,exp2);
+	temp2:=Modexp(r,N,exp2);
+	temp3:=temp2 mod exp2;
+	return temp3;
+end function;
+
+//Exemple:
+Pailler(5);
+
+//vote électronique.
+A:=Pailler(1);
+B:=Pailler(0);
+
+
+//Génération de suite binaire de 1000 bits aléatoire.
+T:=AssociativeArray();
+for i:=1 to 1000 do
+bi:=Random(1000);
+T[i]:= bi mod 2;
+print T[i];
+end for;
+
+//chiffrement de la suite.
+R:=AssociativeArray();
+for i:=1 to 1000 do
+R[i]:=Pailler(T[i]);
+print R[i];
+end for;
+
+//dechiffrement
+//soit c le chiffré de m par Pailler, donc c=(1+N)^m * r^N mod N^2
+//donc c/r^N = (1+N)^m mod N^2
+//donc c/r^N = 1+m*N  mod N^2
+//donc m = [(c*r^{-N} mod N^2)-1]/N
+
+DechiffrementPailler:=function(c)
+g:=r^-N;
+gg:=N^2;
+g1:=c*g;
+gg1:=g1 mod gg;
+g2:=gg1-1;
+m:=g2/N;
+return m;
+end function;

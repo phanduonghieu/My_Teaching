@@ -1,0 +1,85 @@
+// --- Prog 1 ---
+
+// Parameters
+p := 115792089210356248762697446949407573530086143415290314195533631308867097853951;
+a := -3;
+b := 0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b;
+
+K := GF(p);
+E := EllipticCurve([K | a, b]);
+
+print E;
+
+// Computing E order
+n := #E;
+// n := SEA(E : MaxSmooth := 1);
+
+print "Is n prime ? ", IsPrime(n);
+
+P := Random(E);
+k := Random(n-1);
+k := k + 1;
+Q := k*P;
+
+print "n (#E) = ", n;
+print "k = ", k;
+print "P = ", P;
+print "Q = ", Q;
+
+// --- Prog 2 ---
+s := Random(n-1);
+s := s + 1;
+
+// Generating random sequence t with seed s
+t := AssociativeArray();
+for i in [1..100] do
+	r := ElementToSequence(IntegerRing()!s*P)[1];
+	s := ElementToSequence(IntegerRing()!r*P)[1];
+	t[i] := ElementToSequence(IntegerRing()!r*Q)[1];
+end for;
+
+print "t[1] = ",t[1];
+print "t[2] = ",t[2];
+
+// --- Prog 3 ---
+// Compute 1/k mod n
+k_inv := InverseMod(k, n);
+
+// Retrieve all points from E where x = t_1
+// as t_1 is the x coordinate of r_1*Q, we have two candidates
+// for the point r_1*Q
+M := Points(E, t[1]);
+
+// with 1/k we can compute (1/k)*(r_1*Q) = (1/k)*(r_1*k*P) = r_1*P
+// x coordinate of r_1*P is the real s_1
+s_1 := ElementToSequence(IntegerRing()!k_inv*M[1])[1];
+r_2 := ElementToSequence(IntegerRing()!s_1*P)[1];
+s_2 := ElementToSequence(IntegerRing()!r_2*P)[1];
+t_2 := ElementToSequence(IntegerRing()!r_2*k*P)[1];
+// We are now able to generate the random sequence with only E, P, k, t_1 at the beginning
+
+// Generating random sequence w without the seed
+// with backdoor k
+w := AssociativeArray();
+arraysEqual := true;
+if t_2 eq t[2] then
+	print "given t[2] is equal to t[2] computed with (1/k)*(given t[1])";
+	for i in [3..110] do
+		r_2 := ElementToSequence(IntegerRing()!s_2*P)[1];
+		s_2 := ElementToSequence(IntegerRing()!r_2*P)[1];
+		w[i] := ElementToSequence(IntegerRing()!r_2*k*P)[1];
+		
+		// testing if our elements are the same as those of the sequence t
+		if i le 100 then
+			if w[i] ne t[i] then
+				arraysEqual := false;
+			end if;
+		end if;
+	end for;
+end if;
+
+if arraysEqual eq true then
+	print "We successfully computed t_3, t_4, ..., t_110 with only E, P, k and t_1, t_2.";
+else
+	print "Fail";
+end if;

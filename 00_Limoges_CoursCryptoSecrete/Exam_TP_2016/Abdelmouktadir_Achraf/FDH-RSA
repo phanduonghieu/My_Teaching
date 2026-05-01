@@ -1,0 +1,30 @@
+
+Signature_RSA := function(message)
+	p:=RandomPrime(512);
+	q:=RandomPrime(512);
+	n:=p*q;
+	phi:=(q-1)*(p-1);
+	repeat
+	e:=Random(1,n-1);
+	until GCD( e , phi ) eq 1;
+	d:=InverseMod(e, phi);
+	H := func< x  | (x+1)^2 mod n >;
+	Signature := Modexp(H(message), d, n);
+	return message , Signature ;
+end function;
+
+\\c'est une fonction qui calcule la signature, 
+\\elle a comme parametre le message, et elle retourne le message et la signature.
+
+\\Exemple : pour le message m=12354354
+
+message , sign := Signature_RSA(message);
+
+message ;
+12354354
+
+sign;
+4012796901834208790956120313475914028663126426339945743397690090238118384396980\
+2711270359012684175163909350065901676820678096187456349421566409348319593588733\
+6855878771473215132506282371702886575809146863527549439980082297458693021153069\
+82913731270930496836542928617210217515023130973522772072853340605955988

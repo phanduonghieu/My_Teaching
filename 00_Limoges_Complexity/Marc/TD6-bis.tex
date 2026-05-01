@@ -1,0 +1,246 @@
+\documentclass[11pt]{Sciences}
+\UnivYear{2014-2015}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Complexit\'e et calculabilit\'e -   Feuille d'exercices \no 6} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\begin{exo} Si $M$ d\'esigne une machine de Turing sur un alphabet $A$ et si $w$ est un mot de $A^{*}$, on note~:
+%\begin{itemize}
+%\item ${\cal L}(M)$ le langage accept\'e par $M$ (cet ensemble peut \^etre fini ou infini),
+%%\item $|{\cal L}(M)|$ le cardinal de ${\cal L}(M)$, qu'il soit fini ou infini,
+%\item $<M>$ un encodage de $M$ et $<M, w>$ un encodage de $M$ et $w$.
+%\end{itemize}
+%On consid\`ere le langage suivant~:
+%$$ {\cal L}_{fini}=\{ <M> \,\mid\, {\cal L}(M)\;\mbox{est fini}\,\}.$$
+%On souhaite montrer que $ {\cal L}_{fini}$  est ind\'ecidable.
+%\begin{enumerate}
+%\item D\'ecrire une machine de Turing $T_{M,w}$ telle que ${\cal L}(T_{M,w})$ est infini si $M$ accepte $w$ et vide sinon. 
+%On indiquera ses entr\'ees et son fonctionnement. On justifiera brièvement le fait qu'elle effectue le traitement attendu.
+
+%\item Supposons qu'il existe une machine de Turing $T_{fini}$ qui d\'ecide le langage ${\cal L}_{fini}$. 
+%D\'ecrire une machine de Turing $T_{acc}$ qui d\'ecide le langage~:
+%$${\cal L}_{acc} = \{ <M,w>\,\mid\, M\;\mbox{accepte}\; w \}.$$
+%On indiquera ses entr\'ees et son fonctionnement. On justifiera brièvement le fait qu'elle effectue le traitement attendu.
+%\item Conclure.
+%\end{enumerate}
+%\end{exo}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{exo}
+
+Cet exercice a pour but de démontrer que le problème dit  <<Hitting Set>> est NP-complet.\\
+   
+ {\bf Définition.} {\em Pour $n$ entier strictement positif, on note $S_{n}$ l'ensemble des entiers compris entre 1 et $n$ et ${\cal P}(S_{n})$ l'ensemble
+    des parties de $S_{n}$.
+    Soit $\mathcal{C}= \left\{ C_1, \ldots, C_m \right\}$ un sous-ensemble de ${\cal P}(S_{n})$ (les $C_{i}$ sont donc des sous-ensembles de $S_{n}$).
+   %\subset \mathcal{P} \left( S \right)$ un sous-ensemble des parties de $S$, c'est-\`a-dire un ensemble de sous-ensembles de $S$. 
+    % Par exemple $\mathcal{C}= \left\{ \left\{ s_3, s_{22} \right\}, \left\{ s_4, s_{12}, s_{45}, s_{17} \right\} \right\}$
+    % est un ensemble de sous-ensemble de $S$ si le nombre d'\'el\'ements,$
+    % \left| S \right|$, de $S$ est plus grand que $45$.
+    On dit que $K \subset S_{n}$ est un <<hitting set>>  pour $\left( S_{n}, \mathcal{C} \right)$ si
+    chaque ensemble $C_{i}$ contient au moins un élément de $K$.  Autrement dit, $K$ est un <<hitting set>> si~:
+    $$\forall i \in \left\{ 1, \ldots, m \right\}, \; C_{i} \cap K \neq \{\}. $$
+    }
+    
+Un <<hitting set>> de $\left( S_{n}, \mathcal{C} \right)$ contenant $k$ éléments sera appelé un $k$-HS.\\
+    
+{\bf Problème HITTING SET}. {\em \'Etant donné  $\left( S_{n}, \mathcal{C} \right)$ et un entier $k$, existe-t-il un $k$-HS pour $\left( S_{n}, \mathcal{C} \right)$~?
+} \\
+
+Dans la suite, on suppose que chaque entier de $S_{n}$ apparaît au moins une fois dans $\cal C$. En d'autres termes, on suppose que~:
+\begin{equation}
+S_{n} = \bigcup_{i=1}^{m} C_{i} \label{cond}.
+\end{equation}
+
+
+%  Nous consid\'ererons \'egalement le probl\`eme suivant qui a \'et\'e vu en
+%  cours et en TD :
+%  
+%  \begin{prob} {\bf [Recouvrement de Sommets]} Soit $G = \left( V, E \right)$ un
+%    graphe d'ensemble de sommets $V$ de cardinal $m = \left| V \right|$ et
+%    d'ensemble d'ar\^etes $E$ de cardinale $n = \left| E \right|$ et soit $k$
+%    un entier positif plus petit que $m$. Un $k$-recouvrement de $G$ est la
+%    donn\'ee d'un sous-ensemble $V' \subset V$ de sommet de cardinal $\left[
+%    V' \right] = k$ tel que tout sommet $e \in E$ ait au moins une
+%    extr\'emit\'e dans $V'$.
+%    
+%    Le probl\`eme de {\tmstrong{Recouvrement de Sommets}} consiste \`a
+%    d\'ecider, \'etant donner un graphe $G$ et un entier $k$, si $G$ admet un
+%    $k$-recouvrement de sommets. 
+%  \end{prob}
+
+
+  \begin{enumeratenumeric}
+    \item Soit  $\mathcal{C}=
+    \left\{ \left\{ 1 \right\}, \left\{ 2, 3, 4 \right\}, \left\{ 6 \right\},\{4,1,3,5\}
+    \right\}$. Existe-t-il des $2, 3$ et 5-HS pour $(S_{6},{\cal C})$ ~? Si oui, il faut en
+    donner un au moins, et sinon, il faut expliquer brièvement pourquoi.
+    
+    %Dans ce qui suit, on va r\'eduire le probl\`eme {\tmstrong{Recouvrement
+    %de sommet}} en {\tmstrong{Hitting Set}} et conclure sur les implications
+    %en termes de complexit\'e de cette r\'eduction.
+    
+    \item On note $T(E)$ la taille binaire d'un objet $E$. On suppose que~:
+    \begin{itemize}
+    \item la taille d'un ensemble est la somme des tailles de ses éléments,
+    \item un entier de $S_{n}$ est représenté par $|n|= \lfloor \log_{2}(n) \rfloor +1$ bits,
+    \item on dispose d'une structure de données pour les ensembles telle que  l'accès au $i$-ième élément $E_{i}$ d'un ensemble $E$ se fait en temps $\mbox{Poly}(T(E))$ et
+    que le cardinal $|E|$ de $E$ peut être déterminé en temps $\mbox{Poly}(T(E))$.
+    \end{itemize}
+%    On suppose qu'un sous-ensemble $T \subset S_{n}$ est représenté par un vecteur $V=(V_{i})_{1\leq i \leq n}$ tel que $V_{i}=1$ si l'entier $i$ est dans $T$ et  $V_{i}=0$ sinon.
+%    
+%    De même, l'ensemble $\cal C$ est donné par une table $M=(M_{ij})_{\substack{1\leq i\leq m\\ 1 \leq j \leq n}}$ telle que
+%    $M_{ij}=1$ si l'entier $j$ est dans $C_{i}$ et $M_{ij}=0$ sinon.
+% Si $U$ désigne un sous-ensemble de $S_{n}$, pour $1 \leq i \leq |U|$, on note $U_{i}$ le $i$-ième élément de $U$. On suppose que l'on dispose d'une structure de données pour représenter $U$ qui permet d'accèder à $U_{i}$ en temps polynomial en $n$, ainsi que de déterminer $|U|$ en temps polynomial en $n$.
+    
+   \begin{enumerate}
+   \item Donner un algorithme {\sc Disjoints} qui prend en entrée deux sous-ensembles $U$ et $V$ de $S_{n}$ et qui détermine si $U \cap V = \{\}$ en $O(|U|\times |V|)$ comparaisons
+   d'entiers. Vérifier que cet algorithme s'exécute en temps polynomial  $\mbox{Poly}(n)$.
+   \item Donner un algorithme {\sc Vérifieur} qui, étant donné $n$, $k$ et $\cal C$, $K\subset S_{n} $, représentés comme ci-dessus, détermine si $K$ est un $k$-HS pour $(S_{n},{\cal C})$.
+   \item On pose $r=\sum_{i=1}^{r} |C_{i}|$. Déterminer $T_{e}$, taille de l'entrée $T_{e}$ de l'algorithme {\sc Vérifieur}, en fonction de $r$, $n$ et $|K|$. On note $T_{e}$ cette taille.
+   Vérifier que $T_{e} \geq m$. Montrer que $T_{e} \geq n$ en utilisant l'hypothèse (\ref{cond}) ci-dessus.
+   
+   \item Montrer que cet algorithme peut s'exécuter en temps $\mbox{Poly}(T_{e})$.
+   \item Que pouvez-vous en conclure~?
+   \end{enumerate}    
+    \item Soit $G=(S_{n},A)$ un graphe  (sans boucle) dont les sommets sont désignés par les élements de $S_{n}$ et $A$ est l'ensemble des arêtes (les arêtes sont donc des paires
+    $\{i,j\}$ d'entiers distincts). On remarque que $A \subset {\cal P}(S_{n})$. 
+    \begin{enumerate}
+    \item Montrer que $G$ admet une couverture par $k$ sommets (problème {\bf VERTEX COVER}, voir TD 5) si et seulement si
+   le graphe $(S_{n},A)$ admet un $k$-HS.
+    \item Vérifier que la réduction {\bf VERTEX COVER} à {\bf HITTING SET} peut se faire en temps polynomial.
+    \item Que peut-on en d\'eduire pour le probl\`eme {\bf HITTING SET}~? 
+    \end{enumerate}
+    \end{enumeratenumeric}
+\end{exo}
+
+\vspace{1cm}
+
+\begin{exo}
+
+Soit $G = (S, A)$ un graphe non orient{\'e}, o\`u $S$ est l'ensemble des sommets et $A$ celui des ar\^etes. On note $s$ le cardinal de $S$.
+
+Soit $k$ un entier v\'erifiant $1 \leq k \leq s$. 
+Une {\em $k$-clique} de $G$ est un sous-ensemble $K$ de sommets de $S$, de cardinal $k$, et tel que chaque sommet de $K$ est reli\'e \`a tous les autres sommets de $K$ par une ar\^ete de $G$. En d'autres termes, une $k$-clique est un sous-graphe de $G$ \`a $k$ sommets et qui est complet.
+\\
+
+Dans cet exercice, on cherche \`a montrer que le probl\`eme suivant est \NP-complet: \\
+
+{\bf Probl\`eme CLIQUE:} {\em
+\'etant donn\'e un graphe $G$ et $k$ un entier tel que $1 \leq k \leq s$, existe-t-il une $k$-clique dans $G$~?
+}\\
+
+Dans la suite, on consid\`ere l'instance du probl\`eme 3SAT d\'efinie par un ensemble $E$ de $k$ 3-clauses $C_{i}=\{ y_{i1}, y_{i
+  2}, y_{i3} \}$ (avec  $1 \leq i \leq k$) o{\`u} $y_{i j}$  est un litt{\'e}ral associ{\'e} {\`a} une variable prise dans l'ensemble $X=\{x_{1},x_{2},\dots,x_{n}\}$.
+
+On suppose que  toute les variables de $X$ apparaissent dans une clause de $E$, ce qui implique que $n\leq 3k$.
+\begin{enumerate}
+
+ \item On consid\`ere le graphe suivant:
+ 
+%\begin{figure}[h!]
+%\centerline{\includegraphics[width=4cm]{grapheclique.jpg}}
+%%\caption{Le cluster pour la clause $C=\{x_{1},\overline{x_{2}},x_{3}\}$.}
+%\end{figure}
+
+\begin{figure}[h!]
+\small
+\centering
+%\def\svgwidth{\columnwidth}
+\def\svgwidth{4cm}
+\input{figs/clique1.pdf_tex}
+\caption{Un exemple de graphe ayant des $k$-cliques pour $k=3,4$ et $5$.}
+\end{figure}
+
+V\'erifier que ce graphe contient des 3-cliques, des 4-cliques et une unique 5-clique. V\'erifier qu'il ne contient pas de 6-clique. 
+{\em Indication: un sommet d'une $k$-clique poss\`ede au moins $k-1$ ar\^etes incidentes.}
+
+  \item Soit $K$ un sous-ensemble de $S$.
+
+\begin{enumerate}
+\item Proposer une repr\'esentation pour $G$ et $K$.
+\item Donner un algorithme permettant de d\'ecider si $K$ est une $k$-clique de $G$.
+\item Montrer que cet algorithme s'ex\'ecute en temps polynomial en fonction de la taille de l'entr\'ee.
+\item Que peut-on en conclure~?
+\end{enumerate}
+    
+  \item On associe \`a l'instance du probl\`eme 3SAT ci-dessus un graphe $G$ \`a $3k$ sommets, construit de la mani\`ere suivante:
+  
+\begin{itemize}
+
+    \item \`A chaque clause est associ\'e 3 sommets \'etiquet\'es par les litt\'eraux de la clause.
+    \item On relie tous les sommets entre eux par des ar\^etes, sauf:
+    \begin{itemize}
+    \item les sommets d'une m\^eme clause,
+    \item les paires de sommets correspondant \`a une variable et \`a sa n\'egation.
+    \end{itemize}
+ Par exemple, si $E= \left\{ \{x_{1}, x_{2},\bar{x}_{3}\}, \{ \bar{x}_{1},\bar{x}_{2},\bar{x}_{3} \}, \{\bar{x}_{1},{x}_{2}, {x}_{3}\} \right\}$, on obtient le graphe de la figure \ref{fig2}. 
+ 
+\begin{figure}[h!]
+%\small
+\centering
+%\def\svgwidth{\columnwidth}
+\def\svgwidth{10cm}
+\input{figs/clique2.pdf_tex}
+\caption{Graphe associ\'e \`a l'exemple de probl\`eme $3SAT$ \label{fig2}}
+\end{figure}
+  
+  
+  \end{itemize}
+  
+  \begin{enumerate}
+  \item On se place dans le cadre de l'exemple ci-dessus.
+  \begin{enumerate}
+  \item Choisir une 3-clique de ce graphe. V\'erifier qu'on peut lui associer une affectation des variables qui satisfait $E$. 
+  \item Choisir une autre affectation des variables satisfaisant $E$. En d\'eduire une 3-clique.
+  \end{enumerate}
+  \item On se place dans le cadre g\'en\'eral.
+  \begin{enumerate}
+  \item Montrer que si $G$ poss\`ede une $k$-clique, alors $E$ est satisfaisable.
+  \item Montrer que si $E$ est satisfaisable, alors le graphe $G$ ainsi construit poss\`ede une $k$-clique.
+  \end{enumerate}
+\end{enumerate}
+  
+  \item 
+\begin{enumerate}
+\item  Proposer une repr\'esentation pour $E$ et $G$ et montrer que  la taille de $G$ est polynomiale en la taille de $E$.
+  \item Esquisser un algorithme  pour construire $G$ {\`a} partir de $E$.
+  \item Montrer que votre algorithme s'ex\'ecute en un temps polynomial en la taille de $E$.
+  \end{enumerate}
+   \item Conclure.
+  \end{enumerate}
+
+\end{exo}
+
+
+
+\end{document}

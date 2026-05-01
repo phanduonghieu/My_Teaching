@@ -1,0 +1,1786 @@
+\input A4
+
+%====================================================
+%   _____                        _
+%  | ____|__  __ ___  _ __  ___ (_)  ___  ___  ___
+%  |  _|  \ \/ // _ \| '__|/ __|| | / __|/ _ \/ __|
+%  | |___  >  <|  __/| |  | (__ | || (__|  __/\__ \
+%  |_____|/_/\_\\___||_|   \___||_| \___|\___||___/
+%      _     _          __   _
+%     / \   | |  __ _   \_\ | |__   _ __  ___
+%    / _ \  | | / _` | / _ \| '_ \ | '__|/ _ \
+%   / ___ \ | || (_| ||  __/| |_) || |  |  __/
+%  /_/   \_\|_| \__, | \___||_.__/ |_|   \___|
+%   _      _    |___/  __         _
+%  | |    (_) _ __    /_/   __ _ (_) _ __  ___
+%  | |    | || '_ \  / _ \ / _` || || '__|/ _ \
+%  | |___ | || | | ||  __/| (_| || || |  |  __/
+%  |_____||_||_| |_| \___| \__,_||_||_|   \___|
+%   _      _
+%  | |    / |
+%  | |    | |
+%  | |___ | |
+%  |_____||_|
+%
+%===================================================
+
+\nopagenumbers
+
+
+\font\dc=cmssdc10 scaled \magstep2
+
+\long\def\headerTD#1#2{
+{\bf Université Paris 8}\quad \quad \quad \quad
+{\dc  TD n\up o #1 : Algèbre linéaire\hfill}
+{\oldstyle 2012}-{\oldstyle 2013}
+\smallskip
+
+{\sc Licence MII -- L1}\hfill
+{\bf %\hskip -1.3cm
+ #2}\hfill
+{\sc P. Guillot - H. Phan}
+
+\bigskip
+\hrule
+\bigskip
+}
+
+\long\def\headerCorrige#1{
+{\bf Université Paris 8} \quad \quad \quad \quad \quad \quad \quad 
+{\dc Algèbre linéaire\hfill}
+{\oldstyle 2012}-{\oldstyle 2013}
+\smallskip
+
+{\sc Licence MII -- L1\ \ }\hfill
+{\bf   Corrigés n\up o #1}\hfill
+{\sc P. Guillot - H.Phan}
+
+\bigskip
+\hrule
+\bigskip
+}
+
+%========================================================================
+%
+%    TD 1 : Espaces vectoriels, sous-espaces
+%
+%========================================================================
+\headerTD 1{Espaces, sous-espaces vectoriels}
+
+
+
+{\bf Exercice 1.}
+%---------------
+\smallskip
+On munit l'ensemble $E=\bbR^2$ des lois
+$$
+\eqalign{(x,x')+(y,y')&=(x+x',y+y')\cr
+\lambda\cdot(x,x')&=(\lambda x,0)\cr
+}
+$$
+L'ensemble $E$ est-il un espace vectoriel sur $\bbR$?
+
+\bigskip
+
+
+
+{\bf Exercice 2.}
+%----------------
+\smallskip
+Démontrer que l'ensemble $E=\bbR^{+*}$, muni des lois
+$$
+\eqalign{x\oplus y&=xy\cr
+\lambda\cdot x&=x^\lambda\cr
+}$$
+est un espace vectoriel sur $\bbR$.
+
+
+
+\bigskip
+
+
+{\bf Exercice 3.}
+%---------------
+\smallskip
+Soit $K$ un corps commutatif et $E=K^3$ l'espace vectoriel produit. Démontrer que le sous-ensemble de $E$
+$$
+F=\big\{(x,y,z)\in E \mid x+y+z=0\big\}
+$$
+est un sous-espace vectoriel de $E$.
+
+\bigskip
+
+{\bf Exercice 4.}
+%----------------
+\smallskip
+On considère les sous-ensembles suivants de $\bbR^2$. Lesquels sont des sous-espaces vectoriels? Justifier.
+\smallskip
+{\parindent 3em
+\item{a)} $A=\big\{(x,y)\in \bbR^2 \mid x+y=0\big\}$;
+\item{b)} $B=\big\{(x,y)\in \bbR^2 \mid x+y=1\big\}$;
+\item{c)} $C=\big\{(x,y)\in \bbR^2 \mid xy\geq 0\big\}$;
+\item{d)} $D=\big\{(x,y)\in \bbR^2 \mid x=y\big\}$;
+\item{e)} $E=\big\{(x,y)\in \bbR^2 \mid x=0\big\}$;
+\item{f)} $F=\big\{(x,y)\in \bbR^2 \mid x\leq0\big\}$;
+\par}
+
+
+\bigskip
+
+{\bf Exercice 5.}
+%----------------
+
+\smallskip
+Montrer que dans $\bbR^3$, le vecteur $x=(6,2,-7)$ est combinaison linéaire des vecteurs
+$$
+a=(2,1,-3),\hskip 1cm b=(3,2,-5),\hskip 1 cm c=(1,-1,1)
+$$
+
+
+\bigskip
+{\bf Exercice 6.}
+%----------------
+\smallskip
+Soit $E$ un espace vectoriel sur un corps commutatif $K$. Soient $F$ et $G$ deux sous-espaces vectoriels de $E$. Démontrer que l'intersection $F\cap G$ est un sous-espace vectoriel de $E$.
+\bigskip
+{\bf Exercice 7.}
+%----------------
+\smallskip
+{\parindent 1.4em
+\item{a)}
+Démontrer que l'ensemble $\bbR[X]$ des polynômes à coefficients réels, muni de l'addition usuelle des polynômes et de la multiplication scalaire $\lambda\cdot\sum_{i=0}^d p_iX^i=\sum_{i=0}^d \lambda p_i X^i$,
+est un espace vectoriel sur $\bbR$.
+\item{b)}
+Démontrer que ${\cal E}=\big\{P\in\bbR[X]\mid \exists(a,b)\in\bbR^2,\
+P=a+(2a-3b)X+b X^2 \big\}$ est un sous-espace vectoriel de $\bbR[X]$.
+\par}
+
+\vfill\eject
+
+\headerCorrige 1
+
+
+{\bf Exercice 1.}
+%---------------
+
+$1\cdot(x,x')=(x,0)$ est différent de $(x,x')$ dès lors que $x'\not=0$. C'est le seul axiome non vérifié, ce qui montre qu'il ne peut pas se déduire des autres.
+
+
+\smallskip
+
+{\bf Exercice 2.}
+%-----------------
+
+$(E,\oplus)$ est le sous-groupe multiplicatif de $(\bbR^*,\times)$. Il s'agit bien d'un sous-groupe, car $1\in\bbR^{+*}$ et le produit de deux réels strictement positifs est strictement positif.
+
+La satisfaction des axiomes de la loi externes résulte des identités
+$x^1=1$, $(x^\lambda)^\mu=x^{\lambda\times\mu}$, $x^{\lambda+\mu}=x^\lambda x^\mu=x^\lambda\oplus x^\mu$ et
+$(x\oplus y)^\lambda=(xy)^\lambda=x^\lambda y^\lambda=x^\lambda\oplus y^\lambda$.
+
+
+
+\smallskip
+
+{\bf Exercice 3.}
+%---------------
+
+$0+0+0=0$ d'où $(0,0,0)\in F$ qui n'est donc pas vide.
+
+
+Stabilité de la loi interne: si $(x,y,z)\in F$ et $(x',y',z')\in F$, alors $x+y+z=0$ et $x'+y'+z'=0$. La somme est également nulle, $x+y+z+x'+y'+z'=(x+x')+(y+y')+(z+z')=0$, donc $(x,y,z)+(x',y',z')\in F$.
+
+Stabilité de la loi externe: si $(x,y,z)\in F$, c'est-à-dire si $x+y+z=0$ alors pour tout $\lambda$ réel, $\lambda x+\lambda y+\lambda z=0$, donc
+$(\lambda x,\lambda y,\lambda z)\in F$.
+
+\smallskip
+
+{\bf Exercice 4.}
+%----------------
+{\parindent 1.4em
+\item{a)} $A$ est un sous-espace vectoriel de $\bbR^2$, cela se montre comme à l'exercice 3.
+\item{b)} $B$ n'est pas un sous-espace, car $(0,0)\not\in B$.
+\item{c)} $C$ n'est pas stable pour l'addition. Par exemple $(1,2)$ et $(-2,-1)$ sont dans $C$, mais pas leur somme $(-1,1)$.
+\item{d)} $D$ est un sous-espace vectoriel de $\bbR^2$, car $\lambda\cdot (x,x)+\mu\cdot(x',x')=(\lambda x+\mu x',\lambda x+\mu x')\in D$.
+\item{e)} $E$ est un sous-espace vectoriel de $\bbR^2$, car $\lambda\cdot(0,y)+\mu\cdot(0,y')=(0,\lambda y+\mu y')\in E$.
+\item{f)} $F$ n'est pas stable pour la multiplication scalaire, car $(-1,0)\in F$ mais $-1\cdot(-1,0)=(1,0)\not\in F$.
+\par}
+
+\smallskip
+
+{\bf Exercice 5.}
+%----------------
+
+$x=a+b+c$.
+\smallskip
+
+
+
+{\bf Exercice 6.}
+%----------------
+
+$F\cap G\not=\emptyset$ car il contient le vecteur nul qui appartient à la fois à $F$ et $G$.
+
+Soit $x\in F\cap G$ et $\lambda\in K$.
+Alors $\lambda\cdot x\in F$ car $F$ est un sous-espace. \'Egalement $\lambda\cdot x\in G$ car $G$ est un sous-espace, donc $\lambda\cdot x$ appartient à l'intersection $F\cap G$.
+
+Soient $x$ et $x'\in F\cap G$.
+Alors $x+x'\in F$ car $F$ est un sous-espace. \'Egalement $x+x'\in G$ car $G$ est un sous-espace, donc $x+x'$ appartient à l'intersection $F\cap G$.
+
+\smallskip
+
+
+
+{\bf Exercice 7.}
+%----------------
+
+a)
+Il est connu que $\bbR[X]$, muni de l'addition est un groupe.
+La vérification des axiomes de la multiplication externe ne présente aucune difficulté.
+
+b) Soient $P=a+(2a-3b)X+b X^2$ et $Q=a'+(2a'-3b')X+b' X^2$ deux éléments de $\cal E$. Soient $\lambda$ et $\mu$ deux réels, on a
+$\lambda P+\mu Q=\lambda a+\lambda(2a-3b)X+\lambda b X^2+\mu a'+\mu(2a'-3b')X+\mu b' X^2=
+\lambda a+\mu a'+ (2\lambda a+2\mu a'-3\lambda a-3\mu b')X+(\lambda b+\mu b')X^2$.
+Il peut se mettre sous la forme $a''+(2a''-3b'')X+b'' X^2$ en posant
+$a''=\lambda a+\mu a'$ et $b''=\lambda b+\mu b'$. Donc $\lambda P+\mu Q\in{\cal E}$, cqfd.
+
+
+
+\vfill\eject
+%==========================================================================================
+
+\headerTD{2}{Familles libres -- familles génératrices}
+
+{\bf Exercice 1.}
+%----------------
+
+Déterminer les réels $\alpha$ et $\beta$ pour que les vecteurs 
+$v_1=(0,1,\alpha,2\beta)$, $v_2=(1,0,1,1)$ et $v_3=(1,1,-1,\beta)$ de $\bbR^4$ forment une famille liée.
+Déterminer alors la relation de dépendance.
+
+\medskip
+
+
+{\bf Exercice 2.}
+%----------------
+
+Soit $F=\{(x,y,z)\in\bbR^3\mid 2x+y+3z=0\}$.
+{\parindent 1.4em
+\item{a)}
+Démontrer que $F$ est un sous-espace vectoriel de $\bbR^3$;
+\item{b)}
+Démontrer que les vecteurs $u=(-1,2,0)$ et $v=(0,-3,1)$ forment une base de $F$.
+\par}
+\medskip
+
+{\bf Exercice 3.}
+%----------------
+{\parindent 1.4em
+\item{1.}
+On considère l'espace vectoriel $(\bbZ/5\bbZ)^2$.
+Les familles de vecteurs suivantes sont-elles libres?
+Sont-elles génératrices ?
+\itemitem{a)}
+$x_1=(1,-2)$ et $x_2=(-2,4)$;
+\itemitem{b)}
+$x_1=(0,1)$, $x_2=(1,1)$ et $x_3=(1,-1)$;
+\itemitem{c)}
+$x_1=(1,2)$ et $x_2=(2,1)$;
+\item{2.}
+Mêmes questions avec les familles suivantes de $(\bbZ/3\bbZ)^3$
+\itemitem{a)}
+$x_1=(1,1,0)$ et $x_2=(0,1,1)$;
+\itemitem{b)}
+$x_1=(0,0,1)$, $x_2=(0,1,1)$ et $x_3=(1,1,1)$;
+\itemitem{c)}
+$x_1=(0,1,-1)$ $x_2=(1,0,-1)$ et $x_3=(1,-1,0)$;
+
+\par}
+\medskip
+
+{\bf Exercice 4.}
+%----------------
+
+Soit $(v_1,\ldots, v_n)$ une famille libre de vecteurs d'un espace vectoriel $E$ sur un corps $K$.
+Démontrer que la famille $(v_1, v_1+v_2, v_2+v_3,\ldots, v_{n-1}+v_n)$ est libre.
+\medskip
+
+{\bf Exercice 5.}
+%----------------
+
+Soit ${\cal G}=(g_1,g_2,\ldots,g_n)$ une famille génératrice d'un espace vectoriel $E$.
+Démontrer que si un vecteur $g_k$ s'exprime en fonction des autres, alors la familles ${\cal G}'={\cal G}\setminus\{g_k\}$ obtenue à partir de $\cal G$ en ôtant le vecteur $g_k$ est toujours génératrice.
+
+\medskip
+
+{\bf Exercice 6.}
+%----------------
+
+Soit ${\cal G}=(g_1,g_2,\ldots,g_n)$ une famille génératrice minimale d'un espace vectoriel $E$, c'est-à-dire si on ôte un quelconque vecteur à $\cal G$, la famille obtenue n'est plus génératrice.
+Démontrer que la famille $\cal G$ est libre.
+\medskip
+
+{\bf Exercice 7.}
+%----------------
+
+Soit ${\cal L}=(v_1,v_2,\ldots,v_n)$ une famille libre d'un espace vectoriel $E$ et $v_{n+1}$ un vecteur de $E$ qui ne peut pas s'exprimer comme combinaison linéaire d'éléments de $\cal L$.
+Démontrer que la famille ${\cal L}'={\cal L}\cup\{v_{n+1}\}$, obtenue en ajoutant $v_{n+1}$ à $\cal L$ est libre.
+
+\medskip
+{\bf Exercice 8.}
+%---------------
+
+Soient $(a,b)$ et $(c,d)$ deux vecteurs de l'espace vectoriel $\bbR^2$. Démontrer qu'ils forment une famille libre si et seulement si
+$$
+ad-bc\not=0
+$$
+\medskip
+{\bf Exercice 9.}
+%---------------
+
+Soit $E$ l'espace vectoriel réel des applications $\bbR\longrightarrow\bbR$.
+Démontrer que la famille $(f:x\mapsto x,g:x\mapsto e^x)$ est libre.
+\medskip
+{\bf Exercice 10.}
+%---------------
+
+Démontrer que l'espace vectoriel réel des polynômes à coefficients réels $\bbR[X]$ n'est pas de dimension finie.
+
+%Soit $E$ un espace vectoriel de dimension finie et $F$ un sous-espace vectoriel de $E$.
+%Démontrer que $F$ est de dimension finie.
+
+\vfill\eject
+
+%=====================================================================================================
+
+\headerCorrige 2
+
+{\bf Exercice 1.}
+%----------------
+Il faut que $\lambda\cdot(0,1,\alpha,2\beta)+\mu\cdot(1,0,1,1)+\nu\cdot(1,1,-1,\beta)$ soit une combinaison linéaire nulle non triviale, ce qui implique $\mu+\nu=0$, $\lambda+\nu=0$, $\lambda\alpha+\mu-\nu=0$ et $2\lambda\beta+\mu+\beta\nu=0$.
+Des deux premières égalités, on déduit $\nu=-\lambda$ et $\mu=\lambda$. Ceci implique en injectant dans les deux autres égalités, que $\alpha=-2$ et $\beta=-1$. Une relation est donnée par exemple en fixant $\lambda=1$, donc $\mu=1$ et $\nu=-1$.
+
+\smallskip
+{\bf Exercice 2.}
+%----------------
+
+a) Soient $u=(x,y,z)$ et $v=(x',y',z')\in F$ et $w=\lambda u+\mu v=(x'',y'',z'')$. On a
+$2x''+y''+3z''=2(\lambda x+\mu x')+(\lambda y+\mu y')+3(\lambda z+\mu z')=
+\lambda(2x+y+3z)+\mu(2x'+y'+3z')=0$, car $u$ et $v$ sont dans $F$.
+\smallskip
+
+b) Tout d'abord, $(-1,2,0)$ et $(0,-3,1)$ sont bien dans $F$.
+Ensuite, si $\lambda u+\mu v=0$, alors $\lambda=0$ (première composante) et $\mu=0$ (troisième composante). La famille est libre.
+
+Soit $w=(x,y,z)\in F$. Comme $2x+y+3z=0$, alors $y=-2x-3z$. Le vecteur $w$ s'exprime $w=-xu+zv=(x,-2x-3z,z)=(x,y,z)$.
+La famille est donc génératrice.
+
+\smallskip
+{\bf Exercice 3.}
+%----------------
+
+1. a) non libre, car $2x_1+x_2=0$; non génératrice, car $(0,1)$ ne peut pas être exprimée comme combinaison linéaire de $x_1$ et $x_2$.
+
+b) non libre, car $3x_1+x_2-x_3=(1-1,3+1+1)=(0,0)$; génératrice, car $(a,b)=(b-a)\cdot x_1+a\cdot x_2$.
+
+c) libre, car $\lambda x_1+\mu x_2=0\longrightarrow \lambda=\mu=0$; génératrice, car
+$(a,b)={2b-a\over 3}\cdot x_1+{2a-b\over 3}\cdot x_2$.
+
+2. a) libre et non génératrice.
+
+b) libre et génératrice.
+
+c) non libre et non génératrice.
+
+
+\smallskip
+{\bf Exercice 4.}
+%----------------
+
+Soit $\lambda_1v_1+\lambda_2(v_1+v_2)+\cdots+\lambda_n(v_{n-1}+v_n)=0$ une combinaison linéaire nulle. En regroupant les vecteurs $v_i$, on obtient
+$(\lambda_1+\lambda_2)v_1+\cdots+(\lambda_{n-1}+\lambda_n)v_{n-1}+\lambda_nv_n=0$. Comme la famille $(v_1,\ldots,v_n)$ est supposée libre, tous les coefficients sont nuls, donc (dans l'ordre)
+$\lambda_n=0$, $\lambda_{n-1}+\lambda_n=\lambda_{n-1}=0$,\dots , $\lambda_1+\lambda_2=\lambda_1=0$.
+\smallskip
+{\bf Exercice 5.}
+%----------------
+
+Si $g_k=\sum_{i\not=k}\lambda_ig_i$, alors tout vecteur $x$ qui s'exprime $x=\sum_{i=1}^n\mu_ig_i$ dans la famille $\cal G$, s'exprime aussi
+$x=\sum_{i\not=k}(\mu_i-\mu_k\lambda_i)g_i$ dans la famille $\cal G'$.
+\smallskip
+{\bf Exercice 6.}
+%----------------
+
+Par l'absurde. Supposons $\cal G$ non libre. Il existe une combinaison linéaire non triviale $\sum_{i=1}^n\lambda_ig_i=0$. Soit $\lambda_k\not=0$. Alors $g_k$ s'exprime en fonction des autres $g_i$ par $g_k={1\over\lambda_k}\sum_{i\not=k}\lambda_ig_i$. La famille obtenue en ôtant $g_k$ reste génératrice d'après l'exercice 5, ce qui est contradictoire avec l'hypothèse.
+\smallskip
+{\bf Exercice 7.}
+%----------------
+
+Par l'absurde. Supposons ${\cal L}\cup\{v_{n+1}\}$ non libre. C'est qu'il existe une combinaison
+$\sum_{i=1}^{n+1}\lambda_iv_i=0$ avec les $\lambda_i$ non tous nuls. $\lambda_{n+1}\not=0$, car $\cal L$ est libre.
+$v_{n+1}$ s'exprime donc en fonction des $v_i$, $i\leq n$, ce qui est contraire à l'hypothèse.
+\smallskip
+{\bf Exercice 8.}
+%----------------
+
+Dire que $(a,b)$ et $(c,d)$ forment une famille libre signifie que le système
+$\left\{\matrix{ax+by=0\cr cx+dy=0}\right.$ a une solution unique qui est $x=0$ et $y=0$, ce qui a lieu si et seulement si le déterminant du système $ad-bc$ est nul.
+\smallskip
+{\bf Exercice 9.}
+%----------------
+
+Si $\lambda f+\mu g=0$, alors en particulier $\lambda f(0)+\mu g(0)=\mu=0$ et
+$\lambda f(1)+\mu g(1)=\lambda=0$.
+
+\smallskip
+{\bf Exercice 10.}
+%-----------------
+
+Aucune famille finie ne permet d'exprimer $X^k$ où $k$ dépasse le plus grand degré de cette famille.
+
+\vfill\eject
+%==========================================================================================
+
+\headerTD{3}{Dimension}
+
+{\bf Exercice 1.}
+%----------------
+
+Quelle est la dimension du sous-espace vectoriel réel de $\bbR^4$ engendré par les vecteurs
+$$
+v_1=(0,1,2,3)\hskip 1cm
+v_2=(1,2,3,4)\hskip 1cm
+v_3=(2,3,4,5)
+$$
+
+\medskip
+{\bf Exercice 2.}
+%----------------
+
+On considère, dans $\bbR^4$, les vecteurs
+$$
+v_1=(1,0,0,-1)\hskip 0.5 cm
+v_2=(2,1,1,0)\hskip 0.5 cm
+v_3=(1,1,1,1)\hskip 0.5 cm
+v_4=(1,2,3,4)\hskip 0.5 cm
+v_5=(0,1,2,3)
+$$
+Extraire de ces cinq vecteurs une base du sous-espace qu'ils engendrent.
+
+
+\medskip
+{\bf Exercice 3.}
+Soit $E$ un espace vectoriel sur $K$ de dimension finie et soit $F$ un sous-espace vectoriel de $E$.
+{\parindent 1.4em
+\item{1.}
+Démontrer que $F$ est de dimension finie et que $\dim_K(F)\leq\dim_K(E)$.
+\item{2.}
+Démontrer que
+$$
+\dim_K(F)=\dim_K(E)\Longleftrightarrow E=F
+$$
+\par}
+
+
+\medskip
+{\bf Exercice 4.}
+%----------------
+
+Soit $K$ un corps et $n$ un entier naturel.
+On note $K_n[X]$ l'ensemble des polynômes d'indéterminée $X$ à coefficients dans $K$ qui sont de degré $\leq n$.
+{\parindent 1.4em
+\item{1.}
+Démontrer que $K_n[X]$ est un sous-espace vectoriel de $K[X]$.
+\item{2.}
+Démontrer que $K_n[X]$ est de dimension finie. Quelle est sa dimension ?
+\item{3.}
+Soit $P$ un élément de degré $n$ de $K_n[X]$.
+Démontrer que la famille constituée de $P$ et de ses $n$ polynômes dérivés successifs, est une base de $K_n[X]$.
+\item{4.}
+Soit $F=\{P\in K_n[X]\mid P(1)=0\}$.
+Démontrer que $F$ est un sous-espace vectoriel de $K_n[X]$. Quelle est sa dimension?
+\par}
+
+\medskip
+{\bf Exercice 5.}
+%----------------
+
+Dans l'espace vectoriel réel ${\cal F}(\bbR,\bbR)$ des fonctions réelles d'une variable réelle, on considère les quatre vecteurs
+$$
+f_1:x\mapsto \sin^2 x\hskip 0.6cm
+f_2:x\mapsto \cos^2 x\hskip 0.6cm
+f_3:x\mapsto \sin 2 x\hskip 0.6cm
+f_4:x\mapsto \cos 2 x
+$$
+Quelle est la dimension du sous-espace qu'ils engendrent?
+
+\medskip
+{\bf Exercice 6.} ({\it suites récurrentes linéaires})
+%----------------
+
+Soit $\cal S$ l'espace vectoriel réel des suites réelles $u=(u_n)_{n\in\bbN}$.
+Soit $E$ le sous-ensemble de $\cal S$ constitué des suites $(u_n)_{n\in\bbN}$ définies par la donnée de $u_0$ et de $u_1$ et par la relation de récurrence
+$$
+\forall n\in\bbN\quad u_{n+2}=5u_{n+1}-6u_n
+$$
+{\parindent 1.4em
+\item{1.}
+Démontrer que $E$ est un sous-espace vectoriel de $\cal S$.
+\item{2.}
+Soit $v=(v_n)$ l'élément de $E$ défini par $v_0=0$ et $v_1=1$, et soit $w=(w_n)$ l'élément de $E$ défini par $w_0=1$ et $w_1=0$.
+Démontrer que les vecteurs $v$ et $w$ forment une famille libre et génératrice de $E$. En déduire la dimension de $E$.
+\item{3.}
+Soit $x=(x_n)_{n\in\bbN}$ une suite géométrique de premier terme $x_0=1$ et de raison $r$, c'est-à-dire, pour tout $n\in\bbN,$ $x_n=r^n$.
+Quelle condition doit remplir $r$ pour que la suite $(x_n)$ appartienne à $E$?
+\item{4.}
+Trouver deux réels distincts $r$ et $s$, tels que les suites $y_n=r^n$ et $z_n=s^n$ appartiennent à $E$.
+Démontrer que les deux suites $(y_n)$ et $(z_n)$ forment une base de $E$.
+\item{5.}
+En déduire une formule qui exprime la valeur du terme $u_n$ de toute suite de $E$ en fonction de $n$, de $u_0$ et de $u_1$.
+\par}
+
+\vfill\eject
+
+%================================================================================================
+
+\headerCorrige 3
+
+{\bf Exercice 1.}
+%----------------
+
+L'espace est de dimension 2, car $(v_1,v_2)$ est libre et génératrice, car $v_3=2v_1-v_2$.
+
+\smallskip
+{\bf Exercice 2.}
+%----------------
+
+$(v_1,v_3,v_5)$: cette famille est libre et génératrice, car $v_4=v_3+v_5$ et $v_2=v_1+v_3$.
+
+\smallskip
+{\bf Exercice 3.}
+%----------------
+
+1. Soit $(g_1,\ldots,g_n)$ une famille génératrice de $E$.
+Si $F=\{0\}$, il est de dimension finie égale à 0. Sinon, il contient un vecteur non nul $f_1$ qui s'exprime
+$f_1=\sum_{i=1}^na_ig_i$, où les $a_i$ ne sont pas tous nuls. Quitte à changer la numérotation, on peut supposer que $a_1\not=0$, alors $g_1={1\over a_1}\bigl(f_1-\sum_{i=2}^na_ig_i\bigr)$. La famille $(f_1,g_2,\ldots,g_n)$ est donc génératrice.
+Si $F$ est engendré par $f_1$, alors la démonstration est terminée, sinon, $F$ contient un vecteur $f_2$ qui s'exprime
+$f_2=b_1f_1+\sum_{i=2}^nb_ig_i$, où les $b_i$ ($2\leq i\leq n$) ne sont pas tous nuls. On peut supposer de même que c'est $b_2$ qui est non nul, ainsi $g_2={1\over b_2}\bigl(f_2-b_1f_1-\sum_{i=3}^nb_ig_i\bigr)$.
+On construit ainsi de proche en proche une famille $(f_1,\ldots,f_k)$ génératrice minimale de $F$ avec $k\leq n$, car $(g_1,\ldots,g_n)$ permet d'exprimer tous les vecteurs de $F$. Ceci prouve que $F$ est de dimension finie et que $\dim_K(F)\leq\dim_K(E)$.
+
+2. L'implication $\Longleftarrow$ est évidente. Réciproquement, si $\dim_K(E)=\dim_K(F)$, une base de $F$ est une famille libre de $E$ de taille $\dim_K(E)$. C'est donc une base de $E$.
+
+\smallskip
+{\bf Exercice 4.}
+%----------------
+
+1. Toute combinaison linéaire de polynômes de degré $\leq n$ est de degré $\leq n$.
+
+2. La famille $(1,X,\ldots,X^n)$ est libre et génératrice. La dimension est $n+1$.
+
+3. Pour tout $i$ tel que $0\leq i\leq n$, le polynôme $P^{(i)}$ est de degré exactement $n-i$. Le polynôme $X^i$ s'exprime donc en fonction de $P^{(n)},P^{(n-1)},\ldots,P^{(i)}$. La famille $(P^{(i)})_{i\in\{0,\ldots n\}}$ est donc une famille génératrice dont la taille vaut la dimension de l'espace. C'est une base.
+
+4. Si $P(1)=Q(1)=0$, alors $(\lambda P+\mu Q)(1)=\lambda P(1)+\mu Q(1)=0$. Les éléments de $F$ on un terme constant nul. Le sous-espace $F$ est donc engendré par la famille libre $(X,X^2,\ldots,X^n)$; il est de dimension $n$.
+
+\smallskip
+{\bf Exercice 5.}
+%----------------
+
+La famille $(f_1,f_2,f_3)$ est libre. Considérer par exemple les valeurs en $0$, $\pi/4$ et $\pi/2$ qui sont respectivement pour $f_1$:$(0,1/2,1)$, pour $f_2$:$(1,1/2,0)$ et pour $f_3$:$(0,1,0)$.
+Elle est génératrice, car $f_4=f_2-f_1$. La dimension de l'espace est donc 3.
+\smallskip
+{\bf Exercice 6.}
+%----------------
+
+1. Si deux suites $(u_n)$ et $(v_n)$ satisfont la relation de récurrence, il en est de même de toute combinaison linéaire $\lambda u_n+\mu u_n$.
+
+2. Si tous les termes $\lambda v_n+\mu w_n$ sont nuls, alors pour $n=0$, cela implique $\mu=0$ et pour $n=1$, cela implique $\lambda =0$. La famille est donc libre.
+
+De plus toute suite $(u_n)$ de $E$ s'exprime $u_n=u_1v_n+u_0w_n$. Cette relation se prouve aisément par récurrence sur $n$. Les vecteurs $(v_n)$ et $(w_n)$ forment donc une base de $\cal S$. L'espace $\cal S$ est donc de dimension 2.
+
+3. Pour tout $n$, on doit avoir $r^{n+2}=5r^{n+1}-6r^r$. La raison $r$ doit donc satisfaire l'équation $r^2-5r+6=0$.
+
+4. L'équation ci-dessus a deux solutions $r=2$ et $s=3$. Si une combinaison $\lambda 2^n+\mu 3^n$ est nulle, alors pour $n=0$, cela donne $\lambda+\mu=0$ et pour $n=1$, cela donne $2\lambda+3\mu=0$. Par soustraction on obtient $\mu=0$ donc $\lambda=0$. Les suites $(2^n)$ et $(3^n)$ forment une famille libre de $E$. C'est une base en raison de la dimension.
+
+5. Toute suite de $E$ s'exprime $\lambda 2^n+\mu 3^n$.
+Pour la suite $(v_n)$, les coefficients $\lambda$ et $\mu$ satisfont $\lambda+\mu=0$ et $2\lambda+3\mu=1$. Donc $\lambda=-1$ et $\mu=1$. D'où $v_n=-2^n+3^n$.
+Pour la suite $(w_n)$, les coefficients $\lambda$ et $\mu$ satisfont $\lambda+\mu=1$ et $2\lambda+3\mu=0$. Donc $\lambda=3$ et $\mu=-2$. D'où $w_n=3\times 2^n-2\times 3^n$.
+Donc toute suite $(u_n)$ de $E$ s'exprime
+$u_n=u_1v_n+u_0w_n=u_1(-2^n+3^n)+u_0(3\times 2^n-2\times 3^n)=
+2^n(3u_0-u_1)+3^n(u_1-2u_0)$.
+\vfill\eject
+% ___   ___   _ __ ___   _ __ ___    ___
+%/ __| / _ \ | '_ ` _ \ | '_ ` _ \  / _ \
+%\__ \| (_) || | | | | || | | | | ||  __/ _    _  _                   _
+%|___/ \___/ |_| |_| |_||_| |_| |_| \___|( )  | |(_)                 | |
+% ___   ___   _ __ ___   _ __ ___    ___ |/ __| | _  _ __  ___   ___ | |_  ___
+%/ __| / _ \ | '_ ` _ \ | '_ ` _ \  / _ \  / _` || || '__|/ _ \ / __|| __|/ _ \
+%\__ \| (_) || | | | | || | | | | ||  __/ | (_| || || |  |  __/| (__ | |_|  __/
+%|___/ \___/ |_| |_| |_||_| |_| |_| \___|  \__,_||_||_|   \___| \___| \__|\___|
+
+\headerTD{4}{Somme, somme directe}
+\def\vect{\mathop{\rm Vect}}
+
+{\bf Exercice 1.}
+%================
+
+Dans l'espace vectoriel $E=\bbR^4$ sur $\bbR$, on considère les vecteurs
+$e_1=(1,1,0,0)$,
+$e_2=(0,1,1,0)$,
+$e_3=(1,1,0,1)$,
+$e_4=(1,0,0,0)$ et
+$e_5=(1,1,1,1)$.
+Soit $F=\vect\{e_1,e_2\}$, soit $G=\vect\{e_3,e_4\}$ et
+soit $H=\vect\{e_3,e_4,e_5\}$.
+Démontrer que $E=F\oplus G$, puis que $E=F+H$ mais que cette dernière somme n'est pas directe.
+
+\medskip
+{\bf Exercice 2.}
+%===============
+
+Soient $F_1$ et $F_2$ deux sous-espaces vectoriels d'un même espace vectoriel $E$ sur $K$.
+Démontrer que si tout $x\in F_1+F_2$ se décompose de manière unique en $x=x_1+x_2$ avec
+$x\in F_1$ et $x_2\in F_2$, alors la somme $F_1\oplus F_2$ est directe.
+
+\medskip
+{\bf Exercice 3.}
+%===============
+
+Soit $E=\bbR^2$ l'espace vectoriel de dimension 2 sur $\bbR$.
+Soit $F_1=\{(x,y)\in\bbR^2\mid\ x=0\}$,
+soit $F_2=\{(x,y)\in\bbR^2\mid\ y=0\}$,
+et soit $F_3=\{(x,y)\in\bbR^2\mid\ x=y\}$ trois sous-espaces vectoriels de $E$.
+
+{\parindent 1.4em
+\item{a)} Montrer que $F_1\cap F_2=F_1\cap F_3=F_2\cap F_3=\{(0,0)\}$.
+%
+\item{b)} Trouver deux décompositions différentes du vecteur nul $(0,0)$
+dans $F_1+F_2+F_3$.
+\par}
+\medskip
+
+{\bf Exercice 4.}
+%===============
+
+Démontrer que la réunion $F_1\cup F_2$ de deux sous-espaces vectoriels d'un même espace vectoriel $E$ sur un corps $K$ est un sous-espace vectoriel de $E$ si et seulement si l'un est inclus dans l'autre.
+\medskip
+
+{\bf Exercice 5.}
+%===============
+
+Soient $F$, $G$ et $H$ trois sous-espaces vectoriels d'un même espace vectoriel sur un corps $K$.
+Démontrer qu'on a toujours $(F\cap G)+(F\cap H)\subset F\cap (G+H)$, mais que l'inclusion inverse peut être fausse.
+
+\medskip
+
+{\bf Exercice 6.}
+%================
+
+On considère l'espace $E=\bbR_n[X]$ des polynômes de degré $\leq n$ à coefficients réels.
+{\parindent 1.4em
+\item{1.}
+Démontrer que si $a$ et $b$ sont deux réels distincts, alors il existe deux réels $\lambda$ et $\mu$ tels que
+$\lambda(X-a)+\mu(X-b)=1$.
+\item{2.}
+Pour tout réel $a$, on note $E_a$ l'ensemble des polynômes de $E$ qui admettent $a$ comme racine, c'est-à-dire, l'ensemble des polynômes $P$ de degré $\leq n$ tels que $X-a$ divise $P$.
+Démontrer que $E_a$ est un sous-espace vectoriel de $E$.
+\item{3.}
+Déduire de la question 1. que si $a$ et $b$ sont deux réels distincts, alors $E=E_a+E_b$.
+\item{} La somme est-elle directe ?
+\par}
+
+\medskip
+
+{\bf Exercice 7.}
+%================
+
+Soient $F$ et $G$ deux sous-espaces vectoriels de dimension finie d'un même espace vectoriel $E$ sur un corps $K$.
+{\parindent 1.4em
+\item{1.} Soit $(b_1,\ldots,b_k)$ une base de $F\cap G$, que l'on complète en
+$(b_1,\ldots, b_k,c_1,\ldots,c_n)$ pour former une base de $F$ et en
+$(b_1,\ldots, b_k,d_1,\ldots,d_m)$ pour former une base de $G$.
+Soit $G'$ l'espace engendré par les vecteurs $(d_1,\ldots,d_m)$.
+Démontrer que $F\cap G$ et $G'$ sont en somme directe, puis que $F$ et $G'$ sont en somme directe.
+\item{2.} En déduire que
+$$
+\dim(F+G)=\dim(F)+\dim(G)-\dim(F\cap G).
+$$
+\par}
+\medskip
+{\bf Exercice 8.}
+%===============
+
+Soit $E$ l'ensemble des polynômes à coefficients réels qui s'annulent en 0 et dont le polynôme dérivé s'annule en 0:
+$$
+E=\{P\in\bbR[X]\mid P(0)=0\hbox{ et }P'(0)=0\}.
+$$
+Démontrer que $E$ est un sous-espace vectoriel de $\bbR[X]$ et déterminer un supplémentaire de $E$.
+\vfill\eject
+
+%==============================================================================================
+
+\headerCorrige 4
+
+{\bf Exercice 1.}
+%===============
+$E=F+G$, car les vecteurs $e_1$, $e_2$, $e_3$ et $e_4$ forment une famille libre, donc une base de $\bbR^4$ en raison de la dimension. En effet, la relation $ae_1+be_2+ce_3+de_4=0$ implique
+$a+b+d=0$, $a+b+c=0$, $b=0$ et $c=0$, donc $a=b=c=d=0$. Ceci montre également que si un vecteur $ae_1+be_2=-ce_3-de_4$ appartient à $F\cap G$, alors il s'agit du vecteur nul. La somme est donc directe.
+
+$(e_1,\ldots,e_5)$ est génératrice, car elle contient la famille génératrice $(e_1,\ldots, e_4)$, donc $E=F+H$.
+La somme n'est pas directe, car $e_1-e_2=e_3+e_4-e_5$ appartient à $F\cap H$.
+
+\smallskip
+{\bf Exercice 2.}
+%===============
+Soit $x\in F_1\cap F_2$. Il se décompose dans $F_1+F_2$ en $x+0=0+x$. La décomposition étant unique, $x=0$.
+\smallskip
+{\bf Exercice 3.}
+%===============
+a) Si $v=(x,y)\in F_1\cap F_2$, alors $x=0$, car $v\in F_1$ et $y=0$, car $v\in F_2$.
+Si $v=(x,y)\in F_1\cap F_3$, alors $x=0$, car $v\in F_1$ et $y=x=0$, car $v\in F_3$.
+Si $v=(x,y)\in F_2\cap F_3$, alors $y=0$, car $v\in F_2$ et $x=y=0$, car $v\in F_3$.
+
+b) $(0,0)=(0,0)+(0,0)+(0,0)=(0,1)+(1,0)-(1,1)$.
+
+\smallskip
+{\bf Exercice 4.}
+%===============
+Si par exemple $F_1\subset F_2$, alors $F_1\cup F_2=F_2$ qui est un sous-espace vectoriel.
+
+Si l'un n'est pas inclus dans l'autre, alors il existe un vecteur $x_1$ qui appartient à $F_1$ sans appartenir à $F_2$ et aussi un vecteur $x_2$ qui appartient à $F_2$ sans appartenir à $F_1$.
+La somme $x_1+x_2$ n'appartient pas à $F_2$, sinon $x_1=(x_1+x_2)-x_2$ appartiendrait à $F_2$, et pas non plus à $F_1$ car sinon $x_2=(x_1+x_2)-x_1$ appartiendrait à $F_1$. Conclusion, $F_1\cup F_2$ n'est pas stable pour l'addition.
+
+\smallskip
+{\bf Exercice 5.}
+%===============
+Soit $v=x+y$ avec $x\in F\cap G$ et $y\in F\cap H$.
+$v\in F$, car $x$ et $y$ appartiennent à $F$.
+$v\in G+H$ car $x\in G$ et $y\in H$, donc $v\in F\cap (G+H)$.
+
+Si on considère les sous-espaces de l'exercice 3 avec
+$F=F_3$, $G=F_1$ et $H=F_2$, on a $F\cap G=\{0\}$ et $F\cap H=\{0\}$ donc leur somme $(F\cap G)+(F\cap H)$ est $\{0\}$.
+Par contre, $G+H=\bbR^2$ donc $F\cap (G+H)=F$. L'inclusion est stricte.
+
+\smallskip
+{\bf Exercice 6.}
+%===============
+1. $\lambda={1\over a-b}$ et $\mu={1\over b-a}$.
+
+2. Soient $P\in E_a$ et $Q\in E_b$ deux polynômes qui admettent $a$ comme racine, alors pour tout réel $x$ et $y$, on a $(x P+y Q)(a)=xP(a)+yP(a)=0$, donc $xP+yQ\in E_a$.
+
+3. Pour tout polynôme $P\in\bbR[X]$, on a $P(X)=\bigl(\lambda(X-a)+\mu(X-B)\bigr)P(X)=
+\lambda (X-a)P(X)+\mu(X-b)P(X)$.
+Le polynôme $P$ se décompose donc en somme d'un polynôme de $E_a$ et d'un polynôme de $E_b$.
+La somme n'est pas directe, car $(X-a)(X-b)$ est non nul et appartient à $E_a\cap E_b$.
+\medskip
+{\bf Exercice 7.}
+%===============
+1.
+Tout vecteur $v$ de $(F\cap G)\cap G'$ se décompose en combinaison linéaire de $(b_1,\ldots,b_k)$ et de $(d_1,\ldots,d_m)$. Par soustraction, cela donne une combinaison linéaire nulle de $(b_1,\ldots,b_k,d_1,\ldots,d_m)$, qui, comme il s'agit d'une base, est triviale, donc $v=0$. Les sous-espaces $F\cap G$ et $G'$ sont donc en somme directe.
+Or $G'\subset G$, donc $G\cap G'=G'$ et $F\cap G'=F\cap (G'\cap G)=(F\cap G')\cap G=\{0\}$. Les sous-espaces $F$ et $G'$ sont donc en somme directe.
+
+2. 
+$F\cap G$ et $G'$ étant en somme directe et leur somme étant $G$, on a $\dim(G)=\dim(F\cap G)+\dim(G')$.
+$F$ et $G'$ étant en somme directe, $\dim(F+G')=\dim(F)+\dim(G')=\dim(F)+\dim(G)-\dim(F\cap G)$.
+
+\medskip
+{\bf Exercice 8.}
+%===============
+Soient $P$ et $Q$ deux éléments de $E$. Soient $\lambda$ et $\mu$ deux réels.
+$(\lambda P+\mu Q)(0)=\lambda P(O)+\mu Q(0)=0$. De même, par linéarité de l'opération de dérivation,
+$(\lambda P+\mu Q)'(0)=\lambda P'(O)+\mu Q'(0)=0$, ce qui montre que $\lambda P+\mu Q\in E$.
+
+Un polynôme $P$ appartient à $E$ si et seulement si il n'a pas de terme constant (car $P(0)=0$), ni de terme de degré 1 (car $P'(0)=0$).
+L'espace $F=\bbR_1[X]$ des polynômes de degré $\leq 1$ constitue un supplémentaire de $E$, car tout polynôme de degré $\leq 1$ nul en 0 et dont la dérivée s'annule en 0 est nul, donc $E\cap F=\{0\}$.
+De plus, tout polynôme $P(X)=(p_0+p_1X)+(p_2X^2+\ldots+p_kX^k)$ se décompose en un polynôme
+$p_0+p_1X\in F$ et un polynôme $p_2X^2+\ldots+p_kX^k$ qui s'annule ainsi que sa dérivée en 0.
+
+\vfill\eject
+%   _                _  _            _    _
+%  /_\   _ __  _ __ | |(_) __  __ _ | |_ (_) ___  _ _   ___
+% / _ \ | '_ \| '_ \| || |/ _|/ _` ||  _|| |/ _ \| ' \ (_-<
+%/_/ \_\| .__/| .__/|_||_|\__|\__,_| \__||_|\___/|_||_|/__/
+%       |_|   |_|
+% _  _         __        _
+%| |(_) _ _   /_/  __ _ (_) _ _  ___  ___
+%| || || ' \ / -_)/ _` || || '_|/ -_)(_-<
+%|_||_||_||_|\___|\_%_,_||_||_|  \___|/__/
+%
+%
+
+\headerTD{5}{Applications linéaires}
+
+
+{\bf Exercice 1.}
+%================
+
+%Démontrer que les applications suivantes sont linéaires:
+
+{\parindent 1.4em
+\item{1.} Démontrer que l'application 
+$
+f:\matrix{\bbR^3&\longrightarrow&\bbR^2\cr
+(x,y,z)&\longmapsto&(x-y,y-z)\cr}
+$
+est linéaire
+\medskip
+
+\item{2.}
+Soit $K$ un corps commutatif.
+Démontrer que
+$
+g:
+\matrix{K^2&\longrightarrow&K\cr
+(x,y)&\longmapsto&x+y^2\cr}
+$
+est linéaire lorsque $K=\bbZ/2\bbZ$, mais n'est pas linéaire si $K=\bbR$.
+\medskip
+
+\item{3.}
+Démontrer que l'application suivante est linéaire:
+$
+h:
+\matrix{\bbR[X]&\longrightarrow&\bbR[X]\cr
+P(X)&\longmapsto&XP(X)-P'(X)\cr}
+$,
+où P'(X) désigne la dérivée du polynôme $P(X)$.
+\par}
+
+\medskip
+{\bf Exercice 2.}
+%================
+
+Soient $E$ et $F$ deux espaces vectoriels sur un même corps $K$.
+Soit $f$ un isomorphisme de $E$ dans $F$.
+Démontrer que $f^{-1}$ est une application linéaire.
+
+\medskip
+{\bf Exercice 3.}
+%================
+
+Soient $E$, $F$ et $G$ trois espaces vectoriels sur un même corps $K$. Soit $f\in{\cal L}(E,F)$ et
+soit $g\in{\cal L}(F,G)$.
+Démontrer que la composition $g\circ f$ est une application linéaire de $E$ dans $G$.
+
+\medskip
+{\bf Exercice 4.}
+%================
+
+Soit $f$ un endomorphisme de l'espace vectoriel $E$. Démontrer que l'ensemble des vecteurs invariants par $f$, c'est-à-dire l'ensemble $\{x\in E\mid f(x)=x\}$ est un sous-espace vectoriel de $E$.
+
+\medskip
+{\bf Exercice 5.}
+%================
+
+Soient $F$ et $G$ deux sous-espaces vectoriels d'un même espace vectoriel $E$ dont l'intersection $F\cap G$ est réduite au vecteur nul.
+On définit l'application $f:F\times G\longrightarrow E$ par
+$(x,y)\longmapsto x+y$.
+{\parindent 1.4em
+\item{1.}
+Démontrer que $f$ est linéaire.
+\item{2.}
+Déterminer le noyau et l'image de $f$.
+\par}
+\medskip
+{\bf Exercice 6.}
+%================
+
+Démontrer que l'application $f:\bbR^2\longrightarrow \bbR^3$ définie par $f(x,y)=(x+y,x,x-y)$ est linéaire, injective et non surjective.
+
+Déterminer une base de son image.
+
+\medskip
+{\bf Exercice 7.}
+%================
+
+Soit $f\in{\cal L}(\bbR^3,\bbR^2)$ telle que
+$f(1,0)=(1,1,1)$ et $f(0,1)=(-1,0,1)$.
+Déterminer une expression de $f(x,y)$.
+\medskip
+{\bf Exercice 8.}
+%================
+
+
+Déterminer une base de l'image et du noyau de l'application linéaire
+$$
+f:\matrix{\bbR^2&\longrightarrow&\bbR^2\cr
+(x,y)&\longmapsto&(x-y,y-x)\cr}
+$$
+
+\medskip
+{\bf Exercice 9.}
+%================
+
+Soit $(e_1,e_2,e_3)$ une base d'un espace vectoriel $E$ sur $\bbR$. Soit $\lambda$ un réel et
+soit $f$ une application linéaire de $E$ dans $E$ définie par
+$f(e_1)=e_1+e_2$, $f(e_2)=e_1-e_2$ et $f(e_3)=e_1+\lambda\cdot e_3$.
+
+Donner l'expression de l'image par $f$ du vecteur $x=a\cdot e_1+b\cdot e_2+c\cdot e_3$.
+
+Comment choisir $\lambda$ pour que $f$ soit injective?
+
+\medskip
+{\bf Exercice 10.}
+%================
+
+Soit $E$ un espace vectoriel sur un corps $K$. On appelle {\it projecteur} un endomorphisme $p$ de $E$ tel que $p\circ p=p$.
+Montrer que si $p$ est un projecteur alors
+pour tout vecteur $x$, on a $x-p(x)\in\ker(p)$.
+En déduire que
+$E=\ker(p)+ {\rm im}(p)$.
+Démontrer que cette somme est directe.
+
+
+\vfill\eject
+%======================================================================================
+\headerCorrige 5
+
+
+{\bf Exercice 1.}
+%================
+1. $f(\lambda\cdot(x,y,z)+(x',y',z'))=
+f(\lambda x+x',\lambda y+y',\lambda z+z')=
+(\lambda x+x'-\lambda y-y',\lambda y+y'-\lambda z-z')=
+(\lambda(x-y)+x'-y',\lambda(y-z)+y'-z')=
+\lambda\cdot(x-y,y-z)+(x'-y',y'-z')=
+\lambda\cdot f(x,y,z)+f(x',y',z')$
+
+2.
+Dans  $\bbZ/2\bbZ$, l'élévation au carré est l'identité, car $0^2=0$ et $1^2=1$. Donc
+$g(x,y)=x+y$ qui est linéaire.
+Si $K=\bbR$, par exemple, $g(0,1)=1$ et $g((0,1)+(0,1))=g(0,2)=4\not=g(0,1)+g(0,1)=1+1=2$.
+
+
+3. La linéarité résulte de la linéarité de l'opération de dérivation : $(P+Q)'=P'+Q'$ et $(\lambda \cdot P)'=\lambda\cdot P'$.
+
+\smallskip
+{\bf Exercice 2.}
+%================
+Soit $u=f^{-1}(x)$, $v=f^{-1}(y)$ et $w=f^{-1}(x+y)$. Par composition par $f$, on a
+$x+y=f(u)+f(v)=f(u+v)$ et $f(w)=x+y$. Par conséquent, $u+v$ et $w$ sont égaux, car ils ont la même image par la bijection $f$, ce qui montre que $f^{-1}(x+y)=f^{-1}(x)+f^{-1}(y)$.
+De même soit $t=f^{-1}(\lambda\cdot x)$. On a $f(t)=\lambda\cdot x$ et $f(\lambda\cdot u)=\lambda\cdot f(u)=\lambda\cdot x$, donc $t=\lambda\cdot u$, ce qui montre que $f^{-1}(\lambda\cdot x)=\lambda\cdot f^{-1}(x)$.
+\smallskip
+{\bf Exercice 3.}
+%================
+$(g\circ f)(\lambda\cdot x+y)=g(\lambda\cdot f(x)+f(y))=\lambda\cdot (g\circ f)(x)+(g\circ f)(y)$. La première égalité résulte de la linéarité de $f$ et la seconde, de celle de $g$.
+
+\smallskip
+{\bf Exercice 4.}
+%================
+L'application $g:x\mapsto f(x)-x$ est linéaire et l'ensemble des vecteurs invariants de $f$ est le noyau de $g$.
+\smallskip
+{\bf Exercice 5.}
+%================
+1. $f(\lambda\cdot (x,y)+(x',y'))=f(\lambda x+x',\lambda y+y'))=
+\lambda x+x'+\lambda y+y'=\lambda(x+y)+x'+y'=\lambda f(x,y)+ f(x',y')$.
+
+2.
+$\ker(f)=\{(x,y)\in F\times G\mid x+y=0\}=\{(x,y)\in F\times G\mid x=-y\}$.
+Les deux composantes  appartiennent à la fois à $F$ et $G$.
+Donc $\ker(f)=\{(0,0)\}$.
+
+L'image de $f$ est l'ensemble des vecteurs de $E$ qui s'écrivent $x+y$ avec $x\in F$ et $y\in G$. Il s'agit donc de la somme directe $F\oplus G$.
+
+\smallskip
+{\bf Exercice 6.}
+%================
+$f$ est linéaire (facile), injective car son noyau est réduit à $(0,0,0)$ et non surjective, car les éléments $(a,b,c)$ de l'image de $f$ vérifient tous $a+c-2b=0$ et alors $(1,0,0)\not\in{\rm im}(f)$.
+Les vecteurs $(0,1/2,1)$ et $(1,1/2,0)$ forment une famille libre (facile) de ${\rm im}(f)$, et aussi génératrice, car  tout élément de l'image s'écrit 
+$(x+y,x,x-y)=(x-y)\cdot(0,1/2,1)+(x+y)\cdot(1,1/2,0)$.
+
+\smallskip
+{\bf Exercice 7.}
+%================
+$f(x,y)=x\cdot f(1,0)+y\cdot f(0,1)=x\cdot (1,1,1)+y\cdot (-1,0,1)=(x-y,x,x+y)$.
+\smallskip
+{\bf Exercice 8.}
+%================
+Une base de l'image est $(1,-1)$, car tout élément de l'image s'écrit $(x-y,y-x)=(x-y)\cdot (1,-1)$.
+
+Le noyau est l'ensemble des vecteurs dont les deux composantes sont égales, une base du noyau est $(1,1)$.
+\smallskip
+{\bf Exercice 9.}
+%================
+$f(x)=a\cdot f(e_1)+b\cdot f(e_2)+c\cdot f(e_3)=
+a\cdot (e_1+e_2)+b\cdot(e_1-e_2)+c\cdot (e_1+\lambda\cdot e_3)=
+(a+b+c)\cdot e_1+(a-b)\cdot e_2+(c\lambda)\cdot e_3$.
+
+Pour que $f$ soit injective, il faut et il suffit de choisir $\lambda\not=0$.
+Si $\lambda\not=0$, la résolution du système $\left\{\matrix{a+b+c=0\hfill\cr a-b=0\hfill\cr c\lambda=0\hfill\cr}\right.$ conduit à la seule solution $(a,b,c)=(0,0,0)$.
+Le noyau de $f$ étant réduit au vecteur nul, $f$ est injective.
+Au contraire, si $\lambda=0$, alors le vecteur $(0,0,1)$ appartient au noyau de $f$ et donc $f$ n'est pas injective.
+
+\smallskip
+{\bf Exercice 10.}
+%================
+
+$p(x-p(x))=p(x)-(p\circ p)(x)=p(x)-p(x)=0$ donc $x-p(x)\in\ker(p)$.
+
+Tout vecteur $x\in E$ s'écrit $x=p(x)+ (x-p(x))$. Le premier terme $p(x)$ appartient à ${\rm im}(p)$ et le second, $x-p(x)$ au noyau. Donc $E=\ker(p)+{\rm im}(p)$.
+
+Soit $y$ un élément de l'intersection $\ker(p)\cap{\rm im}(p)$. Comme $y\in{\rm im}(p)$, il s'écrit $y=p(x)$.
+En appliquant $p$, on trouve $p(y)=(p\circ p)(x)=p(x)=y$. Comme $y\in\ker(p)$, on a $p(y)=0$, donc $y=p(y)=0$. Le seul vecteur de l'intersection est le vecteur nul, la somme est donc directe.
+
+\vfill\eject
+
+%=============================================================================================================
+
+\headerTD 6 {Image -- Noyau}
+
+
+{\bf Exercice 1.}
+%================
+
+Soient $E$ et $F$ deux espaces vectoriels sur $K$ de même dimension égale à $n$.
+Soit ${\cal B}=(b_1,\ldots,b_n)$ une base de $E$ et
+${\cal C}=(c_1,\ldots,c_n)$ une base de $F$.
+{\parindent 1.4 em
+\item{1.}
+Démontrer qu'il existe une application linéaire appartenant à ${\cal L}(E,F)$ vérifiant
+$\forall i\in\{1,\ldots,n\}$,  $f(b_i)=c_i$, et que cette application linéaire est unique.
+\item{2.}
+Démontrer que l'application $f$ ainsi définie est un isomorphisme.
+\par}
+\medskip
+
+{\bf Exercice 2.}
+%================
+
+Soit $\bbR_n[X]$ l'espace vectoriel des polynômes à coefficients réels de degré $\leq n$. Soit
+$$
+\varphi:
+\matrix{R_n[x]&\longrightarrow&\bbR^{n+1}\hfill\cr
+P&\longmapsto&\varphi(P)=\bigl(P(0),P(1),\ldots,P(n)\bigr)}
+$$
+Montrer que $\varphi$ est un isomorphisme.
+\smallskip
+{\it (On rappelle qu'un polynôme non nul de degré $n$ a au plus $n$ racines.)}
+\medskip
+
+{\bf Exercice 3.}
+%================
+
+On considère les applications linéaires
+$$
+f:\matrix{\bbR^2&\longrightarrow&\bbR^3\hfill\cr(x,y)&\longmapsto&(x-y,x+y,x-2y)}
+\quad
+\hbox{ et }
+\quad
+g:\matrix{\bbR^3&\longrightarrow&\bbR^2\hfill\cr(x,y,z)&\longmapsto&(2x-y+z,x-2y)}
+$$
+{\parindent 1.4em
+\item{1.}
+Déterminer $\ker(f)$ et $\im(f)$.
+\item{2.}
+Déterminer un base de $\ker(g)$ puis démontrer que $\im(g)=\bbR^2$.
+\item{3.}
+Donner une expression de $g\circ f$ et montrer que $h=g\circ f$ est un automorphisme de $\bbR^2$.
+\item{4.}
+Démontrer que $\bbR^3=\ker(g)\oplus\im(f)$.
+\par}
+\medskip
+
+{\bf Exercice 4.}
+%================
+
+
+Soient $E$, $F$ et $G$ trois espaces vectoriels sur un même corps $K$.
+Soit $f:E\longmapsto F$ et $g:F\longmapsto G$ deux applications linéaires.
+{\parindent 1.4em
+\item{1.}
+Démontrer que $\ker(f)\subset\ker(g\circ f)$.
+\item{2.}
+Démontrer que $\im(g\circ f)\subset\im(g)$.
+\item{3.}
+Démontrer que si $f$ est surjective, alors $\im(g\circ f)=\im(g)$.
+\item{4.}
+Démontrer que si $g$ est injective, alors $\rang(g\circ f)=\rang(f)$.
+\par}
+{\it (En particulier, en composant à gauche ou à droite par un isomorphisme, on ne change pas le rang)}
+
+\medskip
+{\bf Exercice 5.}
+%================
+
+Soit $E$ un espace vectoriel sur un corps $K$. On appelle {\it symétrie} un endomorphisme involutif de $E$, c'est-à-dire un endomorphisme $s$ qui vérifie $s\circ s=i_E$.
+
+Soit $s$ une symétrie. On note $F=\{x\in E\mid s(x)=x\}$ et $G=\{x\in E\mid s(x)=-x\}$.
+{\parindent 1.4em
+\item{1.}
+Montrer que $F$ et $G$ sont des sous-espaces vectoriels de $E$.
+\item{2.}
+Vérifier que pour tout vecteur $t\in E$, on a $t+s(t)\in F$ et $t-s(t)\in G$.
+\item{3.}
+Démontrer que $E=F\oplus G$.
+\par}
+{\it ($s$ est la symétrie par rapport à $F$ parallèlement à $G$) }
+
+\medskip
+{\bf Exercice 6.}
+%================
+
+Soit $E$ un espace vectoriel de dimension finie sur un corps $K$. Soient $f$ et $g$ deux endomorphismes de $E$ tels que $E=\im(f)+\im(g)=\ker(f)+\ker(g)$.
+Démontrer que ces sommes sont directes.
+\medskip
+
+{\bf Exercice 7.}
+%================
+
+Soit $E$ un espace vectoriel de dimension finie, égale à $n$, sur un corps $K$. Soient $f$ et $g$ deux endomorphismes de $E$ tels que $f\circ g=0$ et tels que $f+g$ est un isomorphisme.
+{\parindent 1.4em
+\item{1.}
+Démontrer que $\rang(f)+\rang(g)=n$.
+\item{2.}
+En déduire que $\im(g)=\ker(f)$.
+\par}
+
+
+\vfill\eject
+
+
+\headerCorrige 6
+
+{\bf Exercice 1.}
+%================
+1. Nécessairement, $f\Bigl(\sum_{i=1}^n\lambda_ib_i\Bigr)=\sum_{i=1}^n\lambda_ic_i$, car $f$ est linéaire.
+
+2. $x=\sum_{i=1}^n\lambda_ib_i\in\ker(f)$ signifie que $\sum_{i=1}^n\lambda_ic_i=0$. Comme la famille $\cal C$ est libre, tous les $\lambda_i$ sont nuls, donc $x=0$. Ceci montre que $\ker(f)=\{0\}$, donc $f$ est injective. Comme $E$ et $F$ ont même dimension, $f$ est bijective.
+\medskip
+{\bf Exercice 2.}
+%================
+$\varphi$ est linéaire, car pour tout $i$, on a $(P+\lambda\cdot Q)(i)=P(i)+\lambda Q(i)$.
+Un élément  $P\in\ker(\varphi)$ admet $0,1,\ldots,n$ comme racines. Il y en a $n+1$, or $P$ est de degré $n$, donc $P=0$. Ceci montre que $\ker(\varphi)=\{0\}$, donc $\varphi$ est injective et donc bijective car $\dim(R_n[X])=\dim(\bbR^{n+1})=n+1$. 
+
+\medskip
+{\bf Exercice 3.}
+%================
+1. $\ker(f)=\{0\}$ donc $\im(f)$ a pour dimension 2. Elle est engendrée par $f(1,0)=(1,1,1)$ et $f(0,1)=(-1,1,-2)$ qui forment une famille libre de deux vecteurs.
+
+2. $(x,y,z)\in \ker(g)$ implique $x=2y$ et $z=-3y$, donc il est de dimension 1, engendré par $(2,1,-3)$.
+$\im(g)$ a pour dimension $3-1=2$ donc c'est $\bbR^2$.
+
+3. $g\circ f(x,y)=g(x-y,x+y,x-2y)=
+\bigl(2(x-y)-(x+y)+x-2y,x-y-2x+y)\bigr)=
+(2x-5y,-x-3y)$.
+C'est un automorphisme, car $2x-5=0$ et $-x-3y=0$ impliquent $x=0$ et $y=0$. Le noyau est réduit au vecteur nul. $h$ est injective et donc bijective en raison de la dimension.
+
+4. Les vecteurs $(1,1,1)$, $(-1,1,-2)$ et $(2,1,-3)$ forment une famille libre et donc une base de $\bbR^3$, ce qui montre que $\bbR^3=\im(f)+\ker(g)$. La somme est directe, car $\dim\bigl(\im(f)\cap\ker(f)\bigr)=3-2-1=0$.
+
+\medskip
+{\bf Exercice 4.}
+%================
+1. Si $f(x)=0$ alors $g(f(x))=f(0)=0$, ce qui montre que si $x\in\ker(f)$, alors $x\in\ker(g\circ f)$.
+
+2. Si $z=g\circ f(x)$, alors $z=g(y)$ en posant $y=f(x)$, ce qui montre que si $z\in\im(g\circ f)$ alors
+$z\in\im(g)$.
+
+3. Si $z\in\im(g)$ alors $z=g(y)$. Comme $f$ est surjective, il existe $x\in E$ tel que $f(x)=y$, donc
+$z=g\circ f(x)$, donc $z\in\im(g\circ f)$. Ceci montre l'inclusion $\im(g)\subset\im(g\circ f)$. En combinant avec le résultat du 2., on a égalité.
+
+4. En appliquant le théorème de la dimension à la restriction de $g$ à $\im(f)$, on montre qu'on a toujours
+$\dim(\im(g\circ f))\leq\dim(\im(f))$, donc $\rang(g\circ f)\leq\rang(f)$. Soit $\cal B$ une base de $\im(f)$. L'image de $\cal B$ par $g$, qui est injective est une famille libre de $\im(g\circ f)$. Donc $\rang(g\circ f)\geq\rang(f)$.
+
+\medskip
+{\bf Exercice 5.}
+%================
+1.
+$F$ est le noyau de l'application linéaire $x\mapsto s(x)-x$ et $G$ est le noyau de l'application linéaire $x\mapsto s(x)+x$.
+
+2. $s(t+s(t))=s(t)+s\circ s(t)=t+s(t)$, donc $t+s(t)\in F$.
+De même, $s(t-s(t))=s(t)-s\circ s(t)=-t+s(t)$, donc $t+s(t)\in G$.
+
+3. Tout $x$ de $E$ s'écrit ${1\over 2}\cdot (x+s(x))+{1\over 2}\cdot (x-s(x))$ qui est une somme d'un vecteur de $F$ et d'un vecteur de $G$, donc $E=F+G$. La somme est directe, car si $x\in F\cap G$, alors $s(x)=x=-x$, donc $x=0$. D'où $F\cap G=\{0\}$.
+
+\medskip
+{\bf Exercice 6.}
+%================
+Soient $n=\dim(E)$, $p=\dim(\im(f))$ et $q=\dim(\im(g))$. Du théorème de la dimension, on tire
+$\dim(\ker(f))=n-p$ et $\dim(\ker(g))=n-q$.
+Par hypothèse, d'une part $p+q\geq n$ et d'autre part $(n-p)+(n-q)\geq n$, donc $p+q\leq n$. D'où, $p+q=n$, ce qui prouve que les sommes sont directes.
+
+\medskip
+{\bf Exercice 7.}
+%================
+1. $f\circ g(x)=0$ implique que pour tout $y\in\im(g)$, on a $f(y)=0$, donc $\im(g)\subset\ker(f)$. En termes de dimension, cela implique $\dim(\im(g))\leq n-\dim(\im(f))$, donc $\rang(f)+\rang(g)\leq n$.
+Comme $f+g$ est en particulier surjective, tout $y\in E$ s'exprime $y=f(x)+g(x)$, donc $E=\im(f)+\im(g)$. Cela implique $\rang(f)+\rang(g)\geq n$.
+
+2. Les inégalités ci-dessus sont donc des égalités. On a $\im(g)\subset\ker(f)$ avec égalité des dimensions, donc
+$\im(g)=\ker(f)$.
+
+\vfill\eject
+
+%======================================================================
+% __  __         _          _
+%|  \/  |  __ _ | |_  _ __ (_)  ___  ___  ___
+%| |\/| | / _` || __|| '__|| | / __|/ _ \/ __|
+%| |  | || (_| || |_ | |   | || (__|  __/\__ \
+%|_|  |_| \__,_| \__||_|   |_| \___|\___||___/
+%======================================================================
+
+\headerTD 7 {Matrices}
+
+{\bf Exercice 1.}
+%================
+Soit $E$ et $F$ les sous-espaces vectoriels de $\bbR^2$ définis par
+$E=\{(x,y)\in\bbR^2\mid x=y\}$ et $F=\{(x,y)\in\bbR^2\mid x+y=0\}$.
+L'espace vectoriel $\bbR^2$ est muni de sa base canonique.
+{\parindent 1.4em
+\item{a)}
+Déterminer la matrice de la projection sur $E$ parallèlement à $F$.
+\item{b)}
+Déterminer la matrice de la symétrie par rapport à $F$ parallèlement à $E$.
+\par}
+
+\medskip
+{\bf Exercice 2.}
+%================
+Déterminer la matrice de l'application linéaire
+$$
+f:
+\matrix{\bbR^3&\longrightarrow&\bbR^2\cr
+(x,y,z)&\longmapsto&(x-y,z-y)}
+$$
+Les espaces $\bbR^3$ et $\bbR^2$ sont munis de leur base canonique.
+
+\medskip
+{\bf Exercice 3.}
+Soit $f$ l'endomorphisme de $\bbR^3$ qui, dans la base canonique, est représenté par la matrice
+$$
+A=\left(
+\matrix{-2&5&4\cr 3&1&11\cr 1&0&3}
+\right)
+$$
+Quelle est l'expression de l'image du vecteur $(x,y,z)$?
+Déterminer une base de $\ker(f)$ et une base de $\im(f)$.
+Déterminer l'équation de $\im(f)$. 
+\medskip
+
+{\bf Exercice 4.}
+%================
+Dans $\bbR^3$, on considère $\pi$, le plan d'équation $x+y+z=0$, et $d$, la droite d'équation $2x=2y=z$.
+{\parindent 1.4em
+\item{1.}
+Démontrer que $\pi\oplus d=\bbR^3$.
+\item{2.}
+Trouver une base $(v_1,v_2)$ de $\pi$ et une base $(v_3)$ de $d$.
+\item{3.}
+Exprimer un vecteur $(x,y,z)$ de $\bbR^3$ dans la base $(v_1,v_2,v_3)$ de $\bbR^3$.
+\item{4.}
+En déduire la matrice de la projection $p$ sur $\pi$, parallèlement à $d$, dans la base canonique de $\bbR^3$.
+\par}
+
+\medskip
+{\bf Exercice 5.}
+%================
+
+On considère les applications linéaires $f:\bbF^4\longmapsto\bbR^3$ dont le noyau $\ker(f)$ est engendré par les vecteurs
+$v_1=(1,1,0,-1)$ et $v_2=(0,1,-1,0)$, et dont l'image est le sous-espace
+$F=\{(x,y,z)\in\bbR^3\mid x+y-z=0 \}$.
+{\parindent 1.4em
+\item{a)}
+Quelle est la forme générale des matrices $M(f)$ de ces applications?
+\item{b)}
+Ces matrices forment-elles un sous-espace vectoriel de ${\cal M}_{3,4}(\bbR)$?
+\par}
+\medskip
+
+{\bf Exercice 6.}
+%================
+Déterminer le rang des matrices suivantes
+$$
+A=\left(\matrix{1 & 2 & -1 \cr 0 & 1 & 1 \cr 1 & 1 & -2}\right)
+\quad 
+B=\left(\matrix{2 & -3 & -4 \cr 3 & 1 & 5 \cr -1 &0 & -1 \cr 0 & 2 & 4 }\right)
+\quad
+C=\left(\matrix{ 1 & 1 & 2 & 0 \cr 1 & -1 & 0 & -2 \cr 0& 1 & 1 & 1\cr 1 & 0 & 1 & -1 }\right)
+$$
+\medskip
+
+{\bf Exercice 7.}
+%===============
+
+Soit $f$ l'endomorphisme de $\bbR^3$ défini par
+$f:(x,y,z)\longmapsto (x-2y+z,-x,x+2z)$.
+{\parindent 1.4em
+\item{1.}
+Déterminer la matrice de $f$ dans la base canonique de $\bbR^3$.
+\item{2.}
+Démontrer que la famille ${\cal B'}=(e_1,e_2,e_3)$, avec
+$e_1=(1,0,1)$, $e_2=(0,1,1)$ et $e_3=(1,1,0)$, est une base de $\bbR^3$.
+\item{3.}
+Déterminer la matrice de $f$ dans la nouvelle base ${\cal B}'$.
+\par}
+\medskip
+
+{\bf Exercice 8.}
+%================
+
+Soit la matrice
+$
+A=\left(\matrix{-4&1&1\cr1&-1&-2\cr-2&1&-1}\right)$.
+Soit $f$ l'endomorphisme de $\bbR^3$ dont la matrice est $A$ dans la base canonique de $\bbR^3$.
+Soient $i=(1,1,1)$, $j=(0,1,0)$ et $k=(1,0,0)$.
+Montrer que $(i,j,k)$ est une base de $\bbR^3$ et trouver la matrice $B$ de $f$ dans cette nouvelle base.
+
+\vfill\eject
+%========================================================================================
+
+\headerCorrige{7}
+
+{\bf Exercice 1.}
+%===============
+a) $\left(\matrix{1/2&1/2\cr 1/2&1/2}\right)$;
+b) $\left(\matrix{0&-1\cr -1&0}\right)$.
+\smallskip
+
+{\bf Exercice 2.}
+%===============
+$\left(
+\matrix{1&-1&0\cr 0&-1&1}
+\right)$
+\smallskip
+
+{\bf Exercice 3.}
+%===============
+Comme $(x,y,z)=x\cdot(1,0,0)+y\cdot(0,1,0)+z\cdot(0,0,1)$. Par linéarité,
+$f(x,y,z)=x\cdot(-2,3,1)+y\cdot(5,1,0)+z\cdot(4,11,3)
+=(-2x+5y+4z,3x+y+11z,x+3z)$.
+Les vecteurs du noyau sont ceux sont les coordonnées $(x,y,z)$ satisfont
+$\left\{
+\eqalign{&-2x+5y+4z=0\cr&3x+y+11z=0\cr&x+3z=0}
+\right.$, soit
+$\left\{
+\eqalign{&x=-3z\cr&y=-2z}
+\right.$
+Une base du noyau est donc $(3,2,-1)$ (poser $z=-1$ par exemple).
+Le noyau est de dimension 1, donc l'image est de dimension 2. Une base est constituée par deux vecteurs $f(b_i)$ indépendants, par exemple $(-2,3,1)$ et $(5,1,0)$.
+Les vecteurs de $\im(f)$ s'écrivent $(x,y,z)=\lambda\cdot(-2,3,1)+\mu\cdot(5,1,0)$, par élimination de $\lambda$ et $\mu$, on trouve l'équation $x-5y+17z=0$.
+
+\smallskip
+
+{\bf Exercice 4.} 1.
+%===============
+En raison des dimensions, il suffit de montrer que $\pi\cap d=\{(0,0,0)\}$.
+Si $(x,y,z)\in\pi\cap d$, alors $x+2x-2x=0$, donc $x=0$, donc $y=z=0$.
+
+2. Par exemple $v_1=(1,0,1)$ et $v_2=(0,1,2)$ et $v_3=(1,1,2)$.
+
+3. L'expression $(x,y,z)=\lambda\cdot(1,0,1)+\mu\cdot(0,1,2)+\nu\cdot(1,1,2)$, puis la résolution du système pour exprimer $\lambda$, $\mu$ et $nu$ en fonction de $x$, $y$ et $z$, conduit à
+$\lambda=-2y+z$, $\mu=-x-y+z$ et $\nu=x+2y-z$.
+
+4. Par définition, $p(x,y,z)=
+(-2y+z)\cdot(1,0,1)+(-x-y+z)\cdot(0,1,2)=(-2y+z,-x-y+z,-2x-4y+3z)$. En calculant $f(1,0,0)$, $f(0,1,0)$ et $f(0,0,1)$, on trouve $M(p)=\left(
+\matrix{0&-2&1\cr
+-1&-1&1\cr
+-2&-4&3}\right)$ 
+\smallskip
+
+{\bf Exercice 5.}
+%===============
+a) Soit $(e_1,e_2,e_3,e_4)$ la base canonique de $\bbR^4$. La matrice de $f$ a pour colonne les images $f(e_i)$. Pour $i\in\{1,2,3,4\}$, soit $f(e_i)=(a_i,b_i,c_i)$. La condition $f(e_i)\in F$ impose que $c_i=a_i+b_i$.
+La condition sur le noyau impose que $f(e_4)=f(e_1)+f(e_2)$ et $f(e_2)=f(e_3)$. La forme générale est donc
+\vskip -1em$$
+M(f)=\left(
+\matrix{a_1&a_2&a_2&a_1+a_2\cr
+b_1&b_2&b_2&b_1+b_2\cr
+a_1+b_1&a_2+b_2&a_2+b_2&a_1+a_2+b_1+b_2}
+\right)
+$$
+Comme le rang de $f$ soit être égal à 2, il ne faut pas que les deux premières colonnes soient proportionnelles, ce qui impose en plus la condition $a_1b_2-a_2b_1\not=0$.
+
+b) Ces matrices ne constituent pas un espace vectoriel, car il n'y a pas la matrice nulle.
+
+\smallskip
+
+{\bf Exercice 6.}
+%===============
+$\rang(A)=3$, $\rang(B)=2$ ($c_3=c_1+2c_2$), $\rang(C)=2$ ($c_3=c_1+c_2$ et $c_4=-c_1+c_2$)
+\smallskip
+
+{\bf Exercice 7.}
+%===============
+1. En calculant $f(1,0,0)$, $f(0,1,0)$, et $f(0,0,1)$, $M(f)=\left(\matrix{1&-2&1\cr-1&0&0\cr1&0&2}
+\right)$
+
+2. Soit $(b_1,b_2,b_3)$ la base canonique. $B'$ est génératrice, car $b_1=1/2(e_1-e_2+e_3)$,  $b_2=1/2(-e_1+e_2+e_3)$ et  $b_3=1/2(e_1+e_2-e_3)$.
+
+3. $f(e_1)=(2,-1,3)=2 b_1-b_2+3 b_3=3e_1-e_3$. En exprimant de même $f(e_2)=(-1,0,2)$ et $f(e_3)=(-1,-1,1)$, on trouve que $M(f)=\left(\matrix{3&1/2&1/2\cr0&3/2&1/2\cr-1&-3/2&-3/2}\right)$
+
+\smallskip
+
+{\bf Exercice 8.}
+%===============
+$(i,j,k)$ est génératrice, car en posant $\ell=i-j-k$,  $(k,j,\ell)$ est la base canonique de $\bbR^3$.
+En exprimant $f(i)=f(k+j+\ell)=-2i$, $f(j)=i-2j$ et $f(k)=j-2k$, donc
+$M(f)=\left(
+\matrix{-2&1&0\cr 0&-2&1\cr 0&0&-2}
+\right)$
+
+\vfill\eject
+
+%================================================================
+% ____                   _         _  _
+%|  _ \  _ __  ___    __| | _   _ (_)| |_
+%| |_) || '__|/ _ \  / _` || | | || || __|
+%|  __/ | |  | (_) || (_| || |_| || || |_
+%|_|    |_|   \___/  \__,_| \__,_||_| \__|
+%     _                           _          _
+%  __| |  ___   _ __ ___    __ _ | |_  _ __ (_)  ___  ___  ___
+% / _` | / _ \ | '_ ` _ \  / _` || __|| '__|| | / __|/ _ \/ __|
+%| (_| ||  __/ | | | | | || (_| || |_ | |   | || (__|  __/\__ \
+% \__,_| \___| |_| |_| |_| \__,_| \__||_|   |_| \___|\___||___/
+%
+%=================================================================
+
+
+\headerTD 8{Multiplication des matrices}
+
+{\bf Exercice 1.}
+%================
+Effectuer le produit des matrices:
+$$
+\left(\matrix{2&1\cr 3&2}\right)
+\times
+\left(\matrix{1&-1\cr 1&1}\right)
+\quad
+\left(\matrix{1&2&0\cr 3&1&4}\right)
+\times
+\left(\matrix{-1&-1&0\cr 1&4&-1\cr 2&1&2}\right)
+\quad
+\left(\matrix{a&b&c\cr c&b&a\cr 1&1&1}\right)
+\times
+\left(\matrix{1&a&c\cr 1&b&b\cr 1&c&a}\right)
+$$
+
+{\bf Exercice 2.}
+%===============
+\smallskip
+Soit $A=\left(\matrix{0&1&1\cr1&0&1\cr1&1&0}\right)$.
+Calculer $A^2$ et vérifier que $A^2=A+2I_3$, où $I_3$ est la matrice identité $3\times 3$. En déduire que $A$ est inversible et calculer son inverse.
+\medskip
+
+
+{\bf Exercice 3.}
+%===============
+
+Soient $A$ et $B$ deux matrices carrées de ${\cal M}_n(\bbR)$. Soit $f$ et $g$ les endomorphismes de $\bbR^n$ dont les matrices respectives sont $A$ et $B$ dans la base canonique.
+{\parindent 1.4em
+\item{1.}
+On suppose que $AB=I_n$. Démontrer que $\im(f)=\bbR^n$. En déduire que $A$ est inversible et que son inverse est $B$.
+\item{2.}
+Calculer $(A-I_n)(B-I_n)$. En déduire que si $A$ et $B$ sont telles que $A+B=AB$, alors $A-I_n$ est inversible. Quel est son inverse ?
+\par}
+\medskip
+
+{\bf Exercice 4.}
+%===============
+\smallskip
+Soit $A=\left(\matrix{0&0&1\cr1&0&3\cr0&1&0}\right)$.
+Calculer $A^2$ et $A^3$.
+Trouver les réels $a$, $b$ et $c$ tels que $A^3+aA^2+bA+cI_3=0$.
+En déduire que $A$ est inversible et calculer son inverse $A^{-1}$.
+\medskip
+{\bf Exercice 5.}
+%================
+\smallskip
+
+Soit $A=\left(\matrix{1&1&0\cr0&1&1\cr0&0&1}\right)$ et $B=A-I_3$.
+{\parindent 1.4em
+\item{1.}
+Calculer $B^2$ et $B^3$. Combien vaut $B^n$ pour $n\geq 3$?
+\item{2.}
+Développer $(I_3+B)^n$ par la formule du binôme.
+\item{3.}
+En déduire $A^n$ pour tout entier $n$.
+\par}
+
+\medskip
+
+{\bf Exercice 6.}
+%=================
+\smallskip
+
+Soit $A=\left(\matrix{1&2\cr3&4\cr-1&4}\right)$.
+Déterminer toutes les matrices $B$ telles que $BA=I_2$.
+\medskip
+
+{\bf Exercice 7.}
+%================
+\smallskip
+
+Soit $A=\left(\matrix{1&2&-1\cr0&1&2\cr0&0&1}\right)$.
+Calculer $A^{-1}$.
+\medskip
+
+{\bf Exercice 8.}
+%===============
+
+Soit $A$ une matrice carrée d'ordre $n$. On suppose que $A^2$ est une combinaison linéaire de $A$ et de $I_n$. On pose $A^2=\alpha A+\beta I_n$.
+{\parindent 1.4em
+\item{1.}
+Montrer que pour tout entier $n\geq 1$, $A^n$ est une combinaison linéaire de $A$ et de $I_n$.
+\item{2.}
+Montrer que si $\beta$ est non nul, alors $A$ est inversible et son inverse $A^{-1}$ est encore une combinaison linéaire de $A$ et $I_n$ que l'on déterminera.
+\item{3.}
+Soit $J_n$ la matrice dont tous les coefficients sont égaux à 1 et soit $A=J_n-I_n$.
+Démontrer que pour tout $n\geq 1$, on a $A^2=(n-2)A+(n-1)I_n$.
+En déduire que $A$ est inversible et déterminer son inverse.
+\item{4.}
+Montrer que si $n=2$, alors $A^2$ est toujours une combinaison linéaire de $A$ et de $I_2$. En déduire une formule qui exprime $A^{-1}$.
+\par}
+
+
+\vfill\eject
+\headerCorrige 8
+
+\vskip -2mm
+{\bf Exercice 1.}
+%===============
+$
+\left(\matrix{3&1\cr5&1}\right)\hskip 1cm
+\left(\matrix{1&7&-2\cr6&5&7}\right)\hskip 1cm
+\left(\matrix{a+b+c&a^2+b^2+c^2&2ac+b^2\cr
+a+b+c&b^2+2ac&a^2+b^2+c^2\cr
+3&a+b+c&a+b+c}\right)
+$
+%\smallskip
+
+{\bf Exercice 2.}
+%===============
+$A^2=\left(\matrix{2&1&1\cr1&2&1\cr1&1&2}\right)$. On a bien
+$A^2=A+2I_3$. Donc ${1\over 2}A(A-I_3)={1\over 2}(A-I_3)A=I_3$, ce qui montre que $A$ est inversible et que
+$A^{-1}=\displaystyle{1\over 2}(A-I_3)=\left(\matrix{-1/2&1/2&1/2\cr1/2&-1/2&1/2\cr1/2&1/2&-1/2}\right)$.
+%\smallskip
+
+{\bf Exercice 3.}
+%===============
+1. $\bbR^n=\im(f\circ g)\subset \im(f)\subset\bbR^3$. Donc $\im(f)=\bbR^3$, ce qui signifie que $f$ est surjective et donc bijective, ce qui prouve que $A$ est inversible. Soit $B'$ son inverse. Multiplier la relation $AB=I_n$ à gauche par $B'$ conduit à $B=B'$
+
+2.
+$(A-I_n)(B-I_n)=AB-A-B+I_n$.
+Donc si $A+B=AB$, alors $AB-A-B=0$, donc $(A-I_n)(B-I_n)=I_n$.
+Ceci montre que $(A-I_n)$ est inversible et que son inverse est $B-I_n$.
+
+%\smallskip
+{\bf Exercice 4.}
+%===============
+$A^2=AA=\left(\matrix{0&1&0\cr0&3&1\cr1&0&3}\right)$ et $A^3=A^2A=\left(\matrix{1&0&3\cr3&1&9\cr0&3&1}\right)$.
+En remarquant que $A^3=3A+I_3$, on trouve $a=0$, $b=-3$ et $c=-1$.
+Comme $A^3-3A=I_3$, en écrivant $A(A-3I_3)=I_3$, on trouve que que $A$ est inversible et son inverse est $A-2I_3=\left(\matrix{-3&1&0\cr0&0&1\cr1&0&0}\right)$.
+
+
+{\bf Exercice 5.}
+%===============
+1.
+$B^2=\left(\matrix{0&0&1\cr0&0&0\cr0&0&0}\right)$ et $B^3=\left(\matrix{0&0&0\cr0&0&0\cr0&0&0}\right)$. Pour $n\geq 3$, on a $B\n=0$.
+
+2. Les termes en $B^i$ avec $i\geq 3$ sont nuls, d'où $(I_3+B)^n=I_3+nB+n(n-1)/2B^2$.
+
+3. $A^n=\left(\matrix{1&n&n(n-1)/2\cr0&1&n\cr0&0&1}\right)$.
+
+
+{\bf Exercice 6.}
+%===============
+La matrice $B$ est de la forme $B=\left(\matrix{x&y&z\cr u&v&w}\right)$. Les coefficients doivent satisfaire les systèmes $\left\{\matrix{x+3y-z=1\hfill\cr 2x+4y+4z=0\hfill}\right.$ et
+$\left\{\matrix{u+3v-w=0\hfill\cr 2u+4v+4w=1\hfill}\right.$. En éliminant par exemple $x$, $y$, $u$ et $v$, on trouve $B=\left(\matrix{-8z-2&3z+1&z\cr -8w+3/2&3w-1/2&w}\right)$.
+%\smallskip
+
+{\bf Exercice 7.}
+%===============
+ On trouve
+$A^{-1}=\left(\matrix{1&-2&3\cr0&1&-2\cr0&0&1}\right)$.
+Il faut résoudre $\left\{\matrix{x+2y+z&=a\cr\hfill y+2z&=b\cr\hfill z&=c}\right.$ pour $(a,b,c)=(1,0,0)$, puis $(a,b,c)=(0,1,0)$, puis $(a,b,c)=(0,0,1)$.
+%\smallskip
+
+{\bf Exercice 8.}
+%===============
+1. On le montre par récurrence sur $n$. C'est vrai pour $n=2$ par hypothèse. Si on suppose que $A^n=\alpha_nA+\beta_nI_n$, alors $A^{n+1}=A^nA=\alpha_nA^2+\beta_nA=(\alpha_n\alpha+\beta)A+\alpha_n\beta I_n$.
+
+2. De $A^2=\alpha A+\beta I_n$ on déduit ${1\over\beta}A(A-\alpha I_n)=I_n$ donc $A$ est inversible et $A^{-1}={1\over\beta}(A-\alpha I_n)$.
+
+3. Il est facile de vérifier que $J_n^2=nJ_n$. Donc
+$A^2=(J_n-I_n)^2=(n-2)J_n+I_n=(n-2)A+(n-1)I_n$ (car $J_n=A_n+I_n$).
+D'après la question 2, $A$ est inversible et son inverse est ${1\over n-1}\bigl(A-(n-2)I_n\bigr)$.
+
+4. Soit $A=\left(\matrix{a&b\cr c&d\cr}\right)$. En calculant $A^2$ et en cherchant à identifier avec
+$\alpha A +\beta I_2$, on trouve que les valeurs $\alpha=a+d$ et $\beta=bc-ad$ conviennent.
+D'où $A^{-1}={1\over bc-ad}\bigl(A-(a+d)I_n\bigr)={1\over bc-ad}\left(\matrix{-d&b\cr c&-a}\right)$.
+
+\vfill\eject
+%===============================================================================
+%  ____   _                                                                 _
+% / ___| | |__     __ _   _ __     __ _    ___   _ __ ___     ___   _ __   | |_
+%| |     | '_ \   / _` | | '_ \   / _` |  / _ \ | '_ ` _ \   / _ \ | '_ \  | __|
+%| |___  | | | | | (_| | | | | | | (_| | |  __/ | | | | | | |  __/ | | | | | |_
+% \____| |_| |_|  \__,_| |_| |_|  \__, |  \___| |_| |_| |_|  \___| |_| |_|  \__|
+%     _            _              |___/
+%  __| |   ___    | |__     __ _   ___    ___
+% / _` |  / _ \   | '_ \   / _` | / __|  / _ \
+%| (_| | |  __/   | |_) | | (_| | \__ \ |  __/
+% \__,_|  \___|   |_.__/   \__,_| |___/  \___|
+%
+%================================================================================
+\headerTD 9{Changement de bases}
+
+{\bf Exercice 1.}
+%================
+
+Soit ${\cal B}=(b_1,b_2)$ la base canonique de $\bbR^2$ et soit ${\cal C}=(c_1,c_2)$ la famille de vecteurs définie par
+$c_1=b_1+2b_2$ et $c_2=3b_1+b_2$.
+{\parindent 1.4em
+\item{1.}
+Démontrer que la famille $\cal C$ est une base.
+\item{2.}
+Quelle est la matrice de passage $P$ de la base $\cal B$ vers la base $\cal C$? Déterminer $P^{-1}$.
+\item{3.}
+Soit $v$ un vecteur de $\bbR^2$ dont les composantes dans la base $\cal B$ sont $\left(\matrix{2\cr-1}\right)$.
+Quelles sont les composantes de $v$ dans la base $\cal C$?
+\par}
+\medskip
+
+{\bf Exercice 2.}
+%================
+
+Soit $(e_1,e_2,e_3)$ la base canonique de $\bbR^3$.
+Soit $f$ l'endomorphisme de $\bbR^3$ dont la matrice, dans la base canonique est $A=\left(\matrix{3&-1&1\cr 0&2&0\cr 1&-1&3}\right)$.
+{\parindent 1.4em
+\item{1.}
+Démontrer que les vecteurs $e'_1=(1,0,-1)$, $e'_2=(0,1,1)$ et $e'_3=(1,0,1)$ est génératrice, donc constitue une base de $\bbR^3$.
+\item{2.}
+Soit $P$ la matrice de passage de $(e_1,e_2,e_3)$ vers $(e'_1,e'_2,e'_3)$.
+Déterminer $P$ et $P^{-1}$.
+\item{3.}
+Quelle est la matrice de $f$ dans la base $(e'_1,e'_2,e'_3)$?   
+\par} 
+
+\medskip
+
+{\bf Exercice 3.}
+%================
+
+Soit $(e_1,e_2,e_3)$ une base de $\bbR^3$ et $e'_1=e_1+e_2-e_3$, $e'_2=e_1-e_2+e_3$, $e'_3=-e_1+e_2+e_3$.
+{\parindent 1.4em
+\item{1.}
+Montrer que $(e'_1,e'_2,e'_3)$ est une base de $\bbR^3$.
+\item{2.}
+Soit $f$ l'endomorphisme de $\bbR^3$ qui, dans la base $(e_1,e_2,e_3)$ est représenté par la matrice
+$A=\displaystyle{1\over 2}\left(\matrix{a-b&a+c&c-b\cr b-a&c-a&b+c\cr a+b&a-c&b-c}\right)$.
+Calculer la matrice de $f$ dans la base $(e'_1,e'_2,e'_3)$.
+\par}
+\medskip
+
+{\bf Exercice 4.}
+%================
+
+Soit $f$ la symétrie par rapport au plan $\pi$ d'équation $x+2y+3z=0$, parallèlement à la droite $d$ d'équations $\displaystyle{x\over 3}={y\over 2}=z$.
+{\parindent 1.4em
+\item{1.}
+Trouver une base $(v_1,v_2)$ de $\pi$ et une base $(v_3)$ de $d$.
+Montrer que $(v_1,v_2,v_3)$ est une base de $\bbR^3$.
+\item{2.}
+\'Ecrire la matrice $A'$ de $f$ dans la base $(v_1,v_2,v_3)$.
+\item{3.}
+En déduire la matrice $A$ de $f$ dans la base canonique.
+\par}
+
+\medskip
+{\bf Exercice 5.}
+%================
+
+Soit $A$ une matrice carrée d'ordre $n$ à coefficients dans un corps $K$. On appelle {\it trace} de $A$ la somme des termes de la diagonale principale:
+$$
+{\rm tr}(A)=a_{11}+a_{22}+\cdots+a_{nn}
+$$
+{\parindent 1.4em
+\item{1.}
+Montrer que l'application ${\rm tr}:{\cal M}_n(K)\longrightarrow K$ est une forme linéaire.
+\item{2.}
+Montrer que ${\rm tr}(AB)={\rm tr}(BA)$ en déduire que deux matrices semblables on la même trace.
+\item{3.}
+Démontrer qu'on ne peut pas trouver de matrices $A,B\in{\cal M}_n(\bbC)$ telles que $AB-BA=I$.
+\par}
+\medskip
+
+{\bf Exercice 6.}
+%================
+Soit $f$ un endomorphisme de $\bbR^2$ dont la matrice dans la base canonique est
+$A=\left(\matrix{11&6\cr-15&-8}\right)$.
+Soient $e_1=(-2,3)$ et $e_2=(3,-5)$.
+{\parindent 1.4em
+\item{1.} Montrer que $(e_1,e_2)$ est une base de $\bbR^2$ et déterminer la matrice de $f$ dans cette base.
+\item{2.} Calculer $A^n$ pour tout entier $n\in\bbN$.
+\par}
+
+\vfill\eject
+%================================================================================
+
+\headerCorrige 9
+
+{\bf Exercice 1.}
+%===============
+1. On a $b_1=1/5(-c_1+2c_2)$ et $b_2=1/5(3c_1-c_2)$. La famille $(c_1,c_2)$ est donc génératrice, c'est une base.
+
+2. $P=\left(\matrix{1&3\cr2&1}\right)$ et $P^{-1}={\displaystyle{1\over 5}}\left(\matrix{-1&3\cr2&-1}\right)$.
+
+3. $P^{-1}\left(\matrix{2\cr -1}\right)=\left(\matrix{-1\cr 1}\right)$, d'où $v=-c_1+c_2$.
+\smallskip
+{\bf Exercice 2.}
+%===============
+1. $(e'_1,e'_2,e'_3)$ est génératrice, car $e_1=1/2(e'_1+e'_3)$, $e_2=1/2(e'_1+2e'_2-e'_3)$ et $e_3=1/2(-e'_1+e'_3)$.
+
+2. $P=\left(\matrix{1&0&1\cr0&1&0\cr-1&1&1}\right)$ et 
+$P^{-1}={\displaystyle{1\over 2}}\left(\matrix{1&1&-1\cr0&2&0\cr1&1&1}\right)$.
+\hskip 3cm
+3. $P^{-1}AP=\left(\matrix{2&0&0\cr0&2&0\cr0&0&4}\right)$.
+
+\smallskip
+
+{\bf Exercice 3.}
+%================
+1. $e_1=1/2(e'_1+e'_2)$, $e_2=1/2(e'_1+e'_3)$ et $e_3=e'_2+e'_3$. La famille $(e'_1,e'_2,e'_3)$ est génératrice, c'est donc une base.
+
+
+2. $P^{-1}AP=\displaystyle{1\over 2}\left(\matrix{1&1&0\cr1&0&1\cr0&1&1}\right)
+{1\over 2}\left(\matrix{a-b&a+c&c-b\cr b-a&c-a&b+c\cr a+b&a-c&b-c}\right)
+\left(\matrix{1&1&-1\cr1&-1&1\cr-1&1&1}\right)=
+\left(\matrix{0&0&c\cr a&0&0\cr0&b&0}\right)$.
+\smallskip
+
+{\bf Exercice 4.}
+%================
+1. Dans $\pi$, la valeur $x$ est déterminé à partir de celles $y$ et $z$. Une base de $\pi$ est donc par exemple
+$v_1=(2,1,0)$ et $v_2=(3,0,1)$.
+Dans $d$, $x$ et $y$ sont définis à partir de $z$. Par exemple $v_3=(3,2,1)$.
+La famille $(v_1,v_2,v_3)$ est une base, car $\pi$ et $d$ sont en somme directe. En effet, la seule solution du système constitué par l'équation de $\pi$ et les équations de $d$ est le vecteur $(0,0,0)$. Tout vecteur de $\bbR^3$ se décompose donc de façon unique en somme d'un vecteur de $\pi$ et d'un vecteur de $d$. Ceci montre que $(v_1,v_2,v_3)$ est génératrice.
+
+2. Par définition de la symétrie, la matrice de $f$ dans $(v_1,v_2,v_3)$ est
+$A=\left(\matrix{1&0&0\cr0&1&0\cr 0&0&-1}\right)$.
+
+3. Soit $P$ la matrice de passage de $(v_1,v_2,v_3)$ dans la base canonique. En exprimant la base canonique dans ($v_1,v_2,v_3)$, on trouve $P={\displaystyle{1\over 4}}\left(\matrix{2&0&-1\cr1&-2&1\cr-1&2&3}\right)$.
+Par ailleurs $P^{-1}=\left(\matrix{2&3&3\cr1&0&2\cr0&1&1}\right)$.
+$P^{-1}AP=
+\left(\matrix{5/2&-3&3/2\cr 1&-1&0\cr1/2&-2&-1/2}\right)$.
+\smallskip
+
+{\bf Exercice 5.}
+%================
+1. Si $A=(a_{ij})$ et $B=(b_{ij})$, on a ${\rm tr}(A+B)=\sum_{i=1}^n(a_{ii}+b_{ii})={\rm tr}(A)+{\rm tr}(B)$, et
+ ${\rm tr}(\lambda A)=\sum_{i=1}^n\lambda a_{ii}=\lambda\sum_{i=1}^n a_{ii}=\lambda {\rm tr}(A)$.
+
+2. ${\rm tr}(AB)=\sum_{i=1}^n\sum_{k=1}^n a_{ik}b_{ki}=\sum_{k=1}^n\sum_{i=1}^n b_{ki}a_{ik}={\rm tr}(BA)$.
+Si $A$ et $B$ sont semblables, alors il existe une matrice inversible $P$ telle que $B=P^{-1}AP$, donc ${\rm tr}(B)={\rm tr}\bigl(P^{-1}(AP)\bigr)={\rm tr}\bigl((AP)P^{-1}\bigr)={\rm tr}(A)$.
+
+3. Si tel était le cas, on devrait avoir ${\rm tr}(AB-BA)={\rm tr}(AB)-{\rm tr}(BA)={\rm tr}(I)$ (par linéarité), c'est-à-dire $0=n$ !
+
+\smallskip
+
+{\bf Exercice 6.}
+%================
+1. Soit $(b_1,b_2)$ la base canonique. Comme $b_1=-5e_1-3e_2$ et $b_2=-3e_1-2e_2$, la famille $(e_1,e_2)$ est génératrice. $P^{-1}AP=\left(\matrix{-5&-3\cr-3&-2}\right)\left(\matrix{11&6\cr-15&-8}\right)
+\left(\matrix{-2&3\cr 3&-5}\right)=\left(\matrix{2&0\cr 0&1}\right)$.
+
+2. Soit $B=\left(\matrix{2&0\cr 0&1}\right)$; donc $B^n=\left(\matrix{2^n&0\cr 0&1}\right)$.
+$A^n=(PBP^{-1})^n=PBP^{-1}PBP^{-1}\cdots PBP^{-1}=P B^n P^{-1}=
+\left(\matrix{5\cdot 2^{n+1}-9&3\cdot 2^{n+1}-6\cr -15\cdot 2^n+15&-9\cdot 2^n+10}\right)$
+
+
+%============================================================================================
+
+\end

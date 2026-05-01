@@ -1,0 +1,661 @@
+%---------------------------------------------------------
+% Bibliotheque d'exercices
+%
+% octobre 2003 - version 4
+%
+%
+% Compilation  Arnaud Bodin
+%
+% Contribution
+%      Pierre-Yves Legall      Jean-Marc Hecart
+%      Jean-Francois Barraud   Jean-Marie Lescure
+%      Cecile Drouet           Vincent Guirardel
+%      Vincent Guirardel       Nicolas Marco
+%      Pascal Ortiz            Franz Ridde
+%      Sandrine Roussel        Marie-Helene Vignal
+%      Bertrand Monthubert     Francois Gourio
+%      Sylvain Maillot         Olivier Gineste
+%      Eliane Cousquer         Isabelle Liousse
+%      Cornelia Drutu          Arnaud Hilion
+%
+%---------------------------------------------------------
+
+%---------------------------------------------------------
+% Utilisation :
+%   * enregistrer ce fichier sous un autre nom,
+%   * ajouter les exercice desires,
+%   * modifier la presentation du document (module, numero
+%   de la feuille, annee,...)
+%   * compiler la feuille avec latex
+%
+%---------------------------------------------------------
+\documentclass[12pt,a4paper]{article}
+\usepackage{amsfonts,amsmath,amssymb,graphicx}
+\usepackage[francais]{babel}
+\usepackage[latin1]{inputenc}
+\usepackage{answers}
+
+
+%---- Dimensions des marges ---
+\setlength{\paperwidth}{21cm} 
+\setlength{\paperheight}{29.7cm}
+\setlength{\evensidemargin}{0cm}
+\setlength{\oddsidemargin}{0cm} 
+\setlength{\topmargin}{-2.5cm}
+\setlength{\headsep}{0.7cm} 
+\setlength{\headheight}{1cm}
+\setlength{\textheight}{25cm} 
+\setlength{\textwidth}{17cm}
+
+%---- Ensemles : entiers, reels, complexes... ----
+\newcommand{\Nn}{\mathbb{N}}
+\newcommand{\Zz}{\mathbb{Z}}
+\newcommand{\Qq}{\mathbb{Q}}
+\newcommand{\Rr}{\mathbb{R}}
+\newcommand{\Cc}{\mathbb{C}}
+\newcommand{\Kk}{\mathbb{K}}
+\newcommand{\Hh}{\mathbb{H}}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\K}{\mathbb{K}}
+
+
+
+%---- Modifications de symboles -----
+\renewcommand {\epsilon}{\varepsilon}
+\renewcommand {\le}{\leqslant}
+\renewcommand {\ge}{\geqslant}
+\renewcommand {\leq}{\leqslant}
+\renewcommand {\geq}{\geqslant}
+
+\newcommand{\re}{\mathop{\mathrm{Re}}\nolimits}
+\newcommand{\im}{\mathop{\mathrm{Im}}\nolimits}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ssi}{\Leftrightarrow}
+\newcommand{\implique}{\Rightarrow}
+\newcommand{\vers}{\rightarrow}
+\newcommand{\donne}{\mapsto}
+\newcommand{\Card}{\text{Card\,}}
+\def \m {^{-1}}
+\def \Sup  {{\mathrm{Sup}}\: }
+\newcommand{\ens}[1]{\left\{ {#1} \right\}}
+
+\newcommand{\Par}[1]{\left({#1}\right)}
+\newcommand{\pgcd}{\text{pgcd}}
+\newcommand{\ppcm}{\text{ppcm}}
+\newcommand{\val}{\text{val}}
+\newcommand{\id}{\text{id}}
+\newcommand{\tr}{\text{tr}}
+
+\newcommand{\ch}{\mathop{\mathrm{ch}}\nolimits}
+\newcommand{\sh}{\mathop{\mathrm{sh}}\nolimits}
+\renewcommand{\tanh}{\mathop{\mathrm{th}}\nolimits}
+\newcommand{\Arcsin}{\mathop{\mathrm{Arcsin}}\nolimits}
+\newcommand{\Arccos}{\mathop{\mathrm{Arccos}}\nolimits}
+\newcommand{\Arctan}{\mathop{\mathrm{Arctan}}\nolimits}
+\newcommand{\Argsh}{\mathop{\mathrm{Argsh}}\nolimits}
+\newcommand{\Argch}{\mathop{\mathrm{Argch}}\nolimits}
+\newcommand{\Argth}{\mathop{\mathrm{Argth}}\nolimits}
+
+\newcommand{\Ker}{\mathop{\mathrm{Ker}}\nolimits}
+\newcommand{\rg}{\mathop{\mathrm{rg}}\nolimits}
+\newcommand{\Com}{\mathop{\mathrm{Com}}\nolimits}
+\newcommand{\Fr}{\mathop{\mathrm{Fr}}\nolimits}
+\newcommand{\diam}{\mathop{\mathrm{diam}}\nolimits}
+\newcommand{\absolue}[1]{\left| #1 \right|}
+\newcommand{\fonc}[5]{#1 : \begin{cases}#2 \rightarrow #3 \\ #4 \mapsto #5
+ \end{cases}}
+\newcommand{\transp}[1]{\sideset{^{t}}{}{\mathop{#1}}}
+
+%---- Structure Exercice -----
+\newtheorem{Exc}{Exercice}
+\Newassociation{correction}{Soln}{mycor}
+\Newassociation{indication}{Indi}{myind}
+%\newcommand{\precorrection}{~{\bf \footnotesize [Exercice corrig\'e]}}
+%\newcommand{\preindication}{~{\bf \footnotesize [Indication]}}
+\renewcommand{\Solnlabel}[1]{\bf \emph{Correction #1}}
+\renewcommand{\Indilabel}[1]{\bf \emph{Indication #1}}
+
+\def\exo#1{\futurelet\testchar\MaybeOptArgmyexoo}
+\def\MaybeOptArgmyexoo{\ifx[\testchar \let\next\OptArgmyexoo
+                        \else \let\next\NoOptArgmyexoo \fi \next}
+\def\OptArgmyexoo[#1]{\begin{Exc}[#1]\normalfont}
+\def\NoOptArgmyexoo{\begin{Exc}\normalfont}
+
+\newcommand{\finexo}{\end{Exc}}
+\newcommand{\flag}[1]{}
+
+\newtheorem{question}{Question}
+
+
+
+%---- Style de l'entete -----                     % -> à personnaliser <-
+\setlength{\parindent}{0cm}
+\newcommand{\entete}[1]
+{
+{\noindent
+  \textsf{Biblioth\`eque d'exercices}              % Université
+  \hfill \textbf{\textsf{#1}} \\                   % Vous pouvez remplacer #1 par l'année
+}{\noindent 
+   \textsf{L3}                                     % Module
+   \hfill \textsf{}\\       % Numero de la feuille
+}
+\hrule
+\begin{center} 
+\textbf{\textsf{\Large 
+    Fonctions holomorphes     % TITRE
+}}
+\end{center}
+\hrule
+\vspace*{1cm}
+}
+
+
+\begin{document}
+
+%--- Gestion des corrections ---
+ \Opensolutionfile{mycor}[ficcorex]
+ \Opensolutionfile{myind}[ficind]
+ \entete{Bonus}
+
+%------------------------------------------------------
+%------------------------------------------------------
+%--- Mettre les exercices ici ---
+%--- Les corrections sont automatiquement ajoutees ---
+
+
+\tableofcontents
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Fonctions holomorphes}
+
+\exo{ 1 , huebschmann, 19/05/2005, 1-2, {}}
+\begin{enumerate}
+\item Montrer que $u(x,y) = e^{-x}(x \sin y - y \cos y)$ est
+  harmonique.
+\item D\'eterminer $v$ telle que $f = u +iv$ soit holomorphe.
+\item Ecrire la fonction $f$ trouv\'ee ci-dessus comme fonction d'une
+  variable complexe.
+\end{enumerate}
+\finexo
+
+\exo{ 2 , huebschmann, 19/05/2005, 1-2, {}} Montrer que
+$$f(x+iy) = x^2 + i y^3$$
+n'est holomorphe en aucun point bien que les
+equations de Cauchy-Riemann soient v\'erifi\'ees \`a l'origine, même
+sur une parabole que l'on pr\'ecisera.  \finexo
+
+\exo{ 3 , huebschmann, 19/05/2005, 1-2, {}} Etude de l'exponentielle
+complexe $f(z) = e^z$ et du logarithme complexe.
+\begin{enumerate}
+\item D\'ecrire l'image d'une droite $y =c$, $c$ \'etant une
+  constante, par rapport \`a $f$.
+\item D\'ecrire l'image d'une droite $x =c$, $c$ \'etant une
+  constante, par rapport \`a $f$.
+\item V\'erifier que la restriction de $f$ au domaine
+  $$W = \{ z = x+iy; |y| < \pi\}$$
+  est une bijection de $W$ sur
+  $$D=\Bbb C \setminus \{z; z = -x,\ x \in \Bbb R,\ x \geq 0\}.$$
+\item En d\'eduire l'existence d'une fonction complexe unique $\Phi$,
+  avec domaine de d\'efinition $D_{\Phi} = D$, de sorte que
+  $$
+  e^{\Phi (z)} = z, \quad |\textrm{Im} \Phi (z)| < \pi.  $$
+  Cette
+  fonction est appel\'ee {\it d\'etermination principale\/} du
+  logarithme, not\'ee Log; en utilisant un peu plus de th\'eorie on
+  montre qu'elle est holomorphe, avec $\textrm{Log}'(z) = \frac 1z$.
+\end{enumerate}
+\finexo
+
+\exo{ 4 , huebschmann, 19/05/2005, 1-2, {}} V\'erifier que, pour tout
+nombre complexe $z$ avec $|z| <1$, on a
+$$\textrm{Log}(1+z) = \sum_1^{\infty} (-1)^{n-1}\frac {z^n}n =z -
+\frac{z^2}2 + \frac{z^3}3 - \dots.$$
+\finexo
+
+\exo{ 5 , huebschmann, 19/05/2005, 1-2, {}} D\'evelopper en s\'erie
+enti\`ere $\sin z$ et $\cos z$.  \finexo
+
+\exo{ 6 , huebschmann, 19/05/2005, 1-2, {}} V\'erifier que
+$$\textrm {Arctg} w = w - \frac {w^3}3 + \frac {w^5}5 - \frac {w^7}7 +
+\dots$$
+dans un domaine de convergence que l'on pr\'ecisera.  \finexo
+
+\exo{ 7 , huebschmann, 19/05/2005, 1-2, {}} Evaluer
+$$\int_{1+i}^{2+4i} z^2 dz$$
+\begin{enumerate}
+\item le long de la parabole $y = x^2,\ 1 \leq x \leq 2$;
+\item le long du segment de droite $(1+i), (2+4i)$;
+\item le long des segments $(1+i), (2+i)$ et $(2+i),(2+4i)$.
+\end{enumerate}
+\finexo
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Singularités et résidus}
+
+
+
+\exo{ 8 , huebschmann, 19/05/2005, 1-2, {}}
+\begin{enumerate}
+\item D\'emontrer que
+  $$\int_{\gamma} \frac{dz}{(z-a)^n} = \begin{cases}
+    2\pi i \quad &n=1,\\
+    0 &n=2,3,4,\dots \end{cases}$$
+  $\gamma$ \'etant une courbe
+  ferm\'ee simple ayant $a$ dans son int\'erieur et orient\'ee
+  positivement.
+\item Quelle est la valeur de l'int\'egrale si $n=0,-1,-2, \dots$?
+\end{enumerate}
+\finexo
+
+
+\exo{ 9 , huebschmann, 19/05/2005, 1-2, {}} Evaluer
+$$\int_{\gamma} \frac{5z^2 -3z +2}{(z-1)^3} dz$$
+o\`u $\gamma$ est une
+courbe ferm\'ee simple quelconque entourant $z=1$ et orient\'ee
+positivement.  \finexo
+
+
+\exo{ 10 , huebschmann, 19/05/2005, 1-2, {}} Evaluer
+\begin{enumerate}
+\item[(a)]
+  $$\int_{\gamma} \frac{\cos z}{z-\pi} dz, $$
+\item[(b)]
+  $$\int_{\gamma} \frac{e^z}{z(z+1)} dz, $$
+\end{enumerate}
+o\`u
+\begin{enumerate}
+\item[(i)] $\gamma$ est le cercle positif $\{z; |z-1| = 3\}$,
+\item[(ii)] $\gamma$ est le cercle positif $\{z; |z-1|=2.1\}$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 11 , huebschmann, 19/05/2005, 1-2, {}} Evaluer
+\begin{enumerate}
+\item
+  $$
+  \int_{\gamma}\frac{\sin \pi z^2 +\cos \pi z^2}{(z-1)(z-2)} dz, $$
+\item $$\int_{\gamma} \frac{e^{2z}}{(z+1)^4} dz, $$
+\end{enumerate}
+o\`u $\gamma$ est le cercle positif $\{z; |z| = 3\}$.  \finexo
+
+
+\exo{ 12 , huebschmann, 19/05/2005, 1-2, {}} D\'emontrer que
+$$\int_0^{2\pi} \cos^{2n} \vartheta d\vartheta = 2 \pi \cdot \frac{1
+  \cdot 3 \cdot 5 \cdot \dots \cdot (2n-1)} {2 \cdot 4 \cdot 6 \cdot
+  \dots \cdot (2n)}, \quad n=1,2,3, \dots .$$
+\finexo
+
+
+\exo{ 13 , huebschmann, 19/05/2005, 1-2, {}} Localiser les
+singularit\'es de chacune des fonctions suivantes et les
+caract\'eriser.
+\begin{enumerate}
+\item $\frac {z^2}{(z+1)^3}$,
+\item $\frac {2z^3-z+1}{(z-4)^2 (z-i)(z-1+2i)}$,
+\item $\frac {\sin mz}{z^2 +2z +2}$,
+\item $\frac {1-\cos z}z$,
+\item $e^{-\frac 1{(z-1)^2}}$,
+\end{enumerate}
+\finexo
+
+
+\exo{ 14 , huebschmann, 19/05/2005, 1-2, {}} Trouver les s\'eries de
+Laurent par rapport aux singularit\'es indiqu\'ees pour chacune des
+fonctions suivantes. Caract\'eriser la singularit\'e dans chaque cas
+et donner le domaine de convergence de chaque s\'erie.
+\begin{enumerate}
+\item $\frac {e^z}{(z-1)^2}, \qquad z=1,$
+\item $z \cos \frac 1z,\qquad z=0,$
+\item $\frac {\sin z}{z -\pi},\qquad z=\pi,$
+\item $\frac z{(z+1)(z+2)},\qquad z=-1.$
+\end{enumerate}
+\finexo
+
+
+\exo{ 15 , huebschmann, 19/05/2005, 1-2, {}} D\'eterminer les r\'esidus
+de chacune des fonctions suivantes, au p\^ole indiqu\'e.
+\begin{enumerate}
+\item $\frac {z^2}{(z-2)(z^2+1)}, \qquad z=2,\ z=i,\ z=-i,$
+\item $\frac 1{z(z+2)^3},\qquad z=0,\ z=-2,$
+\item $\frac {z e^{zt}}{(z -3)^2},\qquad z=3,$
+\item $\textrm{cotg} z,\qquad z=-5 \pi.$
+\end{enumerate}
+\finexo
+
+
+\exo{ 16 , huebschmann, 19/05/2005, 1-2, {}} Trouver les s\'eries de
+Laurent de $\frac {z^2}{(z-2)(z^2+1)}$ par rapport \`a ses poles.
+\finexo
+
+
+\exo{ 17 , huebschmann, 19/05/2005, 1-2, {}} Evaluer
+$$\int_{\gamma} \frac {e^z}{(z-1)(z+3)^2} dz$$
+o\`u $\gamma$ est le
+cercle positif donn\'e par
+\begin{enumerate}
+\item $|z|= \frac 32$,
+\item $|z|= 10$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 18 , huebschmann, 19/05/2005, 1-2, {}} Evaluer
+$$\int_0^{2\pi} \frac {d\theta}{5+3 \sin \theta} .$$
+\finexo
+
+
+\exo{ 19 , huebschmann, 19/05/2005, 1-2, {}} Etude de la fonction
+holomorphe $f(z)= \cos z$.
+\begin{enumerate}
+\item Trouver l'image d'une droite $x=c$.
+\item Trouver l'image d'une droite $y=c$.
+\item Trouver un ouvert maximal $U$ tel que le restriction de $f$ \`a
+  cet ouvert soit injective.
+\item Trouver un domaine de d\'efinition maximal pour la fonction
+  r\'eciproque, $\textrm{arccos}$.
+\item V\'erifier que parmi les branches de $\textrm{arccos}$ il y en a
+  deux qui s'\'ecrivent sous la forme $\textrm{arccos} (w) = \pm i
+  \textrm{Log}(w + \sqrt {w^2-1})$.
+\item Trouver toutes les branches de la fonction $\textrm{arccos}$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 20 , huebschmann, 19/05/2005, 1-2, {}} V\'erifier que
+$$\int_{-\infty}^{\infty} \frac{x^2 dx}{(x^2+1)^2(x^2+2x+2)} = \frac{7
+  \pi}{50}.$$
+\finexo
+
+
+\exo{ 21 , huebschmann, 19/05/2005, 1-2, {}} D\'eterminer les
+singularit\'es de la fonction $f(z)= \frac 1z - \frac 1{\sin z}$ et
+les classer.  \finexo
+
+\exo{ 22 , huebschmann, 19/05/2005, 1-2, {}} D\'emontrer que
+\begin{enumerate}
+\item $\mathcal{L}(1) (s)= \frac 1 s$
+\item $\mathcal{L}(t^n)(s) = \frac {n!} {s^{n+1}}$
+\item $\mathcal{L}(e^{at})(s) = \frac 1 {s-a}$
+\item $\mathcal{L}(\sin at)(s) = \frac a {s^2+a^2}$
+\item $\mathcal{L}(\cos at)(s) = \frac s {s^2+a^2}$
+\item $$\mathcal{L}(U_a)(s) = \frac {e^{-as}} s, \ 
+\text{o\`u}\  U_a(t) = \begin{cases} 1,&t\geq a,\\
+    0,&t < a,\\
+         \end{cases}
+         a \in \Rr, a \geq 0.$$
+\end{enumerate}
+Pr\'eciser les domaines de d\'efinition de ces transform\'ees de
+Laplace.  \finexo
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Transformée de Laplace}
+
+
+
+
+
+\exo{ 23 , huebschmann, 19/05/2005, 1-2, {}} Calculer les
+transform\'ees de Laplace des fonctions suivantes, o\`u $a,b,A,T$ sont
+des nombres r\'eels positifs.
+\begin{enumerate}
+\item $f(t)= \begin{cases}
+    \frac Aa t,&0\leq t \leq a\\
+    A,&t \geq a \end{cases}$
+\item $f(t)= \begin{cases} nA,&\text{pour}\ (n-1) T \leq t < nT,\ 
+    \text{o\`u}\ n\in \Nn, n\geq 1, \ \text{c.a.d}
+    \\
+    A, &0\leq t <T\\
+    2A, &T\leq t <2T, \ \text{etc.}  \end{cases}$
+\item $f(t)= \begin{cases}
+    \frac {4A}T t,&0\leq t < \frac T4\\
+    -\frac {4A}T t + 2A,&\frac T4 \leq t < \frac 34 T\\
+    \frac {4A}T t - 4A,&\frac 34 T \leq t < T\\
+    0,& t \geq T \end{cases}$
+\item $f(t)= \begin{cases}
+    0,&0\leq t <a\\
+    A,&a\leq t < a+b\\
+    -A,&a+b\leq t < a+2b\\
+    0,& t \geq a+2b \end{cases}$
+\end{enumerate}
+\finexo
+
+
+\exo{ 24 , huebschmann, 19/05/2005, 1-2, {}} La transform\'ee de
+Laplace de la \lq\lq fonction\rq\rq\ impulsion de Dirac: Pour
+$\varepsilon >0$, on pose
+$$
+F_\varepsilon (t) = \begin{cases}
+  \frac 1 \varepsilon,\quad & 0 \leq t \leq \varepsilon\\
+  0,\quad & t > \varepsilon \phantom{ \leq 0}
+                    \end{cases}.
+                    $$
+\begin{enumerate}
+\item Trouver $\mathcal{L}(F_\varepsilon)$.
+\item Montrer que $\lim_{\varepsilon \to 0}\mathcal{L}(F_\varepsilon)
+  = 1$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 25 , huebschmann, 19/05/2005, 1-2, {}} Calculer la transform\'ee
+de Laplace de la fonction $F$ o\`u $a,b, \omega, k \in \Rr$, $a,b >
+0$:
+\begin{enumerate}
+\item $\quad F(t) = a \sin \omega t,$
+\item $\quad F(t) = a (1-e^{- bt}),$
+\item $\quad F(t) = a \cos (bt-k).$
+  N.B. Ici la formule qui exprime la transform\'ee de Laplace de la fonction \\
+  $G(t) = \begin{cases}
+    F(t-a),&t \geq a,\\
+    0,\quad &t < a,
+                \end{cases}$
+                en fonction de celle de $F$ ne s'applique pas \`a (3).
+                Pourquoi pas?
+\end{enumerate}
+\finexo
+
+
+\exo{ 26 , huebschmann, 19/05/2005, 1-2, {}} V\'erifier les
+propri\'et\'es suivantes de la transformation de Laplace $\mathcal{L}$
+:
+\begin{enumerate}
+\item $\mathcal{L}(c_1 F_1 + c_2 F_2) =c_1 \mathcal{L}(F_1) + c_2
+  \mathcal{L}(F_2)$.
+\item $\mathcal{L}(e^{at}F(t))(s) =(\mathcal{L} F)(s-a)$.
+\item Pour $G(t) = \begin{cases} F(t-a),\quad &t \geq a,\\
+    0, \quad &t \leq a,
+                \end{cases}$
+                on a $(\mathcal{L}G)(s) =e^{-as}(\mathcal{L}F)(s)\ (a
+                \geq 0)$.
+              \item Pour $F_a(t) = F(at)$ on a $(\mathcal{L}F_a)(s) =
+                \frac 1a (\mathcal{L}F)(\frac sa)$.
+              \item Pour $G(t) = \int_0^t F(u) du$ on a
+                $(\mathcal{L}G) (s) = \frac {(\mathcal{L} F)(s)} s$.
+              \item $\mathcal{L}(t^n F(t)) = (-1)^n (\mathcal{L}
+                F)^{(n)}$
+              \item Si $\lim_{t\to 0} \frac {F(t)}t$ existe,
+                $\mathcal{L}(\frac {F(t)}t)(s) = \int_s^{\infty}
+                (\mathcal{L} F)(\zeta) d \zeta$.\ 
+              \item Si $F$ est p\'eriodique, $F(t+T) = F(t)$, alors
+                $$(\mathcal{L}F)(s) = \frac 1{1-e^{-sT}}\int_0^T F(t)
+                e^{-st} dt$$
+              \item $\lim_{s \to +\infty} (\mathcal{L} F)(s) = 0$.
+              \item $\lim_{s \to +\infty} (\mathcal{L}F)(s) = 0$.
+              \item $\lim_{t \to 0, t > 0} F(t) = \lim_{s \to \infty}
+                s (\mathcal{L}F)(s)$ si les limites indiqu\'ees
+                existent (Th\'eor\`eme de la valeur initiale).
+              \item $\lim_{t \to \infty} F(t) = \lim_{s \to 0} s
+                (\mathcal{L} F)(s)$ si les limites indiqu\'ees
+                existent (Th\'eor\`eme de la valeur finale).
+\end{enumerate}
+\finexo
+
+
+\exo{ 27 , huebschmann, 19/05/2005, 1-2, {}} Trouver toutes les
+solutions $Y$ de l'\'equation diff\'erentielle
+$$tY'' + 2 Y' + tY =0,\quad Y(0) =1,$$
+d\'efinies sur la droite
+r\'eelle enti\`ere (i.~e. $D_Y= \Rr$).  \finexo
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Transformée de Fourier}
+
+
+\exo{ 28 , huebschmann, 19/05/2005, 1-2, {}} Etudier la convergence des
+s\'eries
+$$\sum_1^{\infty} \frac{\cos nx} {n^2}, \quad \sum_1^{\infty}
+\frac{\sin nx} {n^2}, \quad \sum_1^{\infty} \frac{e^{inx}} {n!}. $$
+\finexo
+
+
+\exo{ 29 , huebschmann, 19/05/2005, 1-2, {}} Calculer les coefficients
+de Fourier de la fonction p\'eriodique $f$, d\'efinie sur $[-\pi,\pi]$
+par
+$$f(x) = \pi - |x|,\quad |x| \leq \pi.$$
+Etudier la convergence de la
+s\'erie de Fourier qui en r\'esulte; est-elle absolue ou peut-\^etre
+uniforme?  En d\'eduire la valeur de $\sum_1^{\infty} \frac 1{n^2}$.
+\finexo
+
+
+\exo{ 30 , huebschmann, 19/05/2005, 1-2, {}}
+\begin{enumerate}
+\item Trouver les coefficients de Fourier en $\sin$ et $\cos$ de la
+  fonction p\'eriodique $F$, donn\'ee sur $]-5,5[\setminus \{0\}$ par
+  $$F(x)= \begin{cases}
+    0,\quad &-5<x<0\\
+    3,\quad & \phantom{-}0<x<5
+                    \end{cases}.$$
+                  \item V\'erifier que $F$ satisfait aux conditions de
+                    Dirichlet.  Comment doit $F$ \^etre d\'efinie en
+                    $x=-5,0,5$ pour que sa s\'erie de Fourier converge
+                    vers $F(x)$ pour tout $x \in [-5, 5]$?
+\end{enumerate}
+\finexo
+
+
+\exo{ 31 , huebschmann, 19/05/2005, 1-2, {}} D\'evelopper la fonction
+p\'eriodique $F$, donn\'ee sur $]-2,2[$ par $F(x) = x$ (fonction en
+dents de scie), en s\'erie trigonom\'etrique.  \finexo
+
+
+\exo{ 32 , huebschmann, 19/05/2005, 1-2, {}}
+\label{exo43}
+\begin{enumerate}
+\item Calculer la transform\'ee de Fourier de la fonction porte
+  sym\'etrique
+  $$f(x)= \begin{cases}
+    A,\quad & -\frac \tau 2<x<\frac \tau 2\\
+    0,\quad & |x| > \frac \tau 2
+\end{cases}.$$
+\item V\'erifier que $f$ satisfait aux conditions de Dirichlet.
+  Comment doit $f$ \^etre d\'efinie en $x=\pm \frac \tau 2$ pour que
+  l'int\'egrale de Fourier converge vers $f(x)$ pour tout $x$?
+\end{enumerate}
+\finexo
+
+
+\exo{ 33 , huebschmann, 19/05/2005, 1-2, {}}
+\begin{enumerate}
+\item Utiliser les r\'esultats de l'exercice \ref{exo43} pour
+  \'evaluer
+  $$\int_{-\infty}^{\infty} \frac{\sin a \lambda \cos b
+    \lambda}{\lambda} d\lambda.$$
+\item En d\'eduire la valeur de $\int_{0}^{\infty} \frac{\sin u} u
+  du$.
+\end{enumerate}
+\finexo
+
+
+\exo{ 34 , huebschmann, 19/05/2005, 1-2, {}}
+\begin{enumerate}
+\item Trouver la transform\'ee de Fourier en cosinus de $f(x) =
+  e^{-m|x|},\ m>0$.
+\item Utiliser le r\'esultat de (1) pour montrer que, pour $p>0,\ 
+  \beta >0$,
+  $$\int_{0}^{\infty} \frac{\cos pv} {v^2 + \beta^2} dv = \frac \pi {2
+    \beta} e^{-p \beta}.$$
+\end{enumerate}
+\finexo
+
+
+\exo{ 35 , huebschmann, 19/05/2005, 1-2, {}} Trouver une fonction $f$
+de sorte que l'\'equation int\'egrale suivante soit v\'erifi\'ee:
+$$\int_{0}^{\infty} f(x) \sin \alpha x dx =
+\begin{cases} 1-\alpha,\quad &0 \leq \alpha \leq 1,\\
+  0,\quad &\alpha > 1 . \end{cases} $$
+\finexo
+
+
+\exo{ 36 , huebschmann, 19/05/2005, 1-2, {}} Montrer que, pour $x \geq
+0$,
+$$\int_{0}^{\infty} \frac{\cos \lambda x} {\lambda^2 + 1} d\lambda =
+\frac \pi 2 e^{-x}.$$
+\finexo
+
+
+\exo{ 37 , huebschmann, 19/05/2005, 1-2, {}} Evaluer
+\begin{enumerate}
+\item $\int_{0}^{\infty} \frac {dx} {(x^2 +1)^2},$
+\item $\int_{0}^{\infty} \frac {x^2 dx} {(x^2 +1)^2},$ en appliquant
+  l'identit\'e de Parseval.
+\end{enumerate}
+\finexo
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Transformées de Fourier et de Laplace}
+
+\exo{ 38 , huebschmann, 19/05/2005, 1-2, {}} Calculer la transform\'ee
+inverse de Laplace $\mathcal{L}^{-1}(f)$ pour :
+\begin{enumerate}
+\item $f(s) = \frac s{(s+1)^3(s-1)^2}$
+\item $f(s) = \frac 1{(s^2+1)^2}$
+\item $f(s) = \frac {s+1}{(s+2)(s+3)}$
+\item $f(s) = \frac {s+1}{(s+2)(s+3)^2(s^2+4s+5)}$
+\item $f(s) = \frac {1}{(s+3)(s+4)}$
+\item $f(s) = \frac {s+2}{(s+1)^2(s+3)}$
+\item $f(s) = \frac {s+1}{s^2 +4s+16}$
+\end{enumerate}
+\finexo
+
+
+\exo{ 39 , huebschmann, 19/05/2005, 1-2, {}} Soient $a,x$ des nombres
+r\'eels, $0<x<a$, et posons $f(s) = \frac
+{\textrm{sh}sx}{s^2\textrm{ch} sa}$. D\'eterminer
+$\mathcal{L}^{-1}(f)$.  \finexo
+
+
+\exo{ 40 , huebschmann, 19/05/2005, 1-2, {}} R\'esoudre l'\'equation
+diff\'erentielle partielle :
+$$\frac{\partial ^2 Y}{\partial t^2} = c^2\frac{\partial ^2
+  Y}{\partial x^2}, \quad 0 \leq x < \ell, \ t \geq 0,$$
+avec les
+conditions initiales suivantes :
+$$Y(x,0) = 0,\ Y_t(x,0) = 0,\ Y(0,t) = 0, \ Y_x(\ell,t) = \frac
+{F_0}{E}\ \text{(i.e. constant)}$$
+\finexo
+
+
+
+%--- Fin des exercices ---
+%------------------------------------------------------
+%------------------------------------------------------
+
+%--- Gestion des corrections ---
+
+ \Closesolutionfile{myind}
+ \Closesolutionfile{mycor}
+\end{document}
+\endinput
+

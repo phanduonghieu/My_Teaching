@@ -1,0 +1,50 @@
+"-"^80;
+"HEBANT Chloe", " "^50, "07/02/17";
+" "^30, "Exam 2017";
+"";
+"";
+
+
+//EXERCICE 1
+
+gen1 := function(seed,e,N,nb_bits)
+	l := [];
+	for i in [0..nb_bits by 1] do
+		seed := Modexp( seed, e, N);
+		Append(~l, seed mod(2));
+	end for;
+	return l;
+end function;
+
+// deuxieme generateur
+// si f est OW alors g(x) := f(x)||f(x) est aussi OW donc on peut faire un deuxieme generateur cette fois avec g mais toujours pour les mêmes raisons de securite
+Z := IntegerRing();
+
+x := Random(350,400);
+x; //selon la valeur du bit de x on va choisir le generateur 1 ou 2 avec generateur 1 ou 2 construit sur le modele vu juste au dessus
+
+//on definit une liste qui va contenir toute la generation bits
+l := [];
+
+p := RandomPrime(512);
+q := RandomPrime(512);
+N := p*q;
+p1 := RandomPrime(512);
+q1 := RandomPrime(512);
+N1 := p1*q1;
+e := 2^16 + 1;
+m := Random(N);
+m1 := Random(N1); // l'entree du generateur est m||m1
+
+for i in [0..1000 by 1] do
+	y := x mod(2);
+	x := Z! x/2; 
+
+	m := Modexp( m, e, N);
+	m1 := Modexp( m1, e, N);
+
+	if y eq 1 then 
+		
+	enf if;
+
+end for;

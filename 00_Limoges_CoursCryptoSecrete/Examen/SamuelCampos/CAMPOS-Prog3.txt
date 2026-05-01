@@ -1,0 +1,50 @@
+ModularInverse := function (k, n)
+	r0 := n;
+	r1 := k;
+	u0 := 1;
+	u1 := 0;
+	v0 := 0;
+	v1 := 1;
+	while r1 ne 0 do
+		q := r0 div r1;
+		rt := r0;
+		ut := u0;
+		vt := v0;
+		r0 := r1;
+		u0 := u1;
+		v0 := v1;
+		r1 := rt - q * r1;
+		u1 := ut - q * u1;
+		v1 := vt - q * v1;
+	end while;
+	return v0;
+end function;
+
+tprim := [t[1], t[2]];
+l := ModularInverse (k, n);
+label := 0;
+for M in Points (E, tprim[1]) do
+	s1 := IntegerRing() ! (l*M)[1];
+	r2 := IntegerRing() ! (s1*P)[1];
+	s2 := IntegerRing() ! (r2*P)[1];
+	for N in Points (E, tprim[2]) do
+		s2bis := IntegerRing() ! (l*N)[1];
+		if s2 eq s2bis then
+			label := 1;
+			break;
+		end if;
+	end for;
+	if label eq 1 then
+		break;
+	end if;	
+end for;
+
+if label eq 1 then
+	s := s2;
+	for i in [3..110] do
+		r := IntegerRing() ! (s*P)[1];
+		s := IntegerRing() ! (r*P)[1];
+		tprim[i] := IntegerRing() ! (r*Q)[1];
+	end for;
+end if;
+

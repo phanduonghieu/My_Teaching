@@ -1,0 +1,47 @@
+Etant donné :
+	La courbe E
+	Le point P appartenant à E
+	k tel que Q = kP
+	Les deux premières valeurs t1 et t2 retournées par le programme 2
+	
+A partir de t1, on récupère les points de E qui ont pour x-coordonnées t1
+
+> Points(E,t1);
+
+Il y a deux points possibles pour une abscisse donnée : (t1 : y : 1) et (t1 : -y : 1)
+
+Supposons que le point r[1]*k*P soit (t1 : y : 1) et notons ce point T1
+
+> T1 := Points(E,t1)[1];
+
+Alors en notant S1 = r[1]*P, on a donc T1 = k*S1 en connaissant T1 et k
+On peut donc retrouver S1 avec
+
+>S1 := Modinv(k,n)*T1;
+
+Avec ce point S1, on peut donc retrouver la valeur de s[1]
+
+> s[1] = IntegerRing()!S1[1]
+
+On peut ensuite calculer R[2], s[2] et t[2]
+
+>r[2] := IntegerRing()!(s[1]*P)[1];
+>s[2] := IntegerRing()!(r[2]*P)[1];
+>t[2] := IntegerRing()!(r[2]*k*P)[1];
+
+si t[2] == t2 alors c'est que le point T1 choisi était le bon, sinon on change de point et on refait les opérations
+
+>if (t[2] neq t2) then
+>	T1 := Points(E,t1)[2];
+>	S1 := DivisionPoints(T1,k);
+>
+>	s[1] := IntegerRing()!S1[1];
+>
+>	r[2] := IntegerRing()!(s[1]*P)[1];
+>	s[2] := IntegerRing()!(r[2]*P)[1];
+>	t[2] := IntegerRing()!(r[2]*k*P)[1];
+>end if
+
+Dans tous les cas, arrivé à ce point nous connaissons la bonne valeur de s[2] qui a été utilisée lors de la génération dans le Programme 2, et on peut ensuite calculer les termes suivants des suites r[i], s[i] et t[i] à partir de s[1] (qu'on vient de trouver) , P (connu) et k (connu)
+
+On peut donc retrouver la suite générée par le Programme 2 en connaissant E, P, k et les deux premières valeurs t1 et t2

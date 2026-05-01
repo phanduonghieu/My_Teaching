@@ -1,0 +1,829 @@
+% vim: set  =utf-8 ft=latex
+% !Mode:: "TeX:UTF-8"
+% !TEX encoding = UTF-8 Unicode 
+% -*- mode: latex -*-
+% -*- coding: UTF-8 -*-
+% kate: encoding utf-8;
+
+\documentclass[usenames,dvipsnames]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[francais]{babel}
+\usepackage{graphicx, verbatim, array, xspace, booktabs, tikz, url, etoolbox,multirow,tabularx,minibox,tikz-qtree, paralist}
+
+\usetikzlibrary{calc,backgrounds}
+\usetikzlibrary{shapes}
+\usetikzlibrary{arrows,shapes,snakes,automata,positioning}
+
+\usepackage{cancel}
+\usepackage{stmaryrd} 
+
+%\usepackage{minted}
+
+%\usepackage[sfdefault,light,semibold]{FiraSans}
+\usetheme{metropolis}
+\definecolor{beamer@blendedblue}{rgb}{1,0,0}
+\colorlet{darkgreen}{green!50!black}
+\newcommand{\imgp}[2]{
+  \begin{figure}
+  \begin{center}
+  \includegraphics[scale=#2]{#1.pdf}
+  \end{center}
+  \end{figure}
+}
+\setbeamersize{text margin left=12pt,text margin right=12pt}
+\definecolor{mygreen}{HTML}{4F7C00}
+\makeatletter
+\renewcommand{\metropolis@colors@light}{
+  \setbeamercolor{normal text}{%
+    fg=mDarkTeal,
+    bg=red
+  }
+}
+\setbeamercolor{background canvas}{bg=white}
+\makeatother
+\setbeamercolor{alerted text}{%
+  fg=mygreen,
+}
+\setbeamerfont{alerted text}{series=\fontseries{m}}
+\newcommand{\redalert}[1]{\textcolor{red}{\fontseries{m}\selectfont #1}}
+\setbeamertemplate{navigation symbols}{}
+\makeatletter
+\newcommand{\myitemarrow}{$\rightarrow$}
+\setbeamertemplate{footline}
+{%
+  \hfill \insertframenumber/\inserttotalframenumber \hspace{0.2cm}
+  \vspace{0.2cm}
+}%
+\makeatother
+\newenvironment{changemargin}[2]{%
+  \begin{list}{}{%
+    \setlength{\topsep}{apt}%
+    \setlength{\leftmargin}{#1}%
+    \setlength{\rightmargin}{#2}%
+    \setlength{\listparindent}{\parindent}%
+    \setlength{\itemindent}{\parindent}%
+    \setlength{\parsep}{\parskip}%
+  }%
+  \item[]}{\end{list}} 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHRM %%
+%%%%%%%%%%%%%%%%%
+\def\ra{{\mathrm{a}}} \def\rB{{\mathrm{B}}} \def\rC{{\mathrm{C}}}
+\def\rD{{\mathrm{D}}} \def\rE{{\mathrm{E}}} \def\rF{{\mathrm{F}}}
+\def\rG{{\mathrm{G}}} \def\rH{{\mathrm{H}}} \def\rI{{\mathrm{I}}}
+\def\rJ{{\mathrm{J}}} \def\rK{{\mathrm{K}}} \def\rL{{\mathrm{L}}}
+\def\rM{{\mathrm{M}}} \def\rN{{\mathrm{N}}} \def\rO{{\mathrm{O}}}
+\def\rP{{\mathrm{P}}} \def\rQ{{\mathrm{Q}}} \def\rR{{\mathrm{R}}}
+\def\rS{{\mathrm{S}}} \def\rT{{\mathrm{T}}} \def\rU{{\mathrm{U}}}
+\def\rV{{\mathrm{V}}} \def\rW{{\mathrm{W}}} \def\rX{{\mathrm{X}}}
+\def\rY{{\mathrm{Y}}} \def\rZ{{\mathrm{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHBB %%
+%%%%%%%%%%%%%%%%%
+\def\aa{{\mathbb{a}}} \def\BB{{\mathbb{B}}} \def\CC{{\mathbb{C}}}
+\def\DD{{\mathbb{D}}} \def\EE{{\mathbb{E}}} \def\FF{{\mathbb{F}}}
+\def\GG{{\mathbb{G}}} \def\HH{{\mathbb{H}}} \def\II{{\mathbb{I}}}
+\def\JJ{{\mathbb{J}}} \def\KK{{\mathbb{K}}} \def\LL{{\mathbb{L}}}
+\def\MM{{\mathbb{M}}} \def\NN{{\mathbb{N}}} \def\OO{{\mathbb{O}}}
+\def\PP{{\mathbb{P}}} \def\QQ{{\mathbb{Q}}} \def\RR{{\mathbb{R}}}
+\def\SS{{\mathbb{S}}} \def\TT{{\mathbb{T}}} \def\UU{{\mathbb{U}}}
+\def\VV{{\mathbb{V}}} \def\WW{{\mathbb{W}}} \def\XX{{\mathbb{X}}}
+\def\YY{{\mathbb{Y}}} \def\ZZ{{\mathbb{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHBF %%
+%%%%%%%%%%%%%%%%%
+\def\ba{{\mathbf{a}}} \def\bB{{\mathbf{B}}} \def\bC{{\mathbf{C}}}
+\def\bD{{\mathbf{D}}} \def\bE{{\mathbf{E}}} \def\bF{{\mathbf{F}}}
+\def\bG{{\mathbf{G}}} \def\bH{{\mathbf{H}}} \def\bI{{\mathbf{I}}}
+\def\bJ{{\mathbf{J}}} \def\bK{{\mathbf{K}}} \def\bL{{\mathbf{L}}}
+\def\bM{{\mathbf{M}}} \def\bN{{\mathbf{N}}} \def\bO{{\mathbf{O}}}
+\def\bP{{\mathbf{P}}} \def\bQ{{\mathbf{Q}}} \def\bR{{\mathbf{R}}}
+\def\bS{{\mathbf{S}}} \def\bT{{\mathbf{T}}} \def\bU{{\mathbf{U}}}
+\def\bV{{\mathbf{V}}} \def\bW{{\mathbf{W}}} \def\bX{{\mathbf{X}}}
+\def\bY{{\mathbf{Y}}} \def\bZ{{\mathbf{Z}}}
+
+\def\ba{{\mathbf{a}}} \def\bb{{\mathbf{b}}} \def\bc{{\mathbf{c}}}
+\def\bd{{\mathbf{d}}} \def\be{{\mathbf{e}}} \def\bf{{\mathbf{f}}}
+\def\bg{{\mathbf{g}}} \def\bh{{\mathbf{h}}} \def\bi{{\mathbf{i}}}
+\def\bj{{\mathbf{j}}} \def\bk{{\mathbf{k}}} \def\bl{{\mathbf{l}}}
+\def\bm{{\mathbf{m}}} \def\bn{{\mathbf{n}}} \def\bo{{\mathbf{o}}}
+\def\bp{{\mathbf{p}}} \def\bq{{\mathbf{q}}} \def\br{{\mathbf{r}}}
+\def\bs{{\mathbf{s}}} \def\bt{{\mathbf{t}}} \def\bu{{\mathbf{u}}}
+\def\bv{{\mathbf{v}}} \def\bw{{\mathbf{w}}} \def\bx{{\mathbf{x}}}
+\def\by{{\mathbf{y}}} \def\bz{{\mathbf{z}}}
+
+\def\bDelta{{\mathbf{\Delta}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHCaL %%
+%%%%%%%%%%%%%%%%%%
+\def\cA{{\mathcal{A}}} \def\cB{{\mathcal{B}}} \def\cC{{\mathcal{C}}}
+\def\cD{{\mathcal{D}}} \def\cE{{\mathcal{E}}} \def\cF{{\mathcal{F}}}
+\def\cG{{\mathcal{G}}} \def\cH{{\mathcal{H}}} \def\cI{{\mathcal{I}}}
+\def\cJ{{\mathcal{J}}} \def\cK{{\mathcal{K}}} \def\cL{{\mathcal{L}}}
+\def\cM{{\mathcal{M}}} \def\cN{{\mathcal{N}}} \def\cO{{\mathcal{O}}}
+\def\cP{{\mathcal{P}}} \def\cQ{{\mathcal{Q}}} \def\cR{{\mathcal{R}}}
+\def\cS{{\mathcal{S}}} \def\cT{{\mathcal{T}}} \def\cU{{\mathcal{U}}}
+\def\cV{{\mathcal{V}}} \def\cW{{\mathcal{W}}} \def\cX{{\mathcal{X}}}
+\def\cY{{\mathcal{Y}}} \def\cZ{{\mathcal{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHGOTH %%
+%%%%%%%%%%%%%%%%%%%
+\def\ga{{\mathfrak{a}}} \def\gB{{\mathfrak{B}}} \def\gC{{\mathfrak{C}}}
+\def\gD{{\mathfrak{D}}} \def\gE{{\mathfrak{E}}} \def\gF{{\mathfrak{F}}}
+\def\gG{{\mathfrak{G}}} \def\gH{{\mathfrak{H}}} \def\gI{{\mathfrak{I}}}
+\def\gJ{{\mathfrak{J}}} \def\gK{{\mathfrak{K}}} \def\gL{{\mathfrak{L}}}
+\def\gM{{\mathfrak{M}}} \def\gN{{\mathfrak{N}}} \def\gO{{\mathfrak{O}}}
+\def\gP{{\mathfrak{P}}} \def\gQ{{\mathfrak{Q}}} \def\gR{{\mathfrak{R}}}
+\def\gS{{\mathfrak{S}}} \def\gT{{\mathfrak{T}}} \def\gU{{\mathfrak{U}}}
+\def\gV{{\mathfrak{V}}} \def\gW{{\mathfrak{W}}} \def\gX{{\mathfrak{X}}}
+\def\gY{{\mathfrak{Y}}} \def\gZ{{\mathfrak{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ga{{\mathfrak{a}}}
+\def\gb{{\mathfrak{b}}}
+\def\gm{{\mathfrak{m}}}
+\def\gn{{\mathfrak{n}}}
+\def\gp{{\mathfrak{p}}}
+\def\gq{{\mathfrak{q}}}
+
+
+
+
+\DeclareMathOperator{\ppcm}{ppcm}       %identity
+\DeclareMathOperator{\pgcd}{pgcd}       %identity
+\DeclareMathOperator{\id}{id}       %identity
+\DeclareMathOperator{\aut}{aut}     %automorphisms
+\DeclareMathOperator{\supp}{supp}   %support
+\DeclareMathOperator{\im}{im}       %image
+\DeclareMathOperator{\vol}{vol}     %Volume
+\DeclareMathOperator{\diam}{diam}   %diameter
+\DeclareMathOperator{\Div}{div}     %divergence
+\DeclareMathOperator{\grad}{grad}   %gradient
+\DeclareMathOperator{\rot}{rot}     %rotationel
+\DeclareMathOperator{\curl}{curl}   %
+\DeclareMathOperator{\dist}{dist}   %distance
+\DeclareMathOperator{\ord}{ord}     %order
+\DeclareMathOperator{\End}{End}     %endomorphisms
+\DeclareMathOperator{\Hom}{Hom}     %homomorphisms
+\DeclareMathOperator{\Span}{span}   %spanned matrix space
+\DeclareMathOperator{\diag}{diag}   %diagonal
+\DeclareMathOperator{\spec}{Spec}   %spectra
+\DeclareMathOperator{\trace}{trace} %trace
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\res}{res}     %restriction or residue
+\DeclareMathOperator{\coker}{coker} %cokernel
+\DeclareMathOperator{\Char}{Char}   %characteristic
+\DeclareMathOperator{\ind}{ind}     %indices
+\DeclareMathOperator{\sgn}{sgn}     %sign
+\DeclareMathOperator{\Ric}{Ric}     %Ricci curvature
+\DeclareMathOperator{\scal}{scal}   %scalar curvature
+\DeclareMathOperator{\meas}{meas}   %measure, in English
+\DeclareMathOperator{\mes}{mes}     %mesure, in French
+\DeclareMathOperator{\dirlim}{dirlim}
+\DeclareMathOperator{\invlim}{invlim}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\disc}{disc}
+
+\DeclareMathOperator{\td}{td}
+\DeclareMathOperator{\rem}{rem}
+\DeclareMathOperator{\mdeg}{mdeg}
+
+
+\newcommand{\leg}[2]{\left( \frac{#1}{#2} \right)} %symbole legendre
+\newcommand{\ps}[2]{ \left\langle #1, #2 \right\rangle } % produit scalaire
+
+\newcommand{\SVP}{\textsf {SVP} }
+\newcommand{\CVP}{\textsf {CVP} }
+\newcommand{\LLL}{\textsf {LLL} }
+\newcommand{\RSa}{\textsf {RSa} }
+\newcommand{\TFD}{\textsf {TFD} }
+\newcommand{\LWE}{\textsf {LWE} }
+
+\newcommand{\TInv}{\textsc{TInv}{} }
+\newcommand{\LUP}{\textsc{LUP}{} }
+\newcommand{\Inv}{\textsc{Inv}{} }
+
+
+\newenvironment{tikzpic}{\shorthandoff{!} \shorthandoff{:}  \begin{tikzpicture}}{\end{tikzpicture}  \shorthandon{!} \shorthandon{:} }
+
+\newenvironment{ctikzpic}{ \begin{center} \shorthandoff{!} \shorthandoff{:} \begin{tikzpicture}}{\end{tikzpicture}   \end{center} \shorthandon{!} \shorthandon{:} }
+
+\newenvironment{proposition}{\begin{block}{Proposition}}{\end{block}}
+\newenvironment{remarque}{\begin{block}{Remarque}}{\end{block}}
+\newenvironment{lemme}{\begin{block}{Lemme}}{\end{block}}
+\newenvironment{corollaire}{\begin{block}{Corollaire}}{\end{block}}
+
+
+\newcommand{\faded}{normal text.fg!40}
+
+\uselanguage{French}
+\languagepath{French}
+
+\title{INF 105 : Théorie des langages}
+\subtitle{Minimisation des automates finis}
+\author{Hieu Phan}
+
+\date{Printemps 2023}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Révision (I) : compilation d'une regexp en un automate}
+
+Calculer l'automate de Glushkov de 
+\alt<1>{\texttt{a(b|ab)*|b*(a|bb)}}{\texttt{\textcolor{Apricot}{a}(\textcolor{Cerulean}{b}|\textcolor{ForestGreen}{a}\textcolor{Goldenrod}{b})*|\textcolor{Mahogany}{b}*(\textcolor{NavyBlue}{a}|\textcolor{WildStrawberry}{b}\textcolor{Orchid}{b})}}.
+
+
+\begin{center}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=6mm]
+\begin{tikzpicture}
+
+\uncover<3->{
+\node<-18>[state] (A1) at (-4,1){};
+\node<19>[state,\faded] (A1) at (-4,1){};
+\node[state] (AA1) at (-2,1){};
+\path<-18> (A1) edge[->, thick]  node{\texttt{\textcolor{Apricot}{a}}} (AA1);
+\path<19>[\faded] (A1) edge[->, thick]  node{\texttt{\textcolor{Apricot!40}{a}}} (AA1);
+\path<-18> ($(A1) + (-.6,0)$) edge[->, thick]  (A1);
+\path<19>[\faded] ($(A1) + (-.6,0)$) edge[->, thick]  (A1);
+\path<-9> (AA1) edge[->, thick]  ($(AA1) + (.6,0)$);
+\path<10-19>[\faded] (AA1) edge[->, thick]  ($(AA1) + (.6,0)$);
+}
+
+\uncover<4->{
+\node<-7>[state] (B1) at (0,2){};
+\node<8-19>[state,\faded] (B1) at (0,2){};
+\node[state] (BB1) at (2,2){};
+\path<-7> (B1) edge[->, thick]  node[inner sep=0]{\texttt{\textcolor{Cerulean}{b}}} (BB1);
+\path<8-19>[normal text.fg!40] (B1) edge[->, thick]  node[inner sep=0]{\texttt{\textcolor{Cerulean!40}{b}}} (BB1);
+\path<-7> ($(B1) + (-.6,0)$) edge[->, thick]  (B1);
+\path<8-19>[\faded] ($(B1) + (-.6,0)$) edge[->, thick]  (B1);
+\path (BB1) edge[->, thick]  ($(BB1) + (.6,0)$);
+}
+
+\uncover<5->{
+\node<-7>[state] (A2) at (0,0){};
+\node<8-19>[state,\faded] (A2) at (0,0){};
+\node[state] (AA2) at (2,0){};
+\path<-7> (A2) edge[->, thick]  node[inner sep=0,below]{\texttt{\textcolor{ForestGreen}{a}}} (AA2);
+\path<8-19>[\faded] (A2) edge[->, thick]  node[inner sep=0]{\texttt{\textcolor{ForestGreen!40}{a}}} (AA2);
+\path<-7> ($(A2) + (-.6,0)$) edge[->, thick]  (A2);
+\path<8-19>[\faded] ($(A2) + (-.6,0)$) edge[->, thick]  (A2);
+\path<-6> (AA2) edge[->, thick]  ($(AA2) + (.6,0)$);
+\path<-7>[normal text.fg!40] (AA2) edge[->, thick]  ($(AA2) + (.6,0)$);
+}
+
+\uncover<6->{
+\node<-6>[state] (B2) at (3.5,0){};
+\node<7-19>[state,normal text.fg!40] (B2) at (3.5,0){};
+\node[state] (BB2) at (5.5,0){};
+\path<-6> (B2) edge[->, thick]  node{\texttt{\textcolor{Goldenrod}{b}}} (BB2);
+\path<7-19>[normal text.fg!40] (B2) edge[->, thick]  node{\texttt{\textcolor{Goldenrod!40}{b}}} (BB2);
+\path<7-> (AA2) edge[->, thick, bend left]  node[inner sep=1pt] {\texttt{\textcolor{Goldenrod}{b}}} (BB2);
+\path<-6> ($(B2) + (-.6,0)$) edge[->, thick]  (B2);
+\path<-7>[normal text.fg!40]  ($(B2) + (-.6,0)$) edge[->, thick]  (B2);
+\path (BB2) edge[->, thick]  ($(BB2) + (.6,0)$);
+}
+
+\uncover<8-9>{
+\node[state] (C1) at (0,1){};
+\path (C1) edge[->, thick]  node[inner sep=0]{\texttt{\textcolor{Cerulean}{b}}} (BB1);
+\path ($(C1) + (-.6,0)$) edge[->, thick]  (C1);
+\path (C1) edge[->, thick]  node{\texttt{\textcolor{ForestGreen}{a}}} (AA2);
+}
+\uncover<10->{
+\node<-19>[state,\faded] (C1) at (0,1){};
+\path<-19>[\faded] (C1) edge[->, thick]  node[inner sep=0]{\texttt{\textcolor{Cerulean!40}{b}}} (BB1);
+\path<-19>[\faded] ($(C1) + (-.6,0)$) edge[->, thick]  (C1);
+\path<-19>[\faded] (C1) edge[->, thick]  node{\texttt{\textcolor{ForestGreen!40}{a}}} (AA2);
+}
+
+
+\uncover<9->{
+\path (BB2) edge[->, thick, out=130, in=-40]  node[above, inner sep=0]{\texttt{\textcolor{Cerulean}{b}}} (BB1);
+\path (BB1) edge[->, thick, loop above]  node[above, inner sep=0]{\texttt{\textcolor{Cerulean}{b}}} (BB1);
+\path (BB2) edge[->, thick, bend left]  node{\texttt{\textcolor{ForestGreen}{a}}} (AA2);
+\path (BB1) edge[->, thick]  node{\texttt{\textcolor{ForestGreen}{a}}} (AA2);
+\path<9> (C1) edge[->, thick]  ($(C1) + (0,-.6)$);
+\path<10-19>[\faded] (C1) edge[->, thick]  ($(C1) + (0,-.6)$);
+}
+
+\uncover<10->{
+\path (AA1) edge[->, thick]  node[inner sep=0,pos=.2]{\texttt{\textcolor{Cerulean}{b}}} (BB1);
+\path (AA1) edge[->, thick]  node[inner sep=0,pos=.2,below]{\texttt{\textcolor{ForestGreen}{a}}} (AA2);
+\path (AA1) edge[->, thick]  ($(AA1) + (0,-.6)$);
+}
+
+\uncover<11->{
+\node<-18>[state] (B3) at (-4,-2){};
+\node<19>[state,\faded] (B3) at (-4,-2){};
+\node[state] (BB3) at (-2,-2){};
+\path<-18> (B3) edge[->, thick]  node{\texttt{\textcolor{Mahogany}{b}}} (BB3);
+\path<19>[\faded] (B3) edge[->, thick]  node{\texttt{\textcolor{Mahogany!40}{b}}} (BB3);
+\path<-18> ($(B3) + (-.6,0)$) edge[->, thick]  (B3);
+\path<19>[\faded] ($(B3) + (-.6,0)$) edge[->, thick]  (B3);
+\path<-17> (BB3) edge[->, thick]  ($(BB3) + (.6,0)$);
+\path<18-19>[\faded]  (BB3) edge[->, thick]  ($(BB3) + (.6,0)$);
+}
+
+\uncover<12->{
+\path (BB3) edge[->, thick, loop above]  node[above, inner sep=0]{\texttt{\textcolor{Mahogany}{b}}} (BB3);
+\path<-17>(B3) edge[->, thick]  ($(B3) + (0,-.6)$);
+\path<18-19>[\faded] (B3) edge[->, thick]  ($(B3) + (0,-.6)$);
+}
+
+\uncover<13->{
+\node<-16>[state] (A3) at (0,-1){};
+\node<17-19>[state,\faded] (A3) at (0,-1){};
+\node[state] (AA3) at (2,-1){};
+\path<-16> (A3) edge[->, thick]  node[inner sep =0]{\texttt{\textcolor{NavyBlue}{a}}} (AA3);
+\path<17-19>[\faded] (A3) edge[->, thick]  node[inner sep =0]{\texttt{\textcolor{NavyBlue!40}{a}}} (AA3);
+\path<-16> ($(A3) + (-.6,0)$) edge[->, thick]  (A3);
+\path<17-19>[\faded] ($(A3) + (-.6,0)$) edge[->, thick]  (A3);
+\path (AA3) edge[->, thick]  ($(AA3) + (.6,0)$);
+}
+
+\uncover<14->{
+\node<-16>[state] (B4) at (0,-3){};
+\node<17-19>[state,\faded] (B4) at (0,-3){};
+\node[state] (BB4) at (2,-3){};
+\path<-16> (B4) edge[->, thick]  node[below, inner sep=0] {\texttt{\textcolor{WildStrawberry}{b}}} (BB4);
+\path<17-19>[\faded] (B4) edge[->, thick]  node[below, inner sep=0] {\texttt{\textcolor{WildStrawberry!40}{b}}} (BB4);
+\path<-16> ($(B4) + (-.6,0)$) edge[->, thick]  (B4);
+\path<17-19>[\faded] ($(B4) + (-.6,0)$) edge[->, thick]  (B4);
+\path (BB4) edge[->, thick]  ($(BB4) + (.6,0)$);
+}
+
+\uncover<15->{
+\node<-15>[state] (B5) at (3.5,-3){};
+\node<16-19>[state, \faded] (B5) at (3.5,-3){};
+\node[state] (BB5) at (5.5,-3){};
+\path<-15> (B5) edge[->, thick]  node{\texttt{\textcolor{Orchid}{b}}} (BB5);
+\path<16-19>[\faded] (B5) edge[->, thick]  node{\texttt{\textcolor{Orchid!40}{b}}} (BB5);
+\path<15> ($(B5) + (-.6,0)$) edge[->, thick]  (B5);
+\path<16-19>[\faded] ($(B5) + (-.6,0)$) edge[->, thick]  (B5);
+\path (BB5) edge[->, thick]  ($(BB5) + (.6,0)$);
+}
+
+\uncover<16->{
+\path (BB4) edge[->, thick, bend left]  node{\texttt{\textcolor{Orchid}{b}}} (BB5);
+}
+
+\uncover<17>{
+\node[state] (C2) at (0,-2){};
+\path (C2) edge[->, thick]  node[inner sep=0] {\texttt{\textcolor{NavyBlue}{a}}} (AA3);
+\path (C2) edge[->, thick]  node[inner sep=0, below] {\texttt{\textcolor{WildStrawberry}{b}}} (BB4);
+\path ($(C2) + (-.6,0)$) edge[->, thick]  (C2);
+}
+
+\uncover<18->{
+\node<-19>[state,\faded] (C2) at (0,-2){};
+\path<-19>[\faded] (C2) edge[->, thick]  node[inner sep=0] {\texttt{\textcolor{NavyBlue!40}{a}}} (AA3);
+\path<-19>[\faded] (C2) edge[->, thick]  node[inner sep=0, below] {\texttt{\textcolor{WildStrawberry!40}{b}}} (BB4);
+\path<-19>[\faded] ($(C2) + (-.6,0)$) edge[->, thick]  (C2);
+\path<-18> (B3) edge[->, thick, out = 85, in=170]  node[inner sep=0] {\texttt{\textcolor{NavyBlue}{a}}} (AA3);
+\path<19>[\faded] (B3) edge[->, thick, out = 85, in=170]  node[inner sep=0] {\texttt{\textcolor{NavyBlue!40}{a}}} (AA3);
+\path (BB3) edge[->, thick]  node[inner sep=0] {\texttt{\textcolor{NavyBlue}{a}}} (AA3);
+\path<-18> (B3) edge[->, thick, out = -85, in=-170]  node[inner sep=0, below] {\texttt{\textcolor{WildStrawberry}{b}}} (BB4);
+\path<19>[\faded] (B3) edge[->, thick, out = -85, in=-170]  node[inner sep=0, below] {\texttt{\textcolor{WildStrawberry!40}{b}}} (BB4);
+\path (BB3) edge[->, thick]  node[inner sep=0, below] {\texttt{\textcolor{WildStrawberry}{b}}} (BB4);
+}
+
+\uncover<19,20>{
+\node[state] (C3) at (-4,-.5){};
+\path ($(C3) + (-.6,0)$) edge[->, thick]  (C3);
+\path(C3) edge[->, thick]  ($(C3) + (0,-.6)$);
+
+\path (C3) edge[->, thick]  node[inner sep=0] {\texttt{\textcolor{Apricot}{a}}} (AA1);
+\path (C3) edge[->, thick, out = 19, in = 161, pos=.3]  node[inner sep=0] {\texttt{\textcolor{NavyBlue}{a}}} (AA3);
+\path (C3) edge[->, thick]  node{\texttt{\textcolor{Mahogany}{b}}} (BB3);
+\path (C3) edge[->, thick,out=-100,in=-150]  node[inner sep=0, below] {\texttt{\textcolor{WildStrawberry}{b}}} (BB4);
+}
+
+\end{tikzpicture}
+
+\end{center}
+
+\end{frame}
+
+\begin{frame}{Révision (II) : retrouver une regexp à partir d'un automate}
+
+\begin{center}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=7mm, inner sep = 1pt]
+\begin{tikzpicture}
+\clip (-4,-2.7) rectangle (4,2.2);
+
+\node<-4>[state] (A1) at (150:1.5){$q_1$};
+\node<5> (A1) at (150:1.5){\includegraphics[height=20pt]{pictures/explosion}};
+
+
+\node<-8>[state] (A2) at (30:1.5){$q_2$};
+\node<9> (A2) at (30:1.5){\includegraphics[height=20pt]{pictures/explosion}};
+
+
+\node<-11>[state] (A3) at (-90:1.5){$q_3$};
+\node<12> (A3) at (-90:1.5) {\includegraphics[height=20pt]{pictures/explosion}};
+
+\path<1,2,4,5> (A1) edge[->, thick]  node[inner sep=1pt] {\texttt{a}} (A2);
+\path<3>[RubineRed] (A1) edge[->, thick]  node[inner sep=1pt] {\texttt{a}} (A2);
+
+
+\path<-3,5> (A1) edge[->, thick, left]  node[inner sep=1pt] {\texttt{b}} (A3);
+\path<4>[RubineRed] (A1) edge[->, thick, left]  node[inner sep=1pt] {\texttt{b}} (A3);
+\path<-6,8,9> (A2) edge[->, thick, right]  node[inner sep=1pt] {\texttt{a}} (A3);
+\path<7>[RubineRed] (A2) edge[->, thick, right]  node[inner sep=1pt] {\texttt{a}} (A3);
+\path<-10> (A3) edge[->, thick, loop below]  node[inner sep=1pt] {\texttt{a}} (A3);
+\path<11>[RubineRed] (A3) edge[->, thick, loop below]  node[inner sep=1pt] {\texttt{a}} (A3);
+
+\uncover<1>{
+\path ($(A1) + (-.7,0)$) edge[->, thick]  (A1);
+\path ($(A3) + (-.7,0)$) edge[->, thick]  (A3);
+\path (A2) edge[->, thick]  ($(A2) + (.7,0)$);
+\path (A3) edge[->, thick]  ($(A3) + (.7,0)$);
+}
+
+\uncover<2->{
+\node[state] (I) at (180:3){$q_0$};
+\node[state] (F) at (0:3){$q_\infty$};
+\path ($(I) + (-.7,0)$) edge[->, thick]  (I);
+\path (F) edge[->, thick]  ($(F) + (.7,0)$);
+}
+
+\path<2,5> (I) edge[->, thick] node[inner sep = 1pt, above] {$\varepsilon$} (A1);
+\path<3,4>[RubineRed] (I) edge[->, thick] node[inner sep = 1pt, above] {$\varepsilon$} (A1);
+\path<2,3> (I) edge[->, thick] node[inner sep = 1pt, below] {$\varepsilon$} (A3);
+\path<2-7,9> (A2) edge[->, thick] node[inner sep = 1pt, above] {$\varepsilon$} (F);
+\path<8>[RubineRed] (A2) edge[->, thick] node[inner sep = 1pt, above] {$\varepsilon$} (F);
+\path<2-10,12> (A3) edge[->, thick] node[inner sep = 1pt, below] {$\varepsilon$} (F);
+\path<11>[RubineRed] (A3) edge[->, thick] node[inner sep = 1pt, below] {$\varepsilon$} (F);
+
+\path<3>[Emerald] (I) edge[->, thick, bend left=45]  node[inner sep=1pt] {\texttt{a}} (A2);
+\path<4-6> (I) edge[->, thick, bend left=45]  node[inner sep=1pt] {\texttt{a}} (A2);
+\path<7,8>[RubineRed] (I) edge[->, thick, bend left=45]  node[inner sep=1pt, below] {\texttt{a}} (A2);
+\path<9> (I) edge[->, thick, bend left=45]  node[inner sep=1pt,below] {\texttt{a}} (A2);
+
+\path<4>[Emerald] (I) edge[->, thick]  node[inner sep=1pt, below] {$\varepsilon | \texttt{b}$} (A3);
+\path<5,6> (I) edge[->, thick]  node[inner sep=1pt, below] {$\varepsilon | \texttt{b}$} (A3);
+
+\path<7>[Emerald] (I) edge[->, thick]  node[inner sep=1pt, below left] {\texttt{$\varepsilon$ |b|aa}} (A3);
+\path<8-10,12> (I) edge[->, thick]  node[inner sep=1pt, below left] {\texttt{$\varepsilon$|b|aa}} (A3);
+\path<11>[RubineRed] (I) edge[->, thick]  node[inner sep=1pt, below left] {\texttt{$\varepsilon$|b|aa}} (A3);
+\path<8>[Emerald] (I) edge[->, thick, bend left=60]  node[inner sep=1pt] {\texttt{a}} (F);
+\path<9,10> (I) edge[->, thick, bend left=60]  node[inner sep=1pt] {\texttt{a}} (F);
+\path<11>[RubineRed] (I) edge[->, thick, bend left=60]  node[inner sep=1pt] {\texttt{a}} (F);
+
+\path<11>[Emerald] (I) edge[->, thick]  node[inner sep=1pt] {\texttt{a|($\varepsilon$|b|aa)a*}} (F);
+\path<12,13> (I) edge[->, thick]  node[inner sep=1pt] {\texttt{a|($\varepsilon$|b|aa)a*}} (F);
+
+\end{tikzpicture}
+\end{center}
+
+
+\end{frame}
+
+\section{Reconnaissance des langages non-rationnels}
+
+\begin{frame}{Lemme de pompage}
+
+\begin{proposition} Soit $L$ un langage rationnel. Il existe alors un entier $k$ tel que tout mot $t \in L$ de longueur $|t| \ge k$ admette une \alert{factorisation $t  = u v w$} en trois facteurs $u,v,w \in \Sigma^*$ où \pause
+\begin{enumerate}
+\item $|v| \ge 1$ \pause 
+\item $|uv| \le k$ \pause
+\item pour tout entier $i$, on a $uv^i w \in L$.
+\end{enumerate}
+\end{proposition}
+
+\end{frame}
+
+
+
+\begin{frame}{Démonstration}
+
+Soit $\cA$ un DFA reconnaissant $L$ et $k$ son nombre d'état. \pause 
+
+Soit $t = x_1x_2\dots x_n \in L$ avec $n\ge k$. \pause
+
+Notons $q_0$, \dots, $q_n$ les états traversés. \pause Par le lemme des tiroirs, il existe $j_1 < j_2\le k$ tels que $q_{j_1}= q_{j_2}$.\pause
+\begin{center}
+{\tiny 
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=6mm, inner sep = 0pt]
+\begin{tikzpicture}
+\node[state] (Q0) at (-5,1.6) {$q_{0}$};
+\node[state] (Q1) at (-4,1.6) {$q_{1}$};
+\node[state] (Q2) at (-3,1.6) {$q_{2}$};
+\node[state] (Q3) at (-1.3,1.6) {$q_{j_1-1}$};
+
+\node[state] (P0) at (5,1.6) {$q_{n}$};
+\node[state] (P1) at (4,1.6) {$q_{n-1}$};
+\node[state] (P2) at (3,1.6) {$q_{n-2}$};
+\node[state] (P3) at (1.3,1.6) {$q_{j_2+1}$};
+
+
+\node[state] (T0) at (90:1.4) {$q_{j_1}$};
+\node[state] (T1) at (130:1.4) {$q_{j_1+1}$};
+\node[state] (T2) at (170:1.4) {$q_{j_1+2}$};
+\node[state] (T3) at (210:1.4) {$q_{j_1+3}$};
+\node[state] (T4) at (250:1.4) {$\cdots$};
+\node[state] (T5) at (290:1.4) {$\cdots$};
+\node[state] (T6) at (330:1.4) {$q_{j_2-3}$};
+\node[state] (T7) at (10:1.4) {$q_{j_2-2}$};
+\node[state] (T8) at (50:1.4) {$q_{j_2-1}$};
+
+\path (Q0) edge[->, thick, bend left]  node[inner sep=1pt] {$x_1$} (Q1);
+\path (Q1) edge[->, thick, bend left]  node[inner sep=1pt] {$x_2$} (Q2);
+\path (Q2) edge[->, thick, dotted]  node[inner sep=1pt] {$x_2 \! \dots \! x_{j_1-1}$} (Q3);
+\path (Q3) edge[->, thick, bend left]  node[inner sep=1pt] {$x_{j_1}$} (T0);
+
+\path (T0) edge[->, thick]  node[inner sep=1pt,below right] {$x_{j_1+1}$} (T1);
+\path (T1) edge[->, thick]  node[inner sep=1pt,below right] {$x_{j_1+2}$} (T2);
+\path (T2) edge[->, thick]  node[inner sep=1pt,right] {$x_{j_1+3}$} (T3);
+
+\path (T3) edge[->, thick, dotted]  node[inner sep=1pt,right] {} (T4);
+\path (T4) edge[->, thick, dotted]  node[inner sep=1pt,right] {} (T5);
+\path (T5) edge[->, thick, dotted]  node[inner sep=1pt,right] {} (T6);
+
+\path (T6) edge[->, thick]  node[inner sep=1pt, left] {$x_{j_2-2}$} (T7);
+\path (T7) edge[->, thick]  node[inner sep=1pt, below left] {$x_{j_2-1}$} (T8);
+\path (T8) edge[->, thick]  node[inner sep=1pt, below left] {$x_{j_2}$} (T0);
+
+\path (P0) edge[<-, thick, bend right]  node[inner sep=1pt, above] {$x_n$} (P1);
+\path (P1) edge[<-, thick, bend right]  node[inner sep=1pt, above] {$x_{n-1}$} (P2);
+\path (P2) edge[<-, thick, dotted]  node[inner sep=1pt,above] {$x_{j_2+2} \! \dots \! x_{n-2}$} (P3);
+\path (P3) edge[<-, thick, bend right]  node[inner sep=1pt, above] {$x_{j_2+1}$} (T0);
+
+
+\end{tikzpicture}
+}
+\end{center} \pause
+La décomposition $u = x_1\dots x_{j_1}$, $v = x_{j_1+1} \dots x_{j_2}$ et $w =  x_{j_2+1} \dots x_n$ convient.
+\end{frame}
+
+\begin{frame}{Usage du lemme de pompage}
+
+Le lemme de pompage permet de montrer qu'un langage \alert{n'est pas} rationnel. 
+\pause
+
+Attention à bien nier les conclusions du lemme !
+\end{frame}
+
+\begin{frame}{Exemple d'usage du lemme de pompage}
+
+\begin{example}
+Montrer que \alert{n'est pas rationnel} le langage sur $\Sigma = \{ \texttt{a}, \texttt{b}\}$
+$$ L = \{ \texttt{a}^n \texttt{b}^n ; n \in \NN \}.$$ \pause
+Conséquence pratique : on ne peut pas gérer l'imbrication de boucles \texttt{if}~/~\texttt{endif} par un automate.
+\pause
+\end{example}
+
+{\small 
+\begin{proof} Supposons que $L$ est rationnel. Soit $k$ l'entier donné par le lemme de pompage. Appliquons le lemme au mot $t = \texttt{a}^k \texttt{b}^k$ et tirons la factorisation $ t = uvw$ avec $v \neq \epsilon$.  \pause
+
+Alors $v$ ne contient que des \texttt{a}. Or $v$ ne peut pas être de la forme $\texttt{a}^\alpha $ ($\alpha >1$), 
+car alors $uv^2w$  n'aurait pas le même nombre de \texttt{a} que de  \texttt{b}. \pause
+
+La factorisation n'existe pas, contradiction !
+\end{proof}
+}
+\end{frame}
+
+\section{Minimisation}
+
+\begin{frame}{Relation de séparabilité}
+
+\begin{definition}  Soit $L$ un langage.
+On dit que deux mots $w$ et $w' \in \Sigma^*$ sont \alert{inséparables}, et on note $w \equiv w'$, si pour tout suffixe $z \in \Sigma^*$, les mots $wz $ et $w'z $ simultanément appartiennent   à $L$ ou bien simultanément n'appartiennent pas à $L$.
+\end{definition} \pause
+
+Deux mots inséparables ont le même comportement vis-à-vis de $L$ quand on les complète.
+
+\begin{remarque}
+En appelant \alert{résiduel de $L$ par $w$} l'ensemble
+$$ w^{-1}L = \{ t \in \Sigma^* ; wt \in L\}, $$
+deux mots $w \equiv w'$ sont inséparables ssi leurs résiduels sont égaux $$ w^{-1}L =  w'^{-1}L.$$
+\end{remarque}
+\end{frame}
+
+\begin{frame}{Théorème de Myhill et Nerode}
+
+\begin{tikzpicture}[remember picture, overlay]
+\node[xshift=-1.5cm,yshift=-1.5cm] (D) at (current page.north east) { 1958};
+\node at ($(D) + (0,-1.3cm)$) {\includegraphics[height=2cm]{pictures/myhill}};
+\node at ($(D) + (0,-2.5cm)$)  {\tiny \emph{John R. Myhill}};
+\node at ($(D) + (0,-2.8cm)$) {\tiny  (1923\textdagger1987)};
+
+\node[xshift=-1.5cm,yshift=-4.5cm] (D) at (current page.north east) {};
+\node at ($(D) + (0,-1.3cm)$) {\includegraphics[height=2cm]{pictures/nerode}};
+\node at ($(D) + (0,-2.5cm)$)  {\tiny \emph{Anil Nerode}};
+\node at ($(D) + (0,-2.8cm)$) {\tiny  (1932)};
+\end{tikzpicture}
+
+\begin{minipage}{.8\textwidth}
+\begin{theorem} Un langage $L$ est rationnel si et seulement si la relation d'inséparabilité ne possède qu'un \alert{nombre fini $k$ de classes d'équivalences}.
+\pause
+
+Dans ce cas, il existe un unique DFA à $k$ états qui reconnait $L$.
+\end{theorem} \pause
+
+On note $Q = \Sigma^* / \equiv$ les classes d'équivalences.
+\end{minipage}
+
+\end{frame}
+
+\begin{frame}{Démonstration (Sens $\Leftarrow$)}
+
+\begin{block}{Observation clé}
+Si les mots $w$ et $w' \in \Sigma^*$ sont inséparables, alors, pour toute lettre $x \in \Sigma$, les mots $wx$ et $w'x $ sont aussi inséparables.
+\end{block} \pause
+
+Ainsi, il y a un sens à \alert{définir une fonction} $(\Sigma^* / \equiv) \times \Sigma \to (\Sigma^* / \equiv)$ par 
+$$\delta([w],x) = [wx].$$
+\pause
+Notons $q_0 = [\varepsilon]$ et $F = \{ [u]  , u \in L\}$. \pause
+
+
+Quand $Q = (\Sigma^* / \equiv) $ est fini, on a trouvé un automate à $k$ états qui reconnait $L$.
+\end{frame}
+
+\begin{frame}{Démonstration  (Sens $\Rightarrow$)}
+
+Soit $\cB = (Q_\cB, q_{0,\cB} , F_\cB , \delta_\cB)$ un automate reconnaissant $L$.
+\pause
+
+Si $\delta_\cB^*(q_{0,\cB} , w ) = \delta_\cB^*(q_{0,\cB} , w' ) $, alors $w$ et $w'$ sont inséparables. \pause
+
+Reformulons : en notant $\equiv_\cB$ la relation d'équivalence sur $\Sigma^*$ définie par $w\equiv_\cB w'$ si  $\delta_\cB^*(q_{0,\cB} , w ) = \delta_\cB^*(q_{0,\cB} , w' ) $, la relation $\equiv_\cB$ est plus fine que $\equiv$ et possède au plus $|Q_\cB|$ classes. \pause
+
+Par conséquent $|Q | = | \Sigma^* / \equiv |$ satisfait $|Q| \le |Q_\cB|$ et est fini. \pause
+
+\end{frame}
+
+\begin{frame}{Conséquence}
+
+Il existe par conséquent un unique automate minimal ou \alert{automate canonique} qui reconnait un langage rationel.
+\end{frame}
+
+\begin{frame}{Algorithme de minimisation}
+
+\begin{tikzpicture}[remember picture, overlay]
+\node[xshift=-1.5cm,yshift=-1.5cm] (D) at (current page.north east) { 1956};
+\node at ($(D) + (0,-1.3cm)$) {\includegraphics[height=2cm]{pictures/moore}};
+\node at ($(D) + (0,-2.5cm)$)  {\tiny \emph{Edward F. Moore}};
+\node at ($(D) + (0,-2.8cm)$) {\tiny  (1925\textdagger2003)};
+
+\end{tikzpicture}
+
+\begin{minipage}{.8\textwidth}
+\begin{alertblock}{Idée générale}
+Fusionner les états. On commence par une \og sur-fusion \fg{} trop grossière qu'on relâche petit à petit jusqu'à ce que cela marche.
+\end{alertblock}
+\pause
+
+\begin{alertblock}{Algorithme}
+\begin{enumerate}
+\item Démarrer avec un automate \alert{déterministe complet} sans états inaccessibles \pause
+\item Initialiser $\Pi = (F, Q \smallsetminus F)$. \pause
+\item Tant qu'il existe une part $C \in \Pi$ et une lettre $x \in \Sigma$ telle que pour $q\neq q'$, $\delta(q,x)$ et $\delta(q',x)$ tombent dans des parts différentes, \alert{diviser $C$} en fonction de $\delta ( \bullet,x)$.
+\end{enumerate}
+\end{alertblock}
+
+\end{minipage}
+
+\end{frame}
+
+\begin{frame}{Exemple de minimisation}
+
+\begin{center}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=7mm, inner sep = 1pt]
+
+\begin{tikzpicture}
+
+\node<2-> (O) at (5,1) {};
+\fill<2->[rotate=135, Goldenrod] (O) ellipse (2.3cm and 1.2cm);
+
+\node<2,3> (O) at (1.9,-.3) {};
+\fill<2,3>[rotate=120, Orchid] (O) ellipse (3.5cm and 2cm);
+
+\node<4-> (O) at (3,0) {};
+\fill<4->[rotate=116, Lavender] (O) ellipse (3.5cm and 1cm);
+\node<4,5> (O) at (1,-1) {};
+\fill<4,5>[rotate=135, SeaGreen] (O) ellipse (2.3cm and 1.2cm);
+
+\fill<6>[MidnightBlue] (Q0) circle (.8 cm);
+\fill<6>[LimeGreen] (Q1) circle (.8 cm);
+
+\node[state] (Q0) at (0,0) {$0$};
+\node[state] (Q2) at (2,2) {$2$};
+\node[state] (Q1) at (2,-2) {$1$};
+\node[state] (Q4) at (4,2) {$4$};
+\node[state] (Q3) at (4,-2) {$3$};
+\node[state] (Q5) at (6,0) {$5$};
+
+\path  ($(Q0) + (-.7,0)$) edge[->, thick] (Q0);
+\path (Q4) edge[->, thick]  ($(Q4) + (.7,0)$);
+\path (Q5) edge[->, thick]  ($(Q5) + (.7,0)$);
+
+\path (Q0) edge[->, thick]  node[inner sep = 1pt] {\texttt{a}} (Q2);
+\path<-2,4-> (Q0) edge[->, thick, loop above]  node[inner sep = 1pt] {\texttt{b}} (Q0);
+\path<3>[ForestGreen] (Q0) edge[->, ultra thick, loop above]  node[inner sep = 1pt] {\texttt{b}} (Q0);
+\path<-4,6-> (Q0) edge[->, thick]  node[inner sep = 1pt,below left] {\texttt{c}} (Q1);
+\path<5>[ForestGreen] (Q0) edge[->, ultra thick]  node[inner sep = 1pt,below left] {\texttt{c}} (Q1);
+
+\path<-4,6-> (Q1) edge[->, thick]  node[inner sep = 1pt] {\texttt{a}, \texttt{c}} (Q3);
+\path<5> (Q1) edge[->, thick]  node[inner sep = 1pt] {\texttt{a}} (Q3);
+\path<5>[RubineRed] (Q1) edge[->, ultra thick, bend right]  node[inner sep = 1pt] { \texttt{c}} (Q3);
+\path<-2,4-> (Q1) edge[->, thick, loop below]  node[inner sep = 1pt] {\texttt{b}} (Q0);
+\path<3>[ForestGreen] (Q1) edge[->, ultra thick, loop below]  node[inner sep = 1pt] {\texttt{b}} (Q0);
+
+\path<-2,4-> (Q2) edge[->, thick]  node[inner sep = 1pt] {\texttt{b}} (Q4);
+\path<3>[RubineRed] (Q2) edge[->, ultra thick]  node[inner sep = 1pt] {\texttt{b}} (Q4);
+\path (Q2) edge[->, thick, loop above]  node[inner sep = 1pt] {\texttt{a}} (Q2);
+\path (Q2) edge[->, thick]  node[inner sep = 1pt,below left] {\texttt{c}} (Q3);
+
+\path<-2,4-> (Q3) edge[->, thick]  node[inner sep = 1pt] {\texttt{b}} (Q5);
+\path<3>[RubineRed] (Q3) edge[->, ultra thick]  node[inner sep = 1pt] {\texttt{b}} (Q5);
+\path (Q3) edge[->, thick, loop below]  node[inner sep = 1pt] {\texttt{a}, \texttt{c}} (Q3);
+
+\path (Q4) edge[->, thick, loop above]  node[inner sep = 1pt] {\texttt{a},\texttt{b}} (Q4);
+\path (Q4) edge[->, thick]  node[inner sep = 1pt,below left] {\texttt{c}} (Q5);
+
+\path (Q5) edge[->, thick, loop below]  node[inner sep = 1pt] {\texttt{a},\texttt{b},\texttt{c}} (Q5);
+
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+
+\begin{frame}{Exemple de minimisation}
+
+{\scriptsize 
+\begin{center}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm, inner sep = 1pt]
+\begin{tikzpicture}
+
+\node[state, fill = MidnightBlue] (Q0) at (150:1.9) {0};
+\node[state, fill=LimeGreen] (Q1) at (-150:1.9) {1};
+\node[state, fill = Lavender] (Q2) at (0,0) {$2 \equiv 3$};
+\node[state, fill = Goldenrod] (Q4) at (0:1.9) {$4 \equiv 5$};
+
+\path  ($(Q0) + (-1,0)$) edge[->, thick] (Q0);
+\path  (Q4) edge[->, thick] ($(Q4) + (1,0)$) ;
+
+\path (Q0) edge[->, thick]  node[inner sep = 1pt] {\texttt{a}} (Q2);
+\path (Q0) edge[->, thick, loop above]  node[inner sep = 1pt] {\texttt{b}} (Q0);
+\path (Q0) edge[->, thick]  node[inner sep = 1pt,left] {\texttt{c}} (Q1);
+
+\path (Q1) edge[->, thick, loop below]  node[inner sep = 1pt] {\texttt{b}} (Q1);
+\path (Q1) edge[->, thick]  node[inner sep = 1pt,below right] {\texttt{a},\texttt{c}} (Q2);
+
+\path (Q2) edge[->, thick, loop above]  node[inner sep = 1pt] {\texttt{a},\texttt{c}} (Q2);
+\path (Q2) edge[->, thick]  node[inner sep = 1pt,above] {\texttt{b}} (Q4);
+
+\path (Q4) edge[->, thick, loop above]  node[inner sep = 1pt] {\texttt{a},\texttt{b},\texttt{c}} (Q4);
+
+
+\end{tikzpicture}
+\end{center}
+\pause 
+$$
+\begin{array}{|c|c|c|}
+\hline
+\text{Etat} & \text{Mots de la classe} & \text{Résiduel de ces mots} \\
+Q & \Sigma^* / \equiv & w^{-1}L \\ \hline
+0 & \pause \texttt{b*} & \pause \texttt{(a|cb*(a|c))(a|c)*b$\Sigma$*} \\ \pause
+1 & \texttt{b*cb*} & \texttt{(a|c)(a|c)*b$\Sigma$*} \\ \pause
+2,3 & \texttt{b*(a|cb*(a|c))(a|c)*} & \texttt{b$\Sigma$*} \\ \pause
+4,5 & \texttt{b*(a|cb*(a|c))(a|c)*b(a|b|c)*} & \texttt{$\Sigma$*} \\ \hline 
+\end{array}
+$$}
+
+\end{frame}
+
+\begin{frame}{\'Egalité de langages réguliers}
+
+\begin{proposition}
+\'Etant données deux expressions rationnelles $r$ et $r'$, on peut décider par un algorithme si $r$ et $r'$ \alert{dénotent le même langage}.
+\end{proposition}
+\pause
+
+\begin{proof} On construit deux \alert{automates minimaux} $\cA$ et $\cA'$ reconnaissant les langages dénotés par $r$ et $r'$.
+\pause
+
+On vérifie que $\cA$ et $\cA'$ sont \alert{isomorphes} : par un parcours de graphe, on fait correspondre les états des deux automates par une bijection qui respecte les transitions.
+\end{proof}
+
+\end{frame}
+
+
+\end{document}

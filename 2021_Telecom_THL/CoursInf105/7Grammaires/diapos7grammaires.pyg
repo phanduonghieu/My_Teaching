@@ -1,0 +1,19 @@
+def analyse_ascendante(w):
+  pile=[]
+  for x in w:
+    if x=='a':
+      pile.append('a')
+    elif x=='c':
+      pile.append(['S',['c']])
+      while len(pile)>=2 and
+      pile[-2][0]=='T' and pile[-1][0]=='S':
+        arb2 = pile.pop()
+        arb1 = pile.pop()
+        pile.append(['S',[arb1,arb2]])
+    if x=='b':
+      if pile[-2][0]=='a' and pile[-1][0]=='S':
+        arb = pile.pop()
+        _ = pile.pop()
+        pile.append(['T',['a',arb,'b']])
+  return pile[0]
+

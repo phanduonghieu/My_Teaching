@@ -1,0 +1,387 @@
+% $Header: /cvsroot/latex-beamer/latex-beamer/examples/beamerexample1.tex,v 1.46 2004/10/07 20:53:07 tantau Exp $
+
+\documentclass{beamer}
+%\documentclass{article}
+%\usepackage[envcountsect]{beamerarticle}
+
+% Do NOT take this file as a template for your own talks. Use a file
+% in the directory solutions instead. They are much better suited.
+
+% Try the class options [notes], [notes=only], [trans], [handout],
+% [red], [compress], [draft] and see what happens!
+
+% Copyright 2003 by Till Tantau <tantau@users.sourceforge.net>.
+%
+% This program can be redistributed and/or modified under the terms
+% of the LaTeX Project Public License Distributed from CTAN
+% archives in directory macros/latex/base/lppl.txt.
+
+% For a green structure color use:
+%\colorlet{structure}{green!50!black}
+
+\mode<article> % only for the article version
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+
+\mode<presentation>
+{
+%  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+
+  \usetheme{Darmstadt}
+%  \usefonttheme[onlysmall]{structurebold}
+}
+
+%\setbeamercolor{math text}{fg=green!50!black}
+%\setbeamercolor{normal text in math text}{parent=math text}
+
+%\usepackage{pgf,pgfarrows,pgfnodes,pgfautomata,pgfheaps,pgfshade}
+\usepackage{amsmath,amsfonts,amssymb}
+%\usepackage{amsmath,amssymb}
+\usepackage[latin1]{inputenc}
+\usepackage{colortbl}
+\usepackage[english]{babel}
+
+%\usepackage{lmodern}
+%\usepackage[T1]{fontenc} 
+
+\usepackage{times}
+
+\setbeamercovered{dynamic}
+
+%
+% The following defintions are peculiar to this particular
+% presetation. They have nothing to do with the beamer class
+%
+
+\newcommand{\Lang}[1]{\operatorname{\text{\textsc{#1}}}}
+
+\newcommand{\Class}[1]{\operatorname{\mathchoice
+  {\text{\normalfont\small #1}}
+  {\text{\normalfont\small #1}}
+  {\text{\normalfont#1}}
+  {\text{\normalfont#1}}}}
+
+\newcommand{\DOF}{\Class{DOF}}
+\newcommand{\NOF}{\Class{NOF}}
+\newcommand{\DOFpoly}{\Class{DOF}_{\operatorname{poly}}}
+\newcommand{\NOFpoly}{\Class{NOF}_{\operatorname{poly}}}
+
+
+
+
+\newcommand{\tape}[9]{%
+  \pgfputat{#1}{%
+  \pgfsetlinewidth{0.8pt}%
+  \pgfrect[stroke]{\pgfxy(0,0)}{\pgfxy(4,0.5)}%
+  \pgfsetlinewidth{0.4pt}%
+  \pgfline{\pgfxy(0.5,0)}{\pgfxy(0.5,0.5)}%
+  \pgfline{\pgfxy(1.0,0)}{\pgfxy(1.0,0.5)}%
+  \pgfline{\pgfxy(1.5,0)}{\pgfxy(1.5,0.5)}%
+  \pgfline{\pgfxy(2.0,0)}{\pgfxy(2.0,0.5)}%
+  \pgfline{\pgfxy(2.5,0)}{\pgfxy(2.5,0.5)}%
+  \pgfline{\pgfxy(3.0,0)}{\pgfxy(3.0,0.5)}%
+  \pgfline{\pgfxy(3.5,0)}{\pgfxy(3.5,0.5)}%
+  %
+  \pgfputat{\pgfxy(0.25,0.25)}{\pgfbox[center,center]{#2}}%
+  \pgfputat{\pgfxy(0.75,0.25)}{\pgfbox[center,center]{#3}}%
+  \pgfputat{\pgfxy(1.25,0.25)}{\pgfbox[center,center]{#4}}%
+  \pgfputat{\pgfxy(1.75,0.25)}{\pgfbox[center,center]{#5}}%
+  \pgfputat{\pgfxy(2.25,0.25)}{\pgfbox[center,center]{#6}}%
+  \pgfputat{\pgfxy(2.75,0.25)}{\pgfbox[center,center]{#7}}%
+  \pgfputat{\pgfxy(3.25,0.25)}{\pgfbox[center,center]{#8}}%
+  \pgfputat{\pgfxy(3.75,0.25)}{\pgfbox[center,center]{#9}}%
+  %
+  \pgfputat{\pgfxy(0,0.7)}{\pgfbox[left,base]{\structure{tape}}}%
+  }%
+  %
+  \pgfnodecircle{n1}[virtual]{\pgfrelative{#1}{\pgfxy(0.25,0)}}{2pt}%
+  \pgfnodecircle{n2}[virtual]{\pgfrelative{#1}{\pgfxy(0.75,0)}}{2pt}%
+  \pgfnodecircle{n3}[virtual]{\pgfrelative{#1}{\pgfxy(1.25,0)}}{2pt}%
+  \pgfnodecircle{n4}[virtual]{\pgfrelative{#1}{\pgfxy(1.75,0)}}{2pt}%
+  \pgfnodecircle{n5}[virtual]{\pgfrelative{#1}{\pgfxy(2.25,0)}}{2pt}%
+  \pgfnodecircle{n6}[virtual]{\pgfrelative{#1}{\pgfxy(2.75,0)}}{2pt}%
+  \pgfnodecircle{n7}[virtual]{\pgfrelative{#1}{\pgfxy(3.25,0)}}{2pt}%
+  \pgfnodecircle{n8}[virtual]{\pgfrelative{#1}{\pgfxy(3.75,0)}}{2pt}%
+}
+
+\newcommand{\putmachine}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{computerimage}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+\newcommand{\putmachineworking}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{computerworkingimage}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+
+\newcommand{\putmachinea}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{apple}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+\newcommand{\putmachineworkinga}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{appleworking}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+
+\newcommand{\selectpos}[1]{%
+   \pgfsetlinewidth{0.6pt}%
+   \color{structure}%
+   \pgfsetendarrow{\pgfarrowto}%
+   \pgfnodeconncurve{machine}{n#1}{90}{-90}{.5cm}{.5cm}%
+}
+
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\Set}[1]{\{#1\}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\is}{\ensuremath{\leftarrow}}
+\newcommand{\rand}[1][R]{\ensuremath{\stackrel{#1}{\is}}}
+\newcommand{\A}{\mathcal{A}}
+
+\newcommand{\qee}{\mathbb{Q}}
+
+\newcommand{\cee}{\mathbb{C}}
+%\newcommand{\proof}{{\sc D\'emonstration.} }
+\newcommand{\ov}{\operatornamewithlimits}
+\newcommand{\noi}{\noindent}
+\newcommand{\ree}{\mathbb{R}}
+\newcommand{\nee}{\mathbb{N}}
+\newcommand{\ds}{\displaystyle}
+
+\newtheorem{fdefi}{D\'efinition}
+\newtheorem{flem}{Lemme}
+\newtheorem{fteo}{Th\'eor\`eme}
+\newtheorem{fcor}{Corollaire}
+\newtheorem{fres}{R\'esultat}
+\newtheorem{frem}{Remarque}
+\newtheorem{exemple}{Exemple}
+\newtheorem{exo}{Exercice}
+\newtheorem{prop}{Proposition}
+\newtheorem{preuve}{Preuve}
+
+
+\title[Séries ] % (optional, use only with long paper titles)
+{Suites/Séries de fonctions}
+
+\subtitle
+{} % (optional)
+\author[Duong Hieu Phan]{Duong Hieu Phan}%{Dß½ng Hi®u Phan}
+
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+\institute[Université Paris 8] % (optional, but mostly needed)
+{Université Paris 8\\
+Hieu.Phan@univ-paris8.fr\\
+http://ufr6.univ-paris8.fr/lit-math/maths/phan/
+}
+% - Use the \inst command only if there are several affiliations.
+% - Keep it simple, no one is interested in your street address.
+
+\date[Short Occasion] % (optional)
+{11 Janvier 2008}
+
+\subject{Talks}
+
+
+%
+% The following info should normally be given in you main file:
+%
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+%\section<presentation>*{Outline}
+
+
+%\AtBeginSubsection[]
+%{
+%  \begin{frame}<beamer>
+%    \frametitle{Outline}
+%    \tableofcontents[current,currentsubsection]
+%  \end{frame}
+%}
+
+\part<presentation>{Main Talk}
+
+%\section*{Introduction}
+
+\begin{frame}
+  \frametitle{Rappel sur la continuité des suites de fonctions}
+
+\begin{block}{Convergence simple}
+Une limite simple de fonctions continues n'est pas n\'ecessairement continue.
+\end{block}
+
+\begin{exampleblock}{Convergence uniforme}
+Une limite uniforme de fonctions continues est continue.
+\end{exampleblock}
+
+\begin{alertblock}{Etudier les propriétés}
+\begin{itemize}
+\item Intégration
+\item Dérivabilité
+\end{itemize}
+\end{alertblock}
+
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Intégration}
+
+\begin{block}{Convergence simple}
+Soit $(f_n)_{n \in \nee}$ une suite de fonctions continues  de ${\cal E}$ qui converge {\it simplement} vers $f \in {\cal E}$.\\ 
+Il se peut que $ \lim_{n \rightarrow +\infty} \int_a^b f_n(x) dx $ soit différent que  $\int_a^b f(x) dx$
+\end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Intégration (suite)}
+
+\begin{block}{Convergence uniforme}
+Soit $(f_n)_{n \in \nee}$ une suite de fonctions continues  de ${\cal E}$ qui converge {\it uniform\'ement} vers $f \in {\cal E}$. Alors
+$$\ds  \lim_{n \rightarrow +\infty} \int_a^b f_n(x) dx \; =\; \int_a^b f(x) dx.$$
+
+\noi De plus, la suite de fonctions $(F_n)_{n  \in \nee}$ d\'efinie sur $[a,b]$ par 
+$$F_n(x)= \ds \int_a^x f_n(t)dt$$
+converge uniform\'ement vers la fonction $F: \; x \mapsto \ds \int_a^x f(t)dt.$
+\end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Dérivabilité}
+
+\begin{block}{Convergence uniforme}
+Une limite uniforme de fonctions dérivable n'est pas n\'ecessairement dérivable.
+\end{block}
+
+\begin{exampleblock}{Exemple:}
+
+ Consid\'erons la suite de fonctions, $(f_n)_{n \geq 1}$ d\'efinie par $$f_n: [-1,+1] \rightarrow \ree, \; x \mapsto \ds \sqrt{x^2+\frac{1}{n^2}}.$$
+Montrer que :
+\begin{itemize}
+\item elle converge uniform\'ement vers  $f: \; x \mapsto |x|$. 
+\item chaque $f_n$ est d\'erivable sur $[-1,+1]$ mais $f$ n'est pas d\'erivable en $0$.
+\end{itemize}
+\end{exampleblock}
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Dérivabilité (suite)}
+
+\begin{block}{Il faut avoir une condition plus forte que la convergence uniforme seule}
+Soit $(f_n)_{n \in \nee}$ une suite d'\'el\'ements de ${\cal E}$ qui converge {\it simplement} vers $f \in {\cal E}$. On suppose que
+\begin{itemize}
+\item pour tout $n \in \nee$, $f_n$ est d\'erivable,
+\item la suite de fonctions $(f_n')_{n \in \nee}$ converge uniform\'ement vers $g \in {\cal E}$.
+\end{itemize}
+Alors:
+\begin{itemize}
+\item $f$ est d\'erivable,
+\item $f'=g$,
+\item $(f_n)_{n \in \nee}$ converge uniform\'ement vers $f$ sur tout ensemble born\'e inclus dans $I$. 
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{}
+\begin{alertblock}{}
+\center{\Large Séries de fonctions \Large}
+\end{alertblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Séries de fonctions}
+
+\begin{exampleblock}{Définition}
+Soit $(f_n)_{n \in \nee}$ une suite d'\'el\'ements de  $E$. On appelle \underline{s\'erie de fonctions} de terme g\'en\'eral $f_n$, not\'ee $\sum f_n$ la suite $\left(\sum_{k=0}^n f_k \right)_{n \in \nee}$ de $ {\cal E}$.
+\end{exampleblock}
+
+\begin{block}{Somme partiel, reste}
+Comme dans le cas des s\'eries de $\ree$ ou $\cee$, on appelle \underline{{\it somme partielle, reste}}:
+$$S_n: \; x \mapsto \ds \sum_{k=0}^n f_k(x).$$
+%On appelle aussi \underline{{\it reste}}:
+$$R_n: \; x \mapsto \ds \sum_{k=n+1}^{+\infty} f_k(x).$$
+\end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Convergence simple, absolue, uniforme des séries de fonctions}
+\begin{exampleblock}{Définition}
+Soit $\sum f_n$ une s\'erie de fonctions.\\ 
+On dit que la s\'erie $\sum f_n$ est \underline{simplement} (resp. \underline{absolument}, \underline{uniform\'ement})   \underline{convergente} vers une fonction $S \in {\cal E}$ quand la suite des sommes partielles converge simplement (resp. absolument, uniform\'ement, uniform\'ement absolument) vers $S$.
+
+\end{exampleblock}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Propriétés}
+
+\begin{block}{Proposition}
+Si la s\'erie de fonctions $\sum f_n$ est simplement (resp. uniform\'ement) convergente alors la suite de fonctions de terme g\'en\'eral $f_n$ converge simplement (resp. uniform\'ement) vers 0.
+\end{block}
+
+\begin{alertblock}{Critère de Cauchy pour la convergence uniform}
+Soit $\sum f_n$ une s\'erie de fonctions. Elle est uniform\'ement convergente si et seulement si elle satisfait le crit\`ere de Cauchy des s\'eries:
+$$\forall \varepsilon>0 \; \; \exists N \in \nee, \quad \forall n>m\geq N \quad\sup_{x \in X} \left| \ds \sum_{k=m+1}^n f_k(x) \right| \leq \varepsilon.$$
+\end{alertblock}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Convergence normale des séries de fonctions}
+\begin{exampleblock}{Définition}
+Soit $\sum f_n$ une s\'erie de fonctions.\\ 
+On dit que la s\'erie $\sum f_n$ est \underline{normalement convergente} quand $\sum \|f_n\|_{\infty}$ converge,\\
+où
+$\|f_n\|_{\infty} = \sup_{x \in X} |f_n(x)| $ 
+\end{exampleblock}
+
+\begin{alertblock}{Théorème}
+Si une séries est normelement convergente, alors elle est uniformément convergente.
+\end{alertblock}
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Exercice:}
+\begin{alertblock}{Etudier la convergence, simple uniforme des séries $\sum f_n$ suivantes} :
+\begin{enumerate}
+\item $$f_n: \ree \to \ree; \quad f_n(x) = \frac{\sin(nx)}{n^2} $$
+\item $$ f_n: \ree \to \ree; \quad f_n(x) = \frac{nx}{n^4+x^2} $$
+\end{enumerate}
+\end{alertblock}
+\end{frame}
+
+
+\end{document}
+
+#######################################
+
+%\begin{exampleblock}{Suite numérique d'une suite de fonctions à un point fixé}
+%
+%On consid\`ere la s\'erie enti\`ere \`a variable r\'eelle :$$\frac{x}{1\cdot 2}+\frac{x^2}{2\cdot 2^2}+\cdots +\frac{x^n}{n\cdot 2^n}+\cdots$$
+%1. D\'eterminer son rayon de convergence.\\
+%2. Etudier la convergence de la s\'erie aux bornes du disque de convergence.\\
+%3. En d\'eduire le domaine de convergence de la s\'erie.\\
+%4. Calculer la somme de la s\'erie d\'eriv\'ee et en d\'eduire la somme $f(x)$ de la s\'erie elle-m\^eme.\\
+%
+%
+%\end{exampleblock}
+

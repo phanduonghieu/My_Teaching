@@ -1,0 +1,85 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2016-2017}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[frenchb]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Complexit\'e et calculabilit\'e} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+
+\begin{itemize}
+\item Durée 1h30.
+\item Manuscrits sont autorisés. Les documents du voisin ne sont pas des documents autorisés. 
+\item La consultation d'un terminal  mobile (notamment d'un téléphone) est formellement interdite, quelle qu'en soit la raison.
+\item Le barème est indicatif.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{exo}{{\bf Machine à registres} [6 points]} 
+\begin{enumerate}
+\item La fonction $x \mapsto x^2 +1$ est-elle calculable par une machine à registres~? Si oui, construire une machine à registres calculant cette fonction. 
+
+\item Construire une machine {\`a} registres calculant le pgcd (plus grand commun diviseur) de $m$
+et $n$, lorsque $m>n$ sont deux entiers positifs.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{{\bf Machine de Turing} [5 points]} Soit $A=\{a,b,c\}$ un alphabet et ${\cal L}=\{(ab)^{n}\cdot (bc)^{n} \mid n\in \N\}$ le langage des mots formés d'un nombre $n$ de ``$ab$'' suivis d'un nombre $n$ de ``$bc$''. Donner la table de transitions d'une machine de Turing à une bande qui termine dans un état acceptant si le mot d'entrée est dans $\cal L$ et dans un état rejetant sinon (on dit que cette machine {\em décide} le langage $\cal L$). La tête sera initialement positionnée sur le symbole le plus à gauche du mot si le mot est non vide et sur le symbole $\square$ si le mot est vide (cas $n=0$). On s'autorise à modifier le mot d'entrée.
+\end{exo}
+
+\begin{exo} {{\bf Problème de coloriage d'un graphe} [9 points]\\} 
+Dans ce problème, on désigne par ``graphe'' un graphe non orienté, c'est-à-dire un couple
+$G = (V;A)$, où $V$ est un ensemble fini de sommets, et $A$ est un ensemble de paires $\{u,v\}$
+de sommets appelés arêtes. Si $\{u,v\}\in A$, on dit que $u$ et $v$ sont adjacents, et qu'ils
+sont les extrémités de l'arête $\{u,v\}$.
+
+Pour tout entier $k \in \N$, un {\em $k$-coloriage} de $G$ est une application $c$ de $V$ vers $[1, k]$ telle
+que $c(u) \neq c(v)$ pour tous sommets adjacents $u,v$. De façon imagée, on appelle $c(v)$ la
+{\em  couleur} du sommet $v$ de $G$. Si $G$ admet un $k$-coloriage, on dit que $G$ est {\em  $k$-colorable}. 
+
+Le problème du $k$-coloriage est le suivant :\\
+
+\begin{tabular}{|ll|}
+\hline 
+Entrée : & \\
+& Etant donné un graphe non-orienté $G = (V;A)$ et un entier positif $k$\\
+\hline 
+ Question :& \\
+& Décider si G est $k$-colorable.\\
+\hline 
+\end{tabular}
+
+\begin{enumerate}
+\item Déterminer si le problème du $2$-coloriage est dans P. [5 points]
+\item Pour chaque $k\in\N^*$, le problème du $k$-coloriage est-il dans NP~? [4 points]
+\end{enumerate}
+
+
+\end{exo} 
+\end{document}

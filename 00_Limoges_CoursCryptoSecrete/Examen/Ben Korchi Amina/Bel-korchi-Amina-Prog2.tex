@@ -1,0 +1,63 @@
+////////////////////////Programme2///////////////////////////
+
+
+
+/////////////// On construit une fonction qui génére 
+
+PseudoAlea := function(E,P,Q)
+
+s:=Random(n);
+while s eq 0 do
+s:=Random(n);
+end while;
+
+//sequence dans laquelle on met les si , initialisé par s
+S:=[];
+Append(~S,s);
+
+//sequence dans laquelle on met les ti
+T:=[];
+
+for i in [2..101] do
+
+//On calcul la valeur de S[i-1]*P , RiP_seq , RiQ_seqet , puis on la transforme en séquence pour pouvoir recupérer la premiere valeur qui est la x-coordonné
+SP_seq := ElementToSequence (S[i-1]*P);
+ri:= (IntegerRing()!SP_seq[1]);
+
+RiP_seq := ElementToSequence (ri*P);
+si:= (IntegerRing()!RiP_seq[1]);
+Append(~S,si);
+
+RiQ_seq := ElementToSequence (ri*Q);
+ti:= (IntegerRing()!RiQ_seq[1]);
+Append(~T,ti);
+
+end for;
+
+return T;
+end function;
+
+
+
+//////////////////////////// The main program
+p := 115792089210356248762697446949407573530086143415290314195533631308867097853951 ;
+K := GF(p);
+a := K!(-3) ; 
+b := K!0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b ;
+E:=EllipticCurve([a,b]);
+P:=Random(E);
+k:=Random(n);
+while k eq 0 do
+k:=Random(n);
+end while;
+Q:=k*P;
+T:=PseudoAlea(E,P,Q);
+//Creation de la suite des bits pseudo-aléa
+t:=AssociativeArray();
+for i in [1..100] do
+t[i]:=T[i];
+end for;
+
+
+
+

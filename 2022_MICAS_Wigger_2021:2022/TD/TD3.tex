@@ -1,0 +1,121 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Diese Datei kann mit include in eine andere geladen werden, in welcher
+%% der Befehl \let\maybe=\relax steht.
+%%
+%% conditionals inserted by HP.Schmid, 20.9.95
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\let\maybe=\relax
+
+\documentclass[a4paper,11pt]{article}
+\usepackage{adit1_main}
+
+\newcommand{\titeltext}{Problem Set 3}
+\renewcommand{\bf}[1]{\mathbf{#1}}
+\begin{document}
+
+  \kopf
+\bigskip
+
+  \renewcommand{\problemname}{Problem 1}
+    \renewcommand{\problemtitel}{Derived Hash Functions}
+    \problemkopf
+ 
+ Let $\bf{H}\colon \mathcal{M}\to \{0,1\}^{256}$ be a collision resistant hash function. 
+     
+    Which of the following derivates $\bf{H}'$ is also a secure hash function? 
+    \begin{enumerate}
+    	\item 
+    	\begin{equation*}
+    \bf{H}'(m) =     \bf{H}( \, \bf{H}(  \,\bf{H}(\, m\,)\,)\,)
+    	\end{equation*} 
+
+    	\item     
+    	\begin{equation*}
+    \bf{H}'(m) =    \bf{H}(  m)\; \|\; \bf{H}( m)
+    	\end{equation*} 
+
+        	
+    	\item      	\begin{equation*}
+    \bf{H}'(m) =    \bf{H}(  m)  \oplus \bf{H}(m \oplus \bar{m} ),
+    	\end{equation*} 
+   where $\bar{m}$ denotes the complement of $m$.
+
+    	\item       	\begin{equation*}
+    \bf{H}'(m) =    \bf{H}(  m)[1,\ldots, 32],
+    	\end{equation*} 
+	i.e., the first $32$ bits of the tag.
+    \end{enumerate}
+
+
+	  \bigskip
+  \bigskip		    
+
+  \renewcommand{\problemname}{Problem 2}
+  \renewcommand{\problemtitel}{Three-way Collisions}
+  \problemkopf
+
+Let $\bf{H}\colon \mathcal{M}\to \{0,1\}^{256}$ be a collision resistant hash function, where in particular $|\mathcal{M}|\gg 2^{256}$. 
+In the lecture we showed
+that finding a collision on 
+$\bf{H}$ can be done with $O(|\mathcal{T}|^{1/2})$ random samples of $\bf{H}$. 
+
+Show that when you have  $o(|\mathcal{T}|^{2/3})$  random samples,  the probability of having a three-way collision  $x, y,z \in \mathcal{M}$ such that $\bf{H}(x)=\bf{H}(y)=\bf{H}(z)$ is  negligible when the tag alphabet $\mathcal{T}$ is large.
+  
+  
+      \bigskip
+  
+\bigskip
+
+% \renewcommand{\problemname}{Problem 3}
+%    \renewcommand{\problemtitel}{Compression Function from  AES}
+%    \problemkopf
+%    
+%    Consider a compression function $f (k,m) = \textnormal{AES}(k,m) \oplus m$, where AES$(\cdot, \cdot)$ denotes the AES-128 bit key encryption. 
+%    
+%    Find a collision on $f $, i.e., find two pairs $(k_1,m_1)$ and $(k_2,m_2)$ satisfying $f(k_1,m_1)=f(k_2,m_2)$. 
+%   
+%  \bigskip
+%\bigskip
+
+
+
+
+   
+
+  \renewcommand{\problemname}{Problem 3}
+  \renewcommand{\problemtitel}{CBC Authentication Attack}
+  \problemkopf
+  
+An attacker intercepts the following ciphertext (hex encoded):
+
+\begin{center}
+20814804c1767293b99f1d9cab3bc3e7 ac1e37bfb15599e5f40eef805488281d\\
+\end{center}
+
+He knows that the plaintext is the ASCII encoding of the message "Pay Bob 100\$" (excluding the quotes). He also knows that the cipher used is CBC encryption with a random IV using AES as the underlying block cipher.
+
+Show that the attacker can change the ciphertext so that it will decrypt to "Pay Bob 500\$". What is the resulting ciphertext (hex encoded)?
+
+%  \bigskip
+%  \bigskip
+%  
+%  \renewcommand{\problemname}{Problem 4}
+%\renewcommand{\problemtitel}{Authenticated Encryption}
+%
+%\problemkopf
+%
+%Let $(\mathbf E,\mathbf D)$ be an encryption system that provides authenticated encryption against CPAs. The system is \emph{not} based on a nonce.
+%\begin{enumerate}
+%\item Is the encryption $\mathbf E$ deterministic or randomized? Be sure to justify your answer. 
+%\end{enumerate}
+%Which of the following systems provides authenticated encryption? For those that do, \textbf{give a short proof}. For those that don't, \textbf{present an attack that either breaks CPA security or ciphertext integrity}.
+%\begin{enumerate}
+%\item[2.] For given key $k$, the new system $(\mathbf E_1,\mathbf D_1)$ encrypts $m$ into $\mathbf E_1(k,m)=(c,c)$ where $c$ is the cipher text of a single call to $c=E(k,m)$. (I.e., the ciphertext is doubled.) Decryption is performed as $\mathbf D_1(k, (c_1,c_2)) = \mathbf D(k,c_1)$, and ignores the second half of the cipher text. 
+%\item[3.] As in the previous item, for given key $k$, the new system $(\mathbf E_2,\mathbf D_2)$ encrypts $m$ into $\mathbf E_2(k,m)=(c,c)$ where $c$ is the cipher text of a single call to $c=\mathbf E(k,m)$. Decryption is performed as follows:  $\mathbf D_2(k, (c_1,c_2)) =\perp$ if $c_1 \neq c_2$ and  $\mathbf D_2(k,c_1)=\mathbf D(k,(c_1,c_2))$ if $c_1=c_2$. 
+%\item[4.]  For given key $k$, the new system $(\mathbf E_3,\mathbf D_3)$ encrypts $m$ into $\mathbf E_3(k,m)=(\mathbf E(k,m), \mathbf E(k,m))$ so it makes two calls to the original cipher $\mathbf E$ with the same arguments $(k,m)$. (It might be useful to recall  question 1.)
+%Decryption is as follows $\mathbf D_3(k, (c_1,c_2)) =\perp$ if $\mathbf D(k,c_1) \neq\mathbf D(k,c_2)$ and  $\mathbf D_3(k,(c_1,c_2))=\mathbf D(k,c_1)$ if $\mathbf D(k,c_1)=\mathbf D(k,c_2)$. 
+%\item[5.] Let $H$ be a collision resistant hash function.  For given key $k$, the new system $(\mathbf E_4,\mathbf D_4)$ encrypts $m$ into $\mathbf E_4(k,m)=(\mathbf E(k,m), \mathbf H(m))$. Decryption is as follows : $\mathbf D_4(k, (c,h)) =\perp$ if $h \neq \mathbf H(c)$ and  $\mathbf D_4(k,(c,H))=\mathbf D(k,c)$ if $h=\mathbf H(c)$. 
+%\end{enumerate}
+
+	
+\end{document}

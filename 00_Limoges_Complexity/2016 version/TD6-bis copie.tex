@@ -1,0 +1,159 @@
+\documentclass[11pt]{Sciences}
+\UnivYear{2018-2019}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Complexit\'e et calculabilit\'e -   Feuille d'exercices \no 6} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\begin{exo} Si $M$ d\'esigne une machine de Turing sur un alphabet $A$ et si $w$ est un mot de $A^{*}$, on note~:
+%\begin{itemize}
+%\item ${\cal L}(M)$ le langage accept\'e par $M$ (cet ensemble peut \^etre fini ou infini),
+%%\item $|{\cal L}(M)|$ le cardinal de ${\cal L}(M)$, qu'il soit fini ou infini,
+%\item $<M>$ un encodage de $M$ et $<M, w>$ un encodage de $M$ et $w$.
+%\end{itemize}
+%On consid\`ere le langage suivant~:
+%$$ {\cal L}_{fini}=\{ <M> \,\mid\, {\cal L}(M)\;\mbox{est fini}\,\}.$$
+%On souhaite montrer que $ {\cal L}_{fini}$  est ind\'ecidable.
+%\begin{enumerate}
+%\item D\'ecrire une machine de Turing $T_{M,w}$ telle que ${\cal L}(T_{M,w})$ est infini si $M$ accepte $w$ et vide sinon. 
+%On indiquera ses entr\'ees et son fonctionnement. On justifiera brièvement le fait qu'elle effectue le traitement attendu.
+
+%\item Supposons qu'il existe une machine de Turing $T_{fini}$ qui d\'ecide le langage ${\cal L}_{fini}$. 
+%D\'ecrire une machine de Turing $T_{acc}$ qui d\'ecide le langage~:
+%$${\cal L}_{acc} = \{ <M,w>\,\mid\, M\;\mbox{accepte}\; w \}.$$
+%On indiquera ses entr\'ees et son fonctionnement. On justifiera brièvement le fait qu'elle effectue le traitement attendu.
+%\item Conclure.
+%\end{enumerate}
+%\end{exo}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{exo}
+
+Soit $G = (S, A)$ un graphe non orient{\'e}, o\`u $S$ est l'ensemble des sommets et $A$ celui des ar\^etes. On note $s$ le cardinal de $S$.
+
+Soit $k$ un entier v\'erifiant $1 \leq k \leq s$. 
+Une {\em $k$-clique} de $G$ est un sous-ensemble $K$ de sommets de $S$, de cardinal $k$, et tel que chaque sommet de $K$ est reli\'e \`a tous les autres sommets de $K$ par une ar\^ete de $G$. En d'autres termes, une $k$-clique est un sous-graphe de $G$ \`a $k$ sommets et qui est complet.
+\\
+
+Dans cet exercice, on cherche \`a montrer que le probl\`eme suivant est \NP-complet: \\
+
+{\bf Probl\`eme CLIQUE:} {\em
+\'etant donn\'e un graphe $G$ et $k$ un entier tel que $1 \leq k \leq s$, existe-t-il une $k$-clique dans $G$~?
+}\\
+
+Dans la suite, on consid\`ere l'instance du probl\`eme 3SAT d\'efinie par un ensemble $E$ de $k$ 3-clauses $C_{i}=\{ y_{i1}, y_{i
+  2}, y_{i3} \}$ (avec  $1 \leq i \leq k$) o{\`u} $y_{i j}$  est un litt{\'e}ral associ{\'e} {\`a} une variable prise dans l'ensemble $X=\{x_{1},x_{2},\dots,x_{n}\}$.
+
+On suppose que  toute les variables de $X$ apparaissent dans une clause de $E$, ce qui implique que $n\leq 3k$.
+\begin{enumerate}
+
+ \item On consid\`ere le graphe suivant:
+ 
+%\begin{figure}[h!]
+%\centerline{\includegraphics[width=4cm]{grapheclique.jpg}}
+%%\caption{Le cluster pour la clause $C=\{x_{1},\overline{x_{2}},x_{3}\}$.}
+%\end{figure}
+
+\begin{figure}[h!]
+\small
+\centering
+%\def\svgwidth{\columnwidth}
+%\def\svgwidth{4cm}
+%\input{figs/clique1.pdf_tex}
+\includegraphics[width=5cm]{Clique1.png}
+\caption{Un exemple de graphe ayant des $k$-cliques pour $k=3,4$ et $5$.}
+\end{figure}
+
+V\'erifier que ce graphe contient des 3-cliques, des 4-cliques et une unique 5-clique. V\'erifier qu'il ne contient pas de 6-clique. 
+{\em Indication: un sommet d'une $k$-clique poss\`ede au moins $k-1$ ar\^etes incidentes.}
+
+  \item Soit $K$ un sous-ensemble de $S$.
+
+\begin{enumerate}
+\item Proposer une repr\'esentation pour $G$ et $K$.
+\item Donner un algorithme permettant de d\'ecider si $K$ est une $k$-clique de $G$.
+\item Montrer que cet algorithme s'ex\'ecute en temps polynomial en fonction de la taille de l'entr\'ee.
+\item Que peut-on en conclure~?
+\end{enumerate}
+    
+  \item On associe \`a l'instance du probl\`eme 3SAT ci-dessus un graphe $G$ \`a $3k$ sommets, construit de la mani\`ere suivante:
+  
+\begin{itemize}
+
+    \item \`A chaque clause est associ\'e 3 sommets \'etiquet\'es par les litt\'eraux de la clause.
+    \item On relie tous les sommets entre eux par des ar\^etes, sauf:
+    \begin{itemize}
+    \item les sommets d'une m\^eme clause,
+    \item les paires de sommets correspondant \`a une variable et \`a sa n\'egation.
+    \end{itemize}
+ Par exemple, si $E= \left\{ \{x_{1}, x_{2},\bar{x}_{3}\}, \{ \bar{x}_{1},\bar{x}_{2},\bar{x}_{3} \}, \{\bar{x}_{1},{x}_{2}, {x}_{3}\} \right\}$, on obtient le graphe de la figure \ref{fig2}. 
+ 
+\begin{figure}[h!]
+%\small
+\centering
+%\def\svgwidth{\columnwidth}
+\def\svgwidth{10cm}
+%\input{figs/clique2.pdf_tex}
+\includegraphics[width=10cm]{Clique2.png}
+\caption{Graphe associ\'e \`a l'exemple de probl\`eme $3SAT$ \label{fig2}}
+\end{figure}
+  
+  
+  \end{itemize}
+  
+  \begin{enumerate}
+  \item On se place dans le cadre de l'exemple ci-dessus.
+  \begin{enumerate}
+  \item Choisir une 3-clique de ce graphe. V\'erifier qu'on peut lui associer une affectation des variables qui satisfait $E$. 
+  \item Choisir une autre affectation des variables satisfaisant $E$. En d\'eduire une 3-clique.
+  \end{enumerate}
+  \item On se place dans le cadre g\'en\'eral.
+  \begin{enumerate}
+  \item Montrer que si $G$ poss\`ede une $k$-clique, alors $E$ est satisfaisable.
+  \item Montrer que si $E$ est satisfaisable, alors le graphe $G$ ainsi construit poss\`ede une $k$-clique.
+  \end{enumerate}
+\end{enumerate}
+  
+  \item 
+\begin{enumerate}
+\item  Proposer une repr\'esentation pour $E$ et $G$ et montrer que  la taille de $G$ est polynomiale en la taille de $E$.
+  \item Esquisser un algorithme  pour construire $G$ {\`a} partir de $E$.
+  \item Montrer que votre algorithme s'ex\'ecute en un temps polynomial en la taille de $E$.
+  \end{enumerate}
+   \item Conclure.
+  \end{enumerate}
+
+\end{exo}
+
+
+
+\end{document}

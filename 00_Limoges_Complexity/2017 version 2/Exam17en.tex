@@ -1,0 +1,114 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2016-2017}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Examen : Complexit\'e et calculabilit\'e} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+
+\begin{itemize}
+\item Duration 1h30.
+\item Manuscripts and documents are authorized.  Neighbour's documents are not authorized. 
+\item The use of any mobile terminal (e.g. phone) is strictly forbidden.
+\item The scale is indicative.
+\end{itemize}
+
+
+\begin{exo}{{\bf Turing machine} [7 points]} 
+
+  Let $A =\{0,1\}$. For any word $w$ in $A^*$, we note $n_w$ the number whose (little-endian)
+binary representation is $w$ : hence $n_w=\sum_{i=0}^{t-1} w_i2^i$ when $w=w_0\cdots w_{t-1}$.
+
+Build a Turing machine which recognizes the language~:
+$$
+L = \{ w \lfloor \rfloor w' | w, w' \in A^* \mbox{ and } n_w = n_{w'}+1\},
+$$
+where $\lfloor \rfloor$ denotes a whitespace.
+
+ In other words, for a two binary words input $n_w,n_{w'}$, the machine decides if $n_w = n_{w'}+1$.
+
+ Give an estimation of time and space complexities of the computation done by this machine, when
+the lengths of the input words $w$ and~$w'$ are respectively $p$ and~$p'$.
+\end{exo}
+
+
+
+\begin{exo}{{\bf Reduction} [6 points]} 
+  In graph theory, an {\em Hamiltonian path} is a path which visits each vertex of the graph exactly
+once.  An {\em Hamiltonian cycle} is a cycle which visits each vertex of the graph exactly once.
+The aim is to show that ``Hamiltonian cycle'' can be reduced to ``Hamiltonian path'' :
+
+Given a undirected graph $G = (V;A)$ and a vertex $s\in V$, where $V$ is the set of vertices, and
+$A$ is the set of edges, define a new graphe $G' = (V';A')$ where :
+\begin{itemize} 
+\item $V' = V \cup \{s',t,t'\}$, with $s',t,t'$ three new vertices.
+\item $A' =  A\cup \{\{s',u\} : \{s,u\} \in A \} \cup \{\{s,t\}, \{s',t'\} \}$
+\end{itemize}
+
+\begin{enumerate}
+\item Show that, if $G$ has an Hamiltonian cycle, then $G'$ has an Hamiltonian path.
+\item Show that, if $G'$ has an Hamiltonian path, then $G$ has an Hamiltonian cycle.
+\item Show that this two reductions are polynomial.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{{\bf NP-complete problems} [7 points]} 
+
+  We consider the following scheduling problem, denoted~\textbf{O1M}.
+
+  Let $n$ tasks $T_1,\cdots, T_n$. For each task $T_i$, is given three non-negative integers :
+its duration $p_i$, its release date $r_i$ (the task cannot begin earlier than $r_i$), its due date
+$d_i$ (the task cannot end later than $d_i$).  These integers are assumed to satisfy
+$r_i+p_i\leq d_i$ for each $i\in\{1,\cdots,n\}$.  Each task~$T_i$ has to be done within the time
+window $[r_i, d_i]$ using $p_i$ consecutive time units.
+The problem \textbf{O1M} asks if there exists a schedule for the $n$ tasks $T_i$ satisfying these
+constraints.
+
+\paragraph*{\textbf{Question 2.1 :}} Show that \textbf{O1M} is NP.
+\paragraph*{\textbf{Question 2.2 :}} Consider the following decision problem \textbf{PARTITION}:
+Given a set
+$A = \{a_1, \cdots, a_n\}$ and a map $s : A \to \mN$ such that
+$$\sum_{i \in \{1,\cdots ,n \}} s(a_i) = 2K;$$ the problem ask if there exists a subset $B$ of $A$
+such that: $$\sum_{a \in B} s(a) = K.$$
+It is known that \textbf{PARTITION} is a NP-complete problem (do not prove this).
+
+To any instance $I = (A, s)$ of \textbf{PARTITION}, is associated an instance $f(I)$ of
+\textbf{O1M} for which the tasks are~:
+\begin{itemize}
+\item A task $T_0$ with $r_0 = K, p_0 =1, d_0 = K+1$, 
+\item For each $a_i \in A$, a task $T_i$ with $r_i = 0, p_i = s(a_i), d_i = 2K + 1$.
+\end{itemize}
+Show that $f$ is a polynomial reduction from \textbf{PARTITION} to \textbf{O1M}, and conclude
+that \textbf{O1M} is NP-complete.
+\end{exo}
+
+\end{document}

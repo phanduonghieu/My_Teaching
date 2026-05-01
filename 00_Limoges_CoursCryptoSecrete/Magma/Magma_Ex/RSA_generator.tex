@@ -1,0 +1,49 @@
+/*
+
+1. Pour avoir une idée à ce que Magma peut faire :
+Overview of Magma Features
+
+
+2. Pour voir des programmes Magma qui résoluent des problèmes :
+Solving Problems with Magma
+
+
+3. Quelques instructions de base :
+First Steps in Magma
+
+
+*/
+
+
+p:=RandomPrime(512);
+q:=RandomPrime(512);
+n:=p*q;
+m:=Random(n);
+e:=3;
+phi:=(p-1)*(q-1);
+while (Gcd(e,phi) ne 1) do
+	e:= Random(n);
+end while;
+d:=InverseMod(e,phi);
+//P<x>:=PolynomialRing(IntegerRing(n));
+
+nextbit := function(mes,exp,modu)
+	s:=Modexp(mes,exp,modu); 
+	mes:=s;	
+	return s mod 2, mes;
+end function;
+
+S:=[];
+for i:=1 to 1024 do
+//	s:=Modexp(m,e,n);  
+	b,m:=nextbit(m,e,n);
+	Append(~S,b);
+//	S:=S cat [b];
+//	m:=s;              
+end for;  
+"La suite pseudo-generateur S :", S;
+"La valeur de e :", e;
+"La valeur de d : ", d;
+&+S;
+//&+[IntegerRing()!b:b in S];
+

@@ -1,0 +1,158 @@
+
+/********* Examen TP 2016-2017 - Cryptographie à clé secrète *********/
+
+
+
+/**** Générateur pseudo-aléatoire ****/
+
+/* Blum Blum Shub */
+
+/*// On choisit 2 premiers p et q aléatoires de taille 256 bits et congrus à 3 modulo 4.
+
+repeat
+	p := RandomPrime(256);
+	q := RandomPrime(256);
+until ((p mod 4 eq 3) and (q mod 4 eq 3));
+
+// On calcule la clé publique n.
+
+n := p*q;
+
+// On choisit un nombre premier x aléatoire de taille 512 bits et différent de p et q.
+
+repeat
+	x := Random(512) mod n;
+until GCD(x,n) eq 1;
+
+// Définition de la suite S.
+
+S := [];
+
+// Génération de la suite.
+
+for i in [1..1000] do
+	x := Modexp(x,2,n); // x_i = (x_i-1)^2 mod n
+	Append(~S,x mod 2); // la sortie est le bit de poids faible de x_i
+end for;
+
+// Calcul du nombre de bits à 0.
+
+nb0 := 0;
+
+for i in [1..1000] do
+	if (S[i] eq 0) then
+		nb0 := nb0 + 1;
+	end if;
+end for;
+
+print nb0;
+
+// Sur 3 exécutions on obtient nb0 = 512, nb0 = 496 et nb0 = 534.*/
+
+/* Dual EC_DRBG */
+
+/*// Choix des paramètres.
+
+p := 115792089210356248762697446949407573530086143415290314195533631308867097853951; // p premier
+a := -3;
+b := 0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b;
+
+// Création de la courbe E sur Fp avec les paramètres a et b.
+
+E := EllipticCurve([GF(p) | a, b]);
+
+// Calcul de l'ordre de E.
+
+n := Order(E);
+
+if (IsPrime(n) ne true) then
+	print "Erreur.";
+end if;
+
+// Choix des points P et Q.
+
+P := Random(E);
+Q := Random(E);
+
+// Pour que Dual EC_DRBG ne soit pas vulnérable, il faut tirer les points P et Q aléatoirement et indépendemment. Si on calcule Q à partir de P à l'aide d'un scalaire, On a alors une backdoor qu'un attaquant pourrait exploiter pour attaquer le générateur si il est en possession du scalaire.
+
+// Choix de la graine.
+
+s := Random(n-1) + 1; // s aléatoire compris entre 1 et n
+
+// Définition de la suite T.
+
+T := [];
+
+// Génération de la suite.
+
+for i in [1..1000] do
+
+	s := IntegerRing()!s;
+	r := ElementToSequence(s*P)[1];
+
+	r := IntegerRing()!r;
+	s := ElementToSequence(r*P)[1];
+	t := ElementToSequence(r*Q)[1];
+
+	Append(~T, t);
+
+end for;
+
+// Calcul du nombre de bits à 0.
+
+nb0 := 0;
+
+for i in [1..1000] do
+	if (S[i] eq 0) then
+		nb0 := nb0 + 1;
+	end if;
+end for;
+
+//print nb0;
+
+// Sur 3 exécutions on obtient nb0 = 492, nb0 = 521 et nb0 = 480.*/
+
+
+/**** Signature RSA ****/
+
+// On choisit 2 premiers p et q de taille 512 bits.
+
+p := RandomPrime(512);
+q := RandomPrime(512);
+
+// On calcule N qui est alors d'ordre 1024 bits.
+
+N := p*q;
+
+// On calcule phi(N).
+
+phi := (p - 1)*(q - 1);
+
+// Choix de l'exposant public.
+
+e := 2^16 + 1; // e premier
+
+// On calcule l'exposant secret à partir de e.
+
+d := InverseMod(e, phi);
+
+// Définition de la fonction de hachage.
+
+Hash := func < x | Modexp(x + 1, 2, N) >;
+
+// FDH-RSA
+
+FDHRSA := function(M, N, d)
+
+	H := Hash(M);
+	return H^d;
+
+end function;
+
+// Simulation de l'attaque.
+
+M := Random(N - 1); // l'attaquant choisit un message aléatoire dans Z_N
+
+S := FDHRSA(M, N, d); // le but de l'attaquant et de retourner une signature égale à S;
+

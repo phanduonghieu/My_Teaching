@@ -1,0 +1,61 @@
+Z := IntegerRing();
+//GENERATING PRIMES
+gen_prime := function(b)
+    repeat 
+        p := Random(2^(b-1), 2^b);
+    until IsPrime(p);
+    return p;
+end function;
+
+//GENERATING N
+gen_modulus := function(b)
+    repeat
+        p := gen_prime(b);
+        q := gen_prime(b);
+    until p ne q;
+    return <p, q, p * q>;
+end function;
+N := gen_modulus(256)[3];
+p := gen_modulus(256)[1];
+q := gen_modulus(256)[2];
+
+//ENCRYPT
+encrypt := function(m, N)
+        m := Z!m;
+        repeat
+            r := Random([1..N]);
+        until Gcd(r, N) eq 1;
+        c := Modexp(1 + N, m , N^2) * Modexp(r, N, N^2) mod N^2;
+        return c;
+end function;
+S := BlumBlumShub(1024, 1000);
+
+
+encrypt_sequence := function(S, N)
+    T := [];
+    for i in [1..#S] do
+        T[i] := encrypt(S[i], N);
+        T    := Append(T, T[i]);
+    end for;
+    return T;
+end function;
+R := encrypt_sequence(S, N);
+t := 1;
+for i in [1..#R] do
+    t := t * R[i];
+end for;
+    
+
+decrypt := function(c, p, q, N)
+    phi := (p-1) * (q-1);
+    t   := Modexp(c, phi, N^2) - 1 mod N^2;
+    m   := t/ (N * phi) ;
+    return m;
+end function;
+
+decrypt(t, p, q, N);
+
+     
+
+
+

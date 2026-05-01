@@ -1,0 +1,46 @@
+
+/////////////// construction d'une fonction qui génére la suite sans connaissance de la graine s
+
+l'idée est de l'attaque :
+on a r1.Q =(t1,y1,z1)   et r2.Q =(t2,y2,z2) ; t1 et t2 sont données en entres; on cherche r1 et r2
+---> reste à trouver y1 et z1 , y2 et z2 
+---> on génére l'ensemble de y1 et z1 resp y2 et z2 tel que (t1,y1,z1) resp (t2,y2,z2)  appartiennent aux courbes
+--->alors pour trouver r1 et r2 il faut calculer le log discret
+---> pour connaitre t3 il faut savoir r3 alors savoir s3 donc savoir r2 
+--> il suffit de calculer tous les coordonnées de re pour denerer la suite  
+---> La connaissance de t1 et t2 diminue le nombre de test à faire pour trouver r2
+
+///////////////PseudoAleaAttaque(E,P,k,tt1,tt2)//////////////////
+// reste a faire la fonction
+
+
+//On commence par générer une suite aléatoire comme dans le prog2
+p := 115792089210356248762697446949407573530086143415290314195533631308867097853951 ;
+K := GF(p);
+a := K!(-3) ; 
+b := K!0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b ;
+E:=EllipticCurve([a,b]);
+P:=Random(E);
+k:=Random(n);
+while k eq 0 do
+k:=Random(n);
+end while;
+Q:=k*P;
+T:=PseudoAlea(E,P,Q);// appel fonction prog2
+tt:=AssociativeArray();  //tableau contenant la suite aléatoire
+for i in [1..100] do
+tt[i]:=T[i];
+end for;
+// On récupere les 2 valeurs tt1, tt2 qui vont en entrées de la fonction PseudoAleaAttaque
+tt1:=tt[1];
+tt2:=tt[2];
+
+//Appel de la fonction PseudoAleaAttaque
+NT:=PseudoAleaAttaque(E,P,k,tt1,tt2);
+t:=AssociativeArray();
+for i in [1..100] do
+t[i]:=NT[i];
+end for;
+
+print "this is NT";
+NT;

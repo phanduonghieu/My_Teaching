@@ -1,0 +1,98 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2019-2020}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+\title{ Master 2 Math - CRYPTIS\\[2mm]
+Examen Partiel - Cryptographie à clée secrète} % 
+
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+\begin{itemize}
+\item Duration 1h30.
+\item Manuscripts and documents are authorized.  Neighbour's documents are not authorized. 
+\item The use of any mobile terminal (e.g. phone) is strictly forbidden.
+\end{itemize}
+
+
+\section*{Problem 1}
+\section*{Problem 1.1: Hard-core}
+Suppose that there exits one-way functions. Prove that: for any function $h:\{0,1\}^* \to  \{0,1\} $, there exists an one-way function  $f : \{0,1\}^* \to  \{0,1\}^* $ such that  $h$ is not a hard-core predicate of $f$.
+\section*{Problem 1.2: One-way function}
+Given $f_1,f_2 : \{0,1\}^* \to  \{0,1\}^* $ two one-way functions. Determine whether the function $F$ defined as follows is one-way :
+\begin{enumerate} 
+\item $$F(x) = (f_1(x),f_1(x)\oplus f_2(x))$$
+\item $$F(x||y) = (f_1(f_2(x))\oplus y,f_2(f_1(y))\oplus x ),$$
+(where $|y| \leq |x| \leq |y|+1$, with $|x|$ is the size of $x$.)
+\end{enumerate}
+
+\section*{Problem 1.3: Pseudo-random generator }
+Given $G$ a pseudo-random generator with an expansion factor $l(n) = 2n$. Rewrite $G(s) = G_0(s)||G_1(s)$, with $|G_0(s)| = |G_1(s)|$ (i.e., $G_0(s)$ is the left half part of $G(s)$ and $G_1(s)$ is the left half part of $G(s)$).
+ Determine whether the functions $G'$ defined as follows are pseudo-random generators:
+\begin{enumerate} 
+\item $G'(s) = G_1(G_0(s)) ||G_0(G_1(s)$
+\item  $G'(s_1||s_2) = G_0(G_1(s_1\oplus 10)) ||G_1(G_0( s_1 \oplus s_2)) || s_1$ (where $|s_1| \leq |s_2| \leq |s_1|+1$)
+\end{enumerate}
+
+\section*{Problem 1: Modified Feistel construction}
+\begin{center}
+\includegraphics[scale=0.3]{Feistel_G.png}
+\end{center}
+\paragraph{Modified Feistel Structure.} We consider the following modified Feistel scheme of  4 wires: the $x_i$ and $y_i$ represent $m$ bits blocks. The size of the input and the output are then $4m$.
+\paragraph{Block cipher based on modified Feistel structure.} This scheme consists of $r$ rounds of the modified Feistel structure, we denote $f^s$ the function $f$ at round $s$, each function $f^s$ is computed with a sub-key.
+
+\paragraph{Questions:}
+\begin{enumerate}
+\item Show that this scheme is reversible and precise its inverse.
+\item Evaluate the security of 4-rounds scheme, supposing that all the functions $f^s$ are secure (i.e.,  pseudo-randoms functions with sub-keys are randomly chosen ).
+%{\em Indice: considérer la sortie ($y_1$).}
+\end{enumerate}
+
+\end{document}
+
+
+\section*{Problem 1: One-way function}
+\section*{Problem 1.1}
+Suppose there exits one-way functions. Prove that: for any function $h:\{0,1\}^* \to  \{0,1\} $, there exists an one-way function  $f : \{0,1\}^* \to  \{0,1\}^* $ such that  $h$ is not a hard-core predicate of $f$. 
+\section*{Problem 1.2}
+Given $f_1,f_2 : \{0,1\}^* \to  \{0,1\}^* $ two one-way functions. Determine whether the function $F$ defined as follows is one-way :
+\begin{enumerate} 
+\item $$F(x) = (f_1(x),f_1(x)\oplus f_2(x))$$
+\item $$F(x||y) = (f_1(f_2(x))\oplus y,f_2(f_1(y))\oplus x ),$$
+(où $|y| \leq |x| \leq |y|+1$)
+\end{enumerate}
+\section*{Problem 2: Pseudo-random generator}
+Given $G$ a pseudo-random generator with an expansion factor $l(n) = 2n$. Rewrite $G(s) = G_0(s)||G_1(s)$, with $|G_0(s)| = |G_1(s)|$.
+ Determine whether the functions $G'$ defined as follows are pseudo-random generators:
+\begin{enumerate} 
+\item $G'(s) = G_0(G_0(s\oplus 1)) ||G_0(G_1(s\oplus 10)) ||G_1(G_0(s\oplus 11))||G_1(G_1(s\oplus 100))$
+\item  $G'(s_1||s_2) = G_0(G_1(s_1)) ||G_1(G_0( s_1 \oplus s_2)) || s_1$ (où $|s_1| \leq |s_2| \leq |s_1|+1$)
+\end{enumerate}
+
+
+\end{document}

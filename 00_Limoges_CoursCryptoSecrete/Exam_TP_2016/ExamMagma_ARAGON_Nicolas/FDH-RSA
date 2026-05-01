@@ -1,0 +1,69 @@
+//On définit la fonction qui étant donné x et N, retourne (x + 1)^2 mod N
+Hachage := function(element, N)
+	element := element + 1;
+	element := Modexp(element, 2, N);
+	return element;
+end function;
+
+//On définit la fonction Sign qui étant donné x, d et N, renvoie la signature
+Sign := function(element, d, N)
+	//On hash d'abord et ensuite on met puissance d
+	signature := Modexp(Hachage(element, N), d, N);
+	return signature;
+end function;
+
+//On commence par construire les paramètres de RSA
+//Avec un N de l'ordre de 1024 bits
+p:=RandomPrime(512);
+q:=RandomPrime(512);
+
+n:=p*q;
+"n = ", n;
+
+phi:=(p-1)*(q-1);
+"phi(n) =", phi;
+
+e:=2^16+1;
+"e = ", e;
+
+d:=InverseMod(e, phi);
+"d = ", d;
+
+//On vérifie le bon fonctionnement de la signature :
+message := Random(n);
+
+//On signe m et on le vérifie avec l'exposant public e
+signature := Sign(message, d, n);
+
+verification := Modexp(signature, e, n);
+
+if verification eq Hachage(message, n) then
+	print "Signature valide";
+else
+	print "Signature invalide";
+end if;
+
+//Simulation d'une attaque
+//On fait le jeu UF-CMA
+//On construit le message cible comme étant (le carré d'un élément random) - 1
+//De cette manière on connait une racine carrée du message cible + 1
+x := Random(n);
+targetMessage := Modexp(x, 2, n) - 1;
+targetMessage := targetMessage mod n; //Gestion du cas où on atteindrait -1... Peu probable
+
+//On veut forger une signature
+//On sait qu'une signature de m = ((m + 1)^2)^d = (m + 1)^2d
+//On va signer x-1, afin d'obtenir x^2d. On note X cette valeur
+//On calcule ensuite X^2 = (x ^ 2) ^ 2d = (m + 1)^2d : une bonne signature de m
+
+signature := Sign(x - 1, d, n);
+forgedSignature := Modexp(signature, 2, n);
+
+//On vérifie cette signature
+
+verification := Modexp(forgedSignature, e, n);
+
+if verification eq Hachage(targetMessage, n) then
+	//FDH-RSA avec cette fonction de hachage n'est donc pas UF-CMA
+	print "Signature forgée valide";
+end if;

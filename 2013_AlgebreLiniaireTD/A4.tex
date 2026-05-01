@@ -1,0 +1,399 @@
+
+%----------------------------------------------------------------------
+% fichier A4.tex
+%
+% 15 juin 2004 : ajout des gros tildes et gros hat comme dans AMS font
+%----------------------------------------------------------------------
+
+\catcode`\@=11
+%\magnification=1200
+%\hsize=125mm \vsize=187mm
+%\hoffset=4mm \voffset=10mm
+\hsize=150 true mm
+\vsize=222 true mm
+\hoffset=4 true mm
+\voffset=10 true mm
+\pretolerance=500 \tolerance=1000 \brokenpenalty=5000
+
+\parindent=0pt
+
+% guillemets français
+%--------------------
+\def\og{\leavevmode\raise.3ex\hbox{$\scriptscriptstyle\langle\!\langle$}\kern2pt}
+\def\fg{\kern2pt\leavevmode\raise.3ex\hbox{$\scriptscriptstyle\,\rangle\!\rangle$}}
+
+% élève en petit son paramètre, utile pour n° par exemple
+%--------------------------------------------------------
+\def\up#1{\raise 1ex\hbox{\sevenrm#1}}
+
+% ajustement automatique des espaces autour des ponctuations
+%-----------------------------------------------------------
+\catcode`\;=\active
+\def;{\relax\ifhmode\ifdim\lastskip>\z@\unskip\fi\kern.15em\fi\string;}
+
+\catcode`\:=\active
+\def:{\relax\ifhmode\ifdim\lastskip>\z@\unskip\fi\penalty\@M\kern.15em%
+\fi\string:}
+
+\catcode`\!=\active
+\def!{\relax\ifhmode\ifdim\lastskip>\z@\unskip\fi\kern.15em\fi\string!}
+
+\catcode`\?=\active
+\def?{\relax\ifhmode\ifdim\lastskip>\z@\unskip\fi\kern.15em\fi\string?}
+
+% remplace le i par un i sans point en cas d'accent circonflexe ou de trêma
+\def\^#1{\if#1i{\accent"5E\i}\else{\accent"5E #1}\fi}
+\def\"#1{\if#1i{\accent"7F\i}\else{\accent"7F #1}\fi}
+
+\frenchspacing
+
+% les caractères accentués du clavier
+%------------------------------------
+\catcode`\é=\active\defé{\'e}\catcode`\É=\active\defÉ{\'E}\uccode`\é=`\É\lccode`\É=`\é
+\catcode`\ù=\active\defù{\`u}\catcode`\Ù=\active\defÙ{\`U}\uccode`\ù=`\Ù\lccode`\Ù=`\ù
+\catcode`\à=\active\defà{\`a}\catcode`\À=\active\defÀ{\`A}\uccode`\à=`\À\lccode`\À=`\à
+\catcode`\è=\active\defè{\`e}\catcode`\È=\active\defÈ{\`E}\uccode`\è=`\È\lccode`\È=`\è
+\catcode`\ç=\active\defç{\c c}\catcode`\Ç=\active\defÇ{\c C}\uccode`\ç=`\Ç\lccode`\Ç=`\ç
+\catcode`\î=\active\defî{\^i}\catcode`\Î=\active\defÎ{\^I}\uccode`\î=`\Î\lccode`\Î=`\î
+\catcode`\ï=\active\defï{\"i}\catcode`\Ï=\active\defÏ{\"I}\uccode`\ï=`\Ï\lccode`\Ï=`\ï
+\catcode`\ê=\active\defê{\^e}\catcode`\Ê=\active\defÊ{\^E}\uccode`\ê=`\Ê\lccode`\Ê=`\ê
+\catcode`\ë=\active\defë{\"e}\catcode`\Ë=\active\defË{\"E}\uccode`\ë=`\Ë\lccode`\Ë=`\ê
+\catcode`\ô=\active\defô{\^o}\catcode`\Ô=\active\defÔ{\^O}\uccode`\ô=`\Ô\lccode`\Ô=`\ô
+\catcode`\ö=\active\defö{\"o}\catcode`\Ö=\active\defÖ{\"O}\uccode`\ö=`\Ö\lccode`\Ö=`\ö
+\catcode`\â=\active\defâ{\^a}\catcode`\Â=\active\defÂ{\^A}\uccode`\â=`\Â\lccode`\Â=`\â
+\catcode`\ä=\active\defä{\"a}\catcode`\Ä=\active\defÄ{\"A}\uccode`\ä=`\Ä\lccode`\Ä=`\ä
+\catcode`\û=\active\defû{\^u}\catcode`\Û=\active\defÛ{\^U}\uccode`\û=`\Û\lccode`\Û=`\û
+\catcode`\ü=\active\defü{\"u}\catcode`\Ü=\active\defÜ{\"U}\uccode`\ü=`\Ü\lccode`\Ü=`\ü
+\catcode`\ñ=\active\defñ{\~n}\catcode`\Ñ=\active\defÑ{\~N}
+
+% le caractère euro
+%-----------------
+\font\eurofont=feymr10
+\catcode`\€=\active\def€{{\eurofont e}}
+\def\euro{\eurofont e}
+
+% quelques fontes supplémentaires
+%--------------------------------
+\font\sc=cmcsc10    % petites capitales
+
+%\def\setboxz@h{\setbox\z@\hbox}
+%\def\wdz@{\wd\z@}
+
+%\def\loadmsbm{%
+% \font@\tenmsb=msbm10 \font@\sevenmsb=msbm7 \font@\fivemsb=msbm5
+% \alloc@@8\fam\chardef\sixt@@n\msbfam
+% \textfont\msbfam=\tenmsb
+% \scriptfont\msbfam=\sevenmsb \scriptscriptfont\msbfam=\fivemsb
+% \global\let\loadmsbm\empty
+% }
+
+% définition de la fonte AMS \msb 
+\font\tenmsb=msbm10
+\font\sevenmsb=msbm7
+\font\fivemsb=msbm5
+\newfam\msbfam
+\def\msb{\fam\msbfam\tenmsb} % \msb is family 6
+\textfont\msbfam=\tenmsb \scriptfont\msbfam=\sevenmsb
+\scriptscriptfont\msbfam=\fivemsb
+
+
+% gros tildes et hat avec la fonte AMS
+%-------------------------------------
+\def\hexnumber@#1{\ifcase#1 0\or 1\or 2\or 3\or 4\or 5\or 6\or 7\or 8\or
+9\or A\or B\or C\or D\or E\or F\fi}
+
+\def\widehat#1{
+\setbox1=\hbox{$\m@th#1$}%
+\edef\next@{\ifdim\wd1>\tw@ em\hexnumber@\msbfam 5B \else 362\fi}%
+\mathaccent"0\next@{#1}%
+}
+
+\def\widetilde#1{%
+\setbox1=\hbox{$\m@th#1$}%
+\edef\next@{\ifdim\wd1>\tw@ em\hexnumber@\msbfam 5D\else 365\fi}%
+\mathaccent"0\next@{#1}%
+}
+
+% les lettres black board
+%------------------------
+\def\bbC{{\msb C}}
+\def\bbR{{\msb R}}
+\def\bbZ{{\msb Z}}
+\def\bbN{{\msb N}}
+\def\bbQ{{\msb Q}}
+\def\bbF{{\msb F}}
+
+% petit carré indiquant la fin d'une preuve
+%------------------------------------------
+\def\cqfd{\penalty 1000\unskip\kern 6pt
+\raise -2pt\hbox{\vrule\vbox to 10pt{\hrule width 4pt\vfill\hrule}\vrule}
+\penalty-1000
+\par}
+
+% quelques fonctions standards
+%-----------------------------
+\def\pgcd{\mathop{\rm pgcd}}
+\def\ppcm{\mathop{\rm ppcm}}
+\def\Card{\mathop{\rm Card}}
+\def\mod{\mathop{\rm mod}}
+\def\im{\mathop{\rm Im}}
+\def\rang{\mathop{\rm rang}}
+
+\def\legendre{\overwithdelims()}
+
+% Graphismes
+%------------
+
+\font\tenqc=lcircle10
+\font\tenln=line10
+
+\let\qc=\tenqc
+\let\lgn=\tenln
+
+% variables globales
+%********************
+
+\newdimen\unit\unit=1pt  % unité de longueur
+\newdimen\mpxp@s   % position x de multiput
+\newdimen\mpyp@s   % position y de multiput
+\newcount\mpc@unt  % compteur de boucle de multiput
+\newdimen\WIDTHLN    % largeur des lignes
+
+% \put(X,Y){Z}  place Z en coordonnées X,Y dans une \hbox
+\def\put(#1,#2)#3{\unskip\rlap{\kern#1\unit\raise#2\unit\hbox{#3}}}
+
+\def\multiput(#1,#2)(#3,#4)(#5)#6{%
+\unskip\ifnum#5>0\mpxp@s=#1\unit\mpyp@s=#2\unit\mpc@unt=#5%
+\loop\advance\mpc@unt-1\rlap{\kern\mpxp@s\raise\mpyp@s\hbox{#6}}%
+\advance\mpxp@s#3\unit\advance\mpyp@s#4\unit%
+\ifnum\mpc@unt>0\repeat\fi}
+
+% framebox(X,Y){Z}
+% dessine un rectangle de largeur X et de hauteur Y
+% avec Z écrit dans son centre
+\def\framebox(#1,#2)#3{%
+\dimen1=#2\unit%
+\divide\dimen1 by 2%
+\advance\dimen1 -.5ex%
+\setbox1=\hbox to#1\unit{\vrule height #2\unit\hfil%
+\raise\dimen1\hbox{#3}\hfil\vrule}%
+\setbox1=\vbox {\hrule\box1\hrule}%
+\hbox{\box1}%
+}
+
+% référence : TeXbook pp 389--390
+%*********************************
+\newcount\dir
+\newdimen\y
+\newdimen\W
+\newcount\n
+\newdimen\onept  % constante égale à 1 pt
+\onept=1pt
+\newif\ifvisible
+\newbox\NE\newbox\NW\newbox\SE\newbox\SW\newbox\NS\newbox\EW
+
+\def\radius(#1){%
+\W=#1\unit\n=\W\divide\n\onept%
+\ifnum\n>20\n=20\else\ifnum\n<2\n=2\fi\fi%
+\advance\n-1\divide\n2\multiply\n by 4%
+\setbox\SW=\hbox{\qc\char\n}\advance\n1%
+\setbox\NW=\hbox{\qc\char\n}\advance\n1%
+\setbox\NE=\hbox{\qc\char\n}\advance\n1%
+\setbox\SE=\hbox{\qc\char\n}%
+\W=\wd\SW%
+\setbox\EW=\hbox{\kern-\dp\SW\vrule height.4pt width\wd\SW}\wd\EW=\W%
+\setbox\NS=\hbox{\vrule height\ht\SW width.4pt depth\dp\SW}\wd\NS=\W}
+
+\radius(2)
+\def\g@uche{\ifcase\dir\dy+\NW\or\dx-\SW\or\dy-\SE\or\dx+\NE\dd-4\fi\dd+1}
+\def\@vant{\ifcase\dir\dx+\EW\or\dy+\NS\or\dx-\EW\or\dy-\NS\fi}
+\def\dr@ite{\ifcase\dir\dy-\SW\dd+4\or\dx+\SE\or\dy+\NE\or\dx-\NW\fi\dd-1}
+\def\b@ck{\ifcase\dir\kern-\W\dd+2\or\ey-\dd+2\or\kern\W\dd-2\or\ey+\dd-2\fi}
+
+\def\dd#1#2{\global\advance\dir#1#2 }
+\def\dx#1#2{\ifvisible\raise\y\copy#2\if#1-\kern-2\W\fi\else\kern#1\W\fi}
+\def\dy#1#2{\ifvisible\raise\y\copy#2\kern-\W\fi\global\advance\y#1\W}
+\def\ey#1{\global\advance\y#1\W}
+\def\path#1{\let\L=\g@uche\let\S=\@vant
+\let\R=\dr@ite\let\B=\b@ck
+\let\PD=\visibletrue\let\PU\visiblefalse\kern.5\W\hbox{\PD\dir=0\y=0pt#1}}
+%\catcode`\ =10\endlinechar=`\^^M
+
+% cercle et disque
+\def\@dorc#1#2{\W#1\unit\n\W\divide\n\onept%
+\ifnum\n<0\n0\else\ifnum\n>15\n15\fi\fi\advance\n#2\hbox{\qc\char\n}}
+\def\circle(#1){\@dorc{#1}{95}}
+\def\disk(#1){\@dorc{#1}{111}}
+
+% lignes penchées
+
+\newdimen\mind   % petite dimension
+\newdimen\maxd   % grande dimension
+\newdimen\x      % absisse
+\newdimen\dxl    % déplacement en x et y
+\newdimen\dyl
+\newdimen\x@bs\newdimen\y@bs  % valeurs absolues de x et y
+\newcount\slope     % numéro de pente -1..11
+\newcount\ra
+\newbox\albox % boîte qui contient le morceau de ligne
+\newdimen\wlb
+\newdimen\hlb
+
+% calcule la pente et ajuste la petite dimension
+\def\getarslope{\ra=\mind
+\multiply\ra60
+\divide\ra\maxd
+\ifnum\ra<25\ifnum\ra<18\ifnum\ra<7
+\slope=12\mind=0pt
+\else\slope=0\mind=\maxd\divide\mind4\fi
+\else\slope=1\mind=\maxd\divide\mind3\fi
+\else\ifnum\ra<43\ifnum\ra<35
+\slope=2\mind=\maxd\divide\mind2
+\else\slope=3\mind=\maxd\multiply\mind2\divide\mind3\fi
+\else\ifnum\ra<53\slope=4\mind=\maxd\multiply\mind3\divide\mind4
+\else\slope=5\mind=\maxd\fi\fi\fi}
+
+\def\getlnslope{\ra=\mind
+\multiply\ra by60
+\divide\ra by\maxd
+\ifnum\ra<27\ifnum\ra<14\ifnum\ra<11\ifnum\ra<5\slope=12\mind=0pt
+\else\slope=6\mind=\maxd\divide\mind6\fi
+\else\slope=7\mind=\maxd\divide\mind5\fi\else\ifnum\ra<18
+\ifnum\ra<22\slope=0\mind=\maxd\divide\mind4
+\else\slope=1\mind=\maxd\divide\mind3\fi
+\else\slope=8\mind=\maxd\multiply\mind2\divide\mind5\fi\fi\else
+\ifnum\ra<43\ifnum\ra<38\ifnum\ra<33\slope=2\mind=\maxd\divide\mind2
+\else\slope=9\mind=\maxd\multiply\mind3\divide\mind5\fi
+\else\slope=3\mind=\maxd\multiply\mind2\divide\mind3\fi\else
+\ifnum\ra<49\ifnum\ra<47\slope=4\mind=\maxd\multiply\mind3\divide\mind4
+\else\slope=10\mind=\maxd\multiply\mind4\divide\mind5\fi
+\else\ifnum\ra<56\slope=11\mind=\maxd\multiply\mind5\divide\mind6
+\else\slope=5\mind=\maxd\fi\fi\fi\fi}
+
+
+%  \getlinebox
+%
+\def\getlinebox{%
+\ra=\ifdim\x@bs>\y@bs
+\ifcase\slope24\or16\or8\or17\or26\or0\or40\or32\or33\or34\or35\or44\fi
+\else\ifcase\slope3\or2\or1\or10\or19\or0\or5\or4\or12\or20\or28\or37\fi
+\fi\ifdim\y<0pt\ifdim\x>0pt\advance\ra64\fi%
+\else\ifdim\x<0pt\advance\ra64\fi\fi%
+\setbox\albox\hbox{\lgn\char\ra}\wlb=\wd\albox\hlb=\ht\albox}
+
+\def\getarrowbox{%
+\ra=\ifdim\x>0pt\ifdim\y>0pt
+\ifdim\x@bs<\y@bs
+\ifcase\slope23\or14\or21\or30\or55\or18\fi
+\else\ifcase\slope58\or49\or42\or51\or62\or18\fi\fi
+\else
+\ifdim\x@bs<\y@bs
+\ifcase\slope87\or78\or85\or94\or119\or82\fi
+\else\ifcase\slope122\or113\or106\or115\or126\or82\fi\fi
+\fi\else\ifdim\y>0pt
+\ifdim\x@bs<\y@bs
+\ifcase\slope79\or77\or75\or93\or111\or73\fi
+\else\ifcase\slope121\or105\or89\or107\or125\or73\fi\fi
+\else
+\ifdim\x@bs<\y@bs
+\ifcase\slope15\or13\or11\or29\or47\or9\fi
+\else\ifcase\slope57\or41\or25\or43\or61\or9\fi\fi
+\fi\fi%
+\setbox\albox\hbox{\lgn\char\ra}}
+
+\def\drawline{%
+\ifdim\y<0pt\dyl=\hlb\else\dyl=0pt\fi
+\ifdim\x<0pt\def\back{\kern-\wlb}\else\let\back\relax\fi
+\n=\x@bs
+\ifdim\y>0pt\global\let\upordown\raise\else\let\upordown\lower\fi
+% nombre de caractères entiers
+\divide\n\wlb
+% dimension résiduelle
+\dxl=\wlb\multiply\dxl\n
+\advance\dxl-\x@bs
+\ifnum\n>0
+\unskip
+\loop\back\upordown\dyl\copy\albox\back\advance\dyl\hlb
+\advance\n-1
+\ifnum\n>0\repeat
+\fi
+% dernier caractère correctif
+\ifdim\dxl<0pt\advance\dxl\wlb\dyl=\y@bs%
+\ifdim\y>0pt\advance\dyl-\hlb\fi%
+\ifdim\x<0pt\dxl=-\dxl\fi%
+\kern-\dxl\back\upordown\dyl\box\albox\back\fi}
+
+\def\initlnpar{% initialisation des paramètres
+% calcul des valeurs absolues
+\x@bs=\ifdim\x<0pt-\x\else\x\fi
+\y@bs=\ifdim\y<0pt-\y\else\y\fi
+% calcul des plus petites et plus grandes dimensions
+\ifdim\x@bs>\y@bs\maxd=\x@bs\mind=\y@bs\else\maxd=\y@bs\mind=\x@bs\fi}
+
+\def\updatelnpar{%
+% nouvelle valeurs de \x@bs et\y@bs
+\ifdim\x@bs>\y@bs\y@bs=\mind\else\x@bs=\mind\fi
+% nouvelles valeurs de \x et \y
+\ifdim\x<0pt\x=-\x@bs\else\x=\x@bs\fi
+\ifdim\y<0pt\y=-\y@bs\else\y=\y@bs\fi}
+
+\def\rule(#1,#2){%
+\x#1\unit
+\y#2\unit
+\initlnpar
+\getlnslope
+\updatelnpar
+\ifnum\slope=12
+\ifdim\x@bs>\y@bs % horizontal
+\ifdim\x<0pt\kern\x\fi
+\hbox{\vrule width\x@bs height.2pt depth.2pt}
+\else         % vertical
+\ifdim\y>0pt
+\kern-0.2pt\hbox{\vrule width .4pt depth0pt height\y@bs}
+\else
+\kern-0.2pt\hbox{\vrule width .4pt height0pt depth\y@bs}
+\fi\fi
+\else\getlinebox\hbox{\drawline}
+\fi
+}
+
+\def\arrow(#1,#2){%
+\x#1\unit\y#2\unit%
+\initlnpar\getarslope\updatelnpar%
+\ifnum\slope=12%
+\ifdim\x@bs>\y@bs%  horizontal
+\ifdim\x<0pt%          gauche
+\kern\x\hbox{\vrule width\x@bs height.2pt depth.2pt}%
+\kern\x\hbox{\lgn\char'33}%
+\else%                 droite
+\hbox{\vrule width\x@bs height.2pt depth.2pt}%
+\hbox to0pt{\hss\lgn\char'55}%
+\fi\else\ifdim\y>0pt%     haut
+\kern-0.2pt\hbox{\vrule width .4pt depth0pt height\y@bs}%
+\setbox\albox\hbox{\lgn\char'66}%
+\advance\y@bs-\ht\albox\raise\y@bs\box\albox%
+\else%                 bas
+\kern-0.2pt\hbox{\vrule width .4pt height0pt depth\y@bs}%
+\lower\y@bs\hbox{\lgn\char'77}%
+\fi\fi\else%    penché
+\getlinebox\drawline%
+\getarrowbox\ifdim\y>0pt\advance\y-\hlb\fi%
+\ifdim\x>0pt\kern-\wlb\fi%
+\raise\y\box\albox\fi}%
+
+
+% une macro pour écrire les algorithmes
+%======================================
+\def\program{\def\<##1>{{\bf ##1}}%
+\cleartabs
+\def\[##1]{{\it ##1}}%
+\catcode`\;=\active\def;{\unskip\kern2pt\string;\kern3pt}%
+\let\=\leftarrow
+\let\ \qquad
+\parindent=0pt}
+
+
+
+\catcode`\@=12
+
+% fin du fichier A4.tex

@@ -1,0 +1,2874 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>
+			Algorithmique
+		</title>
+		<meta name="description" content="Introduction à l'Algorithmique">
+		<meta name="author" content="G.Gilet (d'après F.Mora)">
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+		<link rel="stylesheet" href="css/reveal.min.css" type="text/css">
+		<link rel="stylesheet" href="css/theme/algorithmique.css" id="theme" type="text/css">
+		<!-- For syntax highlighting -->
+		<link rel="stylesheet" href="lib/css/zenburn.css" type="text/css">
+		<!-- If the query includes 'print-pdf', use the PDF print sheet -->
+		
+
+
+		<script type="text/javascript">
+	document.write( '<link rel="stylesheet" href="css/print/' + ( window.location.search.match( /print-pdf/gi ) ? 'pdf' : 'paper' ) + '.css" type="text/css" media="print">' );
+		</script>
+		<script src="./js/processing.js"></script>
+		<!--[if lt IE 9]>
+		<script src="lib/js/html5shiv.js"></script>
+		<![endif]-->
+	</head>
+	<body>
+		<div class="reveal">
+		
+		<img width=auto height="50" src="./lib/logo/fst_cmjn.png" alt="Logo FST">
+
+		<div class="slides">
+				<section data-background="#4d7e65">
+					<h1>
+						Algorithmique
+					</h1>
+					<h3>
+						Introduction et concepts élémentaires
+					</h3>
+					<br><br>
+					<h5>
+						Faculté des sciences  
+					</h5>
+				</section>
+		
+
+				<section data-background="#4d7e65" data-section="Bases de l'Algorithmique" data-subsection="Introduction">
+					<ol>
+						<li><strong>Bases de l'Algorithmique</strong>
+							<ul>
+								<li><strong>Introduction</strong></li>
+								<li>Types, variables et opérateurs</li>
+								<li>Instructions structurées</li>
+							</ul>
+						<br>
+						</li>
+						<li>Les tableaux
+							<ul>
+								<li>Tableaux unidimensionnels
+								</li>
+								<li>Tableaux bidimensionnels
+								</li>
+							</ul><br>
+						</li>
+						<li>Les fonctions
+							
+						</li>
+					</ol>
+				</section>
+				<section class="future stack" style="top: 0px; display: block;" data-background="#4d7e65" hidden="">
+					<section style="top: -313.5px; display: block;" data-section="Bases de l'Algorithmique" data-subsection="Introduction">
+						<h2>
+							Qu'est-ce qu'un algorithme ?
+						</h2>
+
+						<p>
+							Un algorithme est une suite d’actions exécutées en un temps fini.
+ Ces actions s’appliquent à des données pour les transformer et/ou créer
+ de nouvelles données.
+						</p>
+
+
+						<br>
+						<p>Processus systématique de résolution d'un problème
+							</p><br>
+							<p>C'est une suite <strong>finie</strong> et <strong>non-ambiguë</strong> d'opérations
+							</p><br>
+
+						<p>
+							Les données auxquelles s’appliquent un algorithme forment l'<b>entrée</b> de l’algorithme.
+						</p><br>
+						<p>
+							Les données produites par un algorithme forment la <b>sortie</b> de l’algorithme.
+						</p>
+					</section>
+
+					<section style="top: -212px; display: block;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Introduction">
+						<h2>
+							Pour donner une image...
+						</h2><strong>La recette du gâteau au chocolat</strong><br>
+						<br>
+						<ul>
+							<li>De quels ingrédients avez-vous besoin ?
+							</li>
+							<li>Comment s'y prendre ?
+							</li>
+							<li>Que veux-t-on obtenir au final ?
+							</li>							
+						</ul>
+					</section>
+					
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Introduction">
+						<h2>
+							Pour donner une image...
+						</h2><strong>La recette formalisée en algorithme</strong><br>
+						<br>
+						<ul>
+							<li>
+								<strong>entrée :</strong> oeufs, farine, yaourts, chocolat, sucre, beurre...
+							</li>
+							<li>
+								<strong>sortie :</strong> un beau gâteau au chocolat
+							</li>
+							<li>
+								<strong>algorithme :</strong> les instructions qui permettent de transformer les ingrédients (entrée) en gâteau au chocolat (sortie)
+							</li>
+						</ul>
+					</section>
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Introduction">
+						<h2>
+							L'algorithmique en informatique
+						</h2>
+						<p>
+							Un algorithme est là pour résoudre un problème.
+						</p>
+						<p>
+							Plus précisément, il va permettre à la machine de le résoudre !<br>
+							<small>Note : il peut y avoir plusieurs solutions pour atteindre le même résultat</small>
+						</p>
+						
+						<br>
+						<strong class="fragment">Concevoir un algorithme pour résoudre un problème</strong><br>
+						<br>
+						<ul>
+							<li class="fragment">l'énoncé du problème identifie les données en entrée et celles attendues en sortie
+							</li>
+							<li class="fragment">concevoir un algorithme c'est trouver les étapes pour obtenir la sortie à partir de l'entrée
+							</li>
+							<li class="fragment">...et ceci de manière <strong>infaillible</strong> !
+							</li>
+
+						</ul>
+					</section>
+
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Introduction">
+						<h2>
+							L'algorithmique en informatique
+						</h2><strong>Exemple élémentaire</strong>
+						<p>
+							Etant donné un triangle de dimensions a, b, c. Ce triangle est-il rectangle sachant que c est le plus grand côté ?
+						</p>
+						<ul>
+							<li>entrée : 3 nombres réels désignés par <em>a, b, c</em>
+							</li>
+							<li>sortie : 2 réponses possibles, "c'est un triangle rectangle" ou "ce n'est pas un triangle rectangle"
+							</li>
+							<li>l'algorithme :
+							</li>
+							<li style="list-style: none; display: inline">
+								<ol>
+									<li>calculer <em>toto = a<small>2</small> + b<small>2</small></em>
+									</li>
+									<li>calculer <em>tutu = c<small>2</small></em>
+									</li>
+									<li>si <em>toto</em> est égal à <em>tutu</em>, répondre "c'est un triangle rectangle"
+									</li>
+									<li>sinon répondre "ce n'est pas un triangle rectangle"
+									</li>
+								</ol>
+							</li>
+						</ul>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Introduction">
+						<h2>
+							Définition informelle
+						</h2>
+						<p>
+							L'algorithmique est un ensemble de concepts qui permettent de décrire un raisonnement de sorte à le rendre reproductible par tous et surtout par une machine
+						</p><br>
+						<strong>Quels concepts ?</strong><br>
+						<br>
+						<ul>
+							<li>les concepts permettant la représentation des données la mémoire d'un ordinateur
+							</li>
+							<li>les concepts permettant de donner des instructions, des ordres à un ordinateur
+							</li>
+						</ul>
+					</section>
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Introduction">
+						<h2>
+							L'algorithmique c'est puissant
+						</h2>
+						<p>
+							Le nombre de concepts à connaître n'est pas très important
+						</p><br>
+						<ul>
+							<li>types, variables, opérateurs...
+							</li>
+							<li>instructions structurées, données structurées
+							</li>
+							<li>fonctions...
+							</li>
+						</ul><br>
+						<br>
+						<p>
+							Et pourtant en les combinant, on peut décrire des raisonnements très complexes.
+						</p>
+					</section>
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Introduction">
+						<h2>
+							L'algorithmique est mère de tous les langages de programmation
+						</h2>
+						<p>
+							C, C++, Java, Javascript, PHP, Python, Perl, C#, Processing... Tous les langages mettent en oeuvre les concepts de l'algorithmique.
+						</p><br>
+						<p>
+							L'algorithme permet de décrire des raisonnements. Les langages permettent de les programmer sur machine.
+						</p><br>
+						<strong>Réfléchir avant d'agir</strong><br>
+						<p>
+							La conception d'un algorithme précède toujours sa programmation sur machine ! Ne jamais vouloir faire les deux à la fois !
+						</p>
+					</section>
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Introduction">
+						<h2>
+							Dans ce cours, nous utiliserons Processing
+						</h2>
+						<p>C'est différent de Scratch</p>
+						<p>C'est un langage typé base sur Java</p>
+						<p>Il permet d'interagir avec un ecran, clavier...</p>
+						<div>
+					 		<canvas data-processing-sources="./pde/example1.pde"></canvas>
+						</div>
+
+						
+							<li>Bien connaître l'algorithmique et un langage donné permet d'aborder sans problème n'importe quel autre langage de programmation
+							</li>
+						
+					</section>
+
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Introduction">
+						<h2>
+							 Un exemple en Processing
+						</h2>
+						<div class="columnleft">
+						
+						<img width="94%" src="./img/AlgoScratch.png" >
+						
+						</div>
+						<div class="columnright">
+						<pre><code data-trim="" class="java">
+void setup()
+{
+ 	int a = random(1,10);
+ 	int b = random(1,10);
+ 	int reponse;
+ 	println("Quel est le résultat ?");
+ 	reponse = askInteger();
+ 	if (a*b == reponse)
+ 	    println("Gagné");
+ 	else
+ 	{
+ 	     println("Perdu, la réponse était");
+ 	     println(a*b);
+ 	}
+}
+						</code></pre>
+						</div>			
+
+									
+					</section>
+
+							<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Introduction">
+						<h2>
+							Conseils et conventions
+						</h2>
+						<ul>
+							<li> Définir precisément le problème
+							</li>
+							
+							<li>Déterminer une méthode de résolution et choisir une représentation des données
+							</li>
+							<li>Etre méthodique et rigoureux (la machine ne comprend pas les approximations)
+							</li>
+
+
+							<li style="list-style: none">
+								<br>
+							</li>
+
+						</ul>
+							<li>Peu de choses a apprendre, <strong> beaucoup </strong> de pratique 
+							</li>
+						
+					</section>		
+
+
+
+
+
+
+
+
+
+
+				</section><!-- fin introduction -->
+				<section class="future" style="top: -300.5px; display: block;" data-background="#8c4738" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs" hidden="">
+					<ol>
+						<li><strong>Bases de l'Algorithmique</strong>
+							<ul>
+								<li>Introduction
+								</li>
+								<li><strong>Types, variables et opérateurs</strong>
+								</li>
+								<li>Instructions structurées
+								</li>
+							</ul><br>
+						</li>
+						
+						<li>Les tableaux
+							<ul>
+								<li>Tableaux unidimensionnels
+								</li>
+								<li>Tableaux bidimensionnels
+								</li>
+							</ul><br>
+						</li>
+						<li>Les fonctions
+							
+						</li>
+					</ol>
+				</section>
+				<section class="future stack" style="top: -20px; display: none;" data-background="#8c4738" hidden="">
+					<section style="top: -20px; display: none;" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>
+							Les types de données
+						</h2><strong>Un algorithme manipule des données</strong>
+						<ul>
+							<li>qui peuvent être simples : un nombre, un caractère...
+							</li>
+							<li>ou plus complexes : une image, un son, des personnes...
+							</li>
+						</ul><br>
+						<br>
+						<strong class="fragment">Mais sur une machine...</strong>
+						<ul class="fragment">
+							<li>Où peut-on écrire des données ?
+							</li>
+							<li>Que peut-on lire/écrire sur ces supports ?
+							</li>
+						</ul>
+					</section>
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>
+							Un problème de représentation
+						</h2>
+						<p>
+							Comment représenter (écrire ou lire) un nombre, une image, etc... sur un support qui est une succession de 0 et de 1 ?
+						</p><br>
+						<p class="fragment">
+							Impossible de raisonner au niveau du support physique ! Il faut 
+se placer à un niveau d'abstraction supérieur grâce à la notion de <strong>type</strong>.
+						</p>
+					</section>
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>
+							Qu'est-ce qu'un type ?
+						</h2><strong>Définition</strong>
+						<p>
+							Un type permet d'identifier la nature d'une donnée. Par exemple s'il s'agit d'un entier ou bien d'un caractère etc...
+						</p><br>
+						<strong class="fragment">Pourquoi est-ce important pour nous ?</strong>
+						<p class="fragment">
+							Vous préférez raisonner sur des entiers, des lettres... ou bien directement avec leur équivalent binaire ?
+						</p><br>
+						<strong class="fragment">Pourquoi est-ce important pour la machine ?</strong>
+						<p class="fragment">
+							A partir du type d'une donnée, la machine sera capable de définir l'espace mémoire qui lui est nécessaire ainsi que son code binaire
+						</p>
+
+					</section>
+					
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Les types élémentaires de données</h2>
+						<p><strong>int</strong> : le type entier (integer)<br>
+							Il indique que la donnée manipulée est un chiffre ou un nombre entier. Par exemple <strong>1, 123, -2, -44</strong></p><br>
+						<p class="fragment"><strong>float, double</strong> : le type nombre réel (floating number)<br>
+							Il indique que la donnée manipulée est un nombre réel. Par exemple <strong>2.6, -5.9, 1024.0</strong><br><small>Note
+ : la différence entre float et double réside dans le nombre de chiffres
+ représentables après la virgule. Les nombres de type double sont plus 
+précis mais prennent aussi plus de place en mémoire (le double en 
+général) </small></p>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Les types élémentaires de données</h2>
+						<p><strong>boolean</strong> : le type booléen<br>
+							Il désigne une donnée à 2 valeurs possibles : <strong>true</strong> ou <strong>false</strong></p><br>
+						<p class="fragment"><strong>char</strong> : le type caractère<br>
+							Il indique que la donnée manipulée est une lettre ou un symbole. Par exemple <strong>'a', 'A', 'b', 'B', ... 'y', 'Y', 'z', 'Z'</strong> sont des caractères. <strong>':', '?', '$'</strong>... le sont aussi.<br>
+							 Un caractère s'écrit toujours en utilisant des guillemets simples. <strong>Attention</strong> à ne pas confondre le chiffre 9 par exemple, avec le caractère '9' !</p>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Les types (moins) élémentaires de données</h2>
+						<p><strong>String</strong> : le type chaîne de caractères<br>
+							Il indique que la donnée manipulée est une suite de caractères. Donc un mot, une phrase ou un texte.<br>
+							Par exemple <strong>"Algorithmique", "Info1"</strong> sont des chaînes de caractères. Mais aussi <strong>""</strong> qui est la chaîne de caractères vide.<br><br>
+							Une chaîne de caractères s'écrit toujours entre guillemets doubles. <strong>Attention</strong> à ne pas confondre la chaîne "123.4" avec le nombre réel 123.4 par exemple !</p>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Les types c'est pratique,<br> mais insuffisant</h2>
+						<p>Un type permet d'identifier la nature d'une donnée. Pour autant il ne permet pas de désigner une donnée en elle même !</p><br>
+						<p>Par exemple les nombres 28 et 62 ne sont pas distingable par leur type : ce sont tous les deux des entiers.</p><br>
+						<p>Comment manipuler une donnée si on ne sait pas l'identifier ? C'est là qu'intervient la notion de variable...</p>
+					</section>
+				</section>
+				<!-- fin type de données -->
+
+				<section class="future stack" style="top: -20px; display: none;" data-background="#8c4738" hidden="">
+					<section style="top: -20px; display: none;" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Les variables</h2>
+
+						<strong>Qu'est-ce donc ?</strong>
+
+						<ul>
+							<li>une variable permet de stocker une donnée</li>
+							<li>elle possède un nom utilisé pour désigné la donnée contenue</li>
+							<li>elle possède un type et ne peut contenir que des données de ce type<br>
+								</li>
+							<li>au cours du temps une variable peut recevoir des données différentes<br>
+								<small>Note : tant qu'elles sont du même type que la variable !</small></li>
+						</ul>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>L'image de la boîte</h2>
+						<p>Une variable peut être comparée à une boîte dans laquelle on range des affaires (des données)</p><br>
+						<p>Chaque boîte est étiquettée (le nom de la variable)</p><br>
+						<p>Chaque boîte possède une forme qui lui permet uniquement de recevoir des données de cette forme (même type)</p>
+
+						<p class="fragment"> <strong>Attention</strong>, en Scratch, les variables n'ont pas de type. En Processing, les types sont indispensables !</p>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Déclaration et affectation<br> de variables</h2>
+						<p>Dans un programme, un algorithme, on passe son temps à jongler 
+avec des variables pour utiliser des données issues du disque, d'une 
+saisie au clavier... ou stocker de nouvelles données que l'on aura 
+calculées.</p><br>
+						<p>Ce n'est possible qu'en utilisant des variables</p><br>
+						<p>Et pour utiliser une variable, il faudra observer 2 étapes : </p>
+							<ol>
+								<li>Déclarer la variable</li>
+								<li>Affecter la variable</li>
+							</ol>
+						
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Déclaration d'une variable</h2>
+
+						<p>Déclarer une variable c'est lui donner un nom et indiquer son type.</p><br>
+						<p>C'est son "acte de naissance", vouloir utiliser une variable 
+non déclarée c'est vouloir utiliser quelque chose qui n'existe pas !</p><br>
+						<strong>Côté machine</strong>
+						<p>En déclarant une variable, vous commandez à la machine de 
+réserver un espace mémoire adéquat pour stocker une donnée du type 
+choisi. Vous lui dites aussi que vous ferez référence à cette donnée par
+ le nom de la variable.</p>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Déclaration d'une variable en Processing </h2>
+						<ol>
+							<li>indiquer son type</li>
+							<li>puis son nom</li>
+						</ol>
+<pre><code data-trim="" class="lang-c">
+// Déclaration d'une variable de type entier et nommée alpha
+int alpha;
+
+// Déclaration d'une variable de type caractère et nommée lettre
+char lettre;
+
+// Déclaration d'une variable de type réel et nommée nombre
+float nombre;
+
+// Déclaration d'une variable de type booléen et nommée ouinon
+boolean ouinon;
+</code></pre>
+						
+						<div class="notes"><p>Notons au passage :</p>
+							<ul>
+								<li>le point-virgule : il marque la fin de toute instruction. Et la déclaration d'une variable en est une.</li>
+								<li> le double slash // : Il indique un commentaire sur une 
+seule ligne. Un commentaire sera ignoré par la machine. Il est là pour 
+expliquer le code, l'algorithme, aux personnes qui auront à lire ou 
+relire ce code.</li>
+							</ul>
+					   </div>
+					</section>
+
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Du coté de la machine</h2>
+
+						<div class ="columnleft">
+						<p>En pratique, déclarer une variable revient à réserver de l'espace en mémoire</p><br>
+						<p>La machine "interprete" la variable en une adresse mémoire</p>
+						<p>Le type de la variable indique comment lire et dechiffrer les 0 et les 1</p><br>
+						</div>
+						<div class="columnright">
+						<img width ="95%" src ="./img/machine.png">
+						</div>
+						
+					</section>
+
+
+
+
+
+
+
+
+
+
+
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Affectation d'une variable</h2>
+						
+						<p>Après sa déclaration, une variable est une "boîte vide", elle ne contient pas de valeur.</p><br>
+
+						<p>Pire elle peut contenir n'importe quoi, selon ce qui se 
+trouvait avant dans la zone mémoire réservée par la machine pour la 
+variable.</p><br>
+
+						<p>Affecter une variable c'est y stocker une valeur, tout 
+simplement. On parle d'initialisation pour la première valeur affectée à
+ une variable. <strong>Toujours</strong> initialiser ses variables.</p>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Affectation d'une variable en Processing</h2>
+<pre><code data-trim="" class="lang-c">
+// Déclaration d'une variable de type entier et nommée alpha
+int alpha;
+// Initialisation de la variable alpha avec le nombre 18
+alpha = 18;
+// Déclaration d'une variable de type caractère et nommée lettre
+char lettre;
+// Initialisation de la variable lettre avec le caractère 'z'
+lettre = 'z';</code></pre>
+
+<pre><code data-trim="" class="lang-c">
+// Autre syntaxe possible, plus concise mais totalement équivalente
+/* Déclaration d'une variable de type entier
+   et nommée alpha et initialisée à 18 */
+int alpha = 18;
+/* Déclaration d'une variable de type caractère 
+   et nommée lettre et initialisée à 'z' */
+char lettre = 'z';</code></pre>		
+						<div class="notes"><p>Notons au passage :	</p>
+							<ul>
+								<li> /* ... */ : Il indique un commentaire sur une ou plusieurs lignes. Comme tout commentaire, il sera ignoré par la machine.</li>
+							</ul>
+						</div>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Affectation par recopie</h2>
+						<p>Le contenu d'une variable peut être aussi recopié dans une autre.</p>
+<pre><code data-trim="" class="lang-c">
+// Déclaration des variables
+int toto;      // toto, variable de type entier et non initialisée
+int tutu = 123;// tutu, variable de type entier initialisée à 123
+
+// Corps du programme
+toto = tutu;   // recopie du contenu de tutu dans toto
+println(toto) ;// affiche le contenu de toto sur la sortie standard</code></pre>
+
+		   				<div class="notes"><p>Notons au passage :</p>	
+							<ul>
+								<li> la structure d'un programme : prenez l'habitude de déclarer
+ d'abord toutes les variables utiles à votre programme. Ensuite viennent
+ les instructions à proprement parler : le corps du programme.</li>
+
+								<li> println() : Il s'agit de l'instruction  
+commandant à la machine d'afficher textuellement à l'écran le contenu de
+ la variable donnée entre parenthèses . Equivalent a <img width=auto height="50" src="./img/Dire.png" alt="Dire"></li>
+
+								
+							</ul>
+					    </div>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Affecter le résultat<br> d'une expression</h2>
+						<p>Une expression est le plus souvent un calcul dont le résultat 
+peut être affecté à une variable. C'est même très souhaitable si on veut
+ en garder la trace !</p>
+<pre><code data-trim="" class="java">
+// Déclaration des variables
+int toto;      // toto, variable de type entier et non initialisée
+
+
+// Instructions du programme
+toto = 12 + 3; // toto est initialisé à 15</code></pre>
+
+						<div class="notes"><p>Notons au passage :</p>	
+							<ul>
+								<li> la machine évaluera d'abord l'expression 12+3, puis affectera le résultat à toto.</li>
+								<li> de manière générale, la machine évalue toujours en premier 
+le terme de droite (ici 12+3) avant d'affecter le résultat au terme de 
+gauche (ici toto)</li>
+								<li> attention à la cohérence des types ! Que dire de l'exemple ci-dessus si toto était de type booleén ?</li>
+							</ul>
+					    </div>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Erreurs :<br>Les grands classiques</h2>
+						<strong>Confondre le nom d'une variable avec sa valeur</strong>
+<pre><code data-trim="" class="lang-c">
+// Déclaration des variables
+char o;       // o, variable de type caractère et non initialisée
+String mot;   // mot, variable de type chaîne et non initialisée
+
+
+// Instructions du programme
+o = 'o';// la variable o est initialisée avec le caractère 'o'
+mot = "mot";// la variable mot est initalisée avec la chaîne "mot"</code></pre>
+
+						<div class="notes"><p>Moralité :</p>	
+							<ul>
+								<li>n'ajoutez pas à la confusion, choisissez intelligemment les noms de vos variables.</li>
+								<li>le nom d'une variable doit autant que possible évoquer l'usage qu'on lui réserve.</li>
+							</ul>
+					    </div>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Interagir avec le monde exterieur</h2>
+						<strong>Afficher des données</strong>
+<pre><code data-trim="" class="Java objectivec">
+// Déclaration des variables
+int a = 12;       // a, variable de type entier initialisée a 12
+println(a);   // Affiche vers la sortie le contenu de la variable a et revient à la ligne</code></pre>
+
+<div class="notes"><p>Notes :</p>	
+							<ul>
+							<li><img width=auto height="50" src="./img/Dire.png" alt="Dire"></li>
+								<li>println() est l'instruction commandant à la machine d'afficher textuellement à l'écran l'expression donnée entre parenthèses (ici, le contenu de la variable a).</li>
+								<li>print représente la sortie standard (ici une ligne en bas de l'écran)</li>
+								<li>println matérialise l'affichage du contenu, puis un retour à la ligne</li>
+								<li>Plusieurs expressions, séparées par des + peuvent s'enchainer sur une même ligne, entre parenthèses.</li>								
+							</ul>
+					    </div>
+					    <br>
+					   
+
+
+					</section>	
+				<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Interagir avec le monde exterieur</h2>
+						<strong>Afficher des données sur l'écran</strong>
+<pre><code data-trim="" class="Java objectivec">
+// Déclaration des variables
+String message = "Hello World";       // Une chaine de caractère contenant le message a afficher
+text(message, width/2, height/2);   // Affiche sur l'écran le texte aux coordonnées choisies</code></pre>
+					    <div>
+					 		<canvas data-processing-sources="./pde/Afficher.pde"></canvas>
+						</div>
+						<div class="notes"><p>Notes :</p>	
+							<ul>
+							<li><img width=auto height="50" src="./img/Dire.png" alt="Dire"></li>
+								<li>Processing permet d'utiliser des fenetres de taille variable</li>
+								<li><strong>width</strong> et <strong>height</strong> sont des variables qui contiennent les dimensions</li>
+								<li>Processing permet également d'afficher des objets géométriques</li>
+															
+							</ul>
+					    </div>
+					   
+
+
+					</section>	
+<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Interagir avec le monde exterieur</h2>
+						<strong>Recevoir des données</strong>
+<pre><code data-trim="" class="Java objectivec">
+// Déclaration des variables
+int a ;       // a, variable de type entier non initialisée
+println("Entrez la valeur de a ");   // Affiche vers la sortie le message 
+a = askInteger();   // Attends que l'utilisateur entre une valeur et l'affecte à a</code></pre>
+
+<div class="notes"><p>Notes :</p>	
+							<ul>
+							<li><img width=auto height="50" src="./img/Demander.png" alt="Dire"></li>
+								<li> <strong>askInteger()</strong>, <strong>askFloat()</strong> et <strong>askString()</strong> sont des instructions commandant à la machine d'ouvrir une fenètre et d'attendre une valeur entrée au clavier</li>
+								
+								<li>Il faut <strong>ranger</strong> cette valeur dans une variable en utilisant l'affectation</li>								
+							</ul>
+					    </div>
+					   
+
+
+					</section>	
+<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Interagir avec le monde exterieur</h2>
+						<strong>Recevoir des données</strong>
+<pre><code data-trim="" class="Java objectivec">
+// Déclaration des variables
+int a ;       // a, variable de type entier non initialisée
+a = askInteger("Entrez la valeur de a ");   // Afficher le message choisi, attends que l'utilisateur entre une valeur et l'affecte à a</code></pre>
+
+<div class="notes"><p>Notes :</p>	
+							<ul>
+							<li><img width=auto height="50" src="./img/Demander.png" alt="Dire"></li>
+								<li>Il faut toujours <strong>ranger</strong> cette valeur dans une variable en utilisant l'affectation</li>	
+								<li>Processing permet beaucoup d'autres interactions (souris par exemple). Vous découvrirez plus d'instructions en TP</li>							
+							</ul>
+					    </div>
+
+					</section>	
+				</section>
+				<!-- fin des variables -->
+
+				<section class="future stack" style="top: -20px; display: none;" data-background="#8c4738" hidden="">
+					<section style="top: -20px; display: none;" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Les opérateurs</h2>
+						<p>Un opérateur permet de faire... une opération ! Ceci étant, on 
+ne peut pas faire n'importe quelle opération avec n'importe quelle 
+donnée. On distinguera :</p>
+							<ul><li>les opérateurs arithmétiques</li>
+								<li>les opérateurs de comparaison</li>
+								<li>les opérateurs logiques</li>
+							</ul>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Les opérateurs arithmétiques</h2>
+						<p>Ils s'appliquent à des nombres de type int, float ou double :<br>
+							<em>+</em> : addition<br>
+							<em>-</em> : soustraction<br>
+							<em>*</em> : multiplication<br>
+							<em>/</em> : division<br>
+							<em>%</em> : modulo. 12%5 signifie le reste de la division (entière) de 12 par 5. Soit ici 2.<br>
+						</p>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Les opérateurs arithmétiques</h2>
+						<p>L'opérateur + s'applique aussi à des chaînes mais la 
+signification est autre. Il s'agît alors de l'opérateur de concaténation
+ : ajouter les chaînes l'une à la suite de l'autre.</p>
+<pre><code data-trim="" class="Java cs">
+// Déclaration des variables
+
+string mot1 = "Hello ";
+string mot2 = "World ! ";
+
+
+// Instructions du programme
+string  phrase1 = mot1+mot2;
+</code></pre>
+					
+					</section>
+					
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Erreurs : les grands classiques</h2>
+						<p>La division n'est pas tout à fait la même selon si on l'applique à des entiers ou des réels.<br>
+							Avec des réels : division "normale".<br>
+							Avec des entiers : division entière ou euclidienne.
+						</p><br>
+<pre><code data-trim="" class="Java cs">
+// Déclaration des variables
+int toto;
+float tutu;
+
+
+// Instructions du programme
+toto = 10 / 3;
+tutu = 10.0 / 3.0;
+
+/*
+	Notez bien la cohérence des types ! 
+	Que vaut toto ?
+	Que vaut tutu ?
+	Indice : leurs valeurs sont différentes
+*/</code></pre>
+
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Exemple</h2>
+						<p>Ecrire un algorithme qui demande à l'utilisateur de saisir un 
+nombre de semaines au clavier et affiche en retour à l'écran le nombre 
+de secondes équivalent</p>
+<pre class="fragment"><code data-trim="" class="lang-c">
+// Déclaration des variables
+int nb_semaines, nb_jours, nb_secondes;
+
+
+// Instructions du programme
+nb_semaines = askInteger("Saisir un nombre de semaines") ;
+nb_jours = nb_semaines * 7;
+nb_secondes = nb_jours * 24 * 60 * 60;
+println("Le nombre équivalent de secondes est : " + nb_secondes );</code></pre>
+						
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Les opérateurs de comparaison</h2>
+						<p>Ils permettent de comparer des données de même type.</p><br>
+						<p>Le résultat d'une comparaison est un booléen (true ou false).</p><br> 
+						
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Inférieur strict : &lt;</h2>
+						<p>Teste si une valeur est strictement inférieure à une autre</p><br>
+						<pre><code data-trim="" class="Java objectivec">
+						// Déclaration des variables
+boolean comp1, comp2;
+
+
+// Instructions du programme
+comp1 = 4 &lt; 3;// comp1 contiendra false
+comp2 = 'e' &lt; 'z';
+// comp2 contiendra true</code></pre>
+							<div class="notes"><p>Notons au passage :	
+							</p><ul>
+								<li>on pourrait aussi comparer deux variables de même type, la comparaison s'effectue alors sur les valeurs qu'elles contiennent.</li>
+
+								<li>la comparaison entre caractères se fait selon l'ordre 
+alphabétique. En fait c'est la valeur des codes ascii que la machine 
+compare.</li>
+							</ul>
+					    </div>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Supérieur strict : &gt;</h2>
+						<p>Teste si une valeur est strictement supérieure à une autre</p><br>
+						<pre><code data-trim="" class="Java objectivec">
+						// Déclaration des variables
+boolean comp1, comp2;
+
+
+// Instructions du programme
+comp1 = 4 &gt; 3;// comp1 contiendra true
+comp2 = 'e' &gt; 'z';
+// comp2 contiendra false</code></pre>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Inférieur ou égal : &lt;=</h2>
+						<p>Teste si une valeur est inférieure ou égale à une autre</p><br>
+						<pre><code data-trim="" class="Java objectivec">
+						// Déclaration des variables
+boolean comp1, comp2;
+
+
+// Instructions du programme
+comp1 = 3 &lt;= 3;// comp1 contiendra true
+comp2 = 'e' &lt;= 'z';
+// comp2 contiendra true</code></pre>
+							
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Supérieur ou égal : &gt;=</h2>
+						<p>Teste si une valeur est supérieure ou égale à une autre</p><br>
+						<pre><code data-trim="" class="Java objectivec">
+						// Déclaration des variables
+boolean comp1, comp2;
+
+
+// Instructions du programme
+comp1 = 3 &gt;= 3;// comp1 contiendra true
+comp2 = 'e' &gt;= 'z';
+// comp2 contiendra false</code></pre>
+							
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Egalité : ==</h2>
+						<p>Teste si deux valeurs sont identiques</p><br>
+						<pre><code data-trim="" class="Java objectivec">
+						// Déclaration des variables
+boolean comp1, comp2;
+
+
+// Instructions du programme
+comp1 = 3 == 3;// comp1 contiendra true
+comp2 = 'e' == 'z';
+// comp2 contiendra false
+
+
+// Attention à ne pas confondre avec = (affectation)</code></pre>
+							
+					</section>
+
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Différence : !=</h2>
+						<p>Teste si deux valeurs sont différentes</p><br>
+						<pre><code data-trim="" class="Java objectivec">
+						// Déclaration des variables
+boolean comp1, comp2;
+
+
+// Instructions du programme
+comp1 = 3 != 3;// comp1 contiendra false
+comp2 = 'e' != 'z';
+// comp2 contiendra true</code></pre>
+							
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Les opérateurs logiques</h2>
+						<a href="http://fr.wikipedia.org/wiki/George_Boole"><img alt="A picture of George Boole" src="img/George_Boole.jpg" height="150"></a>
+						<p>Les opérateurs logiques sont issus de l'algèbre de Boole. Un 
+monde où vivent des variables qui ne peuvent posséder que deux états : 0
+ ou 1. </p><br>
+						<p>Les opérateurs logiques s'appliquent uniquement à :</p>
+							<ul>
+								<li>des valeurs ou variables de type booléen</li>
+								<li>des expressions dont le résultat est un booléen</li>
+							</ul>
+
+						
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>L'opérateur logique AND : &amp;&amp;</h2>
+						<table>
+							<tbody><tr> <td>A    </td> <td>B    </td> <td>A &amp;&amp; B</td> </tr>
+							<tr> <td>true </td> <td>true </td> <td> true  </td> </tr>
+							<tr> <td>true </td> <td>false</td> <td> false </td> </tr>
+							<tr> <td>false</td> <td>true </td> <td> false </td> </tr>
+							<tr> <td>false</td> <td>false</td> <td> false </td> </tr>
+						</tbody></table>
+					<br>
+					<p>Le résultat est true ssi les deux opérandes A et B valent true.<br><br>
+					Cet opérateur sert à tester si 2 conditions sont simultanément vérifiées (ou pas).</p>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>L'opérateur logique AND : &amp;&amp;</h2>
+						
+					<p>
+						<strong>Exemple :</strong><br>Ecrire une expression booléenne qui est vrai si la valeur de la variable entière toto est strictement comprise entre 0 et 12</p>
+						<pre class="fragment"><code data-trim="" class="lang-c">
+						// Déclaration des variables
+boolean exp;
+int toto;
+
+
+// Instructions du programme
+toto = askInteger() ;      // saisie clavier d'un entier dans toto
+exp = (toto &gt; 0) &amp;&amp; (toto &lt; 12);// vrai si toto est entre 0 et 12, faux sinon</code></pre>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>L'opérateur logique OR : ||</h2>
+						<table>
+							<tbody><tr> <td>A    </td> <td>B    </td> <td>A || B</td> </tr>
+							<tr> <td>true </td> <td>true </td> <td> true  </td> </tr>
+							<tr> <td>true </td> <td>false</td> <td> true </td> </tr>
+							<tr> <td>false</td> <td>true </td> <td> true </td> </tr>
+							<tr> <td>false</td> <td>false</td> <td> false </td> </tr>
+						</tbody></table>
+					<br>
+					<p>Le résultat est true ssi au moins l'une des deux opérandes A ou B vaut true.<br><br>
+					Cet opérateur sert à tester si au moins 1 condition sur 2 est vérifiée (ou pas).</p>
+					</section>
+
+					
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>L'opérateur logique OR : ||</h2>
+						
+					<p>
+						<strong>Exemple :</strong><br>Ecrire une expression booléenne valant vrai si la valeur de la variable entière toto n'est pas comprise entre 0 et 12.</p>
+						<pre class="fragment"><code data-trim="" class="lang-c">
+						// Déclaration des variables
+boolean exp;
+int toto;
+
+
+// Instructions du programme
+toto = askInteger() ;      // saisie clavier d'un entier dans toto
+exp = (toto &lt; 0) || (toto &gt; 12);// vrai si toto n'est pas entre 0 et 12, faux sinon</code></pre>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Priorité entre l'opérateur AND et OR</h2>
+						<p>Dans une expression impliquant l'opérateur AND et l'opérateur OR, AND est prioritaire sur OR.</p>
+						<strong>A &amp;&amp; B || C </strong>&nbsp; &nbsp; est équivalent à &nbsp; &nbsp;<strong>(A &amp;&amp; B) || C</strong><br><br>
+					<div class="notes"><p>Notons au passage :</p>	
+							<ul>
+								<li>la priorité entre AND et OR est analogue à la priorité de la
+ mutliplication sur l'addition pour des nombres. D'ailleurs, AND est 
+aussi appelé "multiplication logique" et OR "addition logique".</li>
+
+								<li>même si elles sont optionnelles, utilisez des parenthèses 
+pour expliciter l'ordre dans lequel sont évalués les termes d'une 
+expression logique. Cela facilite sa compréhension.</li>
+							</ul>
+					    </div>
+						
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>L'opérateur logique NOT : !</h2>
+						<table>
+							<tbody><tr> <td>A    </td> <td>!A   </td> </tr>
+							<tr> <td>true </td> <td>false </td> </tr>
+							<tr> <td>false </td> <td>true</td>  </tr>
+							
+						</tbody></table>
+					<br>
+					<p>C'est un opérateur "unaire" (il s'applique à une valeur booléenne et non deux comme AND et OR).<br><br>
+					Il exprime la négation, l'opposé de l'expression logique.</p>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>L'opérateur logique NOT : !</h2>
+						
+					<p>
+						<strong>Exemple :</strong><br>Ecrire une expression booléenne 
+valant vrai si la valeur de la variable entière toto n'est pas comprise 
+entre 0 et 12. Cette fois, proposez une solution qui fait bon usage de 
+l'opérateur NOT.</p>
+						<pre class="fragment"><code data-trim="" class="Java glsl">
+						// Déclaration des variables
+boolean exp;
+int toto;
+
+
+// Instructions du programme
+toto = askInteger() ;      // saisie clavier d'un entier dans toto
+exp = !( (toto &gt; 0) &amp;&amp; (toto &lt; 12) );// vrai si toto n'est pas entre 0 et 12, faux sinon</code></pre>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Exercice</h2>
+						
+						<p>
+							Les opérateurs logiques permettent de combiner différents tests 
+simples afin de construire des expressions plus  élaborées.<br>
+							Ecrire une expression booléenne qui vaut true si la valeur entière contenue dans une variable <strong>toto</strong> est paire et strictement supérieur à 100.
+						</p>
+						<pre class="fragment"><code data-trim="" class="Java glsl">
+						// Déclaration des variables
+boolean exp;
+int toto;
+
+
+// Instructions du programme
+toto = askInteger() ;      // saisie clavier d'un entier dans toto
+exp =  (toto%2 == 0) &amp;&amp; (toto &gt; 100);// vrai si toto est pair et plus grand que 100</code></pre>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>L'opérateur logique NAND</h2>
+						<table>
+							<tbody><tr> <td>A    </td> <td>B    </td> <td>A NAND B</td> </tr>
+							<tr> <td>true </td> <td>true </td> <td> false  </td> </tr>
+							<tr> <td>true </td> <td>false</td> <td> true </td> </tr>
+							<tr> <td>false</td> <td>true </td> <td> true </td> </tr>
+							<tr> <td>false</td> <td>false</td> <td> true </td> </tr>
+						</tbody></table>
+					<br>
+					<p>NAND est la contraction de NOT AND. Autrement dit : <br><br></p>
+						<strong>A NAND B</strong>&nbsp; &nbsp; est équivalent à &nbsp; &nbsp;<strong>NOT(A AND B)</strong>
+						<div class="notes">
+							<ul>
+								<li>Note : il n'y a pas de syntaxe spécifique à cet opérateur en Processing, on utilisera donc l'écriture !(A &amp;&amp; B)</li>
+								
+							</ul>
+					    </div>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>L'opérateur logique NOR</h2>
+						<table>
+							<tbody><tr> <td>A    </td> <td>B    </td> <td>A NOR B</td> </tr>
+							<tr> <td>true </td> <td>true </td> <td> false  </td> </tr>
+							<tr> <td>true </td> <td>false</td> <td> false </td> </tr>
+							<tr> <td>false</td> <td>true </td> <td> false</td> </tr>
+							<tr> <td>false</td> <td>false</td> <td> true </td> </tr>
+						</tbody></table>
+					<br>
+					<p>De même, NOR est la contraction de NOT OR. Autrement dit : <br><br></p>
+						<strong>A NOR B</strong>&nbsp; &nbsp; est équivalent à &nbsp; &nbsp;<strong>NOT(A OR B)</strong>
+						<div class="notes">
+							<ul>
+								<li>Note : pas de syntaxe Processing spécifique non plus. On utilisera donc l'écriture !(A || B)</li>
+								
+							</ul>
+					    </div>
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>A retenir concernant NAND et NOR</h2>
+						
+						<p>Ces opérateurs soint moins courants puisqu'ils ne permettent pas d'exprimer plus que la combinaison de NOT, AND et OR.<br> Mais leurs tables de vérité permettent de déduire deux relations intéressantes :<br><br></p>
+						<strong>NOT(A AND B)</strong>&nbsp; &nbsp; est équivalent à &nbsp; &nbsp;<strong>NOT(A) OR NOT(B)</strong><br>
+						<strong>NOT(A OR B)</strong>&nbsp; &nbsp; est équivalent à &nbsp; &nbsp;<strong>NOT(A) AND NOT(B)</strong><br><br>
+						<div class="notes"><p>Notons au passage : </p>
+							<ul>
+								<li>Ces deux relations sont appelées <a href="http://fr.wikipedia.org/wiki/Lois_de_De_Morgan" title="Lois de De Morgan">les lois de De Morgan</a>, en référence à <a title="Auguste De Morgan" href="http://fr.wikipedia.org/wiki/Augustus_De_Morgan">Auguste De Morgan.</a></li>
+								<li>elles sont pratiques pour développer ou factoriser les expressions logiques afin d'en simplifier l'écriture.</li>								
+							</ul>
+					    </div>
+						
+					</section>
+
+					<section style="top: -20px; display: none;" class="future" data-section="Bases de l'Algorithmique" data-subsection="Types, variables et opérateurs">
+						<h2>Priorité entre opérateurs</h2>
+						
+						<p>Une expression comporte souvent plusieurs types d'opérateur. La
+ priorité entre ces opérateurs est importante pour comprendre comment la
+ machine évalue une expression :</p>
+						<ol>
+							<li>opérateurs arithmétiques</li>
+							<li>opérateurs de comparaison</li>
+							<li>opérateurs logiques</li>
+						</ol>
+						<pre class="fragment"><code data-trim="" class="Java glsl">
+						// Déclaration des variables
+boolean exp;
+int toto;
+
+
+// Instructions du programme
+toto = askInteger() ;      // saisie clavier d'un entier dans toto
+exp =  toto + 4 &lt; 12 &amp;&amp;  toto - 4 &gt; 0; 
+
+// ou : exp = ( (toto+4) &lt; 12 ) &amp;&amp; ( (toto-4) &gt; 0 )</code></pre>
+						
+					</section>
+
+				</section> 
+				<!-- fin Opérateurs -->
+				<!-- fin type, variable et opérateurs -->
+
+
+				<section data-background="#007777" data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+					<ol>
+						<li><strong>Bases de l'Algorithmique</strong>
+							<ul>
+								<li>Introduction
+								</li>
+								<li>Types, variables et opérateurs
+								</li>
+								<li><strong>Instructions structurées</strong>
+								</li>
+							</ul><br>
+						</li>
+						<li>Les tableaux
+							<ul>
+								<li>Tableaux unidimensionnels
+								</li>
+								<li>Tableaux bidimensionnels
+								</li>
+							</ul><br>
+						</li>
+						<li>Les fonctions
+							
+						</li>
+					</ol>
+				</section>
+
+
+<!-- Instruction structurées  -->
+				<section data-background="#007777">
+					<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Les instructions structurées</h2>
+						<p>Qu'avons nous appris ?<br></p>
+							<ul>
+								<li>Lire/écrire des données dans la mémoire de la machine</li>
+								<li>Lui ordonner de faire des calculs (avec des opérateurs)</li>
+							</ul><br><br>
+						<p>Le tout s'effectue <strong>séquentiellement.</strong> Les instructions structurées vont nous permettre :
+						</p>
+						<ul>
+							<li>Définir des blocs d'instructions</li>
+							<li>Casser l'exécution séquentielle d'un algorithme</li>
+						</ul>
+					</section>
+
+				<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Les instructions conditionnelles</h2>
+						<p>Elles permettent d'exécuter un bloc d'instructions si et seulement si une condition choisie est satisfaite.</p><br>
+						<p>Supposons par exemple devoir diviser un nombre <strong>a</strong> par un nombre <strong>b</strong>. La division par zéro étant impossible, ce calcul ne peut être réalisé que si <strong>b</strong> est différent de 0.</p><br>
+						<p>Bloc Conditionnel : <br> "Si <strong>(expression booléenne)</strong> alors" ? 
+						<img width=auto height="150" src="./img/SiAlors.png" alt="Dire"></p>
+				</section>
+
+				<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Instruction conditionnelle simple</h2>
+						<strong>Syntaxe : </strong>
+						<pre><code data-trim="" class="Java">
+if ( /* expression booléenne */ ) // l'expression se place entre parenthèses
+{ // l'accolade ouvrante indique le début du bloc d'instructions
+	
+	/* bloc d'instructions */
+
+} // l'accolade fermante indique la fin du bloc d'instructions</code></pre>
+						<br>
+						<strong>Principe : </strong>
+						<ul>
+							<li>si l'expression vaut <strong>true</strong>, les instructions du bloc seront exécutées</li>
+							<li>si l'expression vaut <strong>false</strong>, le bloc est ignoré</li>
+							<li> <strong>Attention</strong>, le <strong>if</strong>.... n'est pas une instruction : <strong>pas de ;</strong> à la fin</li>
+						</ul>
+					
+					</section>
+<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Instruction conditionnelle simple</h2>
+						<p>Revenons à la problématique suivante : Comment dire à la machine "Si <strong>b</strong> est différent de 0, alors calcule <strong>a/b</strong>" ? </p><br>
+						<pre class="fragment"><code data-trim="" class="Java">
+// Déclaration des variables
+int a, b, division;
+
+// Instructions du programme
+println("Saisir les valeurs de a et de b ");
+a = askInteger() ; 
+b = askInteger() ; 
+if ( b != 0 )
+{
+	division = a / b;
+	println("La division de a par b est "+ division );
+}</code></pre>
+		
+					</section>
+<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+	<h2>Instruction conditionnelle complète</h2>
+		
+
+	<img width="40%" height=auto src="./img/SiAlorsSinon.png" alt="Dire">
+
+<br>
+						
+						<strong>Principe : </strong>
+
+
+						<ul>
+							<li>si l'expression vaut true, les instructions du premier bloc seront exécutées</li>
+							<li>sinon ce sont les instructions du second bloc qu'on exécute</li>
+						</ul>
+				
+
+		
+					</section>
+	<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Instruction conditionnelle complète</h2>
+					
+						<strong>Syntaxe :</strong>
+						<pre><code data-trim="" class="Java">
+					
+
+if ( /* expression booléenne */ )
+{ // l'accolade ouvrante 
+	
+/* bloc d'instructions à exécuter
+   si l'expression booléenne vaut true */
+
+} // l'accolade fermante 
+else
+{
+/* autre bloc d'instructions à exécuter
+   si l'expression booléenne vaut false */
+}</code></pre>
+<strong>Principe : </strong>
+
+
+						<ul>
+							<li>si l'expression vaut true, les instructions du premier bloc seront exécutées</li>
+							<li>sinon ce sont les instructions du second bloc qu'on exécute</li>
+						</ul>
+</section>
+
+	<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Instruction conditionnelle complète</h2>
+						
+						<strong>Exercice :</strong>
+						<p>Même exercice que le précédent mais on vous demande de faire afficher "division par zéro interdite" si le cas se produit.</p>
+						<pre class="fragment"><code data-trim="" class="Java">
+// Déclaration des variables
+int a, b, division;
+
+
+// Instructions du programme
+println("Saisir les valeurs de a et de b ");
+a = askInteger() ; 
+b = askInteger() ; 
+if ( b != 0 )
+{
+    division = a / b;
+    println("La division de " + a + " par " + b + " est égale à "  + division );
+}
+else
+{
+     println("" La division par zéro est interdite");
+}
+ </code></pre>
+						
+					</section>
+
+<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Instructions conditionnelles<br> imbriquées</h2>
+						
+						<p>Un bloc d'instructions peut contenir d'autres instructions conditionnelles.</p>
+						<div class ="columnleft">
+						<pre><code data-trim="" class="Java">
+if ( ... ) 
+{ 
+	if (...)
+	{
+	    ...
+	}
+	else
+	{
+	    ...
+	}	
+} 
+else
+{
+	if (...)
+	{
+	    ...
+	}
+	else
+	{
+	    ...
+	}	
+}</code></pre>
+
+</div>
+<div class="columnright">
+						<img width ="60%" src ="./img/SiImbriques.png">
+						</div>
+						
+					</section>
+
+		<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Instructions conditionnelles<br> imbriquées</h2>
+						<strong>Exercice :</strong>
+						<p>Ecrire un algorithme qui demande à l'utilisateur de saisir un nombre entre 1 et 7<br>
+						   On ne demande pas de vérifier que le nombre entier saisi est bien compris entre 1 et 7, on supposera que c'est toujours le cas.<br>
+						   Puis en fonction du nombre saisi, le programme affiche le nom du jour de la semaine correspondant. Par exemple "lundi" pour 1, "mardi" pour 2 etc...</p>				
+			</section>
+		<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Instructions conditionnelles<br> imbriquées</h2>
+						<strong>Solution :</strong>		
+						<pre><code data-trim="" class="Java">
+// Déclaration des variables
+int jour;
+
+// Instructions du programme
+jour = askInteger("Saisir un nombre entier entre 1 et 7");
+if ( jour == 1 ) 
+   println("lundi");
+else
+{
+    if ( jour==2 )
+        println("mardi");
+    else
+    {
+        if ( jour==3 )
+            println("mercredi");
+        else
+        {
+            if ( jour==4 )
+               println("jeudi");
+            else
+            {
+                if ( jour==5 )
+                    println("vendredi";)
+                else
+                {
+                    if ( jour==6 )
+                        println("samedi");
+                    else
+                        println("dimanche");
+                }
+            }
+        }
+    }	
+}</code></pre>
+						
+					</section>			
+						
+<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Instructions conditionnelles<br> imbriquées</h2>
+							
+					<div class="notes"><p>Notons au passage :</p>
+							<ul>
+								<li> pour un block qui ne contient qu'une seule instruction, on n'est pas obligé de le délimiter par une accolade ouvrante et une accolade fermante.</li>
+								<li> le grand nombre d'imbrications rend le code moins évident à lire. Ce qui le garde lisible, c'est <strong>l'indentation</strong> ! Chaque fois que l'on commence un nouveau bloc, on augmente la marge d'une tabulation ou de 4 espaces. C'est <strong>primordial</strong> pour la lisibilité et donc la compréhension du code.</li>
+								<li> Vous ne me croyez ? Voyez plutôt la diapo suivante qui vous présente le même code mais non indenté.</li>
+							</ul>
+					    </div>
+				</section>
+<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Instructions conditionnelles<br> imbriquées</h2>	
+						<pre><code data-trim="" class="Java">
+/* Même solution mais non indenté...
+   Notez que je ne corrigerai pas vos programmes s'ils sont mal indentés. */
+// Déclaration des variables
+int jour;
+
+// Instructions du programme
+jour = askInteger("Saisir un nombre entier entre 1 et 7") ;
+if ( jour == 1 ) 
+println("lundi");
+else
+{
+if ( jour==2 )
+println("mardi");
+else
+{
+if ( jour==3 )
+println("mercredi");
+else
+{
+if ( jour==4 )
+println("jeudi");
+else
+{
+if ( jour==5 )
+println("vendredi");
+else
+{
+if ( jour==6 )
+println("samedi");
+else
+println("dimanche");
+}
+}
+}
+}	
+}</code></pre>
+				</section>
+
+
+
+								<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Instructions conditionnelles<br> imbriquées</h2>
+						
+						<p>Dans le cas d'un "If, else if, else if, .... else", et seulement dans ce cas, on peut utiliser la syntaxe équivalente suivante pour une meilleure lisibilité :</p>
+						
+						<pre><code data-trim="" class="Java">
+if (...) 
+{ 
+	...
+} 
+else if (...)
+{
+	...
+}
+else if (...)
+{
+	...
+}
+...
+else
+{
+	...	
+}</code></pre>
+						
+					</section>
+
+<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Instructions conditionnelles<br> à choix multiple</h2>
+						<p> L'exercice précédent peut s'écrire d'une manière plus efficace</p>
+						<p> En utilisant l'instruction <strong>switch</strong></p>
+						<p>Syntaxe : </p>
+						<div class="columnleft">		
+						<pre><code data-trim="" class="Java">
+				
+switch (variable) 
+{ 
+   case valeur1 :
+      instruction1;
+      break;
+   case valeur2:
+   case valeur3 : 
+      instruction2;
+      instruction2bis;
+      break;
+   .
+   .
+   .
+   default:
+      instructionDefaut;
+      break;	
+}</code></pre>
+</div>
+<div class="columnright">		
+<pre><code data-trim="" class="Java">
+
+if (variable == valeur1)
+   instruction1;
+else if (variable == valeur1 || variable == valeur2)  
+{
+    instruction2;
+    instruction2bis;
+}  
+.
+.
+.
+else {
+   instructionDefaut;
+}
+}</code></pre>
+</div>
+
+						
+					</section>
+
+
+
+
+						<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Instructions conditionnelles<br> à choix multiple</h2>
+						
+						<p>L'exercice précédent peut s'écrire :</p>
+						
+						<pre><code data-trim="" class="Java">
+// Déclaration des variables
+int jour;
+
+// Instructions du programme
+jour = askInteger("Saisir un nombre entier entre 1 et 7");
+switch (jour)
+{
+case 1:
+  println("Lundi");
+  break;
+case 2:
+  println("Mardi");
+  break;
+case 3:
+  println("Mercredi");
+  break;
+case 4:
+  println("Jeudi");
+  break;
+case 5:
+  println("Vendredi");
+  break;
+case 6:
+  println("Samedi");
+  break;
+case 7:
+  println("Dimanche");
+  break;
+default:
+  println("Erreur");
+  break;
+
+}
+
+
+
+
+</code></pre>
+					
+					</section>
+
+						<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Instructions conditionnelles<br> à choix multiple</h2>
+						
+						<p>Précisions sur l'instruction <strong>switch</strong></p>
+						<ul>
+							<li>Ne fonctionne qu'avec des variables de type <strong>int</strong>, <strong>char</strong> et <strong>String</strong></li>
+							<li>En Processing, le système, après avoir <it>reconnu</it> une valeur, continue à effectuer les instructions suivantes</li>
+							<li>L'instruction <strong>break</strong> sert a <strong>briser</strong> l'execution du programme et a passer directement a l'instruction suivant l'accolade fermante</li>
+							<li>L'instruction <strong>break</strong> est donc indispensable lors d'un switch</li>
+						</ul>
+						
+					
+					
+					</section>
+				
+			</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+			<section data-background="#007777">
+				<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Instructions de répétition : <br>Les boucles</h2>
+						<strong>Nous sommes encore limités...</strong><br><br>
+						<p>Par exemple, pouvez-vous écrire un programme qui affiche 6 fois la chaîne "Bonjour" ?</p><br>
+
+						<p class="fragment">On ne vous fera pas l'offense de penser le contraire ! Mais pouvez vous en écrire un qui affiche 1 million de fois la chaîne "Bonjour" ? Surtout en avez vous le temps (et l'envie !) ?</p><br>
+
+						<p class="fragment">Il faut utiliser l' instruction :
+						<img width=auto height="100" src="./img/For.png" alt="Dire"></p>
+
+						
+					</section>
+
+					<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>La boucle <strong>for</strong></h2>
+						<strong>Syntaxe : </strong>
+						<pre><code data-trim="" class="Java">
+int i; // déclaration d'une variable entière qui sera l'indice de la boucle
+
+for ( i=n; i&lt;=m; i++ ) // n et m sont deux entiers
+{ 
+    /* bloc d'instructions à répéter */
+}</code></pre>
+						<strong>Principe : </strong><div class="notes">
+						<ul>
+							<li>la boucle for permet de répéter le bloc d'instructions qui la suit un certain nombre de fois</li>
+							<li>le nombre de répétitions (ou tours de boucle) est choisi grâce à l'indice de boucle, ici la variable i. L'indice de boucle est le "compteur" de la boucle.
+							<ul>
+								<li> i=n; fixe la valeur initiale de i, la variable "compteur"</li>
+								<li> i&lt;=m; fixe la valeur maximale de i. La boucle tourne tant que i&lt;=m est vrai</li>
+								<li> i++ est la contraction de i=i+1. Indique que i augmente de 1 à chaque tour</li>
+							</ul></li>
+						</ul>
+					</div>
+					</section>
+					
+					<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>La boucle <strong>for</strong></h2>
+						<strong>Exercice : </strong>
+						<p>Ecrire un algorithme qui affiche 1 million de fois "Bonjour".</p>
+						<pre><code data-trim="" class="Java">
+int i; 
+
+for ( i=1; i&lt;=1000000; i++ ) 
+{ 
+    println("Bonjour");
+}</code></pre>
+						<strong>Principe : </strong><div class="notes">
+						<ul>
+							<li>i vaut 1, donc i&lt;=1000000 est vrai, donc le bloc est exécuté une première fois et i augmente de 1</li>
+							<li>i vaut 2, donc i&lt;=1000000 est vrai, donc le bloc est exécuté une seconde fois et i augmente de 1</li>
+							<li>...</li>
+							<li>i vaut 1 million, donc i&lt;=1000000 est vrai, donc le bloc est exécuté une millionième fois et i augmente de 1</li>
+							<li>i&lt;1000000 est maintenant faux ! La boucle s'arrête et le programme continue</li>
+						</ul>
+					</div>
+					</section>
+
+					<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>La boucle <strong>for</strong></h2>
+						<strong>Exercice : </strong><br>
+						<p>Variante : Ecrire un algorithme qui affiche "Bonjour" Autant de fois qu'un nombre entier préalablement saisi par l'utilisateur.</p>
+						<pre class="fragment"><code data-trim="" class="Java">
+int i, nb; 
+
+nb = askInteger("Saisir le nombre de bonjour ") ;
+
+for ( i=1; i&lt;=nb; i++ ) 
+   println("Bonjour");
+</code></pre>
+<pre class="fragment"><code data-trim="" class="Java">
+nb = askInteger("Saisir le nombre de bonjour ") ;
+for ( i=0; i&lt;nb; i++ ) 
+   println("Bonjour");
+</code></pre>
+						<div  class="notes fragment"><p>Notes : </p>
+							<ul>
+								
+								<li>les accolades délimitant le bloc sont optionnelles s'il ne contient qu'une instruction</li>
+								<li>ces deux solutions sont équivalentes, le nombre de tours est toujours le même.</li>
+							</ul>
+						</div>
+					</section>
+
+					<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>La boucle <strong>for</strong></h2>
+						<strong>Exercice : </strong><br>
+						<p>Ecrire un algorithme qui demande la saisie d'un nombre entier n et qui affiche ensuite tous les nombres de 1 à n.</p>
+						<pre class="fragment"><code data-trim="" class="Java">
+int i, n; 
+n = askInteger("Saisir un entier positif ");
+for ( i=1; i&lt;=n; i++ ) 
+    print("i");
+</code></pre>
+
+						<div class="notes fragment"><p>Note : </p>
+							<ul>
+								<li>utiliser l'indice de boucle dans le bloc de la boucle est très fréquent et très pratique !</li>
+							</ul>
+						</div>
+					</section>
+
+					<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>La boucle <strong>for</strong></h2>
+						<strong>Quand l'utiliser ? </strong><br>
+						<p>Utiliser une boucle for suppose de connaître par avance le nombre de tours à effectuer.</p><br>
+
+						<strong>Limitation</strong><br>
+						<p>On peut avoir besoin de répéter des instructions sans pour autant savoir combien de fois par avance !</p>
+					</section>
+
+					<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Les instructions de répétition</h2>
+						<strong>Exemple</strong><br>
+						<p>Un programme doit poser une question à l'utilisateur qui doit y répondre par oui ou par non en frappant sur le caractère 'o' ou 'n'. Dans le cas contraire la question doit lui être posée à nouveau.</p><br>
+						<p class="fragment">Ici on ne peut pas prédire le nombre de tentatives dont l'utilisateur aura besoin. Par conséquent une boucle for est inutilisable. Mais ce n'est pas le seule type de boucle qui existe :</p>
+						<p class="fragment"><img width=auto height="100" src="./img/While.png" alt="Dire"><br>
+						Attention, l'instruction scratch est "inversée" par rapport au Processing !</p>
+					</section>
+
+					<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>La boucle <strong>while</strong></h2>
+						<strong>Syntaxe : </strong>
+						<pre><code data-trim="" class="Java">
+while ( /* expression booléenne */ )
+{ 
+    /* bloc d'instructions à répéter */
+} </code></pre>
+						<strong>Principe : </strong>
+						<div class="notes">
+							<ul>
+								<li>la boucle while permet de répéter le bloc d'instructions qui la suit jusqu'à ce qu'une expression booléenne devienne fausse</li>
+								<li>lorsque l'expression devient fausse, la boucle s'arrête et le programme continue</li>
+								<li>attention, il faut être certain que l'expression booléenne puisse devenir fausse à un moment donné si l'on ne veut pas rester "coincé" dans la boucle</li>
+							</ul>
+						</div>
+					</section>
+
+					<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>La boucle <strong>while</strong></h2>
+						<strong>Exercice : </strong>
+						<p>Poser la question "Avez-vous compris ?" jusqu'à ce que l'utilisateur réponde oui en frappant sur la lettre 'o'.</p>
+						<pre class='fragment'><code data-trim="" class="Java">
+char reponse='n';
+
+while ( reponse!='o' )
+{ 
+    reponse = askChar("Avez-vous compris ?") ;
+} </code></pre>
+						<div class="notes fragment"><p>Notes :</p>
+						<ul>
+							<li>Quelle est l'importance de l'initialisation de la variable reponse ici ?</li>
+							<li>Que se passera-t-il si reponse est initialisée avec le caractère 'o' ?</li>
+						</ul>
+					</div>
+					</section>
+
+					
+
+					<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>La boucle <strong>do while</strong></h2>
+						<strong>Syntaxe : </strong>
+						<pre><code data-trim="" class="Java">
+do
+{ 
+    /* bloc d'instructions à répéter */
+}
+while  ( /* expression booléenne */ );</code></pre>
+						<strong>Principe : </strong><br>
+						<div class="notes">
+						<ul>
+							<li>comme la boucle while, sauf que le bloc est forcément exécuté au moins une fois !</li>
+							<li>attention à ne pas oublier le point-virgule dans ce cas</li>
+						</ul>
+						</div>
+					</section>
+
+					<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>La boucle <strong>do while</strong></h2>
+						<strong>Exercice : </strong>
+						<p>Poser à l'utilisateur la question "Avez-vous compris ?" jusqu'à ce qu'il réponde oui en frappant sur la lettre 'o'.</p>
+						<pre class='fragment'><code data-trim="" class="Java">
+char reponse;
+
+do
+{ 
+  reponse = askChar("Avez-vous compris ?") ;
+}
+while ( reponse!='o' ); </code></pre>
+						<div class="notes fragment"><p>Notes :</p>
+						<ul>
+							<li>même exercice que précédemment mais une solution avec une boucle do while</li>
+							<li>reponse n'est pas initialisée à sa déclaration, est-ce toujours un problème ?</li>
+						</ul>
+					</div>
+					</section>
+
+					<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Les boucles : Exercice</h2>
+						<strong>Le jeu du nombre mystère</strong>
+						<br><br>
+						<p>Le but est de faire deviner à l'utilisateur un nombre entier choisi aléatoirement entre 0 et 99. A chaque proposition du joueur, la machine indique si le nombre proposé est plus petit ou plus grand que le nombre à deviner. Lorsque le bon nombre est trouvé, la machine affiche un message de félicitations.<br><br>
+
+						<small>On utilisera l'instruction  <code>random(0.0,10.0)</code> qui génère aléatoirement (ou presque) un nombre compris entre 0 (inclus) et 10(exclu). <br>
+						Par exemple <code>float nb_alea = random(0.0,1.0);</code> initalisera <code>nb_alea</code> avec une valeur entre 0 et 1.0. <br>Aussi <code>int adeviner = int(random(0,100));</code> initialisera <code>adeviner</code> avec une valeur entre 0 et 99. <br>
+						L'écriture <code>(int)(...)</code> commande à la machine de convertir l'expression entre parenthèse en nombre entier. Dans le cas d'un nombre réel, seule la partie entière sera conservée. Par exemple <code>(int)( 73.234 )</code> donnera <code>73</code>.</small></p>
+					</section>
+
+					<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Les boucles : Exercice</h2>
+						<strong>Le jeu du nombre mystère</strong>
+						<pre><code data-trim="" class="Java">
+int proposition;
+int adeviner = random(0,100);
+
+do
+{ 
+    proposition = askInteger("Proposer un nombre entre 0 et 99 :");
+    
+    if ( proposition &lt; adeviner )
+    	println("Trop petit !");
+    else if ( proposition > adeviner )
+    	println("Trop grand !")";
+    else
+    	println("Félicitations ! C'était bien " + adeviner);
+}
+while ( proposition != adeviner ); </code></pre>
+						<div class="notes"><p>Notons au passage :</p>
+						<ul>
+							<li>quelle est la façon la plus rapide pour gagner ? Enumérer les nombres de 0 à 99 ? Ou bien avez-vous une meilleure idée ?</li>
+							<li>la stratégie à laquelle vous avez probablement pensée très rapidement s'appelle la recherche par dichotomie ! Un grand classique en algorithmique !</li>
+						</ul>
+					</div>
+					</section>
+
+					<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Les boucles imbriquées</h2>
+						<strong>Principe</strong>
+						<p>Le bloc d'instructions d'une boucle peut contenir d'autres boucles bien sûr ! On parle alors de boucles imbriquées</p>
+						<br><br>
+						<strong>Attention</strong>
+						<p>Des boucles imbriquées ne sont pas indépendantes les unes des autres. De fait, il faudra faire attention à utiliser un indice de boucle différent pour chacune !</p>
+					</section>
+
+					<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Les boucles imbriquées</h2>
+						<strong>Exercice</strong><br>
+						<p>Afficher à l'écran les tables de multiplication de 1 à 10. Au besoin, afficher d'abord la table de 1, puis modifier votre code pour afficher les tables de 1 à 10.</p>
+<pre><code data-trim="" class="Java">
+int i, j;
+
+for( i=1; i&lt;=10; i++)
+{
+   println("Table de multiplication de " + i );
+    for( j=1; j&lt;=10; j++)
+    {
+        println(i+" x "+j+" = "+i*j);
+    }
+}
+</code></pre>
+					</section>
+
+					<section data-section="Bases de l'Algorithmique" data-subsection="Instructions structurées">
+						<h2>Erreurs :<br>Les grands classiques</h2>
+						<strong>L'infini existe, et vous allez vous y perdre !</strong>
+<pre><code data-trim="" class="Java">
+int x;
+
+do
+{
+	x = 1;
+	x = x + 1;
+}
+while( x&lt;10 );
+</code></pre>
+
+					<div class="notes">
+						<ul>
+							<li>le risque avec une boucle, c'est de ne jamais en sortir</li>
+							<li>pour en savoir un peu plus, <a href="http://fr.wikipedia.org/wiki/Boucle_infinie">clic</a></li>
+						</ul>
+					</div>
+					</section>
+
+			</section>				
+			</section>
+
+			<section data-background="#28778b" data-section="Les tableaux" data-subsection="Les tableaux 1D">
+					<ol>
+						<li><strong>Bases de l'Algorithmique</strong>
+							<ul>
+								<li>Introduction
+								</li>
+								<li>Types, variables et opérateurs
+								</li>
+								<li>Instructions structurées
+								</li>
+							</ul><br>
+						</li>
+						<li>Les tableaux
+							<ul>
+								<li><strong>Tableaux unidimensionnels</strong>
+								</li>
+								<li>Tableaux bidimensionnels
+								</li>
+							</ul><br>
+						</li>
+						<li>Les fonctions
+						</li>
+					</ol>
+				</section>
+
+				<!-- Les tableaux 1D -->
+				<section data-background="#28778b">
+					<section data-section="Les tableaux" data-subsection="Les tableaux 1D">
+						<h2>Limites des données élémentaires</h2>
+						<strong>Comment regrouper des données de même type ?</strong>
+						<p>Supposons devoir saisir les noms d'une promotion d'étudiants. En l'état de nos connaissance, il faut :</p>
+						<ul>
+							<li>déclarer une variable de type <code>string</code> par étudiant</li>
+							<li>affecter chaque variable une par une</li>
+						</ul>
+						<br><br>
+
+						<strong>Oui mais...</strong>
+						<p>De la sorte, on ne matérialise pas du tout l'appartenance à un même ensemble (la promotion)</p>
+					</section>
+
+					<section data-section="Les tableaux" data-subsection="Les tableaux 1D">
+						<h2>Limites des données élémentaires</h2>
+						<strong>Exemple</strong>
+						<p>On souhaite saisir 6 notes et les afficher de la plus petite à la plus grande</p>
+						<br><br>
+
+						<strong>C'est faisable mais...</strong>
+						<p>... ce n'est pas extensible. Avec 16 notes il faudra 10 variables de plus et le code pour les ordonner va très vite devenir illisible. De plus si on ne connait pas par avance le nombre de notes à saisir, on ne sait pas faire.</p>
+					</section>
+
+					<section data-section="Les tableaux" data-subsection="Les tableaux 1D">
+						<h2>Limites des données élémentaires</h2>
+						
+						<p>L'origine de ces problèmes, c'est notre incapacité à définir un ensemble de données homogènes</p>
+						<br><br>
+
+						<strong>Solution</strong>
+						<p>Regrouper des éléments de même type au sein d'une collection d'éléments. Pouvoir parcourir cette collection et si besoin accéder facilement à chaque élément.</p>
+					</section>
+
+					<section data-section="Les tableaux" data-subsection="Les tableaux 1D">
+						<h2>Tableaux unidimensionels</h2>
+						<strong>Description</strong>
+
+						<p>Un tableau regroupe un nombre <code>n</code> d'éléments de même type. Chaque case du tableau est identifiée par un indice allant de <code>0</code> jusqu'à <code>n-1</code>. <code>n</code> est aussi appelé la taille du tableau</p>
+						<br>
+
+						<strong>Illustration</strong><br>
+						<img alt="illustration de la structure de tableau" height="150" src="./img/tableau.png">
+					</section>
+
+					<section data-section="Les tableaux" data-subsection="Les tableaux">
+						<h2>Tableaux unidimensionels</h2>
+						<strong>Déclaration d'un tableau</strong>
+						<pre ><code data-trim="" class="Java">
+// déclaration d'un tableau d'entiers de taille 8
+int[] int_tab = new int[8];
+
+// déclaration d'un tableau de caractères de taille 1024
+char[] car_tab = new char[1024] ;
+
+// déclaration d'un tableau de booléens de taille 256
+boolean[] b_tab = new boolean[256] ;
+
+// déclaration d'un tableau de 25 chaînes
+String[] chaine_tab = new String[25] ;</code></pre>
+						<div class="notes">
+							
+							<ul>
+								<li>De manière générale, la syntaxe est : nom_du_type[] nom_du_tableau = new nom_du_type[taille];</li>
+								<li>côté machine, le type des éléments du tableau lui permet de définir combien d'octets occupera une case</li>
+								<li>ensuite, fixer la taille du tableau à <code>taille</code> lui permet de réserver <code>taille</code> places/cases consécutives en mémoire pour y ranger des valeurs du type indiqué</li>
+								<li>c'est important car c'est parce que les éléments se suivent en mémoire que l'on peut les manipuler par leur indice de tableau</li>
+							</ul>
+						
+					</section>
+
+
+<section data-section="Les tableaux" data-subsection="Les tableaux 1D">
+						<h2>Tableaux unidimensionels</h2>
+						<strong>Accès aux éléments d'un tableau</strong>
+						<br><br>
+						<p>Pour accéder (en lecture ou écriture) à un élément dans un tableau, on utilise l'indice de la case qui le contient. <br>Syntaxe : nom_du_tableau[ indice_de_la case ]</p><br>	
+						<pre ><code data-trim="" class="Java">
+int sum;
+int[] tab = new int[4]; // tableau de taille 4 
+
+tab[0] = 10; // affecte 10 à la case d'indice 0
+tab[1] = 2;  // affecte  2 à la case d'indice 1
+tab[2] = 23; // affecte 23 à la case d'indice 2
+tab[3] = 99; // affecte 99 à la case d'indice 3
+
+sum = tab[0] + tab[3]; // sum vaut 109</code></pre>
+						<div class="notes">
+							<ul>
+								<li>Attention, l'indice doit obligatoirement être compris entre <code>0</code>(inclus) et la taille du tableau (exclue)</li>
+							</ul>	
+						</div>			
+					</section>
+
+					<section data-section="Les tableaux" data-subsection="Les tableaux 1D">
+						<h2>Tableaux unidimensionels</h2>
+						<strong>Exercice</strong>
+						<p>Ecrire un algorithme qui initialise toutes les cases d'un tableau de 1024 entiers à -1</p>
+						
+						<pre class="fragment"><code data-trim="" class="Java">
+int i;
+int[] tab = new int[1024]; 
+
+for(i=0; i&lt;1024; i++)
+    tab[i] = -1;</code></pre>
+						<p class="fragment">Même question mais en remplissant chaque case avec les entiers de 1 à 1024</p>
+						<pre class="fragment"><code data-trim="" class="Java">
+int i;
+int[] tab = new int[1024]; 
+
+for(i=0; i&lt;1024; i++)
+    tab[i] = i+1;</code></pre>
+						<div class="notes fragment">
+							<ul>
+								<li>Boucles et tableaux font bon ménage. Utiliser l'indice d'une boucle <code>for</code> pour parcourir les indices d'un tableau est incontournable</li>
+
+							</ul>
+						</div>
+					</section>
+
+
+					<section data-section="Les tableaux" data-subsection="Les tableaux 1D">
+						<h2>Tableaux unidimensionels</h2>
+						<strong>Exercice</strong>
+						<p>Ecrire un algorithme pour saisir 28 notes dans un tableau.</p><br>
+<pre class="fragment"><code data-trim="" class="Java">
+int nb_notes = 28;
+double[] notes = new double[nb_notes];  // le tableau
+int i; // indice de boucle pour le parcours du tableau
+
+std::cout << "Saisir les " << nb_notes << " notes\n";
+// saisie des notes dans le tableau
+for(i=0; i&lt;nb_notes; i++)
+    notes[i]=askDouble() ;</code></pre><br>
+						<div class="notes fragment">
+							<ul>
+								<li>On utilise ici la variable nb_notes pour conserver la longueur du tableau</li>
+								<li>Cela évite de modifier à la main le programme en entier si on souhaite changer la taille du tableau</li>
+							</ul>	
+						</div>
+					</section>
+
+
+					<section data-section="Les tableaux" data-subsection="Les tableaux 1D">
+						<h2>Tableaux unidimensionels</h2>
+						<strong>Exercice</strong>
+						<p>Modifier le programme précédent pour en plus calculer la moyenne des 28 notes</p>
+<pre class="fragment"><code data-trim="" class="Java">
+int nb_notes = 28;
+double[] notes = new double[nb_notes];  // le tableau
+int i; // indice de boucle pour le parcours du tableau
+double avg = 0.0; // pour calculer la moyenne
+
+println("Saisir les " + nb_notes + " notes");
+// saisie des notes dans le tableau
+for(i=0; i&lt;nb_notes; i++)
+    notes[i] = askDouble() ;
+
+// calcul de la somme de toutes les notes
+for(i=0; i&lt;nb_notes; i++)
+    avg = avg + notes[i];
+
+println(" La moyenne est : " + avg/(float)nb_notes);</code></pre>
+						<div class="notes fragment">
+							<ul>
+								<li>chaque tour de boucle ajoute à <code>avg</code> une note de plus</li>
+								<li>on pourrait n'utiliser qu'une boucle en cumulant les notes au fur et à mesure ou elles sont saisies</li>
+							</ul>
+						</div>				
+					</section>
+
+
+
+					<section data-section="Les tableaux" data-subsection="Les tableaux 1D">
+						<h2>Tableaux unidimensionels</h2>
+						<strong>Exercice</strong>
+						<p>Pour finir, faites en sorte de demander à l'utilisateur le nombre de notes à saisir pour ne plus être restreint à 28 notes</p>	
+<pre class="fragment"><code data-trim="" class="Java">
+double[] notes;  // le tableau non dimensionné
+int i; // indice de boucle pour le parcours du tableau
+int nb_notes; // nombre de notes à saisir
+double avg = 0.0; // pour calculer la moyenne
+
+nb_notes = askInteger("Combien de notre à saisir ?");
+notes = new double[ nb_notes ];
+
+println("Saisir les " + nb_notes + " notes");
+// saisie des notes dans le tableau
+for(i=0; i&lt;nb_notes; i++)
+   notes[i] = askDouble() ;
+
+// calcul de la somme de toutes les notes
+for(i=0; i&lt;nb_notes; i++)
+	avg = avg + notes[i];
+
+println(" La moyenne est : " + avg/(float)nb_notes);</code></pre>		
+					</section>
+
+					<section data-section="Les tableaux" data-subsection="Les tableaux 1D">
+						<h2>Tableaux unidimensionels</h2>
+						<strong>Limite des tableaux unidimensionels</strong>
+						<p>Les données sont souvent structurées. Par exemple un chevalet de scrabble possède une structure qui correspond à un tableau 1D. Mais le plateau de jeu du scrabble possède une structure difficile à représenter avec un tableau 1D.<br><br>
+						Autre exemple : une image bitmap possède une structure 2D. Nous aurons du mal à la représenter avec un tableau 1D. Car la dimension de la structure des données ne correspond pas !</p>
+					</section>
+
+					<section data-section="Les tableaux" data-subsection="Les tableaux 1D">
+						<h2>Tableaux unidimensionels</h2>
+						<strong>Moralité</strong>
+						<p>Pour bien représenter des données, pouvoir les manipuler efficacement, il faut utiliser des structures capables de reproduirent l'organisation intrinsèque de ces données.</p>
+					</section>
+
+
+					
+				</section>
+
+				<section data-background="#28778b" data-section="Les tableaux" data-subsection="Les tableaux 2D">
+					<ol>
+						<li><strong>Les tableaux</strong>
+							<ul>
+								<li>Introduction
+								</li>
+								<li>Types, variables et opérateurs
+								</li>
+								<li>Instructions structurées
+								</li>
+							</ul><br>
+						</li>
+						<li>Les tableaux
+							<ul>
+								<li>Tableaux unidimensionnels
+								</li>
+								<li><strong>Tableaux bidimensionnels</strong>
+								</li>
+							</ul><br>
+						</li>
+						<li>Les fonctions
+							
+						</li>
+					</ol>
+				</section>
+
+				<!-- Les tableaux 2D -->
+				<section data-background="#28778b">
+					<section data-section="Les tableaux" data-subsection="Les tableaux 2D">
+						<h2>Tableaux bidimensionels</h2>
+						<strong>Description</strong>
+
+						<p>Un tableau 2D est une structure de grille caractérisée par son nombre <code>l</code> de lignes et sont nombre <code>c</code> de colonnes, respectivement numérotées de <code>0</code> à <code>l-1</code> et de <code>0</code> à <code>c-1</code>.<br><br>
+						Un tableau 2D stocke <code>l x c</code> éléments de même type. L'emplacement d'un élément est identifié par les indices de ligne et de colonne à l'intersection desquelles il se trouve.</p>
+						<br>
+
+						
+					</section>
+
+					<section data-section="Les tableaux" data-subsection="Les tableaux 2D">
+						<h2>Tableaux bidimensionels</h2>
+						<strong>Illustration</strong>
+						<br>
+						<img alt="illustration de la structure de tableau 2D" height="350" src="./img/tableau2D.jpg">
+						
+					</section>
+
+					<section data-section="Les tableaux" data-subsection="Les tableaux 2D">
+						<h2>Tableaux bidimensionels</h2>
+						<strong>Déclaration d'un tableau 2D</strong>
+						<pre ><code data-trim="" class="Java">
+// déclaration d'un tableau 2D d'entiers
+int[][] int_tab = new int[10][10];
+
+// déclaration d'un tableau 2D de caractères
+char[][] char_tab = new char[10][10];
+
+// déclaration d'un tableau 2D de booléens
+boolean[][] b_tab = new boolean[10][10];
+
+// déclaration d'un tableau 2D de chaînes
+String[][] chaine_tab = new String[10][10];
+</code></pre>
+						<div class="notes">
+							
+							<ul>
+								<li>De manière générale, la syntaxe est : nom_du_type[][] nom_du_tableau = new nom_du_type[ligne][colonne];</li>
+								
+							</ul>
+					</section>
+						
+					<section data-section="Les tableaux" data-subsection="Les tableaux 2D">
+					<h2>Tableaux bidimensionels</h2>
+						<strong>Notez au passage</strong>
+						<pre ><code data-trim="" class="Java">
+// type entier
+int value;
+
+// type tableau 1D de valeurs de type entier
+int[] tab1D ;
+
+//  type tableau 2D de valeurs de type entier
+int[][] tab2D;
+
+// valable quelque soit le type de départ bien sûr
+
+// type tableau 3D de valeurs de type entier !
+int[][][] tab3D;
+
+// et ainsi de suite... mais on s'arrêtera à la 2D.
+</code></pre>
+					</section>
+
+					
+					<section data-section="Les tableaux" data-subsection="Les tableaux 2D">
+						<h2>Tableaux bidimensionels</h2>
+						<strong>Accès aux éléments d'un tableau 2D</strong>
+						<br>
+						<p>Pour accéder à un élément dans un tableau 2D, on utilise l'indice de la ligne et de la colonne qui identifient la case qui le contient. Syntaxe : <br>nom_du_tableau[ indice_de_la_ligne ][indice_de_la_colonne]</p>
+<pre><code data-trim="" class="Java">
+int sum;
+int[][] tab = new int[4][8]; // tableau 2D de 4 lignes et 8 colonnes
+ 
+tab[0][7] = 10; // affecte 10 à la case de coordonnées (0, 7)
+tab[1][0] = 2;  // affecte  2 à la case de coordonnées (1, 0)
+tab[3][3] = 99; // affecte 99 à la case de coordonnées (3, 3)
+
+sum = tab[0][7] + tab[3][3]; // sum vaut 109
+</code></pre>
+						<div class="notes">
+							<ul>
+								<li>Attention, les indices de lignes et colonnes doivent obligatoirement être compris entre <code>0</code>(inclus) et respectivement le nombre de lignes (exclu) et le nombre de colonnes (exclu)</li>
+							</ul>	
+						</div>			
+					</section>
+
+
+					<section data-section="Les tableaux" data-subsection="Les tableaux 2D">
+						<h2>Tableaux bidimensionnels</h2>
+						<strong>Exercice</strong><br>
+						<p>Ecrire un programme qui permet de saisir case par case le contenu d'un tableau 2D représentant les notes dans 12 modules obtenu par 28 étudiants</p>
+<pre><code data-trim="" class="Java">
+int l, c;
+double[][] notes = new double[28][12];
+
+for( l=0; l&lt;28; l++)
+{
+    for( c=0; c&lt;12; c++)
+    {
+    	notes[l][c] = askDouble("Note de l'étudiant" + l + " pour le module " + c );
+    }
+}
+</code></pre>
+		</section>
+
+			</section> <!-- fin les tableau -->
+
+<section data-background="#7788AA" data-section="Les fonctions" data-subsection="Les fonctions">
+					<ol>
+						<li><strong>Bases de l'Algorithmique</strong>
+							<ul>
+								<li>Introduction
+								</li>
+								<li>Types, variables et opérateurs
+								</li>
+								<li>Instructions structurées
+								</li>
+							</ul><br>
+						</li>
+						<li>Les tableaux
+							<ul>
+								<li>Tableaux unidimensionnels
+								</li>
+								<li>Tableaux bidimensionnels
+								</li>
+							</ul><br>
+						</li>
+						<li>Les fonctions
+						</li>
+					</ol>
+				</section>
+
+			<section data-background="#7788AA">
+					<section data-section="Les fonctions" data-subsection="Préambule">
+						<h2>L'analyse globale</h2>
+						<strong>C'est à dire ?</strong>
+						<p>L'analyse globale est une approche qui consiste à appréhender un problème dans sa totalité pour écrire un programme qui va le résoudre</p>
+						<br><br>
+
+						<strong>Pas toujours envisageable...</strong>
+						<p>Si le problème devient complexe, il devient aussi difficile de l'appréhender dans sa globalité :</p>
+						<ul>
+							<li>calculer la somme des nombres de 1 à n : ça va.
+							</li>
+							<li>réaliser un simulateur de formule 1 : moins évident.
+							</li>
+						</ul>
+					</section>
+					<section data-section="Les fonctions" data-subsection="Préambule">
+						<h2>Notez que...</h2>
+						<strong>Ce n'est pas spécifique à l'algorithmique !</strong><br>
+						<ul>
+							<li>cuire des pâtes / feuilleté de tartare et émultion de foie gras</li>
+							<li>faire un avion en papier / faire une fusée Ariane 5</li>
+						</ul><br><br><br>
+
+						<strong>La solution : diviser pour mieux règner</strong><br>
+						<p>Un problème trop complexe doit être décomposé en sous problèmes moins complexes.</p>
+					</section>
+					<section data-section="Les fonctions" data-subsection="Préambule">
+						<h2>L'analyse descendante</h2>
+						<strong>Subdiviser un problème en sous-problèmes de sorte que</strong><br>
+						<ul>
+							<li>chaque problème est indépendant des autres</li>
+							<li>chaque problème est plus simple à résoudre</li>
+						</ul><br><br><br>
+
+						<strong>Un sous-problème peut lui-même être re-subdivisé</strong><br>
+						<ul><li>on descend à un niveau d'analyse inférieur</li> </ul>
+					</section>
+					<section data-section="Les fonctions" data-subsection="Préambule">
+						<h2>Fonction</h2>
+						<strong>Définition</strong><br>
+						<ul>
+							<li>une fonction est un sous-programme</li>
+							<li>elle possède ses propres entrées et sortie</li>
+							<li>on peut y faire <strong>appel</strong> chaque fois qu'on en a besoin</li>
+						</ul><br><br><br>
+
+						<strong>Intérêts d'une fonction</strong>
+						<ul>
+							<li>décomposer un programme complexe en sous-programmes élémentaires</li>
+							<li>réutiliser le code !</li>
+							<li>structurer et clarifier le code</li>
+						</ul>
+					</section>
+					<section data-section="Les fonctions" data-subsection="Préambule">
+						<h2>Analyse descendante et fonctions</h2>
+						<strong>Analyse descendante</strong><br>
+						<ul>
+							<li>Problème global</li>
+								<ul>
+									<li>sous-problèmes</li>
+									<ul>
+										<li>sous-problèmes</li>
+								
+									</ul>
+								</ul>
+						</ul><br><br><br>
+						
+						<strong>Décomposition d'un programme</strong><br>
+						<ul>
+							<li>Fonction principale (main)</li>
+								<ul>
+									<li>fonctions</li>
+									<ul>
+										<li>fonctions</li>
+								
+									</ul>
+								</ul>
+						</ul>
+					</section>
+					<section data-section="Les fonctions" data-subsection="Préambule">
+						<h2>Communiquer avec des fonctions</h2>
+						<strong>Question</strong><br>
+						<p>Une fonction traite un problème et donc en général, elle aura besoin qu'on lui fournisse des données à traiter. Eventuellement nous aurons aussi besoin de récupérer le résultat de ce traitement.</p><br><br>
+						
+						
+						<strong>Notion de paramètre et valeur de retour</strong><br>
+						<p>Ces notions permettent de communiquer avec une fonction</p>
+						<ul>
+							<li>les paramètres permettent de transmettre des données existantes à une fonctions</li>
+							<li>la valeur de retour permet de récupérer une nouvelle donnée créée par une fonction</li>
+						</ul>
+					</section>
+
+				</section>
+				<section data-background="#7788AA" data-section="Les fonctions" data-subsection="Déclarer, appeler une fonction">
+					<ol>
+						<li><strong>Bases de l'Algorithmique</strong>
+							<ul>
+								<li>Introduction
+								</li>
+								<li>Types, variables et opérateurs
+								</li>
+								<li>Instructions structurées
+								</li>
+							</ul><br>
+						</li>
+						<li>Les tableaux
+							<ul>
+								<li>Tableaux unidimensionnels
+								</li>
+								<li>Tableaux bidimensionnels
+								</li>
+							</ul><br>
+						</li>
+						<li>Les fonctions
+						</li>
+					</ol>
+				</section>
+
+				<!-- Les fonctions  déclarer appeler une fonction -->
+				<section data-background="#7788AA">
+					<section data-section="Les fonctions" data-subsection="Déclarer, appeler une fonction">
+						<h2>Déclarer une fonction</h2>
+						<strong>C'est-à-dire ?</strong><br>
+						<p>Déclarer une fonction c'est :</p>
+						<ul>
+							<li>l'identifier par un nom</li>
+							<li>identifier les types des données dont elle a besoin (ses paramètres)</li>
+							<li>identifier le type de donnée qu'elle produit (sa valeur de retour)</li>
+							<li>écrire le code qu'elle réalisera <strong>si</strong> on l'appelle</li>
+						</ul><br><br>
+						
+						
+						<strong>Notez bien</strong><br>
+						<ul>
+							<li>une fonction non déclarée n'existe pas</li>
+							<li>une fonction jamais appelée ne sert à rien</li>
+						</ul>
+					</section>
+
+					<section data-section="Les fonctions" data-subsection="Déclarer, appeler une fonction">
+						<h2>Déclarer une fonction</h2>
+						<strong>Syntaxe</strong><br><br>
+
+						<p><small><code>rtype function_name ( ptype1 pname1, ptype2 pname2...) <br>
+							{<br>
+								&nbsp;&nbsp;&nbsp;&nbsp;// code de la fonction<br>
+							}
+						</code></small></p>
+						<ul>
+							<li><code>function_name</code> est le nom de la fonction</li>
+							<li><code>rtype</code> est le type de la valeur retournée par la fonction</li>
+							<li><code>ptype1, ptype2...</code> sont les types ses paramètres</li>
+							<li><code>pname1, pname2...</code> sont les noms ses paramètres</li>
+						</ul><br><br>
+					</section>
+
+					<section data-section="Les fonctions" data-subsection="Déclarer, appeler une fonction">
+						<h2>Déclarer et appeler une fonction</h2>
+						<strong>Fonction sans paramètre, sans valeur de retour</strong><br>
+<pre><code data-trim="" class="Java">
+// fonction sans paramètre, sans valeur de retour (void = rien)
+void doSomething()
+{
+    // ici le code de la fonction doSomething
+    ...
+}
+
+// fonction principale setup (elle aussi sans paramètre )
+void setup()
+{
+    // appel à la fonction doSomething depuis la fonction main
+    doSomething();
+}
+</code></pre>			
+						<div class="notes">
+							<ul>
+								<li><code>void</code> signifie "rien" : rien n'est retourné par la fonction</li>
+								<li><code>doSomething</code> est la fonction appelée, <code>main</code> est la fonction appelante</li>
+								<li>l'appel à <code>doSomething</code> provoque l'exécution de son code.</li>
+								<li>puis l'exécution du code de la fonction <code>main</code> se poursuit.</li>
+							</ul>
+						</div>			
+					</section>
+
+					<section data-section="Les fonctions" data-subsection="Déclarer, appeler une fonction">
+						<h2>Déclarer et appeler une fonction</h2>
+						<strong>Exercice</strong><br>
+						<p><small>Ecrire une fonction qui affiche un smiley dessiné en ASCII. Puis écrire un programme qui permet de l'afficher autant de fois que l'utilisateur le souhaite.</small></p>
+<pre><code data-trim="" class="Java">
+void smiley()
+{
+    println(" (\___/) ";
+   println("(='.'=) ");
+   println("(¨)_(¨) ");
+}
+
+int main()
+{
+    int i, nb;
+    nb = askInteger("Nombre de fois : ");
+
+    for(i=1; i<=nb; i++)
+        smiley();
+}
+</code></pre>			
+					</section>
+					<section data-section="Les fonctions" data-subsection="Déclarer, appeler une fonction">
+						<h2>Déclarer et appeler une fonction</h2>
+						<strong>Exercice</strong><br>
+						<p><small>Ecrire une fonction qui affiche la table de multiplication par 7 et une autre fonction qui affiche la table de 5. Faites un programme qui affiche ces 2 tables.</small></p>
+<pre><code data-trim="" class="Java">
+void tableDe5()
+{
+    int i;
+
+    for(i=0; i<=10; i++){
+        println("5 x " + i + " = "+ 5*i );
+    }
+}
+
+void tableDe7()
+{
+    int i;
+
+    for(i=0; i<=10; i++){
+         println("7 x " + i + " = "+ 7*i );
+    }
+}
+
+int main()
+{
+    tableDe5();
+    tableDe7();
+}
+</code></pre>			
+					</section>
+
+					<section data-section="Les fonctions" data-subsection="Déclarer, appeler une fonction">
+						<h2>Portée d'une variable locale</h2>
+						
+						<p>Dans l'exercice précédent, deux variables <code>i</code> sont déclarées :</p>
+						<ul> 
+							<li>l'une dans <code>tableDe5</code></li>
+							<li>l'autre dans <code>tableDe7</code></li>
+						</ul><br><br>
+						<strong>Elles sont sans aucun rapport !</strong><br><br>
+
+						<div class="notes">
+							<p>L'existence d'une variable déclarée à l'intérieur d'une fonction est limitée à cette fonction. On dit que la variable est <strong>locale</strong> à la fonction et que sa <strong>portée</strong> est restreinte à la fonction.</p>
+							<p>Il y a la variable <code>i</code> de la fonction <code>tableDe5</code> et la variable <code>i</code> de la fonction <code>tableDe7</code>.</p>
+							<p>Une fonction n'a aucune connaissance des variables d'une autre fonction et réciproquement.</p>
+						</div>
+					</section>
+
+<section data-section="Les fonctions" data-subsection="Déclarer, appeler une fonction">
+						<h2>Déclarer et appeler une fonction</h2>
+						<strong>Fonction avec paramètre(s), sans valeur de retour</strong><br>
+<pre><code data-trim="" class="Java">
+// fonction avec un paramètre de type int nommé toto
+void doSomething( int toto )
+{
+   // code de la fonction doSomething utilisant toto (sa valeur)
+}
+
+// fonction principale main (elle aussi sans paramètre ni valeur de retour)
+void setup()
+{
+    // appel à la fonction doSomething en transmettant une valeur entière
+    doSomething(10);
+}
+</code></pre>			
+						<div class="notes">
+							<ul>
+								<li>le paramètre <code>toto</code> permet de transmettre une valeur entière à la fonction lorsqu'on l'appelle</li>
+								<li><code>doSomething(10)</code> signifie que le code de la fonction s'exécutera avec <code>toto</code> valant 10</li>
+							</ul>
+						</div>			
+					</section>
+
+					<section data-section="Les fonctions" data-subsection="Déclarer, appeler une fonction">
+						<h2>Déclarer et appeler une fonction</h2>
+						<strong>Exercice</strong><br>
+						<p><small>Ecrire une fonction pour chaque table de multiplication est pénible. A la place, écrire plutôt une fonction qui affiche la table de multiplication de l'entier fourni en paramètre.</small></p>
+<pre><code data-trim="" class="Java">
+void tableDe( int n )
+{
+    int i;
+
+    for(i=0; i<=10; i++)
+      println(n  +" x " + i + " = " + n*i );
+}
+
+void setup()
+{
+    int nb = askInteger("Quelle table voulez vous ?") ;    
+    tableDe(nb);
+}
+</code></pre>			
+					</section>
+
+					<section data-section="Les fonctions" data-subsection="Déclarer, appeler une fonction">
+						<h2>Fonctionnement d'un paramètre</h2>
+						
+						<ul> 
+							<li>Le paramètre permet à la fonction appelante de transmettre une donnée (une expression) à la fonction appelée</li>
+							<li>Le type de la donnée transmise doit correspondre au type du paramètre</li>
+						</ul><br><br>
+
+						<div class="notes">
+							<p>Un paramètre peut être vu comme une variable spéciale qui sert de zone d'échange entre la fonction appelante et la fonction appelée.</p>
+							<p>Dans l'exercice précédent, lors de l'appel <code>tableDe(nb)</code>, la valeur de la variable <code>nb</code> est recopiée dans le paramètre <code>n</code>. De fait <code>tableDe</code> s'exécute pour la valeur saisie par l'utilisateur.</p>
+							<p>Une conséquence non négligeable pour la suite, c'est qu'une fonction n'utilise jamais les valeurs qu'on lui transmet, mais des copies de ces valeurs.</p>
+						</div>
+					</section>
+
+					<section data-section="Les fonctions" data-subsection="Déclarer, appeler une fonction">
+						<h2>Déclarer et appeler une fonction</h2>
+						<strong>Exercice</strong><br>
+						<p><small>Ecrire une fonction possédant 2 paramètres, un de type <code>string</code> l'autre de type <code>char</code>. La fonction affichera le mot transmis via le premier paramètre mais encadré d'un rectangle dessiné avec le caractère transmis via le second paramètre.</small></p>
+<pre><code data-trim="" class="Java">
+void frame( String word, char c, int longueur ) // longeur du cadre = taille du mot + 2
+{
+    int i;
+
+    for(i=1; i<=longueur; i++) // haut du cadre
+        print(c);
+    println(""); // retour à la ligne
+    println(c + word + c ); // le mot encadré de 2 caractères c
+    for(i=1; i<=longueur; i++) // bas du cadre
+        print(c);
+    println("");
+
+}
+
+void setup()
+{
+    frame("Hello World !", '*', 15);
+}
+</code></pre>			
+<div class="notes">
+							<p>Lorsqu'une fonction présente plusieurs paramètres, l'ordre dans lequel on transmet les données doit être cohérent avec l'ordre dans lequel les paramètres de la fonction sont déclarés.</p>
+							<p>Ici le paramètre de type <code>string</code> est déclaré avant le paramètre de type <code>char</code> donc on transmettra lors de l'appel d'abord une chaîne suivie d'un caractère et non le contraire.<p>
+						</div>
+					</section>
+
+					<section data-section="Les fonctions" data-subsection="Déclarer, appeler une fonction">
+						<h2>Déclarer et appeler une fonction</h2>
+						<strong>Déclarer une fonction avec valeur de retour</strong><br>
+						<p><small>Toute valeur générée par le code d'une fonction à une portée locale. Une valeur locale est toujours détruite à la fin de l'exécution de la fonction. A moins de la "retourner"...</small></p>
+<pre><code data-trim="" class="Java">
+// fonction qui prend en paramètre un entier et retourne un entier
+int auCarre( int n )
+{
+   int res;
+   res = n * n;
+   return res; // l'entier retourné est le carré du paramètre n
+}
+</code></pre>			
+						<div class="notes">
+							<ul>
+								<li><code>int</code> avant le nom de la fonction signifie qu'elle retournera une valeur de type entier</li>
+								<li>l'instruction <code>return</code> provoque la fin de l'appel de la fonction et le retour de la valeur qui suit</li>
+								<li>le type de la valeur retournée doit être le même que le type indiqué par le prototype de la fonction</li>
+							</ul>
+						</div>			
+					</section>
+
+					<section data-section="Les fonctions" data-subsection="Déclarer, appeler une fonction">
+						<h2>Déclarer et appeler une fonction</h2>
+						<strong>Appeler une fonction avec valeur de retour</strong><br>
+						<p><small>Une fonction avec valeur de retour ne s'appelle pas comme une fonction sans valeur de retour. Puisque la fonction appelée retourne une valeur, il est nécessaire de récupérer cette valeur dans la fonction appelante. Il faut déclarer une variable de même type que la valeur retournée afin de l'y stocker.</small></p>
+<pre><code data-trim="" class="Java">
+// fonction qui prend en paramètre un entier et retourne un entier
+int auCarre( int n )
+{
+   int res;
+   res = n * n;
+   return res; // l'entier retourné est le carré du paramètre n
+}
+// fonction principale main 
+void setup()
+{
+    int value;
+    value = auCarre(4);
+}
+</code></pre>			
+						<div class="notes">
+							<ul>
+								<li>l'évaluation par la machine de l'appel <code>auCarre(4)</code> donnera <code>16</code></li>
+								<li>et donc <code>16</code> sera affecté à la variable <code>value</code></li>
+								<li>ainsi, on a récupéré dans une variable locale de la fonction <code>main</code> une valeur initalement calculée dans une variable locale de la fonction <code>auCarre</code></li>
+							</ul>
+						</div>			
+					</section>
+
+			<section data-section="Les fonctions" data-subsection="Déclarer, appeler une fonction">
+						<h2>Déclarer et appeler une fonction</h2>
+						<strong>Fonction modifiant les paramètres</strong><br>
+						<p><small>Il est possible de transmettre une variable (et non pas une expression) à une fonction en utilisant le symbole & devant le nom de variable</small></p>
+
+<pre><code data-trim="" class="Java">
+// fonction qui prend en paramètre une variable de type entier 
+void auCarre( int &n )
+{
+   n = n * n;
+}
+// fonction principale main 
+void setup()
+{
+    int value = 4;
+    auCarre(4); // ne marche pas (4 n'est pas une variable)
+    auCarre(value);	// La variable value a été mise au carrée
+    println(value); // Affichera 16
+}
+</code></pre>			
+						<div class="notes">
+							<ul>
+								<li>Dans la fonction auCarre, n est un autre nom pour désigner la variable value</li>
+								<li>La variable n'est cette fois pas recopiée </li>
+								<li>Ce qui est transmis ici est l'adresse de la variable value</li>
+								<li></li>
+							</ul>
+						</div>			
+					</section>
+
+			<section data-section="Les fonctions" data-subsection="Déclarer, appeler une fonction">
+						<h2>Déclarer et appeler une fonction</h2>
+						<strong>Transmettre des tableaux</strong><br>
+						<p><small>Une variable de type tableau peut aussi être transmise à une fonction</small></p>
+
+<pre><code data-trim="" class="Java">
+// fonction qui prend en paramètre une variable de type tableau d'entier et une longueur
+void remplirTableau( int tab[],int longueur)
+{
+int i;
+println("Entrez les valeurs du tableau ");
+for (i = 0;i < longueur;i++)
+	tab[i] = askInteger();
+   
+}
+// fonction principale main 
+void setup()
+{
+	int tab[20];
+	remplirTableau(tab,20);
+}
+</code></pre>			
+						<div class="notes">
+							<ul>
+								<li>Lors du passage d'un tableau en paramètre, ce sera toujours l'adresse du tableau qui sera transmise</li>
+								<li>La taille du tableau n'est pas connue, il faut également la transmettre en paramètre</li>
+								<li></li>
+							</ul>
+						</div>			
+					</section>
+
+
+
+
+
+
+				</section>
+
+
+				
+				
+			</div>
+			<script src="lib/js/head.min.js" type="text/javascript">
+</script><script src="js/reveal.min.js" type="text/javascript">
+</script><script type="text/javascript">
+
+			// Full list of configuration options available here:
+			// https://github.com/hakimel/reveal.js#configuration
+			Reveal.initialize({
+
+				controls: true,
+				progress: true,
+				history: true,
+				center: true,
+
+				theme: Reveal.getQueryHash().theme, // available themes are in /css/theme
+				transition: Reveal.getQueryHash().transition || 'linear', // default/cube/page/concave/zoom/linear/fade/none
+
+				backgroundTransition: "slide",
+
+				// Optional libraries used to extend on reveal.js
+				dependencies: [
+					{ src: 'lib/js/classList.js', condition: function() { return !document.body.classList; } },
+					{ src: 'plugin/markdown/marked.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+					{ src: 'plugin/markdown/markdown.js', condition: function() { return !!document.querySelector( '[data-markdown]' ); } },
+					{ src: 'plugin/highlight/highlight.js', async: true, callback: function() { hljs.initHighlightingOnLoad(); } },
+					{ src: 'plugin/zoom-js/zoom.js', async: true, condition: function() { return !!document.body.classList; } },
+					{ src: 'plugin/notes/notes.js', async: true, condition: function() { return !!document.body.classList; } }
+				]
+			});
+	
+
+			function $(id){ return document.getElementById(id); }
+
+			var mainsection = document.createElement("h2");
+			mainsection.id  = "mainsection";
+			
+			var subsection  = document.createElement("h2");
+			subsection.id   = "subsection";
+			
+			var presentation = document.getElementsByClassName("reveal")[0];
+			presentation.appendChild( mainsection );
+			presentation.appendChild( subsection  );
+
+			Reveal.indexh = 0;
+
+			Reveal.addEventListener( 'slidechanged', function( event ) {
+				var slide      = event.currentSlide;
+				var section    = slide.getAttribute("data-section");
+				var subsection = slide.getAttribute("data-subsection");
+				if ( section!=null )
+					$("mainsection").textContent = section;
+				if ( subsection!=null )
+					$("subsection").textContent = subsection + " #" + (event.indexv+1);
+				// event.previousSlide, event.currentSlide, event.indexh, event.indexv
+			}, false );
+
+			Reveal.configure({
+  keyboard: {
+  	37: 'prev',
+    39: 'next', // go to the next slide when the ENTER key is pressed
+    //27: function() {}, // do something custom when ESC is pressed
+    //32: null // don't do anything when SPACE is pressed (i.e. disable a reveal.js default binding)
+  }
+});
+
+			window.addEventListener("resize", function(ev){
+				var section = $("mainsection");
+				var subsection = $("subsection");
+				var h = document.body.clientHeight;
+				section.style.fontSize = h * 0.06 + "px";
+				subsection.style.fontSize = h * 0.04 + "px";
+			}, false);
+
+		</script>
+	</body>
+</html>

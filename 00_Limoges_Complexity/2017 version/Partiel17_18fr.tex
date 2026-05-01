@@ -1,0 +1,104 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2017-2018}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Examen : Complexit\'e et calculabilit\'e} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+
+\begin{itemize}
+\item Dur\'ee 1h30.
+\item Manuscrits et documents autoris\'es. Les documents du voisin ne sont pas des documents autoris\'es. 
+\item La consultation d'un terminal mobile (notamment d'un t\'el\'ephone) est formellement interdite.
+\item Le bar\^eme est indicatif.
+\end{itemize}
+
+
+
+
+\begin{exo}{{\bf Machine de Turing} }  
+
+Soit le mot $x_kx_{k-1}...x_1x_0$ (avec $x_i\in\{0,1,2\}$ pour $0\leq i\leq k$) représentant l'entier $x=\sum_{i=0}^k 3^i x_i$ en base 3.
+\begin{enumerate}
+\item Construire une machine de Turing à 1 ruban qui détermine si $x$ est divisible par 3.
+\item Montrer que $x$ est divisible par 4 si et seulement si :
+$$
+  x_0 - x_1 + \cdots + (-1)^k x_k \equiv 0 \pmod{4}
+$$ 
+A titre d'exemple, l'entier 60 s'écrit $2020$ en base 3 et vérifie : 
+$$ 0-2+0-2 \equiv 0 \pmod{4} $$
+\item Construire une machine de Turing à 1 ruban qui accepte un entier $x$ codé en base 3 si et seulement si $x$ est divisible par quatre.
+\end{enumerate}
+
+\end{exo}
+
+
+
+\begin{exo}{{\bf Langages} } 
+
+Soient $L_1$ et $L_2$ deux langages sur le même alphabet $A$. On représente par $L_1 \oplus L_2$ la
+différence symétrique~:
+$$
+  L_1 \oplus L_2
+  =
+  \big\{x : (x \in L_1) \mbox{ ou } (x \in L_2) \mbox{ mais } x\notin L_1\cap L_2\big\}
+$$
+Supposons que $L_1$ soit acceptable (RE).  Parmi les assertions suivantes, lesquelles sont
+vraies ?  Justifiez.
+\begin{enumerate}
+\item Si $L_2$ est acceptable, alors $L_1 \oplus L_2$ est acceptable.
+\item Si $L_2$ est décidable, alors $L_1 \oplus L_2$ est acceptable.
+\item Si $L_2$ est fini, alors $L_1 \oplus L_2$ est acceptable.
+\end{enumerate}
+Supposons que $L_1$ soit décidable (R).  Parmi les assertions suivantes, lesquelles sont vraies~?
+Justifiez.
+\begin{enumerate}
+\item Si $L_2$ est acceptable, alors $L_1 \oplus L_2$ est décidable.
+\item Si $L_2$ est décidable, alors $L_1 \oplus L_2$ est décidable.
+\item Si $L_2$ est fini, alors $L_1 \oplus L_2$ est décidable.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}
+Une formule booléenne est en forme normale disjonctive ($DNF$) si elle est une disjonction
+de clauses et que chaque clause est une conjonction de littéraux ($x_i$ ou $\overline{x_i}$). Le
+problème $DNF_{Sat}$ est le suivant :
+\begin{description}
+
+\item[Entrée:] une formule booléenne $\phi \in DNF$.
+\item[Question:] Est-ce que $\phi$ est satisfaisable ?
+
+\end{description}
+Montrer que $DNF_{Sat}$ est dans P.
+\end{exo}
+
+\end{document}

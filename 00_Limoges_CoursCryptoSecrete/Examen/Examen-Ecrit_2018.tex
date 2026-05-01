@@ -1,0 +1,135 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2018-2019}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color,url}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\newcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+%\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+\def\G{\cal G}
+\def\E{\cal E}
+\def\D{\cal D}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+\title{ Master 2 Math - CRYPTIS\\[2mm]
+Examen Partiel - Cryptographie à clée secrète} % 
+\begin{document}
+\maketitle
+%\thispagestyle{empty}
+%\begin{itemize}
+%\item Dur\'ee 3h.
+%\item Manuscrits et documents autoris\'es. Les documents du voisin ne sont pas des documents autoris\'es. 
+%%\item La consultation d'un terminal  mobile (et notamment d'un t\'el\'ephone) est formellement interdite, pour quelque raison que ce soit. 
+%\item Pour chaque programme, on rédigera des explications et on joindra le fichier source magma associé
+%\item Les documents électroniques sont à envoyer par mail à \url{duong-hieu.phan@unilim.fr} avant la fin de l'épreuve 
+%
+%\end{itemize}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\begin{exo}
+
+\section*{Problème 1 : Chiffrement par bloc de type Even-Mansour (10 points)}
+
+Un chiffrement par bloc de type Even Mansour est défini par la figure suivante:
+\begin{center}
+\includegraphics[scale=0.2]{EvenMansour.png} 
+\end{center}
+
+où $K = (K_1||K_2)$ est la clé de chiffrement de taille $2n$, $M$ est le message à chiffrer, $C$ est le chiffré, tous les deux de taille $n$, et $F$ est une bijection publique de $F^n_2$
+dans lui-même.
+On peut remarquer que la taille de la clé est le double de celle du chiffrée. Puisque $F$ est connu,
+l'attaquant peut calculer la valeur $F(X)$ pour tout $X$ de son choix.
+\begin{enumerate}
+\item Montrer que la connaissance de deux couples clair/chiffré permet de réduire l'espace des clés valides à seulement deux clés en $2^n$ évaluations de la fonction $F$.
+\item Montrer que si un attaquant peut demander le chiffrement de $k$ couples de messages clairs $(M_i,M'_i)$ pour $i =1,\dots,k$ avec $M_i \oplus M'_i= \Delta$, où $\Delta \in \{0,1\}^n$ est constant, alors l'attaque précédente peut être accélérée d'un facteur $k$. Donner la valeur optimale de $k$ lorsque la mémoire de l'attaquant n'est pas limitée.
+\end{enumerate} 
+
+
+
+\section*{Problème 2 (4 points)}
+\begin{enumerate} 
+
+\item (fonctions à longueur régulière) : Une fonction $f$ est dite à \emph{longueur régulière} si
+$\forall x,y \in \bits^\star$ tel que $|x| = |y|$, on a $|f(x)| =
+|f(y)|$. Montrer que s'il existe des fonctions à sens unique,
+alors il existe aussi des fonctions à sens unique de longueur
+régulière.
+\item (fonctions à longueur réservée) : Une fonction $f$ est dite à \emph{longueur réservée} si pour
+tout $x \in \bits^\star$ : $|f(x)| = |x|$. Montrer que s'il existe des fonctions à sens unique, alors il existe aussi des fonctions à sens unique de longueur réservée.
+\end{enumerate}
+
+\section*{Problème 3 (6 points)}
+\begin{enumerate} 
+
+\item Soit une fonction $f: \{0,1\}^\star \to \{0,1\}^\star$. Suppose qu'il existe un hard-core predicate $b$ de $f$.  
+\begin{enumerate} 
+\item Montrer que si $f$ est une fonction injective, alors $f$ est à sens-unique.  
+\item Donner un exemple où $f$ n'est pas injective et n'est pas à sens-unique.  
+\end{enumerate}
+\item Soit $f: \{0,1\}^\star \to \{0,1\}^\star$ une fonction à sens unique. Suppose qu'il existe un hard-core predicate $b$ de $f$. Définir la fonction $g(x)=(f(x),b(x))$. Est ce que la fonction $g$ est à sens unique? Justifiez la réponse. 
+
+\end{enumerate}
+
+
+
+\end{document}

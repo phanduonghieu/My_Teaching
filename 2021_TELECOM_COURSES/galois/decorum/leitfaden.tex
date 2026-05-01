@@ -1,0 +1,82 @@
+%%% Emacs: -*- mode:latex; coding:utf-8; -*-
+\ifx\danslelivre\undefined
+\documentclass[a4paper,9pt]{amsart}
+\input{../config/preambule}
+\input{../config/macros}
+\begin{document}
+\fi
+\begin{center}
+{\huge Leitfaden}
+\end{center}
+\vskip2cm
+
+{\small 
+\begin{center}
+\begin{tikzpicture}
+ % définition des styles
+ \tikzstyle{quadri}=[rectangle,draw,fill=yellow!50,text=blue]
+ \tikzstyle{utilisedans}=[->,>=latex]
+ \tikzstyle{qquesrenvoisa}=[->,>=latex,very thick,dotted]
+ % les nœuds
+ \node[quadri] (Spec) at (0,2) {Spectres et idéaux premiers};
+ \node[quadri] (Cat) at (4.5,2) {Catégories (app.)};
+ \node[quadri] (Tens) at (8,2) {Produit tensoriel (app.)};
+ \node[quadri] (Coho) at (12.5,2) {Cohomologie des groupes (app.)};
+ \node[quadri] (Alg) at (0,0) {Algèbres finies sur un corps};
+ \node[quadri] (Fin) at (5,0) {Corps finis};
+ \node[quadri] (ACF) at (7,-2) {Algorithmique des corps finis};
+ \node[quadri] (Groebner) at (12,-2) {Bases de Gröbner};
+ \node[quadri] (C1) at (3,-2) {Corps $C₁$};
+ \node[quadri] (CG) at (0,-4) {Correspondance de Galois};
+ \node[quadri] (ExG) at (5,-4) {Calculs de groupes de Galois};
+ \node[quadri] (formes) at (9.5,-4) {Formes tordues};
+ \node[quadri] (Krull) at (13.5,-4) {Théorie de Galois infinie};
+ \node[quadri] (Azu) at (9,-6) {Algèbres d'Azumaya et groupe de Brauer};
+ \node[quadri] (versel) at (5,-8) {Équations verselles et petits degrés};
+ \node[quadri] (KAS) at (0,-10) {Théorie de Kummer et Artin-Schreier-Witt};
+ \node[quadri] (Om) at (12,-10) {$Ω¹$};
+ \node[quadri] (Cons) at (0,-12) {Résolubilité par radicaux, constructions explicites};
+ \node[quadri] (AC) at (7,-10) {Algèbre commutative};
+ \node[quadri] (AVD) at (7,-12) {Anneaux de valuation discrète};
+ \node[quadri] (Dedekind) at (7,-14) {Corps locaux et globaux};
+ \node[quadri] (Cebotarev) at (7,-16) {Čebotarev};
+ % les flèches
+  \draw[utilisedans] (Spec)--(Alg);
+  \draw[utilisedans] (Alg)--(CG);
+  \draw[qquesrenvoisa] (Alg)--(Fin);
+  \draw[utilisedans] (Fin)--(ACF); \draw[utilisedans] (Fin)--(C1);
+  \draw[utilisedans] (CG)to[bend right=15](formes.south);
+  \draw[utilisedans] (CG)--(ExG);
+  \draw[utilisedans] (CG)to[bend left=15](Krull.north);
+  \draw[utilisedans] (CG)--(KAS);
+  \draw[utilisedans] (CG)--(versel);
+  \draw[utilisedans] (CG)to[bend right](AC.north west);
+  \draw[utilisedans] (formes)--(Azu);
+  \draw[qquesrenvoisa] (C1)--(Azu);
+  \draw[qquesrenvoisa] (Azu)--(versel);
+  \draw[qquesrenvoisa] (versel)--(KAS);
+  \draw[qquesrenvoisa] (KAS)--(AVD);
+  \draw[utilisedans] (KAS)--(Cons);
+  \draw[utilisedans] (AC)--(AVD);
+  \draw[utilisedans] (AVD)--(Dedekind);
+  \draw[utilisedans] (Dedekind)--(Cebotarev);
+  \draw[utilisedans] (Om)--(AC);
+  \draw[utilisedans] (Groebner)--(ExG);
+ % la légende
+  \node (A) at (0,3) {A};
+  \node (B) at (6,3) {B};
+  \node (C) at (7,3) {C};
+  \node (D) at (12,3) {D};
+  \draw[utilisedans] (A)--(B)node[midway,above]{est utilisé de façon cruciale dans};
+  \draw[qquesrenvoisa] (C)--(D)node[midway,above]{est utilisé dans quelques § de};
+\end{tikzpicture}
+\end{center}
+}
+
+Les sections les plus difficiles d'un chapitre sont
+signalées par un pied-de-mouche (¶) dans le texte.
+\ifx\danslelivre\undefined
+\end{document}
+\else
+\newpage
+\fi

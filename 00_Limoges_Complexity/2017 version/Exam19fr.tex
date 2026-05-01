@@ -1,0 +1,115 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2018-2019}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Examen : Complexit\'e et calculabilit\'e} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+
+\begin{itemize}
+\item Dur\'ee 2h.
+\item Manuscrits et documents autoris\'es. Les documents du voisin ne sont pas des documents autoris\'es. 
+\item La consultation d'un terminal mobile (notamment d'un t\'el\'ephone) est formellement interdite.
+%\item Le bar\^eme est indicatif.
+\end{itemize}
+
+
+\begin{exo} Indiquer si les assertions suivantes sont vraies ou fausses et justifier vos réponses.
+\begin{enumerate}
+%\item L'ensemble des machines de Turing opérant sur un alphabet fini $A$ n'est pas dénombrable.
+\item Il existe des langages décidables dont le complémentaire n'est pas décidable.
+\item Si un langage est acceptable, son complémentaire est aussi acceptable.
+%\item Il existe une machine de Turing qui reconnaît le langage ${\cal L}_{stop}=\{ <M,w> \mid M\;\mbox{s'arrête sur}\;w\}$.
+\item S'il existe une machine de Turing à quatre bandes qui effectue un traitement sur une entrée de taille $n$ en $O(n^{3})$ transitions, alors il existe une machine de Turing à une bande qui effectue le même traitement en $O(n^{10})$ transitions.
+%\item Soit $f$ une fonction partielle de $\N$ dans $\N$ calculable dans le modèle Turing et ${\cal L}=\{(n,f(n)) \mid n \in \N \;\mbox{et}\; f(n)\!\!\downarrow \}.$ Le langage $\cal L$ est récursivement énumérable.
+%\item Il existe un énumérateur pour le langage ${\cal L}_{acc}=\{ <M,w> \mid M\;\mbox{accepte}\;w\}$.
+%\item Il existe une langage $\{a^{n}\cdot b^{n} \mid n \in \N\} \subset \{a,b\}^{*} $.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{{\bf Machines}} 
+\begin{enumerate}
+\item Etant donné un langage $L$ des mots formés sur l'alphabet $A =\{ (,) \}$ qui correspondent à un bon parenthésage.
+
+A titre d'exemple, le mot suivant appartient à $L$ :
+
+$$ w = ()(()((())()))$$
+Construire une machine de Turing à deux bandes qui reconnaît le langage $L$
+(c'est-à-dire construire une machine de Turing à deux bandes qui décide si un mot $x \in A^*$ appartient à $L$.)
+
+Donner une estimation de la complexité en temps et en espace de votre machine proposée.
+
+
+\item Soient $n\in \mathbb{N}$. Construire une machine à registres contenant $n$ dans $R_1$  au début de l'exécution et qui contient le reste de la division de $n^2$ par $4$ (c'est-à-dire $n^2 \mod 4$)  à la fin de l'exécution.
+
+\end{enumerate}
+
+
+\end{exo}
+
+
+
+\begin{exo}{{\bf Problèmes NP-complets}} 
+
+Soit $G = (S,A)$ un graphe orienté, où $S$ est l'ensemble des sommets et $A$
+celui des arcs. Un {\em circuit hamiltonien} de $G$ est un circuit contenant une et seule fois
+chaque sommet ( à l'exclusion du sommet de départ, qui apparaît forcément deux fois
+dans le circuit). Un circuit de $G$ contenant une et une seule fois chaque arc de $G$ est
+dit {\em eulérien}.
+On définit le graphe dual de $G$, noté $G^\star = (S^\star,A^\star)$, comme étant le graphe tel que :
+\begin{itemize}
+\item $S^\star$ est l'ensemble des arcs de $G$,
+\item $A^\star$ contient la paire d'arcs de $G$ notée $(a_1, a_2)$ si et seulement si le sommet terminal
+de $a_1$ est le sommet initial de $a_2$. En d'autres termes, si $a_1 = (s_{11}, s_{12})$ et $a_2 =
+(s_{21}, s_{22})$, alors $(a_1, a_2)$ appartient à $A^\star$ si $s_{12} = s_{21}$.
+\end{itemize}
+\begin{enumerate}
+
+\item On considère le graphe défini par:\\ $S = \{1, 2, 3, 4, 5\}$ et
+$A = \{(1,2), (2, 5), (5, 4), (4, 3), (3, 5), (5, 1)\}$. Dessiner ce graphe et son dual. On
+ajoute à $A$ l'arc $(1, 4)$. Dessiner le graphe et son dual.
+\item On représente un graphe par deux listes, la liste des
+sommets et la liste des arcs, les arcs étant représenté par un couple de sommets.
+Donner un algorithme de complexité polynomial calculant le dual d'un graphe.
+\item Montrer que si un graphe contient un circuit eulérien, alors son dual contient
+un circuit hamiltonien. La réciproque est-elle vraie ?
+\item Si décider qu'un graphe contient un circuit hamiltonien est un problème NP-
+complet, peut-on en déduire que décider si un graphe contient un circuit eulérien
+est un problème NP-complet ?
+\item Si décider qu'un graphe contient un circuit eulérien est un problème NP-complet,
+peut-on en déduire que décider si un graphe contient un circuit hamiltonien est
+un problème NP-complet ?
+\end{enumerate}
+
+\end{exo}
+
+\end{document}

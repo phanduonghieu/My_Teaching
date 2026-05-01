@@ -1,0 +1,206 @@
+\documentclass[11pt]{Sciences}
+\UnivYear{2019--2020}
+\title{ Master 1 Informatique et Math\'ematiques\\[2mm]
+Complexit� et calculabilit� - Feuille d'exercices \no 5} % 
+
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,enumerate,bbm,graphicx,alltt}
+\usepackage[english]{babel}
+
+%%%%%%%%%% Start TeXmacs macros
+\newcommand{\tmop}[1]{\ensuremath{\operatorname{#1}}}
+\newcommand{\tmtexttt}[1]{{\ttfamily{#1}}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+\newenvironment{itemizedot}{\begin{itemize} \renewcommand{\labelitemi}{$\bullet$}\renewcommand{\labelitemii}{$\bullet$}\renewcommand{\labelitemiii}{$\bullet$}\renewcommand{\labelitemiv}{$\bullet$}}{\end{itemize}}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercise}}
+%%%%%%%%%% End TeXmacs macros
+\pagestyle{empty}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{exo}{\em Traduction alg{\'e}brique de 3-SAT.}
+
+\begin{enumeratenumeric}
+  \item Exprimer le {\guillemotleft} ou inclusif {\guillemotright}  logique ($\vee$) en
+  fonction du {\guillemotleft} et {\guillemotright} ($\wedge$) et du {\guillemotleft} ou exclusif {\guillemotright} (XOR). 
+  
+  Dans la suite, on note $+$ le XOR et $\times$ le  {\guillemotleft} et {\guillemotright}. 
+  On remarque que l'ensemble $\{0,1\}$ muni des lois $+$ et $\times$ est un corps, not� $\F_{2}$. 
+  Dans les expressions polynomiales, il est usuel d'omettre le $\times$.
+%  Remarquez que le {\guillemotleft} et
+%  {\guillemotright} correspond {\`a} la multiplication dans $\mathbbm{F}_2$ et
+%  que le {\guillemotleft} ou exclusif {\guillemotright} correspond � l'addition.
+%  On note $\oplus$ l'addition %et $\otimes$ la multiplication 
+%  dans $\mathbbm{F}_2$ et on note la multiplication dans $\F_{2}$ de fa\c con usuelle.
+  
+  \item Montrer que la clause $\{ x_1, \overline{x_2}, x_3 \}$ se traduit par le polyn�me  
+  $$1 + x_2 + x_1 x_2 +
+  x_2  x_3 + x_1 x_2  x_3$$
+  dans $\F_{2}^{3}$.
+  
+  \item Montrer que toute instance du probl{\`e}me 3-SAT � $n$ variables se r{\'e}duit
+  polynomialement en un probl{\`e}me d'existence de solutions dans $\F_{2}^{n}$ d'un syst{\`e}me d'�quations polynomiales en $n$ variables � coefficients dans $\F_{2}$.
+  
+  \item On consid�re le probl�me suivant~:
+  
+  {\bf SYSPOL.} {\em \'Etant donn� $n$ variables $x_{1},\dots,x_{2}$ et $k$ polyn�mes $p_{1},\dots,p_{k}$ de $\F_{2}[x_{1},\dots,x_{n}]$,
+  existe-t-il un �l�ment $\alpha=(\alpha_{1},\dots,\alpha_{n})$ dans  $\F_{2}^{n}$ tel que
+  $$p_{1}(\alpha_{1},\dots,\alpha_{n})=p_{2}(\alpha_{1},\dots,\alpha_{n})=\cdots=p_{k}(\alpha_{1},\dots,\alpha_{n})=0~?$$
+  }
+  \begin{enumerate}
+  \item Montrer que SYSPOL est dans NP.
+  \item Montrer que SYSPOL est NP-complet.
+  \end{enumerate}
+\end{enumeratenumeric}
+\end{exo}
+
+
+%\section{Complexit{\'e} : une derni{\`e}re reduction pour la route}
+
+\begin{exo} {\em NP-compl�tude de <<Vertex cover>>}. On consid{\`e}re le probl{\`e}me suivant~:\\
+  
+  {\bf VERTEX COVER (Couverture par sommets).}  {\em Soit $G = ( S, A)$ un graphe non
+  orient{\'e} d'ensemble de sommets $S$ et d'ensemble d'ar{\^e}tes $A$ et $t$
+  un entier plus petit que $| S |$. Existe-t-il $T \subset S$ de cardinal $t$
+  tel que chaque ar{\^e}te de $G$ admette au moins une extr{\'e}mit{\'e} dans $T$~?}\\
+  
+  Autrement dit, existe-t-il $T \subset S$ tel que $| T | = t$ et $\forall ( a, b) \in
+  A$, $a \in T$ ou $b \in T$ ? 
+  %Ce probl{\`e}me porte le nom de {\guillemotleft} couverture de sommets {\guillemotright} (vertex cover).
+  
+  %Voici un exemple de graphe simple et deux 2-couvertures de ce graphe :
+  
+  %\begin{figure}[h!]
+  %  \centerline{\includegraphics[height=2cm]{TD5-1.pdf}}
+  %  \caption{Un graphe et deux 2-couvertures (les sommets des couvertures sont
+  %  marqu�s <<c>>).}
+  %\end{figure}
+  
+  \begin{enumeratenumeric}
+    \item On consid{\`e}re le graphe $G = ( \{ 1, 2, 3, 4 \}, \{ ( 1, 2), ( 2,
+    3), ( 2, 4) \})$. V�rifier que ce graphe admet une couverture {\`a} un
+    sommet. V�rifier qu'il faut au moins deux sommets pour couvrir un <<triangle>> (graphe complet � 3 sommets).
+    
+    \item Montrer que le probl{\`e}me {\bf VERTEX COVER} dans NP.
+
+    
+    \item Soit $E$ une instance � $k$ clauses du probl{\`e}me 3-SAT sur les variables bool�ennes  $\{ p_1, \ldots, p_l \}$.
+    On note $c_{i}=(x_{i, 1}, x_{i, 2}, x_{i, 3})$ les clauses de $E$, de sorte que  $x_{i, j} $ est de
+    la forme $p_n$ ou $\overline{p_n}$ pour un certain $n \in \{ 1, \ldots, l
+    \}$. On consid{\`e}re alors le graphe $G_{E}=(S_{E},A_{E})$ construit comme suit:
+    \begin{itemize}
+      \item $S_{E}$ est form� de:
+      \begin{itemize}
+	\item $2l$ sommets {\'e}tiquet{\'es} $p_n$ et  $\overline{p_n}$ pour $n \in \{ 1, \ldots, l \}$,
+	\item $3k$ sommets  {\'e}tiquet{\'es} $x_{i, 1}$, $x_{i, 2}$ et $x_{i, 3}$ pour $i \in \{ 1, \ldots, k \}$.
+	\end{itemize}
+      \item $A_{E}$ est compos� de:
+      \begin{itemize}
+      \item  pour tout $n \in \{ 1, \ldots, l \}$, d'une ar{\^e}te connectant le sommet d'{\'e}tiquette $p_n$ {\`a} celui
+      d'{\'e}tiquette $\overline{p_n}$, 
+      \item pour tout $i \in \{ 1, \ldots, k \}$, des ar{\^e}tes $( x_{i, 1}, x_{i, 2})$, $( x_{i, 2}, x_{i, 3})$ et $( x_{i,
+      3}, x_{i, 1})$ (en d'autres termes, de $k$ <<triangles>>),
+      \item  pour chaque $x_{i, j}$, d'une ar�te de la forme $(x_{i, j}, p_n)$ ou $( x_{i, j}, \overline{p_n})$ selon que $x_{i,
+      j}$ repr�sente $p_n$ ou $\overline{p_n}$ .      
+      \end{itemize}
+    \end{itemize}
+    \begin{enumerate}
+    \item Construire ce graphe pour $E=\{(p_{1},\overline{p_{2}},p_{3}),(p_{2},\overline{p_{3}},\overline{p_{4}})\}$.
+    \item Montrer que la construction de $G_{E}$ peut se faire en un temps polynomial en la taille de $E$.
+    \end{enumerate}
+    
+%    \item Soit $I : P \longrightarrow \{ 0, 1 \}$ une fonction
+%    d'interpr{\'e}tation. On {\guillemotleft} {\'e}tend {\guillemotright}
+%    cette fonction au lit{\'e}raux puis aux clauses de la fa{\c c}on suivante
+%    : si $x_{i, j} = p_n$ alors on note $I ( x_{i, j}) = I ( p_n)$, si $x_{i,
+%    j} = \overline{p_n}$ alors $I ( x_{i, j}) = 1 - I ( p_n)$ et pour une
+%    clause $( x_{i, 1}, x_{i, 2}, x_{i, 3}) = c_i$ on note $I ( c_i) = I (
+%    x_{i, 1}) \tmop{ou} I ( x_{i, 2}) \tmop{ou} I ( x_{i, 3})$. Notez que pour
+%    cette fonction d'interpr{\'e}tation la clause $c_i$ est vraie pour une
+%    affectation de variables si et seulement si $I ( c_i) = 1$. \
+    \item 
+    Supposons que l'instance $E$ soit satisfaisable. Dans ce cas, il
+    existe une affectation des variables telle que toutes les clauses soient satisfaites et l'on note
+    $I(p_{n})$ la valeur de $p_{n}$ correspondante.
+    
+    Soit $T$ un ensemble de sommets contenant:
+    \begin{itemize}
+    \item les sommets d'{\'e}tiquette $p_n$ tel que $I (p_n) = 1$,
+    \item les sommets d'{\'e}tiquette $\overline{p_n}$ tel que $I ( p_n) = 0$,
+    \item pour chaque $i \in \{ 1, \ldots, k \}$, deux sommets
+    d'{\'e}tiquettes $x_{i, 1}, x_{i, 2}$ ou $x_{i, 3}$ tels que $I$ prenne la valeur $1$ pour le litt{\'e}ral restant. On remarque que si $E$ est satisfaite par cette affectation, au moins un des $I(x_{i, j})$ vaut 1 et cette construction est possible.
+    \end{itemize}
+    \begin{enumerate}
+    \item Construire un tel $T$ pour l'exemple de la question pr�c�dente.
+    \item Montrer que $T$ est une couverture � $l+2k$ sommets.
+    \end{enumerate}
+    \item R{\'e}ciproquement, soit $T$ une couverture de $G_{E}$ � au plus $l+2k$ sommets. Montrer qu'alors $E$ est satisfaite.    
+    \item Qu'en d{\'e}duisez-vous pour le probl{\`e}me {\bf VERTEX COVER}~?
+  \end{enumeratenumeric}
+\end{exo}
+
+%\section{Comptons, {\'e}valuons}
+%
+%\begin{exo}
+%  Un arbre binaire (strict) enracin{\'e} est soit vide, soit un triplet $( a,
+%  G, D)$ o{\`u} $a$ est un sommet appel{\'e} racine et $G$ et $D$ sont des
+%  arbres binaires stricts enracin{\'e}s tels que $G = \emptyset
+%  \Leftrightarrow D = \emptyset$. L'arbre $G$ est le sous-arbre fils {\`a}
+%  gauche et $D$ le fils {\`a} droite (s'ils ne sont pas vides). La profondeur
+%  d'un arbre est le nombre maximal d'ar{\^e}tes s{\'e}parant la racine d'un
+%  sommet dont les deux fils sont vides (un tel sommet est appel{\'e} feuille).
+%  
+%  \begin{figure}[h]
+%    \includegraphics{TD5-2.pdf}
+%    \caption{Illustration de la notion d'arbre binaire strict}
+%  \end{figure}
+%  
+%  Soit \tmtexttt{A=(a,G,D)} un arbre, on note \tmtexttt{Gauche} la fonction
+%  qui prend en argument un arbre et qui retourne $\emptyset$ si la racine est
+%  un feuille (\tmtexttt{G=D=}$\emptyset$) et \tmtexttt{G} sinon. De la
+%  m{\^e}me fa{\c c}on on d{\'e}finit \tmtexttt{Droit} pour le fils droit. On
+%  consid{\`e}re alors l'algorithme suivant :
+%  \begin{alltt}
+%Depth
+%Entr�e : A
+%Sortie : la profondeur de A
+%si A= retourner 0
+%sinon retourner 1+max(Depth(Gauche(A)),Depth(Droit(A)))
+%\end{alltt}
+%  \begin{enumeratenumeric}
+%    \item Constater que \tmtexttt{Depth} calcule la profondeur de
+%    \tmtexttt{A}. En supposant que les fonctions \tmtexttt{Gauche} et
+%    \tmtexttt{Droit} s'ex{\'e}cutent en temps $\tau \ast l$ ou $\tau$ est une
+%    constante et $l$ est la taille du sous-arbre consid{\'e}r{\'e}. Quelle est
+%    la complexit{\'e} de \tmtexttt{Depth} dans le cas le pire en fonction de
+%    $n$ (la taille de l'arbre $A$) ?
+%    
+%    \item Combien y-t-il d'arbres binaires stricts enracin{\'e}s ayant $7$
+%    sommets et qui est de profondeur $1$ ? \ De profondeur 2 ? De profondeur 3
+%    ? De profondeur $4$ ?
+%    
+%    \item Donnez une majoration et une minoration de la profondeur d'un arbre
+%    binaire strict enracin{\'e} {\`a} $n$ sommets.
+%    
+%    \item Soit $A = ( a, G, D)$ un arbre de $n$ sommet de profondeur $\tau$.
+%    Alors $G$ ou $D$ a profondeur $\tau - 1$. On note $\mathcal{A}_{n, \tau}$
+%    le nombre d'arbres binaires enracin{\'e}s {\`a} $n$ sommets et de
+%    profondeur $\tau$. Montrez que $\mathcal{A}_{n, \tau} = 2 \ast \left(
+%    \underset{i = 1}{\overset{n - 1}{\sum}} \left( \underset{\nu =
+%    0}{\overset{\tau - 1}{\sum}} \mathcal{A}_{i, \nu} \right) +\mathcal{A}_{n
+%    - i, \tau - 1} \right)$.
+%    
+%    \item Soit $n = 2^k + 1$, donnez $\mathcal{A}_{n, k}$.
+%    
+%    \item Soit $n = 2^k + 1$, donnez $\mathcal{A}_{n, ( n - 1) / 2}$.
+%    
+%    \item Soit $n = 2^k + 1$, donnez $\mathcal{A}_{n, ( n - 3) / 2}$. \ 
+%  \end{enumeratenumeric}
+%  
+%\end{exo}
+
+\end{document}

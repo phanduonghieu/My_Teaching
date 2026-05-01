@@ -1,0 +1,217 @@
+\input A4
+
+%=============================================
+% _____
+%| ____|__  __ __ _  _ __ ___
+%|  _|  \ \/ // _` || '_ ` _ \
+%| |___  >  <| (_| || | | | | |
+%|_____|/_/\_\\__,_||_| |_| |_|
+%    _     _          __   _
+%   / \   | |  __ _   \_\ | |__   _ __  ___
+%  / _ \  | | / _` | / _ \| '_ \ | '__|/ _ \
+% / ___ \ | || (_| ||  __/| |_) || |  |  __/
+%/_/   \_\|_| \__, | \___||_.__/ |_|   \___|
+%             |___/
+% _  _           __         _
+%| |(_) _ __    /_/   __ _ (_) _ __  ___
+%| || || '_ \  / _ \ / _` || || '__|/ _ \
+%| || || | | ||  __/| (_| || || |  |  __/
+%|_||_||_| |_| \___| \__,_||_||_|   \___|
+%
+%=============================================
+\nopagenumbers
+
+
+\font\dc=cmssdc10 scaled \magstep2
+
+
+{\bf Université Paris 8}\hfill 
+{\dc Algèbre linéaire\hfill}
+{\oldstyle 2005}-{\oldstyle 2006}
+\smallskip
+
+{\sc Licence MII -- L1}\hfill
+{\bf Examen du 21 juin {\oldstyle 2006}}\hfill
+{\sc P. Guillot}
+
+\bigskip
+\hrule
+\bigskip
+Durée 3h. \hfill
+Vos propres documents sont autorisés\hfill
+Toutes les réponses doivent être justifiées
+\bigskip
+\hrule
+\bigskip
+
+%{\bf Exercice 1.} (2 points)
+%================
+%\smallskip
+%Démontrer que l'ensemble des polynômes à coefficients réels qui ne comportent pas de terme de degré 7 est un %sous-espace vectoriel de l'espace vectoriel réel $\bbR[X]$.
+
+%\bigskip
+
+{\bf Exercice 1.} (3 points)
+%================
+\smallskip
+Dans l'espace vectoriel des polynômes à coefficients réels de degré inférieur ou égal à 2.
+\smallskip
+{\parindent 1.4em
+\item{1.}
+Montrer que
+$$
+P_1(X)=1\hskip 2cm
+P_2(X)=X-1\hskip 2cm
+P_3(X)=(X-1)^2
+$$
+forment une base.
+
+\smallskip
+\item{2.}
+Déterminer les composantes de $P(X)=2X^2-5X+6$ dans cette base.
+\par}
+
+\bigskip
+
+{\bf Exercice 2.} (11 points)
+%================
+\smallskip
+
+Soit $E$ un espace vectoriel de dimension 3 sur $\bbR$ et soit ${\cal A}=(a_1,a_2,a_3)$ une base de $E$.
+
+On considère l'application $f$ de $E$ vers $E$ défini par:
+$$
+\forall (x,y,z)\in\bbR^3\quad
+f(x\cdot a_1+y\cdot a_2+z\cdot a_3)=(x-y)\cdot(a_1-a_2)+z\cdot a_3
+$$
+{\parindent 1.4em
+\item{1.}
+Démontrer que $f$ est linéaire, c'est-à-dire est un endomorphisme de $E$.
+\smallskip
+\item{2.}
+\'Ecrire la matrice de $f$ dans la base $\cal A$.
+\smallskip
+\item{3.}
+Trouver une base de ${\rm ker}\,f$, en déduire une base de ${\rm Im}\,f$.
+\item{}
+Démontrer que la réunion de ces deux bases constitue une base de $E$ que l'on notera $\cal B$ (plusieurs réponses sont possibles pour $\cal B$).
+\smallskip
+\item{4.}
+Démontrer que $E={\rm ker}\,f\oplus{\rm Im}\,f$.
+\smallskip
+\item{5.}
+\'Ecrire la matrice de passage $P$ de la base $\cal A$ vers la base $\cal B$.
+\smallskip
+\item{6.}
+Calculer $P^{-1}$.
+\smallskip
+\item{7.}
+Quelle est la matrice de $f$ dans la base $\cal B$?
+\smallskip
+\item{8.}
+Pour tout entier $n$, donner une expression de $B^n$.
+\smallskip
+\item{9.}
+En déduire une expression de $A^n$ pour tout entier $n$.
+\par}
+\bigskip
+
+{\bf Exercice 3.} (6 points)
+\smallskip
+
+Soit $E$ un espace vectoriel de dimension finie égale à $n$ et $f$ un endomorphisme de $E$.
+{\parindent 1.4em
+\item{1.}
+Soient $F$ et $G$ deux sous-espaces vectoriels de $E$ de même dimension égale à $k$ tels que $F\subset G$. Démontrer que $F=G$.
+\smallskip
+\item{2.}
+Démontrer l'équivalence
+$$
+{\rm Im}\,f\subset{\rm ker}\,f\Longleftrightarrow f\circ f = 0
+$$
+\item{3.}
+Démontrer l'équivalence
+$$
+{\rm Im}\,f={\rm ker}\,f\Longleftrightarrow f\circ f = 0\quad \hbox{ et }\quad 2\times{\rm rang}(f)=n
+$$
+\par}
+
+\vfill\eject
+
+{\bf Université Paris 8}\hfill 
+{\dc Algèbre linéaire\hfill}
+{\oldstyle 2005}-{\oldstyle 2006}
+\smallskip
+
+{\sc Licence MII -- L1}\hfill
+{\bf Corrigé de l'xamen du 21 juin {\oldstyle 2006}}\hfill
+{\sc P. Guillot}
+
+\bigskip
+\hrule
+\bigskip
+
+
+{\bf Exercice 1.}
+%================
+1. La dimension de l'espace est 3. Il suffit donc de montrer que la suite est génératrice. Soit $P(X)=a+bX+cX^2$. En identifiant terme à terme $a+bX+cX^2=x+y(1-X)+z(1-X)^2$, et en résolvant le système correspondant, on trouve
+$\left\{\matrix{x=a+b+c\hfill\cr y=-2c-b\hfill\cr z=c\hfill}\right.$.
+
+2.
+En appliquant le résultat ci-dessus, on trouve $P(X)=3+(1-X)+2(1-X)^2$. Les composantes sont 3,1 et 2.
+
+\smallskip
+{\bf Exercice 2.}
+%================
+1. Le fait que $f$ soit linéaire est une simple vérification de $f(u+v)=f(u)+f(v)$ et $f(\lambda\cdot u)=\lambda\cdot f(u)$.
+
+2. $\left\{
+\matrix{f(a_1)=a_1-a_2\hfill& (x=1,y=0,z=0)\hfill\cr 
+f(a_2)=-a_1+a_2\hfill &(x=0,y=1,z=0)\hfill\cr
+f(a_3)=a_3\hfill & (x=0,y=0,z=1)\hfill}
+\right.$. Donc
+$A=\left(\matrix{1&-1&0\cr
+-1&1&0\cr0&0&1}\right)$.
+ 
+
+3. $v=x\cdot a_1+y\cdot a_2+z\cdot a_3\in{\rm ker}\,f$ si et seulement si $f(v)=(x-y)\cdot(a_1-a_2)+z\cdot a_3=0$, donc
+$\left\{\matrix{x-y=0\hfill\cr y-x=0\hfill\cr z=0}\right.$. On résout:
+$\left\{\matrix{z=0\hfill\cr x=y\hfill\cr}\right.$.
+Donc ${\rm ker}\,f$ est engendré par le vecteur $b_1=a_1+a_2$.
+Par le théorème de la dimension, ${\rm im}\,f$ est de dimension 2. Une base de l'image est constituée par deux vecteurs qui forment une famille libre, par exemple
+$b_2=f(a_1)=a_1-a_2$ et $b_3=f(a_3)=a_3$.
+La famille ${\cal B}=(b_1,b_2,b_3)$ est génératrice, car tout vecteur $v=x\cdot a_1+y\cdot a_2+z\cdot a_3$ s'exprime dans ${\cal B}$ comme $v=\lambda\cdot(a_1+a_2)+\mu\cdot(a_1-a_2)+\nu\cdot a_3$ avec
+$\lambda=(x+y)/2$, $\mu=(x-y)/2$ et $\nu=z$ qu'on trouve en résolvant le système correspondant. C'est donc une base de $E$ en raison de la dimension.
+
+4. D'après la question 3, $E={\rm ker}\,f+{\rm Im}\,f$. La somme est directe en raison de la dimension.
+
+5. $P=\left(\matrix{1&1&0\cr1&-1&0\cr0&0&1}\right)$
+
+6. D'après les calculs de la question 3, les vecteurs de $\cal A$ s'expriment dans $\cal B$ comme
+
+$\left\{\matrix{a_1=1/2\cdot(b_1+b_2)\hfill\cr a_2=1/2\cdot(b_1-b_2)\hfill\cr a_3=b_3\hfill\cr}\right.$
+Donc $P^{-1}=\left(\matrix{1/2&1/2&0\cr1/2&-1/2&0\cr0&0&1}\right)$.
+
+7. $B=P^{-1}AP=\left(
+\matrix{0&0&0\cr0&2&0\cr0&0&1}\right)$.
+\hfill
+8. $B^n=\left(\matrix{0&0&0\cr0&2^n&0\cr0&0&1}\right)$.\hfill\null
+
+9. $A^n=PB^nP^{-1}=\left(\matrix{2^{n-1}&-2^{n-1}&0\cr-2^{n-1}&2^{n-1}&0\cr0&0&1}\right)$.
+
+\smallskip
+{\bf Exercice 3.}
+1.
+Toute base de $F$ est une famille libre de $k$ éléments de $G$. C'est donc une base de $G$. Tout vecteur de $G$ se décompose dans cette base. Il appartient donc à $F$, ce qui montre que $G\subset F$.
+
+2. Supposons ${\rm Im}\,f\subset{\rm ker}\, f$. Soit $x\in E$. $f(x)\in{\rm Im}\,f$ donc $f(x)\in{\rm ker}\,f$. Donc $f(f(x))=0$.
+Réciproquement, supposons $f\circ f=0$. Soit $y\in{\rm Im}\,f$. Il s'écrit $y=f(x)$. L'image de $y$ vaut $f(y)=f(f(x))=0$ donc $y\in{\rm ker}\, f$.
+
+3. Le théorème de la dimension dit que $\dim({\rm Im}\,f)+\dim({\rm ker}\,f)=n$.
+Dire que $2\times{\rm rang}(f)=n$ signifie $\dim({\rm Im}\,f)+n-\dim({\rm ker}\,f)=n$.
+Donc $\dim({\rm Im}\,f)=\dim({\rm ker}\,f)$.
+Si ${\rm Im}\,f={\rm ker}\,f$, alors $f\circ f=0$ d'après 2. et ont même dimension, donc $2\times{\rm rang}(f)=n$ d'après la remarque ci-dessus.
+Réciproquement, si $f\circ f=0$ et $2\times{\rm rang}(f)=n$, alors ${\rm Im}\,f\subset{\rm ker}\, f$ d'après 2. Comme ils ont la même dimension d'après la remarque ci-dessus, ils sont égaux d'après 1.
+
+
+\end

@@ -1,0 +1,228 @@
+\documentclass{iacrtrans} %[runningheads]{llncs}
+
+\usepackage{pgfplots} % to plot data with Tikz figures
+\usepgfplotslibrary{groupplots,dateplot}
+
+\usepackage{tikz} % to have tikz figures
+\usetikzlibrary{shapes,arrows}
+\usetikzlibrary{positioning,fit,calc}
+\tikzstyle{block} = [draw, fill=white, rectangle,
+minimum height=3em, minimum width=6em]
+\tikzstyle{input} = [coordinate]
+\tikzstyle{output} = [coordinate]
+\usepackage{circuitikz}
+
+\usepackage{todonotes}
+
+% To customize enumerate and itemize environments layout.
+\usepackage{enumitem} 
+
+\usepackage{algorithm2e}
+\RestyleAlgo{ruled}
+
+%\usepackage{arydshln} % To have dashed lines in tabular environments
+\usepackage{graphicx}           % to handle figures
+\usepackage{caption,subcaption} % to handle subfihures environments
+
+%\usepackage[style=alphabetic]{biblatex}
+%\addbibresource{refs}
+%\newcommand{\ccite}[1]{\citeauthor{#1}\cite{#1}} %macro to cite authors  + refs
+
+\usepackage{amsmath,amssymb,amsfonts} %Math symbols and fonts
+
+\DeclareMathSymbol{\shortminus}{\mathbin}{AMSa}{"39} %Macro for shorter minus symbol
+
+\newcommand{\E}{ \mathbb{E} } % expectation 
+\renewcommand{\P}{ \mathbb{P} } % probability
+
+\let\leq\leqslant
+\let\geq\geqslant
+\let\eps\varepsilon
+\let\phi\varphi
+\newcommand{\R}{\ensuremath\mathbb{R}}
+\newcommand{\Z}{\ensuremath\mathbb{Z}}
+\newcommand{\N}{\ensuremath\mathbb{N}}
+\newcommand{\F}{\ensuremath\mathbb{F}}
+
+\newcommand{\GCD}{\ensuremath\mathrm{GCD}}
+\newcommand{\RE}{\ensuremath\mathrm{RE}}
+\newcommand{\ARE}{\ensuremath\mathrm{ARE}}
+\newcommand{\FFT}{\ensuremath\mathrm{FFT}}
+\newcommand{\out}{\ensuremath\mathrm{out}}
+\newcommand{\Refresh}{\ensuremath\mathrm{Refresh}}
+\newcommand{\SecMult}{\ensuremath\mathrm{SecMult}}
+\newcommand{\SecLin}{\ensuremath\mathrm{SecLin}}
+
+\newcommand{\EUROCRYPT}[1]{\resizebox{0.9\width}{!}{\textit{EUROCRYPT #1}}}
+\newcommand{\ASIACRYPT}[1]{\resizebox{0.9\width}{!}{\textit{ASIACRYPT #1}}}
+\newcommand{\CRYPTO}[1]{\resizebox{0.9\width}{!}{\textit{CRYPTO #1}}}
+\newcommand{\CHES}[1]{\resizebox{0.9\width}{!}{\textit{CHES #1}}}
+
+\newtheorem{exercice}{Exercice}
+%\newtheorem{solution}{Solution}
+
+\def\sumint{\mathchoice{\xsumint\displaystyle\textstyle\sum}%
+{\xsumint\textstyle\scriptstyle\Sigma}%
+{\xsumint\scriptstyle\scriptstyle\Sigma}%
+{\xsumint\scriptscriptstyle\scriptscriptstyle\Sigma}%
+\!\int}
+\def\xsumint#1#2#3{{\setbox0=\hbox{${#2#3}{#1\int}$}
+\vcenter{\hbox{$#2#3$}}\kern-.5\wd0}}
+
+\usepackage{hyperref} % for hyperlinks
+\usepackage{multicol}
+
+\begin{document}
+	
+\title{TD ACCQ 201}
+\author{Julien Béguinot, Duong Hieu Phan}
+\institute{Télécom Paris}
+\date{}
+
+\maketitle
+
+\section{Reminder}
+
+\begin{theorem}[Unicity]
+    Let $p$ be a prime number and $d>0$.
+    There exist a unique (up to isomorphism) finite field $K$ of cardinality $q=p^d$ denoted $\F_q$ in the sequel.
+    It is termed the \textbf{Galois Field} of order $q$.
+\end{theorem}
+
+\begin{theorem}
+    $\F_q$ is isomorphic to the splitting field of $X^q - X$ over $\Z_p$.
+\end{theorem}
+
+\begin{definition}
+    A field $K$ is said to be prime if it does not contain any field different from itself.
+    The prime subfield of a field $K$ is the intersection of all the subfield of $K$. 
+\end{definition}
+
+\begin{theorem}
+    \begin{itemize}[nosep]
+        \item $\mathbb{Q}$ is a prime field.
+        \item For any prime $p$, $\F_p$ is a prime field.
+    \end{itemize}
+\end{theorem}
+
+\begin{theorem}
+    Let $K$ be a field, $c$ its characteristic and $P$ its prime subfield.
+    \begin{itemize}[nosep]
+        \item If $c = 0$, $P$ is isomorphic to $\mathbb{Q}$
+        \item If $c \neq 0$, then $c$ is prime and $P$ is isomorphic to $\F_c$.
+    \end{itemize}
+\end{theorem}
+
+\begin{theorem}
+    Let $q = p^d$, $a \in \F_q$ and $\mu_a$ its minimal polynomial. Then,
+    \begin{itemize}[nosep]
+        \item $\mu_a$ is irreducible over $\F_p$
+        \item $\mathrm{deg} \mu_a \leq d$
+        \item If $a$ is a root of $P \in \F_p[X]$, then $\mu_a | P$. In particular $\mu_a | X^{p^d} - X$
+        \item $\mu_a$ is the minimal polynomial of all $a^{p^i}$ for $1 \leq i \leq d$
+    \end{itemize}.
+    In particular the product of all disctinct minimal polynomial of element of $\F_q$ is $X^q - X$.
+\end{theorem}
+
+\begin{theorem}
+    Let $q = p^d$, $a \in \F_q$. Let $r$ be the smallest integer such that 
+    $$
+        a^{p^r} = a
+    $$
+    i.e. the smallest $r$ such that $p^r \equiv 1 \, \mathrm{mod} \, \mathrm{ord}(a)$. 
+    Then $r | d$ and the minimal polynomial of $a$ over $\F_p$ is 
+    $$
+        \mu_a = \prod_{i=0}^{r-1} (X - a^{p^i}).
+    $$
+\end{theorem}
+
+\begin{definition}[Cyclotomic Coset]
+    The \textbf{cyclotomic coset} of $i$ modulo $p^d-1$ is 
+    $$
+        C(i) \triangleq \{ i , p i , \ldots p^{r-1} i \}
+    $$
+    where $r$ is the smallest integer such that $p^r  = \mathrm{mod} \, p^d - 1 $.
+    By the previous theorems we can then derive all the minimal polynomials of a finite field 
+    using the cyclotomic cossets. 
+    If $\alpha$ is a primitive element in $\F_q$ then 
+    $$
+        \mu_{a^i} = \prod_{ s \in C(i) } X - \alpha^s.
+    $$ 
+\end{definition}
+
+\begin{example} 
+    Let $\alpha$ be a root of $P(X) = X^3 + X +1 \in \F_2[X]$. 
+    And $\F_8$ the coresponding field extension.
+    The cyclotomic cossets are $\{0\}, \{1,2,4\}$ and $\{3,5,6\}$.
+    The conjugates elements corresponding to each class are $\{1\}$, $\{\alpha,\alpha^2,\alpha^4\}$ and 
+    $\{\alpha^3,\alpha^5,\alpha^6\}$. 
+    The minimal polynomials are $X+1,X^3+X+1$ and $X^3+X^2+1$.
+\end{example}
+
+\begin{definition}
+    Let $\F_q$ be a finite field and $\alpha$ a primitive element in $\F_q$ then $ \F_q^* = \{ 1,\alpha,\ldots,\alpha^{q-2} \}$
+    so we can define a logarithm in base $\alpha$
+    $$
+        \log_{\alpha} : x \in \F_q^* \mapsto i \in \{0,\ldots,q-2\}
+    $$ such that $ \alpha^{\log_\alpha(x)} = x$. The value of the logarithm can be stored in a look-up table to speed up 
+    computations.
+\end{definition}
+
+\begin{theorem}[Froebenius Mapping]
+    $$
+        \mathrm{Froeb} : x \in \F_{p^n} \mapsto x^p \in \F_{p^n}
+    $$
+    is an automorphism of order $n$. 
+    Further $\mathrm{Froeb}(x) = x$ if and only if $x \in \F_p$.
+\end{theorem}
+
+\section{Exercices}
+
+\begin{exercice}[Construction of $\F_9$]
+    Construct $\F_9$ as an extension of $\F_3$ explicitely in two ways:
+    \begin{itemize}
+        \item Consider $P = X^2 + X + 2 \in \F_3[X]$.
+        \item Consider $Q = X^2 + 1 \in \F_3[X]$.
+    \end{itemize} 
+    Can you explicit the isomorphism between these constructions of $\F_3$ ?
+    Find all the minimal polynomials of elements of $\F_9$. 
+    Give the factorisation of $X^9 - X$ as a product of irreducible polynomial in $\F_3$.
+\end{exercice}
+
+\begin{exercice}
+    Construct explicitely $\F_{16}$ with $X^4 + X + 1$. 
+\end{exercice}
+
+\begin{exercice}[Trace and Norm]
+    Let $K \subseteq L$ be a finite field extension.
+    Let $x \in L$ and 
+    $$
+        m_x : y \in L \mapsto x y \in L.
+    $$  
+    Show that $m_x$ is a $K$-endomorphism of $L$.
+    The trace of $x$ is defined as 
+    $$
+        \mathrm{Tr}_{L/K}(x) \triangleq \mathrm{Tr}(m_x).
+    $$
+    Show that the trace if a $K$-linear form over $L$.
+    The norm of $x$ is defined as the determinant of $m_x$ i.e.
+    $$
+        \mathrm{N}_{L/K}(x) \triangleq \mathrm{det}(m_x).
+    $$
+    Further show that if $x \in K$ then $\mathrm{Tr}_{L/K}(x) = [L:K] x$ and
+    $\mathrm{N}_{L/K}(x) = x^{[L:K]}$.
+    Show that $\mathrm{Tr}_{ \mathbb{C} / \R }(z) = z + \bar{z}$ 
+    and  $\mathrm{N}_{ \mathbb{C} / \R }(z) = z \bar{z}$.
+    Show that 
+    \begin{equation}
+        \mathrm{Tr}_{\F_{p^m} / \F_p }(x) = x^p + x^{p^2} + \ldots + x^{q^{m-1}}
+    \end{equation}
+    and 
+    \begin{equation}
+        \mathrm{N}_{\F_{p^m} / \F_p }(x) = x^p x^{p^2} \ldots x^{q^{m-1}}.
+    \end{equation}
+
+\end{exercice}
+
+
+\end{document}

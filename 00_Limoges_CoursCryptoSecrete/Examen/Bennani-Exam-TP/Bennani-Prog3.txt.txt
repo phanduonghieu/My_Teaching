@@ -1,0 +1,36 @@
+/* Programme 3*/
+
+load "Bennani-Prog2.txt";
+
+/* Récupération des arguments précédents*/
+E;
+P;
+k;
+t[1];
+t[2];
+
+
+/* Etude théorique : 
+ Nous avons t[1] = r1*Q , t[2]:= r2*Q et t[3]:=r3*Q; (avec * représente un entier multiplier par un point de la courbe)
+	Puisque ri:= s[i-1]*P , si:= ri*P et t[i]:= riQ;
+	Alors pour i>2, t[i]:= r[i]*Q
+			    := ((s[i-1]*P)*P)*Q	
+			    := (((r[i-1]*P)*P)*P)*Q avec Q:=K*P
+				.
+				.
+			     := (((...(s[1]*p)....*P)*(k*P) := ((( ... (T[2]*P)...*P)*(K*P) 	.
+			     := (((...(r[1]*P)*P...*P)*(K*P) := ((( ... (T[1]*P)...*P)*(K*P);*/
+A:=AssociativeArray();
+A[1]:=t[1];
+A[2]:=t[2];
+H:=k*P[1];
+H:=IntegerRing()!H;
+for i in [3..110] do
+	for j in [1..i] do
+		A[i]:=IntegerRing()!A[i];
+		A[i]:=A[i]*P
+		A[i]:=IntegerRing()!A[i];
+	end for;
+	A[i]:=A[i]*H;	
+end for;
+/* les A[i] sont les t*/

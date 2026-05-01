@@ -1,0 +1,47 @@
+//Le second PRNG est basé sur le problème du log discret.
+
+//La sécurité de ce système repose sur le fait que le problème du logarithme discret est difficile
+
+//Exemple d'exécution :
+// 494 "1"
+// 506 "0"
+
+//On tire aléatoirement un nombre premier et on construit Z/pZ
+//Ici on prend une valeur d'une exécution précédente
+p:=8573490173005036544019753171769604332926831793619972208102139994654567135693452065341392837391008051191735846575919309528392361348562133561281916332147357;
+Zp:=ResidueClassRing(p);
+
+//On prend un générateur g et un secret aléatoire qui est l'état initial.
+//Valeur de g précédemment calculée avec PrimitiveRoot(Zp)
+g := 7;
+secret := Random(Zp);
+
+print "Générateur g :";
+print g;
+g := IntegerRing()!g;
+secret := IntegerRing()!secret;
+
+liste := [];
+
+nbTest := 1000;
+
+//On calcule la suite ciffrante
+//A chaque itération Si+1 = g^(Si) dans Z/pZ
+for i in [1..nbTest by 1] do
+	secret := Modexp(g, secret, p);
+	//On garde le bit de poids faible
+	Append(~liste, secret mod 2);
+end for;
+
+liste;
+
+//On affiche le nombre de 1 et 0 dans la liste
+print "Nombre de 1 :";
+nb1 := 0;
+for i in liste do
+	nb1 := nb1 + i;
+end for;
+print nb1;
+
+print "Nombre de 0 :";
+print nbTest - nb1;

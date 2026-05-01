@@ -1,0 +1,35 @@
+SuiteBinaire := function(taille)
+	R:= AssociativeArray();
+
+	p := RandomPrime(256);
+	q := NextPrime(p);
+
+	while(p mod 4 ne 3) or (q mod 4 ne 3) do
+		p := RandomPrime(100);
+		q := NextPrime(p);
+	end while;
+
+	n := p*q;
+
+	a:=Random(3,n-1) ;
+	G := GCD(a,n);
+	symb_jacobi := JacobiSymbol(a,n);
+
+	while (G ne 1) or (symb_jacobi ne 1)  do
+		a:=Random(n) ;
+		G := GCD(a,n);
+		symb_jacobi := JacobiSymbol(a,n);
+	end while;
+
+	for i:= 1 to taille do
+		a := Modexp(a,2,n);
+		R[i] := a mod 2;
+		print R[i];
+	end for;
+prod := 1;
+	for i:= 1 to taille do
+		prod := prod*R[i];
+	end for;			
+
+	return R,prod;
+end function;

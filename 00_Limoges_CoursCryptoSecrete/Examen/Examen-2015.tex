@@ -1,0 +1,121 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2015-2016}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color,url}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 2 Math - CRYPTIS\\[2mm]
+Examen TP - Cryptographie à clée secrète} % 
+
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+
+\begin{itemize}
+\item Dur\'ee 3h.
+\item Manuscrits et documents autoris\'es. Les documents du voisin ne sont pas des documents autoris\'es. 
+%\item La consultation d'un terminal  mobile (et notamment d'un t\'el\'ephone) est formellement interdite, pour quelque raison que ce soit. 
+\item Pour chaque programme, on rédigera des explications et on joindra le fichier source magma associé
+\item Les documents électroniques sont à envoyer par mail à \url{duong-hieu.phan@unilim.fr} avant la fin de l'épreuve 
+
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\begin{exo}
+
+\paragraph{{\bf Dual EC\_DRBG - Dual Points on an Elliptic Curve for Deterministic Random Bit Generation.}} 
+
+L'objectif est d'étudier le générateur pseudo-aléatoire $Dual EC\_DRBG$ introduit par NIST. Il est récemment détecté que  Dual EC\_DRBG contient une ``backdoor''. 
+
+En général, le Dual EC\_DRBG est décrit comme suit:
+\begin{itemize}
+\item Considérons une courbe elliptique (E):$y^2=x^3+ax+b$ sur un corps fini $\F_p$ ($p$ est premier).
+\item Considérons $G$, un sous groupe du groupe de points de $E$, d'ordre $n$ premier
+\item Soit $P,Q \in G$
+\item Soit $s$ un grain aléatoire ($s<n$)
+\item Mettons $s_0=s$
+\item Pour chaque $i>0$ on définit:
+	\begin{itemize}
+		\item $r_i$ est $x-$coordonnée de $s_{i-1}P$
+		\item $s_i$ est $x-$coordonnée de $r_{i}P$
+		\item $t_i$ est $x-$coordonnée de $r_{i}Q$
+%		\item $t^\star_i$ est $t_i$ enlevé les 16 premiers bits
+	\end{itemize}  
+\item La suite pseudo-aléatoire est définie comme $t_1,t_2,t_3,...$ \\
+(dans la version complète de NIST, on enlève les 16 premiers bits de chaque $t_i$. Ici, pour simplifier, on prend tous les bits de $t_i$).
+\end{itemize}
+
+
+%\paragraph{Questions}
+%\begin{enumerate}
+%\item Etant donné la suite $t_1,t_2,t_3,...$ et $P,Q$. Sous quelle hypothèse on peut dire que le problème de trouver le grain $s$ est difficile?
+%\item Etant donné la suite $t_1,t_2,t_3,...$ et $P$, et $1 \leq k \leq n$ tel que $Q=kP$. Démontrer que le résultat n'est pas une suite pseudo-aléatoire. 
+%\end{enumerate}
+
+
+
+\paragraph{Programme 1 [4 points]. }Ecrire un premier programme Magma (avec le nom VotreNom-Prog1) pour simuler 
+la version 256 bits avec les paramètres suivants:
+\begin{itemize}
+\item $p:=115792089210356248762697446949407573530086143415290314195533631308867097853951$;
+\item $a:= -3 ; b:=0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b$;
+\item Calculer $n$ qui est l'ordre de $E$
+\item Vérifier que  l'ordre de $E$ est premier. Alors, on peut définir $G =E$
+\item Choisir aléatoirement $P$ dans $E$
+\item Choisir aléatoirement $1 \leq k \leq n$
+\item Définir $Q:=kP$
+\item Afficher $P$ et $Q$
+\end{itemize}
+
+\paragraph{Programme 2 [5 points]. }Ecrire un deuxième programme Magma (avec le nom VotreNom-Prog2) pour simuler la génération des bits pseudo-aléatoires :
+\begin{itemize}
+\item En entrée : la courbe $E$ et $P,Q$ du Programme 1
+\item Générer aléatoirement un grain $1 \leq s \leq n$
+\item Générer la suite $t_1,t_2,t_3,...,t_{100}$
+%\item Tester le nombre des $0$ et le nombres des $1$ de cette suite.
+\end{itemize}
+
+\paragraph{Programme 3 [11 points]. }Ecrire un troisième programme Magma (avec le nom VotreNom-Prog3) pour simuler la génération des bits pseudo-aléatoires avec $k$ tel que $Q=kP$, sans avoir besoin de connaître le grain $s$:
+\begin{itemize}
+\item En entrée : la courbe $E$ et $P,k$ du Programme 1 ; deux valeurs $t_1,t_2$ retournées du Programme 2
+\item Calculer $t_3,t_4,...,t_{110}$
+\end{itemize}
+
+
+\paragraph{Quelques instructions de Magma}
+\begin{itemize}
+\item $ElementToSequence(P)$ : pour un point $P(x:y:1)$, ça donne une séquence $[x,y,1]$
+\item Créer une suite : $t := AssociativeArray()$
+\item Faire attention au type des variables. Example : $rP$ est correct pour un entier $r$ mais pas correct pour un $r \in \F_p$. Pour changer de type, on peut utiliser par exemple $r := IntegerRing()! r$;  
+\item $Points(E,x)$ donne tous les points sur $E$ avec le coordonnée $x$.
+\item $P:=elt<E | x,y,z>$ retourne le point $P(x:y:z)$ sur la courbe $E$ ou retourne une erreur si $(x:y:z)$ n'est pas sur $E$. Si $z$ n'est pas précisé alors $P:=elt<E | x,y>$ retourne le point $P(x:y:1)$  
+
+\end{itemize}
+
+\paragraph{Remarque finale:} Si $P$ et $Q$ sont tiré aléatoirement et indépendemment alors Dual EC\_DRBG n'est pas vulnérable. Cependant, si on génère $Q=kP$ à partir d'un $k$ alors $k$ est un ``backdoor'' pour casser Dual EC\_DRBG. 
+\end{document}

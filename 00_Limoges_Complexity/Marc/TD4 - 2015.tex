@@ -1,0 +1,208 @@
+%\documentclass{article}
+
+\documentclass[11pt]{Sciences}
+\UnivYear{2015-2016}
+\title{ Master 1 Informatique et Math\'ematiques\\[2mm]
+Complexité et calculabilité - Feuille d'exercices \no 4} % 
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,enumerate,bbm}
+\usepackage[english]{babel}
+
+%%%%%%%%%% Start TeXmacs macros
+\newcommand{\tmmathbf}[1]{\ensuremath{\boldsymbol{#1}}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%%%%%%%%%% End TeXmacs macros
+
+\newcommand{\hs}{\hspace*{.5cm}}
+\newcommand{\la}{\leftarrow}
+
+\pagestyle{empty}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\vspace{-1cm}
+
+\subsection*{Notation de Landau}
+\begin{exo}\hfill
+
+\begin{enumeratenumeric}
+  \item Soient $f, g$ et $h$ des fonctions positives d'une variable
+  r{\'e}elle. Montrer que si $f \in \mathcal{O} (h)$ et $g \in \mathcal{O}
+  (h)$, alors $f + g \in \mathcal{O} (h)$. Montrer que si $f \in \mathcal{O}
+  (h)$ et $g \in \mathcal{O} (h)$, alors $f g \in \mathcal{O} (h^2)$.
+  
+  \item Soient $f, g$ et $h$ des fonctions positives d'une variable
+  r{\'e}elle. Montrer que si $f \in \mathcal{O} (g)$ et $g \in \mathcal{O}
+  (h)$, alors $f \in \mathcal{O} (h)$.
+  
+  \item En utilisant la notation de Landau, exprimer le comportement asymptotique des fonctions suivantes~:
+  $$ f_{1}(n)= 3n^{2}+5ne^{n} \hs f_{2}(n)=\frac{17}{4}n^{2}\log^{3}n+5n^{3}\log^{2}n \hs f_{3}(n)=4\sqrt{n}+\log n \hs f_{4}(n)=17$$
+  $$f_{5}(n)=e^{n+\sqrt{n}}\hs f_{6}(n)= \log(n^{3})+n \hs f_{7}(n)=f_{1}(n)f_{2}(n)f_{4}(n).$$
+  
+  \item Soit $f$ une fonction positive strictement croissante. Montrer que
+  $\sum^n_{i = 0} f (i) \in \mathcal{O} (n f (n))$.
+    En déduire que que $\sum^n_{i = 1} i^m \in \mathcal{O} (n^{m + 1})$.
+  
+%  \item On consid{\`e}re la suite d{\'e}finie par $T (n + 1) = K + T (n)$,
+%  o{\`u} $K, n \in \mathbbm{N}$. Donner un {\'e}quivalent asymptotique de la  fonction $n \mapsto T (n)$.
+
+\end{enumeratenumeric}
+
+\end{exo}
+
+
+\begin{exo} %{\em Quelques calculs de complexit{\'e} binaire.}\\
+Soit $N$ et $M$ deux entiers positifs de tailles (binaires) respectives $n$ et
+  $m$.
+
+\begin{enumeratenumeric}
+  \item Montrer que l'addition de $M$ et $N$ peut être effectuée par une machine de Turing en $\mathcal{O} (\max (n, m))\subset \mathcal{O}(n+m)$ transitions.
+  Que peut-on dire de cette complexité asymptotique~? Peut-on faire mieux~?
+  \item Quelle est la complexit{\'e} asymptotique du calcul de $M+1$ par une machine de Turing~?
+  
+  \item En vous basant sur l'algorithme de multiplication usuel, montrer que le produit de $M$ par $N$ peut être effectué par une machine de Turing à 3 bandes en $\mathcal{O} (n \max (n, m))\subset \mathcal{O} ((n+m)^{2})$ transitions. Que peut-on dire de cette complexité~? {\em Indication~: on pourra se contenter de décrire le fonctionnement du multiplieur, sans chercher à écrire sa table de transition.}
+  
+  Remarque: il existe un algorithme plus sophistiqué permettant d'effectuer le produit en $\mathcal{O} ((n + m) \log (n + m)\log\log(n+m))$ opérations binaires.
+\end{enumeratenumeric}
+\end{exo}
+
+\begin{exo} 
+Etudier l'algorithme de tri de fusion (voir en TD), évaluer la complexité.  Peut-on faire mieux~?
+\end{exo}
+
+\subsection*{Un modèle pour le calcul de la complexité binaire}
+
+Pour un calcul complexe, il est extrêmement fastidieux de construire explicitement une machine de Turing et de compter les transitions qu'elle effectue. De plus, dans cette partie du cours, on ne s'intéresse qu'à la distinction entre les algorithmes de complexité polynomiale et les autres. On n'a donc pas besoin d'une mesure très fine du coût des algorithmes.
+
+On va donc se contenter de décrire les algorithmes dans un pseudo-langage de plus haut niveau en faisant des hypothèses (vérifiables) sur la complexité des opérations et instructions autorisées dans ce langage, mesurées en nombre d'opérations sur les bits, de sorte que, s'il existe un algorithme de complexité polynomiale pour résoudre le problème dans ce langage, alors il existe une machine de Turing qui effectue le même traitement en un nombre polynomial de transitions.
+
+Le pseudo-langage proposé est analogue à utilisé dans les cours d'algorithmique.
+D'une manière générale, on notera $T(x)$ la taille, en nombre de bits, d'un objet $x$. 
+
+Les hypothèses sur lesquelles on s'appuiera sont les suivantes:
+\begin{enumerate}
+\item Le coût d'une opération arithmétique sur deux entiers $m$ et $n$ (addition, multiplication, division euclidienne) est polynomial en la taille des arguments, c'est-à-dire en $T(m)+T(n)$. Idem pour un test d'égalité ou une comparaison. 
+\item Le coût d'une opération d'incrémentation ou de décrémentation d'un entier $m$ est polynomial en $T(m)$.
+\item Le coût d'une affectation $v \leftarrow x$ est polynomial (en fait linéaire) en $T(x)$.
+\item Le coût de l'écriture ou de la lecture d'un objet $x$ est $T(x)$. Idem pour une instruction de type $\mbox{\tt Retourner}(x)$.
+\item Le coût d'un test d'égalité entre deux objets $x$ et $y$ est polynomial en $T(x)+T(y)$.
+\item Le coût d'un appel de fonction $f(x)$ est polynomial en $T(x)$. Ce coût ne comptabilise évidemment pas le coût de l'exécution de $f$ sur $x$, qu'il faudra ajouter.  S'il y a plusieurs paramètres, on ajoutera les tailles. %Idem pour une instruction de type $\mbox{\tt Renvoyer}(x_{1},x_{2},\dots, x_{k})$.
+\item Le coût de l'exécution d'une instruction:
+
+\centerline{\tt Tant que <condition> faire <suite d'instructions>}
+est la somme des coûts d'exécution de la suite d'instructions plus la somme des coûts du test conditionnel.
+
+\item Le coût d'une instruction:
+
+\centerline{\tt Pour $i$ de $i_{0}$ à $n$ faire <suite d'instructions>}
+est la somme des coûts d'exécution de la suite d'instructions plus un polynôme en $(n-i_{0})$, ce dernier comptabilisant le coût de l'incrémentation d'un compteur et celui du test d'arrêt.
+
+\item Le coût d'une instruction:
+
+\centerline{\tt \small Si <condition> alors <suite d'instruction> sinon <suite d'instruction>}
+est évidemment la somme du coût du test conditionnel de celui des instructions effectuées.
+\item La taille d'un tableau (à une ou plusieurs dimensions) est la somme des tailles des objets qu'il contient.
+\item etc.
+\end{enumerate}
+
+{\em Ainsi, avec ces hypothèses, si le coût d'un algorithme s'avère polynomial en la taille des entrées, on pourra conclure qu'il existe une machine de Turing qui effectue le même traitement en un nombre polynomial de transitions.}
+
+
+\begin{exo} Montrer que le calcul du produit de deux matrices carrées ($n$, $n$) et à coefficients entiers de taille $k$ peut se faire en temps polynomial.
+%\begin{figure}[htb]
+%\noindent
+%{\tt Algorithme Euclide} $(\alpha,\beta)$\\[1mm]
+%{\em Entrée:} {\em $(\alpha,\beta) \in A^{2}$ avec $(\alpha, \beta)\neq (0,0)$.}\\
+%{\em Sortie:} {\em un pgcd de $\alpha$ et $\beta$.} \\[1mm]
+%{\tt Début\\
+%\hs $r_{0}, r_{1} \la \alpha, \beta$\\
+%\hs Tant que $r_{1}\neq 0$ faire\\
+%\hs\hs $q, r \la \mbox{\Division}(r_{0},r_{1})$\\
+%\hs\hs $r_{0}, r_{1} \la r_{1}, r$\\
+%\hs Retourner$(r_{0})$ \\
+%Fin.}
+%\caption{Algorithme d'Euclide \label{Euclide}}
+%\end{figure} 
+\end{exo}
+
+\begin{exo} On considère un graphe non orienté $G=(S,A)$, où $S=\{1,2,\dots,n\}$ est l'ensemble de sommets et $A$ l'ensemble des arêtes (paires de sommets).
+Montrer que la question de déterminer si $G$ est connexe est dans $P$. On pourra supposer que le graphe est représenté par sa matrice d'adjacence $M=(m_{ij})_{1\leq i,j \leq n}$, définie par $m_{ij}=1$ si $\{i,j\}$ est une arête de $G$ et $m_{ij}=0$ sinon.
+\end{exo}
+
+\begin{exo} Soit $A$ un alphabet. On considère un algorithme qui prend en entrée un entier $n$ et qui écrit tous les mots de $A^{*}$ de longueur $n$. Un tel algorithme peut-il avoir une complexité polynomiale~?
+\end{exo}
+
+%\newpage
+\begin{exo} On considère la fonction suivante~:\\[1mm]
+%\begin{figure}[htb]
+\noindent
+{\tt Fonction Square-and-Multiply}($a$ ,$n$)\\[1mm]
+\hs{\em Entrée:} $a$ et $n$, deux entiers positifs\\
+\hs{\em Sortie:} l'entier $a^{n}$ \\[1mm]
+{\verb+{+ \\
+\hs $r \la 1$\\
+\hs Tant que $n > 0$ faire \\
+\hs \verb+{+ \\
+\hs\hs Si $n \mod 2=1$ alors $r \la r \times a$\\
+\hs\hs $a \la a\times a$\\
+\hs\hs $n \la n/2$ \hs // Quotient de la division euclidienne par 2\\
+\hs \verb+}+ \\
+\hs Retourner($r$) \\
+\verb+}+}
+%\caption{Algorithme d'Euclide \label{Euclide}}
+%\end{figure} 
+\begin{enumerate}
+\item Vérifier que le nombre d'opérations arithmétiques dans $\Z$ effectuées par cet algorithme est polynomial en $T(n)$.
+\item Peut-on en conclure que cet algorithme est de complexité (binaire) polynomiale~? Indication: attention à la taille des entiers sur lesquels s'effectuent ces opérations arithmétiques.
+\end{enumerate}
+
+\end{exo}
+
+
+%\begin{exo}{\em Complexit{\'e} binaire v.s. complexit{\'e} alg{\'e}brique.}
+%\begin{enumeratenumeric}
+%  \item Montrer que si les op{\'e}rations de somme, de produit, ainsi que le
+%  teste de signe et le teste {\`a} z{\'e}ro peuvent {\^e}tre calcul{\'e}s par
+%  des machines de Turing sur $\{ 0, 1 \}$ en temps polynomiale de la
+%  taille des entiers en entr{\'e}e et que si $\mathcal{T}$ est une machine de
+%  Turing sur $\mathbbm{Z}$ ne faisant que des op{\'e}rations d'addition et de
+%  produit qui calcule en temps polyn{\^o}miale de sont entr{\'e}e alors
+%  $\mathcal{T}$ est {\'e}quivalente {\`a} une machine de Turing sur $\{ 0, 1
+%  \}$ qui calcule en temps polyn{\^o}mial.
+%  
+%  \item Montrer que la diff{\'e}rence de deux entiers est calculable par une
+%  machine de Turing binaire en temps polyn{\^o}mial.
+%  
+%  \item Montrer que la division euclidienne de deux entiers a une
+%  complexit{\'e} binaire polyn{\^o}niale.
+%\end{enumeratenumeric}
+
+%\end{exo}
+
+
+%\begin{exo}{\em Syst{\`e}mes alg{\'e}briques.}
+%% MR: ben comment on fait ? Le problème n'est même pas décidable.
+
+%Soit $\tmmathbf{\alpha}= (\alpha_1, \ldots, \alpha_k) \in \{ 0, 1 \}^k$ tel
+%que $\left| \tmmathbf{\alpha} | = \sum^k_{i = 0} \alpha_i = 3 \right.$. Soit
+%$p \in \mathbbm{Z}$, pour tout $n \in \mathbbm{Z}$, on note $\hat{n}$ le reste
+%de la division euclidienne de $n$ par $p$. Soit $P (x_1, \ldots, x_n) =
+%\sum_{| \tmmathbf{\alpha} | = 3} a_{\tmmathbf{\alpha}} x_1^{\alpha_1} \cdots
+%x_k^{\alpha_k} \in \mathbbm{Z} [ x_1, \ldots, x_k]$. 
+%\begin{enumeratenumeric}
+%\item Montrer que si $(z_1,
+%\ldots, z_k) \in \mathbbm{Z}^k$ est tel que $P (z_1, \ldots, z_k) = 0$, alors
+%$( \widehat{z_1}, \ldots, \widehat{z_k}) \in \mathbbm{F}_p^k$ est un z{\'e}ro
+%de $\hat{P} (x_1, \ldots, x_k) = \sum_{| \tmmathbf{\alpha} | = 3}
+%\widehat{a_{\tmmathbf{\alpha}}} x_1^{\alpha_1} \cdots x_k^{\alpha_k} \in
+%\mathbbm{F}_p [ x_1, \ldots, x_k]$.
+%\item
+%En déduire que le probl{\`e}me de l'existence de solutions de
+%syst{\`e}mes de polyn{\^o}mes {\`a} coefficients entiers est $NP$-complet.
+%\end{enumeratenumeric}
+%\end{exo}
+
+\end{document}

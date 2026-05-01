@@ -1,0 +1,169 @@
+%%******************************************************************
+%%
+%% Revision pour le cours Crypto Prouvable
+%%
+%%******************************************************************
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsfonts,amsmath,newcent,epsfig}
+\usepackage[french]{babel}
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\def\mN{{\mathbb N}}
+\def\mR{{\mathbb R}}
+
+\newcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+\newcommand{\ree}{\mathbb{R}}
+\newcommand{\kee}{\mathbb{K}}
+\newcommand{\nee}{\mathbb{N}}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+\def\ree{{\mathbb R}}
+
+%%******************************************************************
+%%   Definitions de macros
+%%******************************************************************
+\makeatletter
+\topmargin 6pt
+\advance \topmargin by -\headheight
+\advance \topmargin by -\headsep
+\textheight 23cm
+\textwidth 15.5cm
+\oddsidemargin .21cm
+\evensidemargin .21cm
+\marginparwidth 83pt
+\marginparsep 10pt
+\footskip 30pt
+\marginparwidth 0.5in
+
+\def\squareforqed{\hbox{\rlap{$\sqcap$}$\sqcup$}}
+\def\qed{\ifmmode\squareforqed\else{\unskip\nobreak\hfil
+\penalty50\hskip1em\null\nobreak\hfil\squareforqed
+\parfillskip=0pt\finalhyphendemerits=0\endgraf}\fi}
+
+\reversemarginpar
+
+\newcommand{\article}[4][0]%
+{\bigskip
+  {\samepage
+  {\noindent\marginpar{\hfill%
+      {\Large$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}}
+    {\large\hspace*{-.7ex}\bf\emph{#2}}\par\smallskip\nopagebreak 
+    \noindent {\em #3}}}\par\bigskip\nopagebreak
+    \addcontentsline{loa}{subsection}{
+    \hspace*{-5em}\hbox to 5em{\hfill
+      {$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}\hspace*{1em}}{#2}}
+    \textsf{\textbf{Résumé~:} #4}\par\medskip\nopagebreak}
+\def\endarticle{\par\nopagebreak\centerline{\rule{5cm}{.1pt}}\par}
+
+\def\theme#1{
+    \newpage
+    \subsection{#1}
+    \addcontentsline{loa}{section}{#1}}
+
+\newcommand\listofarticles{
+  \@starttoc{loa}}
+%% Utilisation :
+%% -----------
+%% \begin{article}[note]{Titre}{Auteurs}{Résumé}
+%%   Barratin
+%% \end{article}
+\makeatother
+
+
+%%******************************************************************
+%%   Debut du Document
+%%******************************************************************
+
+\begin{document}
+\pagestyle{empty}
+\begin{center}
+{\Huge \sc Suites et Séries de fonctions } \\ [1.5em]
+{\Huge \sc Examen} \\ [1em]
+{\Large Enseignant : Hieu Phan } \\[1em]
+{\large Email : hieu.phan@univ-paris8.fr}
+\end{center}
+
+%\bigskip
+
+\section{Suites - séries numériques }
+\paragraph{\bf Exercice 1}
+Soient les suites $(u_n)$ et $(v_n)$ définies par :
+$$u_0 = 2; v_0 = 3; u_{n+1} = \dfrac{3u_n+2v_n}{5};v_{n+1} = \dfrac{2u_n+3v_n}{5} \mbox{ pour tout } n \in \nee$$
+\begin{enumerate}
+\item Démontrer que les suites $(u_n)$ et $(v_n)$ sont adjacentes.
+\item Soit la suite $(x_n)$ définie pour tout $n$ entier naturel par $x_n = u_n +v_n$. Montrer que $(x_n)$ est constante et en déduire la limite commune de $(u_n)$ et $(v_n)$.
+\end{enumerate}
+
+\paragraph{\bf Exercice 2}
+Soient $\alpha \in \ree$ et $(u_n)_{n\geq 1}$ la suite définie par $u_1=2$ et :
+$$ \forall n \in \nee^*, u_{n+1} = \dfrac{\cos u_n}{n} $$ 
+Etudier la nature de la série $\sum_{n \geq 1}u_n^\alpha$ (c'est à dire, déteminer les valeurs de $\alpha$ pour lesquelles la série est convergente).
+
+\section{Suites - séries de fonctions }
+
+\paragraph{\bf Exercice 3}
+Etudier la convergence simple et uniforme de la suite de fonctions suivante :
+$$f_n : \ree_+ \to \ree, \qquad f_n(x) = \dfrac{1}{1+(x+n)^2} $$
+
+\paragraph{\bf Exercice 4}
+Etudier la convergence simple, uniforme, normale de la série de fonctions $\sum_{n=1}^{\infty} f_n $ suivante :
+
+$$ f_n : [0,1] \to \ree, \qquad f_n(x) = \dfrac{1}{n^2} (x^n+(1-x)^n), n\geq 1$$
+
+\paragraph{\bf Exercice 5}
+Développer la fonction suivante en série entière :
+$$f : \ree \to \ree; \qquad f(x) = \ln(e^{e^x}e^{\cos(x)}) $$
+
+\end{document}

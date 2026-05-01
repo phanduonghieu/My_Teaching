@@ -1,0 +1,49 @@
+p:=115792089210356248762697446949407573530086143415290314195533631308867097853951;
+a:=-3;
+b:=0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b;
+E:=EllipticCurve([GF(p) | a, b]);
+P:=elt<E| 63481439101590474550188145494368337889297398080546302950853517383516305753129,
+55869056284512411399314900135954838990421514303925925587385730480033373632093,1>;
+k:=88972538508163391297415911550245409099952141473830127035448250666020011024958;
+// valeurs obtenues pour P et k de Prog1
+t1:=114890819004768463614633507240563224911388511974116102605983704793896106038961;
+t2:=112298721608889235295518978980842739495398303535094949006631441682857907069809;
+// t1, t2 les deux premières valeurs de la suite obtenue avec le Prog2
+n:=Order(E);
+invk:=Modinv(k,n); 									// invk est l'inverse de k modulo n.
+M:=Points(E,t1); 									// M contient l'ensemble des points ayant t comme coordonnées en x
+a:=0;												// a est une valeur qui sert juste pour le while 
+i:=1;												// i sert à utiliser le i-ème Points dans M
+while not (a eq t2) do								// On cherche à s'assurer qu'on va calculer les bons r2 et s2, car on a 														   2 possibilités pour la valeur de r1Q, et donc il faut choisir la bonne
+	N:=M[i];										// N prend le i-ème Points dans M.
+	Pposs:=ElementToSequence(invk*N);				// sert au calcul probable du s1 possible car r1*P=invk*r1*Q=invk*k*ri*P
+	s1:=Pposs[1];									// sert au calcul probable du s1 possible
+	s1:=IntegerRing()!s1;							// sert au calcul probable du s1 possible
+	s1Pposs:=ElementToSequence(s1*P);				// sert au calcul probable du r2 possible
+	r2:=s1Pposs[1];									// sert au calcul probable du r2 possible
+	r2:=IntegerRing()!r2;							// sert au calcul probable du r2 possible
+	r2Qposs:=ElementToSequence(r2*k*P);				// sert au calcul probable du t2calcule possible car Q=k*P
+	t2poss:=r2Qposs[1];								// sert au calcul probable du t2calcule possible
+	if (t2poss eq t2) then							// teste si on a la bonne valeur de t2
+		a:=t2;										// si oui, on sort de while en mettant la valeur de t2 dans a
+	else
+		i:=i+1;										// sinon on prend la deuxième valeur dans l'ensemble des points de M
+	end if;
+end while;
+r:=r2;												// permet de mettre bien r pour la boucle for
+P2:=ElementToSequence(r*P);							// Calcul de s2
+s:=P2[1];											// Calcul de s2
+s:=IntegerRing()!s;									// Calcul de s2
+tcalc:=AssociativeArray();							// "génère" la suite
+tcalc[1]:=t1;										// met la valeur t1 dans la suite
+tcalc[2]:=t2;										// met la valeur t2 dans la suite
+for i in [3..110 by 1] do 							// la boucle for sert à calculer toute les 		
+	 P1:=ElementToSequence(s*P);					// valeurs restantes de la suite
+	 r:=P1[1];
+	 r:=IntegerRing()!r;
+	 P2:=ElementToSequence(r*P);
+	 s:=P2[1];
+	 s:=IntegerRing()!s;
+	 Q1:=ElementToSequence(r*k*P);
+	 tcalc[i]:=Q1[1];
+end for;

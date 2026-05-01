@@ -1,0 +1,381 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% research5.sty
+% Version started 15.03.2005
+% Stefan M. Moser & Daniel Hoesli
+%
+% latest update: 
+%   15.03.2005 Stefan M. Moser: cleaned up and newly organized 
+%   21.04.2005 Stefan M. Moser: added definition of cond. Probabilities, 
+%                               adaption to it_def 
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\ProvidesPackage{research5}
+
+\RequirePackage{amsfonts, amssymb, amsthm, amsopn}
+\RequirePackage{amsmath}
+%\RequirePackage[intlimits]{amsmath}
+\RequirePackage{pifont}
+\RequirePackage{mathrsfs}
+\RequirePackage[retainorgcmds]{IEEEtrantools}
+\RequirePackage{pstricks}
+
+%% Attention: To use mytextandeps the package ``epsfig'' is necessary
+%\RequirePackage{epsfig}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Page breaks within eqnarray and IEEEeqnarray
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% If LaTeX has to break an eqnarray it applies some penalty-points for
+% doing so, i.e., the higher the penalty, the less often it will
+% actually break an eqnarray. The penalty is defined by the counter
+% \interdisplaylinepenalty and can be set directly by:
+%
+%    \interdisplaylinepenalty=x 
+%
+% Indirectly one can use
+%
+%    \allowdisplaybreaks[z]
+%
+% where 
+% z=1 corresponds to x=9999
+% z=2 corresponds to x=6999
+% z=3 corresponds to x=2999
+% z=4 corresponds to x=0 (default)
+
+%\allowdisplaybreaks[3]
+\interdisplaylinepenalty=1000
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Temporarily save counter of enumerations
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Usage:
+% 
+%% \begin{enumerate}
+%% \item bla
+%% \item bla
+%%   \saveenumi
+%% \end{enumerate}
+%% bla bla
+%% \begin{enumerate}
+%%   \loadenumi
+%% \item bla
+%% \item bla
+%% \end{enumerate}
+%
+% saveenumii is for saving the label of an enumerate-environment that
+% resides inside another enumerate-environment
+\newcommand{\saveenumi}{\xdef\saveenumitmp{\arabic{enumi}}}
+\newcommand{\loadenumi}{\setcounter{enumi}{\saveenumitmp}}
+\newcommand{\saveenumii}{\xdef\saveenumitmp{\arabic{enumii}}}
+\newcommand{\loadenumii}{\setcounter{enumii}{\saveenumitmp}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Label inside second level of enumerate-environment
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% To set a label that only refers to an enumerate-environment that
+% resides inside another enumerate-environment, use \labelii{labelname}
+% instead of \label{labelname}. Use normal \ref{labelname} to refer to it.
+\def\atauxout{\csname @auxout\endcsname}%
+\def\labelii#1{\immediate\write\atauxout{%
+    \noexpand\newlabel{#1}{{\theenumii}{\thepage}}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Definitions for slides
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\vs}[1]{\vspace{\stretch{#1}}}
+\newcommand{\hs}[1]{\hspace{\stretch{#1}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Definitions for addresses
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\careof}{\raisebox{0.8ex}{\tiny
+    c}\hspace{-0.5mm}/\hspace{-0.5mm}\raisebox{-0.3ex}{\tiny o} } 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% General abbreviations
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%%%% Bold Greek letters %%%%%
+\newcommand{\bfalpha}{{\boldsymbol{\alpha}}}
+\newcommand{\bfbeta}{{\boldsymbol{\beta}}}
+\newcommand{\bfvarphi}{{\boldsymbol{\varphi}}}
+\newcommand{\bfphi}{{\boldsymbol{\phi}}}
+\newcommand{\bfzeta}{{\boldsymbol{\zeta}}}
+\newcommand{\bfpsi}{{\boldsymbol{\psi}}}
+\newcommand{\bfxi}{{\boldsymbol{\xi}}}
+\newcommand{\bfomega}{{\boldsymbol{\omega}}}
+\newcommand{\bfmu}{{\boldsymbol{\mu}}}
+\newcommand{\bfDelta}{\boldsymbol{\Delta}}
+\newcommand{\bfdelta}{\boldsymbol{\delta}}
+\newcommand{\bfsigma}{\boldsymbol{\sigma}}
+%%%%% Matrices and matrix operations %%%%%
+\newcommand{\vect}[1]{\mathbf{#1}} %vector
+\newcommand{\hvect}[1]{\hat{\vect{#1}}} %vector with hat
+\newcommand{\mat}[1]{\mathsf{#1}} %deterministic matrices (greek
+                                %symbols work this way as well!) 
+\newcommand{\boldmat}[1]{\textnormal{\usefont{T1}{ba9}{r}{r}\selectfont #1}} 
+\newcommand{\vmat}[1]{\mathbb{#1}} %random matrices
+\newcommand{\trans}[1]{#1^{\textnormal{\textsf{\tiny T}}}} %transpose  \
+\newcommand{\inv}[1]{#1^{\textnormal{\textsf{\tiny -1}}}}
+\newcommand{\invtrans}[1]{#1^{-\textnormal{\textsf{\tiny T}}}} %transpose of inverse
+\newcommand{\sconj}[1]{#1^{\textnormal{\textsf{\tiny *}}}} %coponentwise conjugate (small) 
+\newcommand{\conj}[1]{#1^{*}} %coponentwise conjugate 
+\newcommand{\hermi}[1]{#1^{\dagger}} %transpose and conjugate
+\newcommand{\invhermi}[1]{#1^{-\dagger}} %transpose and conjugate of inverse
+\newcommand{\trace}[1]{\operatorname{tr}\left(#1\right)} %trace
+\newcommand{\diag}[1]{\operatorname{diag}\left(#1\right)} %diagonal matrix
+\newcommand{\rank}[1]{\operatorname{rank}\left(#1\right)} %rank operator
+
+%%%%% Fields and Spaces %%%%%
+\newcommand{\Reals}{\mathbb R}      %the real numbers
+\newcommand{\Integers}{\mathbb Z}   %the integers
+\newcommand{\Rationals}{\mathbb Q}  %the rational numbers
+\newcommand{\Naturals}{\mathbb N}   %the natural numbers 1,2,3,...
+\newcommand{\Complex}{\mathbb C}    %the complex numbers
+\newcommand{\Field}{\mathbb F}      %a field
+\newcommand{\GF}{\textnormal{GF}}   %Galois-field
+\newcommand{\Lone}{L_{1}(\Reals)}   %complex integrable functions from the reals
+\newcommand{\Ltwo}{L_{2}(\Reals)}   %complex square integrable functions from the reals
+\newcommand{\LCirc}{L^{2}(\mathbb T)}
+\newcommand{\Ellone}{{\mathcal L}_{1}(\Reals)} %integrabel functions; not  
+                                               %equivalence class
+\newcommand{\Elltwo}{{\mathcal L}_{2}(\Reals)} %square integrable functions; not  
+                                               %equivalence class                               
+\newcommand{\Ellp}[1]{{\mathcal L}_{#1}(\Reals)}     %Lp no equivalence class
+
+\newcommand{\Dim}[1]{\textnormal{dim}\left(#1\right)}  %dimension
+\newcommand{\Ker}{\textnormal{Ker}} %kernel of a transformation
+\newcommand{\opT}{\mat{T}}
+\newcommand{\Span}{\operatorname{span}}
+
+%%%%% Real and Imaginary Parts of a Complex Number %%%%%
+\renewcommand{\Re}[1]{\textnormal{Re}\left\{#1\right\}}
+\renewcommand{\Im}[1]{\textnormal{Im}\left\{#1\right\}}
+
+%%%%% Inner Products and Norms %%%%%
+\newcommand{\bra}{\langle} %inner products 
+\newcommand{\ket}{\rangle} %inner products
+\newcommand{\inner}[2]{\left\langle{#1},{#2}\right\rangle}
+%\newcommand{\<}{\langle}
+%\renewcommand{\>}{\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\normtwo}[1]{\left\|#1\right\|_{2}}
+\newcommand{\normone}[1]{\left\|#1\right\|_{1}}
+\newcommand{\spn}[1]{\operatorname{span}\left(#1\right)} % the command
+                                % \span is already defined, and it's
+                                % not a good idea to redefine it here
+
+%%%%% Vector Operations %%%%%
+\newcommand{\vplus}{\mbox{\,\boldmath{\ensuremath{+}}\,}}
+\newcommand{\vminus}{\mbox{\,\boldmath{\ensuremath{-}}\,}}
+\newcommand{\vmult}{\mbox{\boldmath{\ensuremath{\cdot}}}}
+
+%%%%% Sets, cardinalities %%%%%
+\newcommand{\set}[1]{\mathcal{#1}}   %set
+\newcommand{\cset}[1]{\mathcal{#1}^{\textnormal{c}}} % complement of set
+\newcommand{\symset}{\triangle}
+\newcommand{\card}[1]{\#{#1}}        %cardinality of a set.
+\newcommand{\brcard}[1]{\left(\#{#1}\right)} %cardinality of set inside of brackets
+\newcommand{\cardbr}[1]{\#\!\left({#1}\right)} %cardinality of a set with brackets
+
+%%%%% Communication Constants %%%%%
+\newcommand{\const}[1]{\textnormal{\usefont{T1}{bc9}{r}{r}\selectfont #1}}
+\newcommand{\Eb}{\mathcal{E}_{\textnormal{b}}} %Energy per bit
+%\newcommand{\Es}{\mathcal{E}_{\textnormal{s}}} %Energy per symbol
+\newcommand{\Es}{\mathcal{E}} %Energy per symbol
+\newcommand{\EE}{\mathcal{E}} %Energy
+\newcommand{\Ez}{\mathcal{E}_{0}} %Unit Energy
+\newcommand{\Nzero}{\const{N}_{0}} %Single-sided noise spectrum; N_{0}/2 double-sided. 
+\newcommand{\ebnofr}{\frac{\Eb}{\Nzero}}
+\newcommand{\ebno}{\Eb/\Nzero}
+\newcommand{\SNR}{\textnormal{SNR}}
+\newcommand{\SNRnorm}{\textnormal{SNR}_{\textnormal{norm}}}
+\newcommand{\Pb}{P_{\textnormal{b}}}
+\newcommand{\PB}{P_{\textnormal{B}}}
+\newcommand{\PS}{P_{\textnormal{S}}}
+\newcommand{\Lt}{\const{L}_{\textnormal{t}}}
+\newcommand{\Hleaf}{H_{\textnormal{leaf}}}
+\newcommand{\Hb}{H_{\textnormal{b}}}
+\newcommand{\nt}{n_{\textnormal{T}}}
+\newcommand{\nr}{n_{\textnormal{R}}}
+\newcommand{\amp}{\const{A}}
+\newcommand{\PP}{\const{P}}
+\newcommand{\C}{\mathcal{C}} %code
+\newcommand{\bit}{\textnormal{ bit}}
+\newcommand{\bits}{\textnormal{ bits}}
+\newcommand{\error}{\textnormal{error}}
+
+%%%%% Probability, Expectation, Variance %%%%%
+\newcommand{\Prob}{\textnormal{Pr}} 
+\newcommand{\Prs}[1]{\,\textnormal{Pr}\!\left(#1\right)} %usage:
+                                %Pr({w: X(w) \leq 5}) or Pr(A) for an event \set{A}
+\newcommand{\Prv}[1]{\,\textnormal{Pr}\!\left[#1\right]} %usage: Pr[X \leq 5]
+\newcommand{\Prscond}[2]{\,\textnormal{Pr}\!\left(\left.#1\,\right|\,#2\right)} %cond. prob.
+\newcommand{\Prscondd}[2]{\,\textnormal{Pr}\!\left(#1\,\left|\,#2\right.\right)} %cond. prob. (conditioned argument is larger)
+\newcommand{\Prvcond}[2]{\,\textnormal{Pr}\!\left[\left.#1\,\right|\,#2\right]} %cond. prob.
+\newcommand{\Prvcondd}[2]{\,\textnormal{Pr}\!\left[#1\,\left|\,#2\right.\right]} %cond. prob. (conditioned argument is larger)
+\newcommand{\E}[2][]{\textnormal{\textsf{E}}_{#1}\!\left[#2\right]} %expectation
+\newcommand{\Econd}[3][]{\textnormal{\textsf{E}}_{#1}\!\left[\left.#2\,\right|\,#3\right]} %conditional expectation
+\newcommand{\Econdd}[3][]{\textnormal{\textsf{E}}_{#1}\!\left[#2\,\left|\,#3\right.\right]} %conditional expectation (conditioned argument is larger)
+\newcommand{\Exp}{\textnormal{\textsf{E}}} %expectation (no argument)
+\newcommand{\Var}[1]{\textnormal{\textsf{Var}}\!\left({#1}\right)} %variance
+\newcommand{\Varsmall}[1]{\textnormal{\textsf{Var}}\left({#1}\right)} %variance
+\newcommand{\Co}[1]{\textnormal{\textsf{Cov}}\!\left({#1}\right)} %covariance
+\newcommand{\Cov}[2]{\textnormal{\textsf{Cov}}\!\left[{#1},{#2}\right]} %covariance
+\newcommand{\cov}[1]{\mat{K}_{\!#1\!#1}} %covariance, usually of a process
+\newcommand{\covfun}[1]{\mat{K}_{\!#1\!#1}(\cdot)} %covariance, usually of a process
+\newcommand{\autocorr}[2]{\mat{K}_{\!#1\!#1}\!\left(#2\right)} % autocorrelation function
+
+\newcommand{\autosim}[1]{\mat{R}_{\!\boldsymbol{#1}\!\boldsymbol{#1}}} % autosimilarity of det. signal
+%\newcommand{\autosim}[1]{\mat{R}_{\!#1\!#1}} % autosimilarity of det. signal
+\newcommand{\conjautosim}[1]{\conj{\mat{R}}{\!\boldsymbol{#1}\!\boldsymbol{#1}}} % conjugated autosimilarity of 
+                                                      %deterministic signal
+\newcommand{\Fourautosim}[1]{\Four{\mat{R}}_{\!\boldsymbol{#1}\!\boldsymbol{#1}}} % Fourier of autosimilarity of 
+                                                      %deterministic signal
+
+\newcommand{\specfun}[1]{S_{\!#1\!#1}(\cdot)} %spectrum of a process cdot
+\newcommand{\spec}[1]{S_{\!#1\!#1}} %spectrum of a process
+\newcommand{\PSD}[2]{S_{\!#1\!#1}\!\left(#2\right)} %power spectral density
+
+%%%%% Distributions %%%%%
+\newcommand{\Normal}[2]{\mathcal{N}\!\left({#1},{#2}\right)} %Normal dist.
+\newcommand{\NormalC}[2]{\mathcal{N}_{\Complex}\!\left({#1},{#2}\right)}
+\newcommand{\NormalR}[2]{\mathcal{N}_{\Reals}\left(#1,#2\right)}
+\newcommand{\Uniform}[1]{\mathcal{U}\left(#1\right)}  %Uniform dist.
+\newcommand{\Poisson}[1]{\mathcal{P}\textit{o}\left(#1\right)} %Poisson dist.
+\newcommand{\Uh}[1][]{\hat{U}_{#1}} %Uniform over the sphere |z|=1
+\newcommand{\U}[1][]{e^{i\Theta_{#1}}} %Uniform over the sphere |z|=1
+
+%%%%% Statistical Operators %%%%%
+\newcommand{\eqlaw}{\stackrel{\mathscr{\scriptscriptstyle L}}{=}} %equivalence in prob. law
+\newcommand{\indep}{{\;\bot\!\!\!\!\!\!\bot\;\,}}  %X independent of Y
+\newcommand{\dep}{\,{\not\!\bot\!\!\!\!\!\!\bot\;\,}} %X and Y dependent 
+\newcommand{\markov}{\textnormal{\mbox{$\multimap\hspace{-0.73ex}-\hspace{-2ex}-$}}}
+%\newcommand{\markov}{\textnormal{\mbox{$\multimap\hspace{-1.00ex}\multimapinv$}}}
+%%(\Requirepackage{txfonts} needed)
+\newcommand{\geqst}{\geq^{\textrm{st}}} %stochastically larger or equal
+\newcommand{\gst}{>^{\textrm{st}}} %stochastically larger
+
+%%%%% Special functions %%%%%
+\newcommand{\Ei}[1]{\operatorname{Ei}\!\left(#1\right)}
+\newcommand{\Izero}[1]{\operatorname{I}_{0}\!\left(#1\right)}
+\newcommand{\Q}{\mathcal{Q}}    %Q function = (1 - Gaussian dist. function)
+\newcommand{\Qf}[1]{\mathcal{Q}\left(#1\right)} 
+\newcommand{\erf}[1]{\textnormal{erf}\left({#1}\right)}
+\newcommand{\erfc}[1]{\textnormal{erfc}\left({#1}\right)}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\rect}{\operatorname{rect}}
+\newcommand{\sgn}{\operatorname{sgn}}
+
+%%%%% Various Mathematical %%%%%
+\renewcommand{\d}{\,\textnormal{d}}
+\newcommand{\intinf}{\int_{-\infty}^{\infty}}
+\newcommand{\ii}{\mathsf{i}} %square root of -1.
+\newcommand{\eqdef}{\triangleq} % definition
+\newcommand{\Four}[1]{\hat{#1}} %The Fourier trans. of the argument
+\newcommand{\Fourier}[1]{#1_{\mathcal F}} %The Fourier trans. of the argument
+\newcommand{\FourF}[1]{\mathcal{F}\{#1\}}
+\newcommand{\InvFourF}[1]{\mathcal{F}^{-1}\{#1\}}
+\newcommand{\conv}[2]{#1 \star #2}
+\newcommand{\supp}{\textnormal{supp}}
+\newcommand{\ord}{\textnormal{ord}}
+\newcommand{\nsmod}{\textnormal{mod}\,}
+\newcommand{\argmin}{\operatorname*{argmin}}
+\newcommand{\argmax}{\operatorname*{argmax}}
+
+%%%%% Futher abbreviations %%%%%
+\newcommand{\eps}{\epsilon} %shorthand for epsilon
+\newcommand{\veps}{\varepsilon}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Detail environment
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newenvironment{detail}{
+\begin{quote}
+\small
+}
+{\end{quote}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Split page locally in two columns with text on the left and a figure
+% on the right
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Usage: \mytextandeps{bla bla bla}{file.eps, width=5cm}
+% 
+\newbox\measurebox %
+\newlength{\firstmini} %
+\newcommand{\mytextandeps}[2]{%
+  \setbox\measurebox\hbox{\epsfig{file=#2}}
+  \setlength{\firstmini}{\linewidth}%
+  \addtolength{\firstmini}{-\wd\measurebox}%
+  \addtolength{\firstmini}{-1em}%
+  \begin{minipage}[t]{\firstmini}
+    #1
+  \end{minipage} \hfill %
+  \setbox\measurebox\vbox{\unhbox\measurebox} %
+  \setlength{\firstmini}{\ht\measurebox} %
+  \addtolength{\firstmini}{\dp\measurebox} %
+  \ht\measurebox=0pt \dp\measurebox=\firstmini %
+  \box\measurebox
+}%
+  
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Shadow box environment 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% macro, uses pstricks. Sep96 <dl>
+% If it breaks, call me ;-) [Drahoslav]
+% This whole mess is required if you want to say \begin{} \end{}
+% It reads the whole contents into a box and then frames it.
+% For \myshadow{gaga} you could just define a \long macro
+% with a framed \parbox.
+\newgray{mygray}{0.9}
+\makeatletter
+\newenvironment{graybox}{%         <= the environment name
+  \par % vmode, else there's chaos
+  \vskip 0pt plus1ex % add some stretch above the frame
+  \setlength{\@tempdima}{\textwidth}%
+  \addtolength{\@tempdima}{-3.5em}% <= reduce line width in the frame by this much
+  \setbox\@tempboxa=\vbox\bgroup% construct a ``parbox''
+             \parindent=\z@% with no indenting, no matter what the main text does
+             \hsize=\@tempdima  % the width
+  %\raggedright %                    <= any other formatting commands
+  }%
+  {\egroup     % (close the vbox)
+  \noindent
+  \centerline{%  not really needed if the framed width = \textwidth exactly
+  \psshadowbox[shadowsize=0.3em,framesep=1.5em, fillstyle=solid, fillcolor=mygray]% <= the framing command
+          {\box\@tempboxa}% the box
+              }% end of centerline
+  \par
+  \vskip 0pt plus1ex %            add some stretch below the frame
+  }%
+\makeatother
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% White box environment 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\newenvironment{whitebox}{%         <= the environment name
+  \par % vmode, else there's chaos
+  \vskip 0pt plus1ex % add some stretch above the frame
+  \setlength{\@tempdima}{\textwidth}%
+  \addtolength{\@tempdima}{-3.5em}% <= reduce line width in the frame by this much
+  \setbox\@tempboxa=\vbox\bgroup% construct a ``parbox''
+             \parindent=\z@% with no indenting, no matter what the main text does
+             \hsize=\@tempdima  % the width
+  %\raggedright %                    <= any other formatting commands
+  }%
+  {\egroup     % (close the vbox)
+  \noindent
+  \centerline{%  not really needed if the framed width = \textwidth exactly
+  \psshadowbox[shadowsize=0.3em,framesep=1.5em, fillstyle=solid, fillcolor=white]% <= the framing command
+              {\box\@tempboxa}% the box
+              }% end of centerline
+  \par
+  \vskip 0pt plus1ex %            add some stretch below the frame
+  }%
+\makeatother

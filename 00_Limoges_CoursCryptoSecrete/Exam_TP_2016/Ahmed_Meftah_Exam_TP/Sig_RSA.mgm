@@ -1,0 +1,32 @@
+// La fonction du hashage
+H := function(x)
+	return (x+1)^2;
+end function;
+
+// L'oracle de la signature
+FDH_RSA := function(x, d)
+	tmp := H(x);
+	tmp := tmp^d;
+	return tmp;
+end function;
+
+
+// Génération de clé RSA
+p := RandomPrime(512);
+q := RandomPrime(512);
+N := p*q;
+G := IntegerRing(N);
+e := 0x10001;
+while (N mod e) eq 0 do
+	e := NextPrime(e);
+end while;
+phi := (p-1)*(q-1);
+d := Modinv(e, phi);
+
+M := G!Random(N);
+x := FDH_RSA(M, d);
+print "sig =", x;
+//print "H(x) =", x^e;
+
+
+exit;

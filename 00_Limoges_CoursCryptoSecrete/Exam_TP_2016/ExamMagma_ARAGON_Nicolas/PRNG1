@@ -1,0 +1,45 @@
+//Le premier PRNG est basé sur RSA.
+
+//La sécurité de ce système repose sur le fait que le dernier bit de RSA est sémantiquement sur
+//On commence par définir les paramètres de RSA : p, q, n et e. On a seulement besoin de ça pour le PRNG
+
+//Exemple d'exécution :
+// 514 "1"
+// 486 "0"
+
+p:=RandomPrime(512);
+q:=RandomPrime(512);
+
+n:=p*q;
+"n = ", n;
+
+e:=2^16+1;
+"e = ", e;
+
+//On calcule ensuite la suite ciffrante
+//Etat initial
+m:=Random(n);
+
+liste := [];
+
+nbTest := 1000;
+
+//On chaque itération on calcule S(i-1)^e mod n, et on sort le bit de poids faible
+for i in [1..nbTest by 1] do
+	m:=Modexp(m, e, n);
+	//On garde le bit de poids faible
+	Append(~liste, m mod 2);
+end for;
+
+liste;
+
+//On affiche le nombre de 1 et 0 dans la liste
+print "Nombre de 1 :";
+nb1 := 0;
+for i in liste do
+	nb1 := nb1 + i;
+end for;
+print nb1;
+
+print "Nombre de 0 :";
+print nbTest - nb1;

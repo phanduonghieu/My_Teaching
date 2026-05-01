@@ -1,0 +1,16 @@
+
+//Entrée: la courbe E et les points P et Q du programme 1
+//Sortie: t_1, t_2, \dots, t_{100}
+
+s := 1 + Random(n - 2); // la graine s est telle que 1 <= s < n
+s;
+
+t := AssociativeArray();
+
+i := 0; //compteur, le tableau t est indexé de 0 à 99 inclus
+while i ne 100 do
+	r := IntegerRing()!ElementToSequence(s*P)[1];
+	s := IntegerRing()!ElementToSequence(r*P)[1];
+	t[i] := ElementToSequence(r*Q)[1];
+	i := i + 1;
+end while;

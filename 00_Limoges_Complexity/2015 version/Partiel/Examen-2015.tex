@@ -1,0 +1,108 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2015-2016}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Examen : Complexit\'e et calculabilit\'e} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+
+\begin{itemize}
+\item Dur\'ee 2h.
+\item Manuscrits et documents autoris\'es. Les documents du voisin ne sont pas des documents autoris\'es. 
+\item La consultation d'un terminal  mobile (et notamment d'un t\'el\'ephone) est formellement interdite, pour quelque raison que ce soit. 
+\item Le bar\`eme est indicatif.
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{exo}{{\bf Machine de Turing} [6 points]} 
+
+Soit $x_kx_{k-1}...x_1x_0$ ($x_i \in \{0,1,2 \}, \forall 0\leq i\leq k-1$) le mot représentant l'entier $x=\sum_{i=0}^k 3^i x_i$ en base 3.
+\begin{enumerate}
+\item Construire une machine de Turing à 1 ruban qui accepte un entier $x$ codé en base 3 si et seulement si $x$ est divisible par trois.
+%\item Montrer que $x$ est divisible par 4 si et seulement si :$$ x_k - x_{k-1} + \cdots + (-1)^k x_0 = 0 \pmod{4} $$ 
+%A titre d'exemple, l'entier 60, s'écrit $2020$ en base 3, vérifie : 
+%$$2-0+2-0 = 0 \pmod{4} $$
+\item Construire une machine de Turing à 1 ruban qui accepte un entier $x$ codé en base 3 si et seulement si $x$ est divisible par quatre.
+
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{{\bf Problème $MAX-k-SAT$} [7 points]} 
+\paragraph{\bf Questions 2.1 :}
+
+Soit $X = \{ x,y,z,t \} $ un ensemble de quatre variables booléennes et soit $C$ l'ensemble de dix clauses :
+$$\{ x \}, \{ y \},\{ z\},\{ t \},\{\bar{x},\bar{y} \},\{\bar{y},\bar{z} \},\{\bar{z},\bar{x} \},\{x, \bar{t} \},\{y, \bar{t} \},\{z, \bar{t} \}$$
+
+Montrer que toute interprétation $ \tau$ (c'est-à-dire toute évaluation des littéraux $x,y,z,t$) ne peut satisfaire qu'au plus sept clauses et que si elle satisfait exactement sept clauses, au moins une des variables $x,y$ ou $z$ reçoit la valeur 1.
+
+\paragraph{\bf Questions 2.2 :}
+\ \\
+On considère le problème $MAX-k-SAT$ :
+\begin{itemize}
+\item Etant donné un ensemble de clauses $C$ sur l'ensemble fini de variables $X$ où chaque clause possède au plus $k$ littéraux; un nombre entier $B$ inférieur ou égal au nombre de clauses.
+\item Décider s'il existe une interprétation (c'est-à-dire une évaluation des littéraux) qui satisfasse au moins $B$ clauses de $C$?
+\end{itemize}
+\begin{enumerate}
+\item Montrer que $MAX-k-SAT$ est dans $NP$ pour $k\geq 2$
+\item Montrer que $MAX-2-SAT$ est un problème $NP-$complet.
+\end{enumerate}
+
+{\em Indice :} Faire une réduction de $3SAT$ à $MAX-2-SAT$. A chaque clause $x_1 \lor x_2 \lor x_3 $, ajouter une nouvelle variable $t$ et 10 clauses similaires à celles dans la Question 2.1 (en considérant $x_1,x_2,x_3,t$ comme $x,y,z,t$.)
+
+\end{exo}
+
+
+\begin{exo}{{\bf Problème d'ordonnancement} [7 points]} 
+\ \\
+On considère le problème d'ordonnancement, noté \textbf{O1M}, suivant. 
+\begin{itemize}
+\item On dispose d'une machine $M$ pour exécuter $n$ tâches $T_1,\cdots, T_n$. Pour chaque tâche $T_i$, on connaît sa durée $p_i$, sa date de début au plus tôt $r_i$ et sa date de fin au plus tard $d_i$ (un entier naturel). On suppose que $p_i,r_i,d_i$ sont des nombres naturels et que  $r_i + p_i \leq  d_i$, pour tout $i \in \{1, \cdots , n \}$. Chaque tâche $T_i$ doit donc
+être exécutée sur $M$ dans la fenêtre temporelle $[r_i, d_i]$. 
+\item Un ordonnancement des $n$ tâches sur $M$ détermine la date de réaliser la tâche $i$ sur la machine $M$, pour chaque  $i \in \{1, \cdots , n \}$. A chaque momment, la machine $M$ ne peut réaliser qu'une seule tâche et qu'il faut que la machine termine une tâche pour commencer une autre tâche. Décider s'il existe un ordonnancement des $n$ tâches $T_i, i \in \{1, \cdots , n \}$ sur $M$, c'est-à-dire : l'entrée est la machine $M$ et $n$ tâches $T_1,\cdots, T_n$ avec des contraintes $p_i,r_i,d_i$ ; décider si $M$ peut réaliser toutes ces $n$ tâches .
+\end{itemize}
+
+\paragraph*{\textbf{Questions 3.1 :}} Montrer que \textbf{O1M} est dans NP.
+\paragraph*{\textbf{Questions 3.2 :}} On considère le problème de décision \textbf{PARTITION} comme suit: étant donnés un ensemble 
+$A = \{a_1, \cdots, a_n\}$ et une fonction $s : A \to \mN$ telle que
+$$\sum_{i \in \{1,\cdots ,n \}} s(a_i) = 2K;$$ la question est de savoir s'il
+existe une partie $B$ de $A$ telle que: $$\sum_{a \in B} s(a) = K$$
+On admet que \textbf{PARTITION} est NP-complet.
+
+A l'énoncé général $I = (A, s)$ de \textbf{PARTITION}, on associe l'énoncé $f(I)$
+de \textbf{O1M} dont l'ensemble des tâches est formé de:
+\begin{itemize}
+\item une tâche $T_0 (r_0 = K, p_0 =1, d_0 = K+1)$, 
+\item pour chaque $a_i \in A$, une tâche $T_i (r_i = 0, p_i = s(a_i), d_i = 2K + 1)$.
+\end{itemize}
+Démontrer que $f$ est une réduction polynomiale de \textbf{PARTITION} à \textbf{O1M} et en déduite  que \textbf{O1M} est NP-complet.
+\end{exo}
+\end{document}

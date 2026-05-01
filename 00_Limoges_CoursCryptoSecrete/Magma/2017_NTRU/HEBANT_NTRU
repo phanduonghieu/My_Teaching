@@ -1,0 +1,62 @@
+"-"^80;
+"HEBANT Chloe", " "^50, "13/01/17";
+" "^30, "NTRU";
+"";
+"";
+
+N := 167; 								// dimension de l'anneau P entier premier suffisamment grand
+q := 128; 								// un grand entier tq p est inversible dans P mod q
+p := 3; 								// p est un petit polynome par exemple constant
+
+Z<X> := PolynomialRing(IntegerRing());
+P<X> := PolynomialRing(IntegerRing(q));
+Pn := quo<P|X^N-1>; 					//Pn = Zq[X]/(X^N-1)
+
+// Generation de cle
+f := Random(Pn); 						// f random
+
+while not IsInvertible(f) do 			// f doit etre inversible dans P mod q et mod p
+	f := Random(Pn);
+end while;
+
+F := 1/f;
+F_p := Z! F mod p; 						// F_p = f^-1 mod p
+F_q := Z! F mod q; 						// F_q = f^-1 mod q
+f := Z!f mod 3; 						// petit = ici avec petits coefficients
+"f =", f;
+
+g := Random(Pn); 						// g random 
+g := Z!g mod 3; 						// petit 
+
+"g =", g;
+
+// cle privee : (f,F_p)
+H := (p * g * Z!F_q) mod (X^N-1); 			// cle publique : H := p*g*F_q mod q
+H := Z! H mod q;
+"H =", H;
+
+// Chiffrement
+// entree : H : cle publique, m : message represente par un petit polynome
+// sortie : c : un chiffre
+	// r : petit alea
+	// c := r*H + m mod q
+m := Random(Pn);
+m := Z!g mod 3;
+"m =", m;
+
+r := Random(Pn); 						// g random 
+r := Z!g mod 3; 						// petit 
+c := (r*H mod (X^N-1) + m) mod (X^N-1);
+c := Z! c mod q;
+"c =", c;
+
+// Dechiffrement
+// entree : c : un chiffre, (f,F_p) la cle privee
+// sortie : m : un message (polynome petit)
+	// f*c mod q = f*(r*H + m) mod q = f*(r*p*g*F_q + m) mod q = (p*r*g + f*m) mod q
+	// or p*r*g + f*m est petit donc on peut 'enlever' le mod q
+	// (p*r*g + f*m) mod p = f*m mod p
+	// f est inversible modulo p donc on multiplie par F_p
+	// m mod p = m = [(p*r*g + f*m) mod p] * F_p
+
+"m =", Z!(((Z!(Z!(f*c mod (X^N-1)) mod q) mod p) * F_p) mod (X^N-1)) mod p;

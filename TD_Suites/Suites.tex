@@ -1,0 +1,879 @@
+
+\documentclass[twoside,11pt]{article}
+%\documentclass[twoside,12pt]{article}
+\usepackage{amsmath,amssymb,fullpage}
+%\usepackage{chapterbib}
+\usepackage[french]{babel}
+\usepackage{fancyheadings}
+%\pagestyle{myheadings}
+
+\textwidth 15cm
+\textheight 24cm
+\oddsidemargin 0.5cm
+\evensidemargin 0.5cm
+\parskip 0.3cm
+%%%%%%%%%%% package des en tetes
+
+
+
+%%%%%%%  remember chapter title
+
+%%%%%%\renewcommand{\sectionmark}[6]
+%%%%%%%%%                  {\markboth{\, {\textit{- Chapitre}}
+%%%%%%%%%%\thechapter \, - \ }{}}
+
+%%%%%%%  section number and title
+
+%%%%%%%%\renewcommand{\sectionmark}[1]%%%%%%%%%%%                  {\markright{\S \, \thesection\ \hbox{\textit{ \small{#1}}}}}
+%%%%%%% headings 
+
+
+
+
+\newcommand{\clearemptydoublepage}{\newpage{\pagestyle{empty}\cleardoublepage}}
+
+
+\usepackage{graphicx}
+\newtheorem{lem}{Lemma}
+\newtheorem{teo}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\newtheorem{res}{Result}
+\newtheorem{rem}{Remark}
+\newtheorem{ann}{R\'esultat annexe}
+
+
+
+
+\newcommand{\qee}{\mathbb{Q}}
+
+\newcommand{\cee}{\mathbb{C}}
+\newcommand{\proof}{{\sc D\'emonstration.} }
+\newcommand{\ov}{\operatornamewithlimits}
+\newcommand{\noi}{\noindent}
+\newcommand{\ree}{\mathbb{R}}
+\newcommand{\nee}{\mathbb{N}}
+\newcommand{\ds}{\displaystyle}
+\newtheorem{fdefi}{D\'efinition}
+\newtheorem{flem}{Lemme}
+\newtheorem{fteo}{Th\'eor\`eme}
+\newtheorem{fcor}{Corollaire}
+\newtheorem{fres}{R\'esultat}
+\newtheorem{frem}{Remarque}
+\newtheorem{exemple}{Exemple}
+\newtheorem{exo}{Exercice}
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%% PAGE DE GARDE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\thispagestyle{empty}
+
+
+\begin{center} {\Large S\'eries de fonctions 2005-2006} \end{center}
+
+\vspace*{1cm}
+ 
+\begin{center} {\huge {\bf Etude des suites. }}\end{center}
+
+\vspace*{0.5cm}
+ 
+\begin{center} {\large {\it Support de cours, C. Carlet (d'apr\`es T. Guilbaud). }}\end{center}
+
+
+\vspace*{1cm}
+
+\tableofcontents
+
+\newpage
+
+
+\section{G\'en\'eralit\'es sur les suites num\'eriques.}
+\subsection{D\'efinitions.}
+\noi Une suite num\'erique ${\bf u}$ est une application de $\mathbb{N}$ dans $\ree$. Pour noter ${\bf u}$, on utilise en g\'en\'eral la forme index\'ee,
+$$(u_n)_{n \in \mathbb{N}},$$ 
+o\`u, pour $n \in \mathbb{N}$, $u_n$ repr\'esente   ${\bf u}(n)$ et s'appelle le {\bf terme g\'en\'eral} de la suite. On peut aussi
+utiliser la notation
+$$(u_0, u_1, \hdots, u_n, \hdots).$$  
+
+\noi Une suite peut \^etre d\'efinie \`a partir d'un certain rang seulement, c'est-\`a-dire pour les entiers sup\'erieurs \`a un certain $n_0 \in \nee$. Par exemple, la suite dont le terme g\'en\'eral est $u_n=\ds \frac{1}{n}$ n'est pas d\'efinie pour $n=0$. \\
+{\bf Exercice}: \`a partir de quel rang la suite dont le terme g\'en\'eral est $u_n=\sqrt{n-6}$ est-elle d\'efinie? 
+
+\noi A partir d'une suite donn\'ee $(u_n)_{n \in \mathbb{N}},$ on peut d\'efinir ce que l'on appelle une {\bf sous-suite extraite}. On forme \`a partir de la suite de d\'epart une nouvelle suite en ne prenant que certains termes  et en les gardant dans le m\^eme ordre. Cela revient \`a se donner une application $\varphi: \nee \rightarrow \nee$ strictement croissante. La sous-suite extraite de $(u_n)_{n \in \mathbb{N}}$ associ\'ee \`a $\varphi$ est $$(u_{\varphi(n)})_{n \in \mathbb{N}}.$$ 
+Si $\varphi$ n'est pas d\'efinie explicitement (on a parfois \`a consid\'erer une sous-suite quelconque extraite d'une suite donn\'ee), on note en g\'en\'eral
+$$(u_{n_k})_{k \in \nee}.$$
+
+
+
+\noi On peut d\'efinir une suite par diff\'erents proc\'ed\'es, explicitement ou implicitement (par r\'ecurrence). 
+
+
+
+
+
+\subsection{Exemples.}
+
+\noi On dit qu'une suite  $(u_n)_{n \in \mathbb{N}}$ est d\'efinie de mani\`ere {\bf explicite} si elle est de la forme:
+$$\forall n \in \nee \quad u_n=f(n),$$
+o\`u $f$ est une application \`a valeur dans $\ree$.
+
+\begin{exemple} Chacune des suites suivantes,  dont le terme g\'en\'eral est, pour $n \in \nee$,
+$$\begin{array}{ll}
+1. & u_n=n^2, \\ \\
+
+2. & u_n=\ds \frac{1}{n}, \\ \\
+
+3. & u_n= \ds \frac{3n^2+n-1}{5n^2+2}, \\ \\
+
+4. & u_n=(-1)^n, \\ \\
+\end{array}$$
+est d\'efinie de mani\`ere explicite.
+
+ \end{exemple}
+
+\noi On dit qu'une suite  $(u_n)_{n \in \mathbb{N}}$ est d\'efinie par {\bf r\'ecurrence} si le terme g\'en\'eral $u_n$ au rang $n$ est fonction des termes pr\'ec\'edents, $u_{n-1}, \; u_{n-2, \hdots}$. Les exemples suivants exhibent tous des suites d\'efinies par r\'ecurrence.
+
+
+\begin{exemple} \underline{Suite arithm\'etique.} C'est une suite $(u_n)_{n \in \nee}$ telle que la diff\'erence entre deux termes cons\'ecutifs est constante. Etant donn\'e $r \in \ree$ et $u_0$, une telle suite v\'erifie donc, pour tout $n
+\geq 1,$
+$$u_{n}=u_{n-1}+r.$$
+Le nombre $r$ est appel\'e la ``raison'' de la progression arithm\'etique. ({\bf Exercice}: montrer que la suite $(u_n)_{n \in \nee}$ v\'erifie, pour tout $n \geq 1,$ $u_n=u_0+n r.$)
+
+\end{exemple}
+\begin{exemple}\underline{Suite g\'eom\'etrique.} C'est une suite $(u_n)_{n \in \nee}$ telle que le quotient entre deux termes cons\'ecutifs est constant. Etant donn\'e $q \in \ree$ et $u_0$, une telle suite v\'erifie donc, pour tout $n
+\geq 1,$
+$$u_{n}=q u_{n-1}.$$
+Le nombre $q$ est appel\'e la ``raison'' de la progression g\'eom\'etrique. ({\bf Exercice}: montrer que la suite $(u_n)_{n \in \nee}$ v\'erifie, pour tout $n \geq 1,$ $u_n=u_0 q^n.$)
+\end{exemple}
+
+
+
+\begin{exemple} La suite de terme g\'en\'eral $u_n=f(u_{n-1})$, avec $u_0$ donn\'e. On remarquera que les deux exemples pr\'ec\'edents sont de ce type.
+ 
+\end{exemple}
+
+\begin{exemple} Les suites de terme g\'en\'eral $u_n=a u_{n-1}+b u_{n-2}$ avec $a,b \in \ree$, ou plus g\'en\'eralement, les suites satisfaisant une relation de r\'ecurrence lin\'eaire du type $u_{n}=a_{1}u_{n-1}+a_{2}u_{n-2}+\dots +a_{k}u_{n-k}$. Elles constituent un sous-espace vectoriel de l'espace vectoriel des suites r\'eelles (exercice!). Cet espace est de dimension $k$, car il admet pour base la famille des $k$ suites qui satisfont cette relation de r\'ecurrence et dont les $k$ premiers termes sont respectivement $10\dots 0$;\; $010\dots 0\; ;\; \dots \;  ;\; 0\dots 01$ (exercice!). Si l'on trouve $k$ suites explicites (ce que ne sont pas les suites de cette base car on n'en connait pas les valeurs de tous les termes) lin\'eairement ind\'ependantes satisfaisant la relation de r\'ecurrence, on en d\'eduit l'expression g\'en\'erale des suites satisfaisant la relation. Par exemple, c'est le cas si l'on trouve $k$ valeurs distinctes $q_{1},\dots ,q_{k}$ qui soient solutio!
+ ns de l'\'equation $x^{k}-a_{1}x^{k-1}-\dots -a_{k-1}x-a_{k}=0$ car alors les suites g\'eom\'etriques de termes g\'en\'eraux respectifs $q_{i}^{n}$ satisfont la relation et sont lin\'eairement ind\'ependantes. \\
+Exemple: $u_n=u_{n-1}+u_{n-2}$; l'\'equation est $x^{2}-x-1=0$ et on voit que les suites satisfaisant la relation sont les suites de la forme $\lambda \left(\frac{1-\sqrt{5}}{2}\right)^{n}+\mu \left(\frac{1+\sqrt{5}}{2}\right)^{n}$.
+ 
+\end{exemple}
+
+\subsection{Quelques propri\'et\'es.}
+
+\noi D\'efinissons quelques propri\'et\'es remarquables que peut avoir une suite.
+
+\begin{fdefi} {\bf [Majoration, minoration.]} Une suite num\'erique $(u_n)_{n \in \nee}$ est 
+\begin{itemize}
+\item \underline{major\'ee} s'il existe $M \in \ree$ tel que $u_n \leq M, \quad \forall n \in \nee,$ \\
+
+\item \underline{minor\'ee} s'il existe $m \in \ree$ tel que $m \leq u_n, \quad \forall n \in \nee,$ \\
+
+\item \underline{born\'ee} si elle est \`a la fois major\'ee et minor\'ee. \\
+\end{itemize}
+\end{fdefi}
+
+\noi Attention, il faut bien noter que les nombres $m$ et $M$ qui interviennent dans ces d\'efinitions ne doivent pas d\'ependre de $n$. 
+
+
+\begin{fdefi} {\bf [Croissance, d\'ecroissance, monotonie.]} Une suite num\'erique $(u_n)_{n \in \nee}$ est 
+\begin{itemize}
+\item \underline{croissante} si pour tout $n \in \nee$ $u_{n+1} \geq u_n$,  \\
+
+\item \underline{d\'ecroissante} si pour tout $n \in \nee$ $u_{n+1} \leq u_n$,\\
+
+\item \underline{monotone} lorsqu'elle est croissante ou d\'ecroissante. \\
+\end{itemize}
+\end{fdefi}
+
+\noi {\bf Exercice}: Soit $u=(u_{n})_{n\in {\Bbb N}}$ une suite satisfaisant la relation de r\'ecurrence $u_{n}=f(u_{n-1})$, o\`u $f$ est une fonction croissante sur ${\Bbb R}$. Montrer que $u$ est alors monotone (on distinguera les deux cas $u_{1}\geq u_{0}$ et $u_{1}\leq u_{0}$).
+
+\noi Dans l'\'etude d'une suite $(u_n)_{n \in \nee}$, on s'int\'eresse \`a son comportement lorsque $n$ devient grand (on dira: lorsque $n$ tend vers l'infini). Ceci am\`ene \`a d\'efinir la notion de ``convergence'' et la notion de ``limite'' d'une suite.
+
+ 
+\section{Convergence d'une suite num\'erique.}
+\subsection{D\'efinition.}
+
+\begin{fdefi} {\bf [Convergence, limite.]} Une suite $(u_n)_{n \in \nee}$ \underline{converge} vers un r\'eel $\ell$ si,
+
+$$\forall \varepsilon >0, \; \; \exists N \in \nee,  \quad \forall n \geq N  \; \; |u_n - \ell| \leq \varepsilon.$$
+
+\noi Le nombre $\ell$ est appel\'e la \underline{limite} de la suite . On note ``$\ell = \ds \lim_{n \rightarrow + \infty} u_n$ '' ou  ``$u_n  \ds \ov{\rightarrow}_{n \rightarrow + \infty}  \ell$''.
+\end{fdefi}
+
+\noi Dans la pratique, ayant une id\'ee de sa limite $\ell$ comment montrer la convergence d'une suite? On se donne une $\varepsilon>0$ quelconque et on cherche \`a  \'etablir l'existence d'un entier $N$ (pas toujours explicite) tel que
+$$\forall n  \geq N \quad |u_n-\ell|\leq \varepsilon.$$
+
+
+\noi {\bf Exercice}: montrer en utilisant la d\'efinition que la suite de terme g\'en\'eral $u_n=\ds \frac{1}{n}$ converge vers 0. 
+
+
+
+\begin{fteo} {\bf [Unicit\'e de la limite.]} Si $(u_n)_{n \in \nee}$ converge, alors sa limite est unique. Plus pr\'ecis\'ement, cela signifie que si $\; u_n  \ds \ov{\rightarrow}_{n \rightarrow + \infty}  \ell \; $ et $\; u_n  \ds \ov{\rightarrow}_{n \rightarrow + \infty}  \ell'$ alors $\ell=\ell'$.
+
+\end{fteo}
+
+\noi {\sc D\'emonstration.} Pour montrer que $\ell=\ell'$, on va montrer que 
+$$\forall \alpha>0 \quad  |\ell-\ell'| \leq \alpha.$$ 
+En effet, supposons que  $\ell \neq \ell'$ et $\forall \alpha>0 \;
+|\ell-\ell'| \leq \alpha.$ Puisque $|\ell-\ell'|>0$, on peut prendre
+$$\alpha =\ds \frac{\ell-\ell'}{2},$$
+mais alors on obtient
+$$|\ell-\ell'| \leq \ds \frac{\ell-\ell'}{2},$$
+d'o\`u 
+$$|\ell-\ell'| \leq 0,$$
+ce qui est impossible. Montrons alors le th\'eor\`eme.
+
+\noi Soit $\alpha>0$. Posons $\varepsilon =\ds \frac{\alpha}{2}>0$. Puisque $\; u_n  \ds \ov{\rightarrow}_{n \rightarrow + \infty}  \ell \; $, $$\exists N_1 \in \nee, \quad \forall n \geq N_1 \; \; |u_n-\ell| \leq \varepsilon.$$ \\
+\noi De m\^eme, puisque~  $\; u_n  \ds \ov{\rightarrow}_{n \rightarrow + \infty}  \ell' \; $, $$\quad \exists N_2 \in \nee, \quad \forall n \geq N_2 \; \; |u_n-\ell'| \leq \varepsilon.$$ 
+
+\noi En utilisant le fait que, pour tout $n$,  
+$$|\ell-\ell'|=|\ell-u_n+u_n-\ell'| \leq |u_n-\ell|+|u_n-\ell'|$$
+et en prenant $n \geq N=  \max(N_1,N_2)$, on obtient
+$$|\ell-\ell'| \leq \varepsilon+\varepsilon=2\varepsilon=\alpha.$$
+On a donc montr\'e que $$\forall \alpha>0 \quad  |\ell-\ell'| \leq \alpha.$$
+$\Box$
+
+
+\noi {\bf Exercice}: montrer que si $(u_n)_{n \in \nee}$ converge, alors elle
+est born\'ee.
+
+\noi {\bf Exercice}: montrer que si la suite $(u_n)_{n \in \nee}$ satisfait une certaine \'egalit\'e (resp. in\'egalit\'e) de la forme $\varphi(u_n)=0$ (resp. $\varphi(u_n)\geq 0$) avec $\varphi$ continue, alors la limite satisfait la m\^eme \'egalit\'e (resp. in\'egalit\'e)  $\varphi(\ell)=0$ (resp. $\varphi(\ell)\geq 0$).
+
+
+\noi La proposition suivante est assez utile dans la pratique. En
+particulier, on peut l'utiliser pour montrer qu'une suite n'est pas
+convergente en extrayant deux sous-suites qui convergent vers des
+limites diff\'erentes.
+
+\begin{prop} Soit $(u_n)_{n \in \nee}$ une suite de nombres r\'eels qui
+  converge vers $\ell \in \ree$. Toute sous-suite extraite de $(u_n)_{n
+  \in \nee}$ converge alors aussi vers $\ell$.
+\end{prop}
+
+\noi \proof Soit $\varphi: \; \nee \rightarrow \nee$ une application
+strictement croissante et $(u_{\varphi(n)})_{n \in \nee}$ la suite
+extraite de $(u_n)_{n \in \nee}$ correspondante. Pour montrer le
+r\'esultat voulu, on va utiliser le fait que $\varphi(n) \geq n \;
+\forall n \in \nee$. Ceci s'\'etablit facilement par r\'ecurrence.
+\begin{itemize}
+\item $n=0:$ $\varphi(0) \in \nee$, par hypoth\`ese, donc $\varphi(0) \geq
+  0.$
+
+\item Pour tout $n \in \nee$, si $\varphi(n) \geq n$ alors: \\
+par hypoth\`ese, $\varphi$ est strictement croissante donc
+$$\varphi(n+1) > \varphi(n),$$
+donc $$\varphi(n+1) >n.$$
+On  obtient donc
+$$\varphi(n+1) \geq n+1.$$
+\end{itemize}
+
+\noi D'apr\`es le principe de r\'ecurrence, on a donc $\varphi(n) \geq
+n$ pour tout entier $n \in \nee$. La suite de la preuve est alors imm\'ediate. Soit
+$\varepsilon>0$. Puisque $\ds \lim_{n \rightarrow +\infty} u_n=\ell$, il
+existe $N \in \nee$ tel que
+$$\forall n \geq N \quad |u_n-\ell| \leq \varepsilon.$$
+Puisque $\varphi(n) \geq n$, on a 
+$$\forall n \geq N \quad |u_{\varphi(n)}-\ell| \leq \varepsilon.$$
+La suite extraite converge donc bien vers $\ell$.
+
+
+
+\begin{fdefi} {\bf [Divergence.]} Si une suite ne converge pas vers une limite, on dit qu'elle \underline{diverge}.
+\end{fdefi}
+
+\begin{exemple} La proposition pr\'ec\'edente permet de conclure \`a la
+  divergence de la suite de terme g\'en\'erale $u_n=(-1)^n$. En effet,
+  consid\'erons $\varphi: \; \nee \rightarrow \nee, \; \; n \mapsto 2n$
+  et $\psi: \; \nee \rightarrow \nee, \; \; n \mapsto 2n+1$. La suite
+  extraite
+$(u_{\varphi(n)})_{n \in \nee}$ (usuellement not\'ee $(u_{2n})_{n \in \nee}$)
+est constante \'egale \`a 1. Elle converge donc vers 1. La suite
+  extraite
+$(u_{\psi(n)})_{n \in \nee}$ (usuellement not\'ee $(u_{2n+1})_{n \in \nee}$)
+est constante \'egale \`a -1.  Elle converge donc vers -1. On en
+  d\'eduit que $(u_n)_{n \in \nee}$.
+\end{exemple}
+
+\noi Plusieurs cas de divergence peuvent se pr\'esenter. Par exemple, une suite diverge si on peut trouver deux sous-suites extraites qui ont deux limites diff\'erentes. C'est le cas de la suite de terme g\'en\'eral $u_n=(-1)^n$. Ou alors, la suite peut tendre vers l'infini, c'est-\`a-dire prendre des valeurs arbitrairement grandes (en valeur absolue)  lorsque $n$ devient grand. La divergence vers $+ \infty$ est d\'efinie pr\'ecis\'ement de la fa\c con suivante.
+
+
+\begin{fdefi} {\bf [Divergence vers $+\infty$.]} La suite $(u_n)_{n \in \nee}$ diverge vers $+\infty$ si
+$$\forall A>0 \; \; \exists N \in \nee \; \; \forall n \geq N \quad u_n \geq A.$$
+\end{fdefi}
+
+\noi {\bf Exercice}: montrer en utilisant cette d\'efinition que la suite de terme g\'en\'eral $u_n=n^2$ diverge vers $+\infty$. 
+
+
+\subsection{Op\'erations sur les limites.}
+
+\noi On peut montrer la convergence de suites obtenues \`a partir d'autres suites, en faisant diff\'erentes op\'erations comme la somme, le produit ou le quotient de deux suites.
+
+\begin{prop} Soient $(u_n)_{n \in \nee}$ et $(v_n)_{n \in \nee}$ deux suites de nombres r\'eels qui convergent respectivement vers $\ell$ et $\ell'$. Soit $\lambda,  \; \mu \in \ree$ non tous les deux nuls (sinon la proposition est triviale). La suite de terme g\'en\'eral 
+$$w_n=\lambda u_n + \mu v_n$$  
+est convergente et admet pour limite $\lambda \ell+ \mu \ell'$.
+\end{prop}
+
+\noi \proof Les suites $(u_n)_{n \in \nee}$ et $(v_n)_{n \in \nee}$ convergent donc 
+$$\forall \varepsilon>0 \; \; \exists N_1 \in \nee \; \; \forall n \geq N_1 \quad |u_n - \ell| \leq \frac{\varepsilon}{\lambda+\mu},$$
+et 
+$$\forall \varepsilon>0 \; \; \exists N_2 \in \nee \; \; \forall n \geq N_2 \quad |v_n - \ell| \leq \frac{\varepsilon}{\lambda+\mu}.$$
+Soit $\varepsilon>0$ quelconque. On pose $N=\max(N_1, N_2)$. On a alors 
+$$\forall n \geq N \quad |w_n -(\lambda \ell+ \mu \ell')| \leq \lambda |u_n-\ell|+\mu |v_n-\ell'| \leq \ds \lambda   \frac{\varepsilon}{\lambda+\mu} +\mu \frac{\varepsilon}{\lambda+\mu} =\varepsilon. \quad \quad \Box  $$
+
+
+\begin{prop} Soient $(u_n)_{n \in \nee}$ et $(v_n)_{n \in \nee}$ deux suites de nombres r\'eels qui convergent respectivement vers $\ell$ et $\ell'$. La suite de terme g\'en\'eral 
+$$w_n= u_n v_n$$  
+est convergente et admet pour limite $\ell \ell'$.
+\end{prop}
+
+\noi \proof Les suites $(u_n)_{n \in \nee}$ et $(v_n)_{n \in \nee}$ convergent donc 
+$$\forall \varepsilon'>0 \; \; \exists N_1 \in \nee \; \; \forall n \geq N_1 \quad |u_n - \ell| \leq \varepsilon',$$
+et 
+$$\forall \varepsilon'>0 \; \; \exists N_2 \in \nee \; \; \forall n \geq N_2 \quad |v_n - \ell| \leq \varepsilon'.$$   
+De plus, il existe $M \in \ree^*_+$ tel que pour tout $n \in \nee$, $\quad |u_n| \leq M.$  En utilisant l'identit\'e
+$$|u_n v_n-\ell \ell'|=|u_n v_n +u_n \ell' -u_n \ell'- \ell \ell'|$$
+on obtient
+$$\forall n \in \nee \quad   |u_n v_n -\ell \ell'| \leq |u_n| |v_n -\ell'|+|\ell'||u_n-\ell|.$$
+Soit maintenant $\varepsilon>0$. On choisit $N_1$ tel que $$\forall n \geq N_1 \quad |u_n - \ell| \leq \ds \frac{\varepsilon}{M+\ell}$$ et $N_2$ tel que $$\forall n \geq N_2 \quad |u_n - \ell| \leq \ds \frac{\varepsilon}{M+\ell}.$$
+Posons $N =\max(N_1,N_2)$. On a
+$$\forall n \geq N \quad |u_n v_n-\ell \ell'| \leq M \frac{\varepsilon}{M+\ell} +\ell \frac{\varepsilon}{M+\ell}=\varepsilon.$$ $\Box$\\
+
+\begin{frem} l'ensemble des suites convergentes est un sous-espace vectoriel de l'espace vectoriel des suites et l'application qui ˆ une suite convergente fait correspondre sa limite est lin\'eaire.
+\end{frem}
+
+
+\begin{prop} Soit $(u_n)_{n \in \nee}$ une suite de nombres r\'eels qui convergent  vers $\ell \neq 0$. La suite de terme g\'en\'eral 
+$$w_n= \ds \frac{1}{u_n} $$  
+est convergente et admet pour limite $\ds \frac{1}{\ell} $.
+\end{prop}
+
+
+\noi \proof Exercice, en remarquant que $\ds \left|\frac{1}{u_n}-\frac{1}{\ell}\right|= \left|\frac{\ell-u_n}{u_n \ell}\right|$ et que la suite $\ds \left( \frac{1}{u_n}\right)_{n \in \nee}$ est born\'ee.  $\Box$
+
+\begin{prop} Soit $(u_n)_{n \in \nee}$ une suite de nombres r\'eels strictement positifs qui converge vers $0$. La suite de terme g\'en\'eral 
+$$w_n= \ds \frac{1}{u_n} $$  
+diverge vers $+\infty$.
+\end{prop}
+
+\noi \proof Par d\'efinition, pour tout $A>0$, il existe $N \in \nee$ tel que
+$$\forall n \geq N \quad 0 \leq u_n \leq \ds \frac{1}{A},$$
+et puisque $u_n \neq 0$, on a $$\forall n \geq N \quad \ds \frac{1}{u_n} \geq \ds A.$$
+$\Box$
+
+\begin{frem} On peut montrer de m\^eme que pr\'ec\'edemment que si
+  $(u_n)_{n \in \nee}$ une suite de nombres r\'eels strictement
+  n\'egatifs  qui converge vers $0$ alors la suite de terme g\'en\'eral 
+$w_n= \ds \frac{1}{u_n} $ 
+diverge vers $-\infty$. Lorsque le signe du terme g\'en\'eral $u_n$
+n'est pas constant \`a partir d'un certain rang, ces r\'esultats ne sont
+plus vrais. On peut s'en convaincre en consid\'erant la suite de terme
+g\'en\'eral $u_n=\ds \frac{(-1)^n}{n}$.
+\end{frem}
+
+\subsection{Comparaison de suites.}
+
+
+
+
+\begin{prop}{\bf [Th\'eor\`eme des gendarmes]} Soient $(a_n)_{n \in \nee}$ et $(b_n)_{n \in \nee}$ deux suites de nombres r\'eels qui convergent vers une m\^eme limite $\ell$. Si la suite $(u_n)_{n \in \nee}$ v\'erifie
+$$\forall n \in \nee \quad a_n \leq u_n \leq b_n, \quad  \quad  \quad  \quad (1)$$
+alors elle est convergente et admet $\ell$ pour limite.
+\end{prop}
+
+\noi \proof  Soit $\varepsilon>0$. La suite $(a_n)_{n \in \nee}$ converge vers $\ell$ donc il existe $N_1 \in \nee$ tel que
+$$\forall n \geq N_1 \quad a_n \geq \ell - \varepsilon.$$
+De m\^eme, il existe $N_2 \in \nee$ tel que
+$$\forall n \geq N_2 \quad b_n \leq \ell + \varepsilon.$$
+En prenant $N=\max(N_1, N_2)$, on obtient, compte tenu de $(1)$,
+$$\forall n \geq N \quad \ell - \varepsilon \leq u_n \leq \ell + \varepsilon.$$
+\noi $\Box$
+
+
+\begin{exemple} On peut utiliser ce r\'esultat pour montrer que la suite
+  de terme g\'en\'eral $$u_n=\ds \frac{1}{n} \sin n$$ converge vers 0. En
+  effet, $\forall n \in \nee^* \quad \ds -\frac{1}{n}\leq u_n\leq
+  \frac{1}{n}.$
+
+\end{exemple}
+ 
+
+\subsection{Fonctions continues.}
+
+\noi Les suites entrent tr\`es naturellement dans la caract\'erisation des fonctions continues. Nous consid\`ererons dans cette section les fonctions de $I$ dans $\ree$, o\`u $I$ est un intervalle de $\ree$. On dit qu'une fonction $f: I \rightarrow \ree$ est continue en $a \in I$ si
+$$\ds \lim_{x \rightarrow a} f(x)=f(a).$$
+Exprimons cette limite de fa\c con tout \`a fait rigoureuse. 
+\begin{fdefi} La  fonction $f: I \rightarrow \ree$ est continue en $a \in I$ si
+$$\forall \varepsilon >0 \; \; \exists \eta>0 \quad \forall x \in I \; \; |x-a|\leq \eta \Rightarrow |f(x)-f(a)| \leq \varepsilon.$$
+\end{fdefi}
+
+\begin{prop} Soit une application $f:I \rightarrow \ree$. Les assertions suivantes sont \'equivalentes:
+\begin{description} 
+\item[i.~~] $f$ est continue en $a$, \\
+\item[ii.~] pour toute suite $(x_n)_{n \in \nee}$ \`a valeurs dans $I$ qui converge vers $a$, on a 
+$$ \lim_{n \rightarrow + \infty} f(x_n)=f(a),$$
+\item[iii.] pour toute suite $(x_n)_{n \in \nee}$ \`a valeurs dans $I$ qui converge vers $a$, la suite $(f(x_n))_{n \in \nee}$ est~convergente. 
+\end{description}
+\end{prop}
+
+\noi \proof {\bf i.} $\Rightarrow$ {\bf ii.} Soit $(x_n)_{n \in \nee}$ une suite qui converge vers $a$ et $\varepsilon>0$. Par d\'efinition de la continuit\'e de $f$, il existe $\eta>0$ tel que 
+$$\forall x \in I \; \; |x-a|< \eta \; \; \Rightarrow \; \; |f(x)-f(a)| \leq \varepsilon.$$
+Puisque $x_n \ds \ov{\rightarrow}_{n \rightarrow +\infty} a$, pour ce $\eta>0$, il existe $N \in \nee$ tel que 
+$$\forall n \geq N \quad |x_n-a| \leq \eta.$$
+Mais alors $$|f(x_n)-f(a)| \leq \varepsilon,$$
+donc $f(x_n) \ds \ov{\rightarrow}_{n \rightarrow +\infty} f(a)$. \\
+
+\noi {\bf ii.} $\Rightarrow$ {\bf iii.} est \'evident. \\
+
+\noi {\bf iii.} $\Rightarrow$ {\bf i.} Nous allons d\'emontrer la contrapos\'ee: si $f$ n'est pas continue, on peut construire une suite $(x_n)_{n \in \nee}$  qui converge vers $a$ telle que $(f(x_n))_{n \in \nee}$ ne converge pas. Si $f$ n'est pas continue, il existe $\varepsilon>0$ tel que 
+$$\forall \eta>0 \; \; \exists x \in I \quad |x-a| \leq \eta \; \; {\rm et} \; \; |f(x)-f(a)| > \varepsilon.$$
+On peut prendre $\eta = \frac{1}{n}$ pour tout $n \in \nee$. On a alors une suite$(x_n)_{n \in \nee}$ telle que 
+$$\forall n \quad \left\{ \begin{array}{lcl}
+|x_n-a| &\leq& \frac{1}{n} \\
+|f(x_n)-f(a)| &>& \varepsilon.
+\end{array} \right .$$ 
+on consid\`ere alors la suite $(y_n)_{n \in \nee}$ d\'efinie par 
+$$\forall n \quad \left\{ \begin{array}{lcl}
+y_{2n} &=& x_n \\
+y_{2n+1} &=& a. \\
+\end{array} \right .$$ 
+On a bien $y_n \ds \ov{\rightarrow}_{n \rightarrow +\infty} a$, mais pour tout $n \in \nee$,
+$$|f(y_n)-f(y_{n+1})| > \varepsilon,$$
+et la suite $(f(y_n))_{n \in \nee}$ ne peut donc pas converger. $\Box$
+
+\noi {\bf Exercice}: caract\'eriser, si elle existe, la limite d'une suite d\'efinie par la relation $u_{n+1}=f(u_n)$, o\`u $f$ est une fonction continue.
+
+\section{R\'esultats th\'eoriques de convergence.}
+
+\subsection{Le th\'eor\`eme fondamental.}
+
+\noi La d\'emonstration de ce th\'eor\`eme s'appuie sur la propri\'et\'e fondamentale de $\ree$: toute partie major\'ee de $\ree$ admet une borne sup\'erieure. Rappelons la d\'efinition d'une borne sup\'erieure avant d'\'enoncer et de d\'emontrer le th\'eor\`eme fondamental. 
+
+\begin{fdefi}{\bf [Borne sup\'erieure.]} Soit $A$ une partie de $\ree$. La borne sup\'erieure de $A$ est le plus petit majorant $M$ de $A$ (quand il existe). On a la caract\'erisation suivante: \\
+
+\noi $M$ est la borne sup\'erieure de $A$ si et seulement si
+\begin{itemize}
+\item $M$ est un majorant de $A$, c'est-\`a-dire $\forall a \in A \; \; a \leq M$,
+\item et pour tout  $\varepsilon>0$, il existe $a \in A$ tel que $a \geq M-\varepsilon$.
+\end{itemize}
+\end{fdefi}
+
+\begin{fteo} {\bf [Th\'eor\`eme fondamental.]} Soit une suite de nombres r\'eels $(u_n)_{n \in \nee}$. Si elle est croissante et major\'ee alors elle est convergente vers sa borne sup\'erieure,
+$$\; u_n  \ds \ov{\rightarrow}_{n \rightarrow + \infty} \; \; \ds \sup_{k \in \nee} u_k \; .$$
+\end{fteo}
+
+\noi {\sc D\'emonstration.} Soit $A=\{u_n, \; \; n \in \nee  \}$ et $M$ sa borne sup\'erieure. Par d\'efinition de la borne sup\'erieure,
+\begin{itemize}
+\item $\forall n \geq 0 \quad u_n \leq M,$
+\item $\forall \varepsilon>0 \; \; \exists n_0 \in \nee \quad M-\varepsilon \leq u_{n_0}$.
+\end{itemize} 
+
+\noi Fixons $\varepsilon>0$ et l'entier $n_0$ qui lui correspond. La suite \'etant croissante, pour tout $n \geq n_0$, on a 
+$$M-\varepsilon \leq u_n \leq M,$$
+et donc
+$$|u_n-M| \leq \varepsilon.$$
+  $\Box$
+
+\noi On peut \'etablir un r\'esultat similaire pour toute suite d\'ecroissante et minor\'ee, qui converge alors vers sa borne inf\'erieure. 
+\noi {\bf Exercice}: le d\'emontrer.
+
+\begin{exemple} Soit la suite d\'efinie de la fa\c con suivante, $u_0=\ds \sqrt{2}$ et pour $n \in \nee, \; u_{n+1}= \ds \sqrt{2 u_n}$. Il est facile de d\'emontrer par r\'ecurrence que cette suite est croissante et major\'ee par 2. Elle est donc convergente.
+\end{exemple}
+
+
+\begin{frem} Consid\'erons une suite croissante $(u_n)_{n \in
+    \nee}$. Deux cas se pr\'esentent.
+\begin{itemize}
+\item Ou bien $(u_n)_{n \in
+    \nee}$ est major\'ee. Dans ce cas elle est convergente, d'apr\`es le
+    th\'eor\`eme fondamental.
+\item Ou bien $(u_n)_{n \in
+    \nee}$ n' est pas major\'ee. Dans ce cas elle diverge vers
+    $+\infty$. 
+\end{itemize}
+En effet, dire que $(u_n)_{n \in
+    \nee}$ n' est pas major\'ee signifie que pour tout $M \in \ree$, il
+    existe $n_0 \in \nee$ tel que $u_{n_0} \geq M$. Mais puisque la
+    suite est croissante, on a alors
+$$\forall n \geq n_0 \quad u_n \geq M.$$
+On a donc montr\'e que 
+$$\forall M \in \ree \; \; \exists n_O \in \nee \quad \forall n \geq n_0
+ \; \; u_n \geq M,$$
+ce qui est exactement la d\'efinition de la divergence vers $+\infty$. 
+\end{frem}
+
+
+\begin{fdefi} {\bf [Suites adjacentes.]} Deux suites de nombres r\'eels $(u_n)_{n \in \nee}$ et $(v_n)_{n \in \nee}$ sont dites adjacentes si elles v\'erifient:
+\begin{itemize}
+\item $(u_n)_{n \in \nee}$ est croissante et $(v_n)_{n \in \nee}$ est d\'ecroissante,
+\item ~$u_n \leq v_n \quad \forall n$,
+\item $\; (u_n-v_n)  \ds \ov{\rightarrow}_{n \rightarrow + \infty} 0. $
+\end{itemize}
+\end{fdefi}
+
+\begin{fteo} Si deux suites $(u_n)_{n \in \nee}$ et $(v_n)_{n \in \nee}$ sont 
+adjacentes alors elles sont toutes les deux convergentes et elles admettent la m\^eme limite.
+\end{fteo}
+
+\noi {\sc D\'emonstration.} Exercice. $\Box$
+
+{\footnotesize 
+\subsection{{\footnotesize  Le th\'eor\`eme de Bolzano-Weierstrass.}}
+\begin{fteo} {\bf [Bolzano-Weierstrass.]} Soit $(u_n)_{n \in \nee}$ une suite de nombres r\'eels. Si elle est born\'ee alors elle admet une sous-suite convergente, c'est-\`a-dire qu'il existe  $(u_{n_k})_{k \in \nee}$ extraite de $(u_n)_{n \in \nee}$ et $\ell \in \ree$ tels que
+$\;  u_{n_k} \ds \ov{\rightarrow}_{k \rightarrow + \infty} \ell. $
+\end{fteo}
+
+\noi {\sc D\'emonstration.} L'id\'ee de la d\'emonstration est la suivante. On va construire deux suites de r\'eels $(m_k)_{k \in \nee}$ et $(M_k)_{k \in \nee}$ adjacentes et une suite croissante d'entiers $(n_k)_{k \in \nee}$ telles que$$\forall k \in \nee \quad m_k \leq u_{n_k}\leq M_k.$$
+En utilisant le th\'eor\`eme des gendarmes, on obtiendra alors la convergence de $(u_{n_k})_{k \in \nee}$ vers $\ell$, la limite commune \`a $(m_k)_{k \in \nee}$ et $(M_k)_{k \in \nee}$. \\
+
+\noi Par hypoth\`ese, la suite $(u_n)_{n \in \nee}$ est born\'ee donc il existe $m, M \in \ree$ tels que 
+$$\forall n \in \nee \quad m \leq u_{n}\leq  M.$$
+Posons $m_0=m$, $M_0=M$ et $n_0=0$, et construisons le terme suivant de chacune de ces suites. On divise le segment $[m_0,M_0]$ en 2 parties \'egales et on choisit celle qui contient une infinit\'e de termes de la suite $(u_n)_{n \in \nee}$. On note $m_1$ et $M_1$ les bornes de ce nouveau segment, et on choisit $n_1 \in \nee_*$ tel que $u_{n_1} \in [m_1, M_1]$. Par construction, on a bien $n_1>n_0$, $m_0 \leq m_1$ et $M_0 \geq M_1$ (puisque $[m_1, M_1] \subset [m_0, M_0]$.) \\
+
+\noi Supposons les termes des suites $(m_k)_{k \in \nee}$, $(M_k)_{k \in \nee}$ et $(n_k)_{k \in \nee}$ construits jusqu'\`a l'ordre $k$. On construit $m_{k+1}$, $M_{k+1}$ et $n_{k+1}$ de la m\^eme fa\c con que pr\'ec\'edemment. \\
+
+\noi On divise le segment $[m_k,M_k]$ en 2 parties \'egales et on choisit celle qui contient une infinit\'e de terme de la suite $(u_n)_{n \in \nee}$. On note $m_{k+1}$ et $M_{k+1}$ les bornes de ce nouveau segment, et on choisit $n_{k+1} > n_k$ tel que $u_{n_{k+1}} \in [m_{k+1}, M_{k+1}]$ (c'est forc\'ement possible puisque ce segment contient une infinit\'e de termes de la suite $(u_n)_{n \in \nee}$). Par construction, on a bien $n_{k+1} > n_k$, $m_k \leq m_{k+1}$ et $M_k\geq M_{k+1}$ (puisque $[m_{k+1}, M_{k+1}]\subset [m_k, M_k]$.) \\
+\noi On a donc construit les suites $(m_k)_{k \in \nee}$, $(M_k)_{k \in \nee}$ et $(n_k)_{k \in \nee}$ par r\'ecurrence. Pour conclure, il reste \`a v\'erifier que $(m_k)_{k \in \nee}$ et  $(M_k)_{k \in \nee}$ sont adjacentes. Par construction, on a bien
+\begin{itemize}
+\item $(m_k)_{k \in \nee}$ est croissante et $(M_k)_{k \in \nee}$ est d\'ecroissante,
+\item  et $m_k \leq M_k \quad \forall k$.
+\end{itemize}
+\noi La longueur de l'intervalle consid\'er\'e \'etant divis\'e par 2 \`a chaque \'etape, on montre facilement par r\'ecurrence que
+$$\forall k \in \nee \quad 0 \leq M_k-m_k  \leq \ds \left( \frac{1}{2}\right)^k (M_0-m_0) \; \; \ov{\rightarrow}_{k \rightarrow +\infty} 0,$$
+ce qui ach\`eve la d\'emonstration. $\Box$
+}
+
+
+\subsection{Suites de Cauchy.}
+
+\noi La d\'efinition de la convergence d'une suite fait intervenir sa limite, que l'on ne conna\^{\i}t souvent pas. Dans cette section, nous allons \'etudier le crit\`ere de Cauchy qui est une condition n\'ecessaire de convergence (pratique par exemple pour montrer qu'une suite ne converge pas). Nous verrons que dans le cas des suites \`a valeurs dans $\ree$, cette condition est aussi suffisante
+(et donc \'equivalente \`a la convergence). 
+
+\begin{fdefi} Une suite de r\'eels $(u_n)_{n \in \nee}$ est une suite de Cauchy si elle v\'erifie :
+
+$$\forall \varepsilon >0, \; \; \exists N \in \nee,  \quad \forall n,m \geq N  \; \; |u_n- u_m| \leq \varepsilon.$$
+
+\end{fdefi}
+
+
+
+\begin{prop} Toute suite de r\'eels $(u_n)_{n \in \nee}$ convergente est de Cauchy.
+\end{prop}
+\noi \proof Exercice. $\Box$ \\
+
+\noi La r\'eciproque est vraie dans $\ree$: on dit que $\ree$ est complet.
+
+\begin{fteo} Une suite de r\'eels $(u_n)_{n \in \nee}$ est convergente si et seulement si elle est de Cauchy.
+\end{fteo}
+
+\noi \proof L'implication dans le sens direct $\Rightarrow$ est exactement la proposition pr\'ec\'edente.  Montrons l'implication dans le sens indirect $\Leftarrow$. La suite $(u_n)_{n \in \nee}$  \'etant de Cauchy, montrons d'abord qu'elle est born\'ee. Fixons $\varepsilon$  et $N \in \nee$ tels que 
+$$\forall n,m \geq N \quad |u_n-u_m| \leq \varepsilon.$$
+On en tire que 
+$$\forall n \geq N \quad |u_n| \leq |u_N|+\varepsilon,$$
+donc
+$$\forall n \in \nee \quad |u_n| \leq \max \left( \ds \max_{k=0, \hdots, N-1} |u_k|, |u_N|+\varepsilon \right),$$
+et $(u_n)_{n \in \nee}$ est bien born\'ee. D'apr\`es le th\'eor\`eme de Bolzano-Weierstrass, il existe une sous-suite $(u_{n_k})_{k \in \nee}$ extraite de $(u_n)_{n \in \nee}$ qui est convergente. Soit $\ell$ sa limite. Montrons que $(u_n)_{n \in \nee}$ converge vers $\ell$. On a d'une part
+$$\forall \varepsilon>0 \; \; \exists N_1 \in \nee \; \; \forall n,m \geq N_1 \quad |u_n-u_m| \leq \ds \frac{\varepsilon}{2},$$
+et d'autre part
+$$\forall \varepsilon>0 \; \; \exists N_2 \in \nee \; \; \forall k \geq N_2 
+\quad |u_{n_k}-\ell| \leq \ds \frac{\varepsilon}{2}.$$
+Donc pour tout $\varepsilon>0$, si $k \geq N=\max(N_1,N_2)$,
+$$\left\{\begin{array}{l}
+|u_k-u_{n_k}| \leq \ds \frac{\varepsilon}{2} \\ \\
+
+|u_{n_k}-\ell| \leq \ds \frac{\varepsilon}{2}, 
+
+\end{array} \right .$$
+\noi donc $$|u_{k}-\ell| \leq |u_k-u_{n_k}|+|u_{n_k}-\ell| \leq \ds \varepsilon.$$  
+\noi $\Box$ \\
+
+{\footnotesize 
+\begin{frem} Cette d\'emonstration pourrait laisser croire que ce th\'eor\`eme est une cons\'equence du th\'eor\`eme de Bolzano-Weierstrass, ce qui n'est pas le cas. Pour \^etre plus pr\'ecis, le th\'eor\`eme pr\'ec\'edent, le th\'eor\`eme fondamental et la propri\'et\'e  fondamentale de $\ree$ (borne sup\'erieure)
+sont \'equivalents. Cela est d\'emontr\'e, pour information, dans le th\'eor\`eme suivant.
+\end{frem}
+
+
+
+\begin{fteo} {\bf [Compl\'etude de $\ree$.]} Les trois assertions suivantes sont \'equivalentes:
+\begin{center}
+\begin{description}
+\item[i.~~] Toute partie non vide et major\'ee de $\ree$ admet une borne sup\'erieure.
+\item[ii.~] Toute suite de r\'eels croissante et major\'ee est convergente.
+\item[iii.] Toute suite de Cauchy est convergente.
+
+\end{description}
+\end{center}
+\end{fteo}
+
+\noi \proof D'abord $i. \Rightarrow ii.$ C'est le th\'eor\`eme fondamental, dont la d\'emonstration peut \^etre reprise mot pour mot. \\
+
+\noi Ensuite $i. \Rightarrow iii.$ Soit $(u_n)_{n  \in  \nee}$  une suite de Cauchy. Elle est born\'ee donc d'apr\`es $i.$,
+$$\forall n \in \nee \quad U_n=\ds \sup_{p \geq n} u_p  \; \; \mbox{existe.}$$
+On peut v\'erifier facilement que $(U_n)_{n \in \nee}$ est d\'ecroissante et minor\'ee. On a d\'ej\`a montrer que $i. \Rightarrow ii.$ donc $(U_n)_{n \in \nee}$ est convergente. Notons $\ell$   sa propri\'et\'e et montrons que $(u_n)_{n \in \nee}$ converge vers $\ell$. Soit $\varepsilon>0$. Puisque $(u_n)_{n \in \nee}$ est de Cauchy, il existe $N_1 \in \nee$ tel que
+$$\forall n, m \geq N_1 \quad |u_n-u_m| \leq \ds \frac{\varepsilon}{3}.$$
+La suite $(U_n)_{n \in \nee}$ \'etant convergente, il existe $N_2 \in \nee$,  tel que $N_2>N_1$ et 
+$$|U_{N_2}-\ell| \leq \ds \frac{\varepsilon}{3}.$$
+Enfin, par d\'efinition de $(U_n)_{n \in \nee}$ et de la borne sup\'erieure, il existe $N_3$ tel que $N_3>N_2$ et 
+$$|u_{N_3}-U_{N_2}| \leq \ds \frac{\varepsilon}{3}.$$
+Finalement, pour tout $n \geq N_3$, on a
+$$|u_n-\ell| \leq |u_n-u_{N_3}|+|u_{N_3}-U_{N_2}|+|U_{N_2}-\ell| \leq 3 \ds \frac{\varepsilon}{3}=\varepsilon.$$
+Donc $u_n \ds \ov{\rightarrow}_{n \rightarrow +\infty} \ell$. \\
+
+\noi Ensuite $iii. \Rightarrow ii.$ On va montrer par l'absurde que toute suite croissante et major\'ee est de Cauchy. Supposons que $(u_n)_{n \in \nee}$ soit croissante, major\'ee et ne soit pas de Cauchy. Alors il existe $\varepsilon>0$ et $(N_k)_{k \in \nee}$ suite croissante d'entiers tels que $u_{N_{k+1}}-u_{N_k} \geq \varepsilon$. On a donc
+$$\forall k \in \nee \quad u_{N_k} > k \varepsilon + u_{N_0} \ds \ov{\rightarrow}_{k \rightarrow +\infty} +\infty, $$
+ce qui contredit le fait que la suite est major\'ee.\\
+
+\noi Pour finir $ii. \Rightarrow i.$ Soit $A$ une partie non vide et major\'ee 
+de $\ree$. Si $A$ admet un maximum, c'est termin\'e. Sinon, on va construire 2 suites $(u_n)_{n \in \nee}$ croissante et $(v_n)_{n \in \nee}$ d\'ecroissante telles que $$\forall n \in \nee \quad 0 \leq v_n-u_n \leq \left( \ds \frac{1}{3}\right)^n (v_0-u_0).$$
+Soit $a \in A$ et $b$ un majorant de $A$. On pose $u_0=a$ et $v_0=b$. Supposons les suites construites jusqu'au rang $n$. Construisons alors $u_{n+1}$ et $v_{n+1}$. On choisit $v_{n+1}$ comme le plus petit des r\'eels
+$$ \ds \frac{2u_n+v_n}{3}, \;  \frac{u_n+ 2v_n}{3}, \; v_n$$
+qui majore $A$ et $u_{n+1}$ est le r\'eel imm\'ediatement inf\'erieur parmi
+$$u_n, \;  \ds \frac{2u_n+v_n}{3}, \;  \frac{u_n+ 2v_n}{3}.$$
+On a bien $u_n \leq u_{n+1}$, $v_{n+1} \leq v_n$, $0 \leq v_{n+1}-u_{n+1} \leq \ds \frac{1}{3} (v_n-u_n)$. On peut donc bien construire les deux suites par r\'ecurrence. La suite $(v_n)_{n \in \nee}$ \'etant d\'ecroissante et minor\'ee, elle converge vers une limite $L$ qui est un majorant de $A$ qui est aussi la limite de $(u_n)_{n \in \nee}$. Montrons que c'est le plus petit majorant de $A$, c'est-\`a-dire sa borne sup\'erieure. Supposons qu'il existe $L'<L$ qui majore $A$. Puisque $(u_n)_{n \in \nee}$ converge vers $L$, il existe $N \in \nee $ tel que $u_N >L'$ et puisque aucun des termes de cette suite ne majore $A$, il existe $a \in A$
+tel que $a>a_N$ et donc $a>L'$. Donc $L'$ ne majore pas $A$. $\Box$
+
+
+}
+
+\noi {\bf Exercice}: Soit $u=(u_{n})_{n\in {\Bbb N}}$ une suite satisfaisant la relation de r\'ecurrence $u_{n}=f(u_{n-1})$, o\`u $f$ est une fonction contractante (i.e. telle qu'il existe un nombre $0\leq \lambda <1$ tel que, pour tout couple $(x,x')$ d'\'el\'ements de ${\Bbb R}$, on ait $|f(x)-f(x')|\leq \lambda |x-x'|$). Montrer que $u$ est alors de Cauchy, que $f$ est alors continue et que la limite $l$ de la suite v\'erifie alors n\'ecessairement que $f(l)=l$. Montrer qu'une fonction d\'erivable sur ${\Bbb R}$ telle que, pour tout $x$, on ait $|f'(x)|\leq \lambda <1$, est contractante (on utilisera le th\'eor\`eme des accroissements finis). 
+
+\section{Suites \`a valeurs dans $\cee$ ou $\ree^p$.}
+\subsection{Suites de $\cee$.}
+
+\noi Une suite $(u_n)_{n \in \nee}$ \`a valeurs dans $\cee$ est une application de $\nee$ dans $\cee$:
+$$\forall n \in \nee \quad u_n \in \cee.$$
+Comment d\'efinir la convergence d'une telle suite? Comme nous allons le voir imm\'ediatement, la d\'efinition de la convergence est formellement la m\^eme que pour les suites r\'elles, sauf que la valeur absolue $|~~|$ est remplac\'ee par le module $|~~|_{mod}$, norme usuelle sur $\cee$: pour $z=x+i \,y \in \cee$,
+$$|z|_{mod}= \ds \sqrt{z \bar{z}}=\ds \sqrt{x^2+y^2}.$$
+
+
+\begin{fdefi} Une suite $(u_n)_{n \in \nee}$ de nombres complexes converge vers un nombre complexe $\ell$ si,
+$$\forall \varepsilon >0, \; \; \exists N \in \nee,  \quad \forall n \geq N  \; \; |u_n - \ell|_{mod} \leq \varepsilon.$$
+La limite $\ell$ est alors unique.
+\end{fdefi}
+
+\noi Il faut bien comprendre que lorsqu'on dit qu'une suite converge vers une limite, cela signifie que l'on peut {\it rendre la \underline{distance} entre la limite et les \'el\'ements de la suite aussi petite que l'on veut, \`a partir d'un certain rang.} Ainsi, une fois que l'on a un moyen de calculer la distance entre deux \'el\'ements d'un espace, on peut donner un sens \`a la notion de convergence. Les notions de {\it norme} et de {\it distance} sur un ensemble seront d\'efinies pr\'ecis\'ement dans une section \`a venir. Continuons \`a traiter l'exemple de $\cee$ muni de la norme bien connue, le module.\\
+
+\begin{frem} D'apr\`es la d\'efinition, on notera que $(u_n)_{n \in
+    \nee}$ converge vers un nombre complexe $\ell$ si et seulement si la
+    suite de nombres r\'eels $(|u_n - \ell|_{mod})_{n \in \nee}$
+    converge vers 0.
+
+\end{frem}
+
+\noi A partir d'une suite $(u_n)_{n \in \nee}$ \`a valeurs dans $\cee$, on peut d\'efinir deux suites de nombres r\'eels $(a_n)_{n \in \nee}$ et $(b_n)_{n \in \nee}$ par:
+$$\forall n \in \nee \quad a_n= {\cal R}e(u_n) \; \; {\rm et } \; \; b_n= {\cal I}m(u_n).$$
+Que peut-on dire de ces deux suites?
+
+\begin{prop} La suite $(u_n)_{n \in \nee}$ de $\cee$ converge vers $\ell=a+i \, b \in \cee$ si et seulement si $(a_n)_{n \in \nee}$ converge vers $a$ et $(b_n)_{n \in \nee}$ converge vers $b$. 
+\end{prop}
+
+\noi \proof Pour tout $n \in \nee$, on a 
+$$\begin{array}{lcl}
+|a_n-a| &\leq& |u_n-u|_{mod} \\ \\
+|b_n-b| &\leq& |u_n-u|_{mod}, 
+\end{array}$$
+donc $\Rightarrow$ est clair. Montrons l'implication r\'eciproque  $\Leftarrow$. Par d\'efinition du module, pour tout $n \in \nee$,
+$$|u-u_n|_{mod}^2=(a_n-a)^2+(b_n-b)^2.$$
+L'application $\ree \rightarrow \ree$, $x \mapsto x^2$ est continue donc
+la suite de terme g\'en\'eral $(a_n-a)^2+(b_n-b)^2$ converge vers $0$ si
+$(a_n)_{n \in \nee}$ converge vers $a$ et la suite de terme g\'en\'eral
+$(b_n-b)^2$ converge vers 0 quand $(b_n)_{n \in \nee}$ converge vers $b$, donc  $\ds \lim_{n \rightarrow +\infty} |u-u_n|_{mod}^2 =0$. $\Box$
+
+\noi On vient de montrer qu'une suite de nombres complexes converge si
+et seulement si ses composantes convergent: on peut donc se ramener \`a
+l'\'etude de suites num\'eriques. 
+
+{\footnotesize Comme on vient de le faire pour la convergence, on peut \'etendre la notion de suite de Cauchy aux suites de $\cee$.
+
+\begin{fdefi} Une suite de nombres complexes $(u_n)_{n \in \nee}$ est une suite de Cauchy si elle v\'erifie :
+
+$$\forall \varepsilon >0, \; \; \exists N \in \nee,  \quad \forall n,m \geq N  \; \; |u_n- u_m|_{mod} \leq \varepsilon.$$
+
+\end{fdefi}
+
+\noi On peut montrer de la m\^eme fa\c con que dans la d\'emonstration de la proposition pr\'ec\'edente qu'une suite est de Cauchy si et seulement si  ses composantes r\'eelle et imaginaire sont de Cauchy. En utilisant la compl\'etude de $\ree$ sur chacune de ces composantes on obtient la compl\'etude de $\cee$.
+
+\begin{prop} L'ensemble $\cee$ est complet: toute suite de $\cee$ qui est de Cauchy est convergente.
+\end{prop}
+
+\begin{frem} Attention, il n'y a toutefois pas d'\'equivalent \`a la propri\'et\'e fondamentale de $\ree$ pour $\cee$, qui n'est pas totalement ordonn\'e.
+\end{frem} }
+
+\subsection{Normes et distances sur un espace vectoriel.}
+
+\noi Consid\'erons un espace vectoriel $E$ sur le corps $K=\ree$ ou $\cee$.
+
+\begin{fdefi}{\bf [Norme, espace vectoriel norm\'e.]} Une application ${\cal N}: E  \rightarrow \ree_+$ est une \underline{norme} sur $E$ si elle v\'erifie les 3 propri\'et\'es suivantes:
+
+\begin{description}
+\item[i.~~] $\forall x \in E \quad {\cal N}(x)=0 \Leftrightarrow x=0,$ \\
+\item[ii.~]$ \forall (x,y) \in E \times E \quad {\cal N}(x+y) \leq {\cal N}(x)+{\cal N}(y), $\\ 
+\item[iii.] $ \forall (\lambda,x) \in K \times E \quad {\cal N}(\lambda x) =|\lambda| {\cal N}(x).$
+\end{description}
+On appelle \underline{espace vectoriel norm\'e}, en abr\'eg\'e \underline{e.v.n.}, tout couple $(E, {\cal N})$ o\`u $E$ est un espace vectoriel et ${\cal N}$ une norme sur $E$.
+\end{fdefi}
+
+\noi La propri\'et\'e {\bf i.} est appell\'ee {\it axiome de s\'eparation} et {\bf ii.} est appell\'ee {\it l'in\'egalit\'e triangulaire}. Une application $\bar{N}: E  \rightarrow \ree_+$ qui v\'erifie {\bf ii.} et {\bf iii.} mais pas {\bf i.} est appel\'ee une \underline{{\it semi-norme}} sur $E$.\\ 
+
+
+\begin{fdefi}{\bf [Distance, espace m\'etrique.]} \noi Une application $d: E \times E \rightarrow \ree_+$ est une \underline{distance} sur $E$ si elle v\'erifie les 3 propri\'et\'es suivantes:
+
+\begin{description}
+\item[i.~~] $\forall (x,y) \in E \times E \quad d(x,y)=0 \Leftrightarrow x=y,$ \\ 
+\item[ii.~]$ \forall (x,y,z) \in E \times E \times E \quad d(x,z) \leq d(x,y)+d(y,z), $\\ 
+\item[iii.] $ \forall (x,y) \in K \times E \quad d(x,y) =d(y,x)$ et $d(x,x)=0$.
+\end{description}
+On appelle \underline{espace m\'etrique}, tout couple $(E, d)$ o\`u $E$ est un ensemble et $d$ une distance sur $E$.
+\end{fdefi}
+
+\noi Il est clair que si $(E,{\cal N})$ est un e.v.n, la fonction $d$ d\'efinie de $E \times E$ dans $\ree_+$ par $(x,y) \mapsto {\cal N}(x-y)$ est une distance sur $E$. (Exercice.) Nous consid\`ererons uniquement  ce type de distance dans ce cours.
+
+\begin{exemple} Deux e.v.n. bien connus: $(\ree, |~~|)$ et $(\cee, |~~|_{mod})$.\\
+Consid\'erons $E=\ree^p$. L'application d\'efinie par $x \mapsto \ds \sum_{i=1}^n|x_i|$ est une norme sur $E$ (nous \'etudierons plus en d\'etail $\ree$ dans la section suivante).\\
+
+\noi Consid\'erons $E={\cal C}(0,1)$, l'ensemble des applications continues de $[0,1]$ dans $\ree$. Les applications de $E$ dans $\ree_+$, d\'efinies par
+$$\begin{array}{llcl}
+N_{\infty}: \; &f &\mapsto& \ds \sup_{x \in [0,1]} |f(x)|, \\ \\
+
+N_1: \; &f &\mapsto& \ds \int_0^1 |f(t)| dt,
+\end{array}$$
+sont des normes sur $E$.
+\end{exemple}
+
+\noi D\`es que l'on se donne une norme sur un espace, on sait ``mesurer'' la distance entre deux \'el\'ements de cet espace. On peut alors d\'efinir la notion de convergence, ainsi que le crit\`ere de Cauchy,  pour des suites \`a valeurs dans cet espace. 
+
+\begin{fdefi} Soit $(E,{\cal N})$ un e.v.n. et $(u_n)_{n \in \nee}$ une suite \`a valeurs dans $E$. On dit que  $(u_n)_{n \in \nee}$ converge vers $\ell \in E$ si,
+$$\forall \varepsilon >0, \; \; \exists N \in \nee,  \quad \forall n \geq N  \; \; {\cal N}(u_n - \ell) \leq \varepsilon.$$
+
+\noi En d'autres termes, $(u_n)_{n \in \nee}$ converge vers $\ell$ pour la norme ${\cal N}$ si et seulement si
+$$\ds {\cal N}(u_n - \ell) \ov{ \rightarrow}_{n \rightarrow +\infty} 0.$$
+
+La limite $\ell$ est alors unique. On dit que $(u_n)_{n \in \nee}$ est une suite de Cauchy si elle v\'erifie :
+$$\forall \varepsilon >0, \; \; \exists N \in \nee,  \quad \forall n,m \geq N  \; \; {\cal N}(u_n- u_m) \leq \varepsilon.$$
+
+\end{fdefi}
+
+\noi Dans un e.v.n. tout \`a fait g\'en\'eral, les suites de Cauchy ne sont pas toujours convergentes. Par exemple, $\qee$ est un $\qee$-espace vectoriel sur lequel la valeur absolue $|~~|$ est une norme et on sait que cet espace n'est pas complet.
+{\footnotesize 
+\begin{fdefi}{\bf [Espace de Banach.]} Un e.v.n $(E, {\cal N})$ est dit complet si toute suite de $E$ qui satisfait le crit\`ere de Cauchy est convergente. Dans ce cas, on dit que $(E, {\cal N})$ est un \underline{espace de Banach}.
+\end{fdefi}
+
+
+\noi Comme on l'aura remarqu\'e, la d\'efinition de la convergence d\'epend de la norme choisie. Que se passe-t-il si l'on prend une autre norme $\nu$ \`a la place de ${\cal N}$? Dans le cas g\'en\'eral, une suite peut \^etre convergente pour une norme mais pas pour une autre. Toutefois, lorsque deux normes sont \'equivalentes, on peut consid\'erer indiff\'eremment l'une ou l'autre pour caract\'eriser la convergence d'une suite.
+
+\begin{fdefi}{\bf [Normes \'equivalentes.]} Soient ${\cal N}$ et $\nu$ deux normes sur $E$. Elles sont dites \underline{\'equivalentes} si il existe $c>0$ et $C>0$ tels que
+$$\forall x \in E \quad c \nu(x) \leq {\cal N}(x) \leq C \nu(x).$$
+\end{fdefi}
+
+\begin{prop} Soit l'e.v.n $(E, {\cal N})$ et $\nu$ une autre norme sur $E$, \'equivalente \`a ${\cal N}$. \\
+Une suite $(u_n)_{n \in \nee}$ de $E$ converge vers $\ell$ pour la norme ${\cal N}$ si et seulement si elle converge vers $\ell$ pour la norme $\nu$. \\
+
+\noi Une suite $(u_n)_{n \in \nee}$ de $E$ satisfait le crit\`ere de Cauchy pour la norme ${\cal N}$ si et seulement si elle le satisfait  pour la norme $\nu$. \\
+
+\noi En particulier, $(E, {\cal N})$ est un espace de Banach si et seulement si $(E, \nu)$ en est un.
+\end{prop}
+
+\noi \proof Exercice. $\Box$
+
+\noi Le r\'esultat suivant est tout \`a fait capital pour l'\'etude de suites de $\ree^p$ et il est tr\`es pratique dans bien des cas. La d\'emonstration est donn\'ee pour information.
+
+\begin{fteo} Soit $E$ un espace vectoriel de \underline{{\bf dimension finie}}.Toutes les normes sur $E$ sont \'equivalentes. \label{normequiv}
+\end{fteo}
+
+
+\noi \proof Soit $(e_i)_{i=1, \hdots, p}$ une base de $E$. Notons $N_1$ la fonction d\'efinie par 
+$$N_1(x)= \ds \sum_{i=1}^p |x_i|,$$
+pour $$x=\ds \sum_{i=1}^p x_i e_i.$$
+Il est facile de prouver que $N_1$ est une norme sur $E$. Soit maintenant $N$ une norme sur $E$, nous allons montrer qu'elle est \'equivalente \`a $N_1$. \\
+
+\noi Montrons d'abord qu'il existe $M>0$ tel que $N \leq M \, N_1.$ Pour tout $x \in E$, $$N(x)=N(\ds \sum_{i=1}^p x_i e_i) \leq \sum_{i=1}^p|x_i|N(e_i) \leq M N_1(x),$$
+pour $M= \ds \max_{i=1, \hdots, p} N(e_i)$. \\
+
+\noi Montrons ensuite qu'il existe $m>0$ tel que $N_1 \leq m \, N$. On note
+$$S = \left\{ x \in \ree^p, \; \; N_1(x)=1\right\}.$$
+L'ensemble 
+$$\left\{ N(x), \; \; x \in S \right\}$$
+est un ensemble non vide minor\'e de $\ree$ donc il admet une borne inf\'erieure, que l'on note $m$. Par d\'efinition, 
+$$\forall n \in \nee^* \quad \exists  x_n \in S \; \; {\rm tel \; que} \; \; m \leq N(x_n) \leq m + \frac{1}{n}.$$
+A partir de la d\'ecomposition (unique) sur la base $(e_i)_{i=1, \hdots, p}$
+$$\forall n \in \nee \quad x_n = \ds \sum_{i=1}^p x^i_n e_i,$$
+on d\'efinit $p$ suites $(x^i_n)_{n \in \nee}$ de $\ree$. Chacune de ces suites est born\'ee car
+$$\forall n \in \nee \quad |x_n^i| \leq N_1(x_n)=1.$$
+On applique alors le th\'eor\`eme de Bolzano-Weierstrass \`a chacune de ces suites. Quitte \`a extraire \`a nouveau, on suppose qu'il existe une extraction $(n_k)_{k \in \nee}$ comme aux $p$ suites telle que
+$$x_{n_k} \ds \ov{\rightarrow}_{n \rightarrow +\infty} \bar{x}_i.$$
+Puisque $N \leq M.N_1$, on en d\'eduit ais\'ement que $\bar{x}=(\bar{x}_1, \hdots, \bar{x}_p)$ satisfait $N(\bar{x})=m$. On montre de m\^eme que $N_1(\bar{x})=1$. On en d\'eduit que $\bar{x} \neq 0$, puisque $N_1$ est une norme et donc $m>0$, puisque $N$ est une norme. On a donc montr\'e que
+$$\forall x \in S \quad N(x) \geq m>0.$$
+Pour $x \in E\backslash \{0\}$, $\ds \frac{x}{N_1(x)} \in S$ donc
+$$\ds N\left(\frac{x}{N_1(x)} \right) \geq m,$$
+c'est-\`a-dire que pour tout $x \in E$,
+$$N(x) \geq m.N_1(x).$$
+ $\Box$
+
+
+\noi Ce r\'esultat est totalement faux en dimension infinie comme le montre l'exemple suivant, o\`u l'on exhibe deux normes sur ${\cal C}(0,1)$ qui ne sont pas \'equivalentes.
+
+\begin{exemple} Consid\'erons $E={\cal C}(0,1)$ et les deux normes $N_1$ et $N_{\infty}$ introduites dans l'exemple 7. On montre facilement que
+$$\forall f \in E \quad N_1(f) \leq N_{\infty}(f).$$
+Peut-on trouver $C>0$ telle que $\forall f \in E \quad N_{\infty}(f) \leq C N_{1}(f)$? Supposons qu'un tel $C>0$ existe et consid\'erons pour $n \in \nee$ la fonction $f_n$ de $[0,1]$ dans $\ree$ d\'efinie par
+$$f_n: \quad x \mapsto \left\{
+\begin{array}{ll}
+n-n^2x \quad &\mbox{si $x \in [0, \frac{1}{n}]$}, \\ \\
+
+0 \quad &\mbox{si $x \in [ \frac{1}{n},1]$}.
+\end{array} \right .$$
+
+\noi Pour chaque  $n \in \nee$, la fonction $f_n$ est continue, $N_1(f_n)=\ds \ds \frac{1}{2}$ et $N_{\infty}(f_n)=\ds n$. Ainsi, si $C$ existait, on aurait, $$\forall n \in \nee \quad n \leq \ds \frac{C}{2},$$ 
+ce qui est imposssible. Les normes $N_1$ et $N_{\infty}$ ne sont donc pas \'equivalentes.
+\end{exemple}
+
+\noi Pour clore ce chapitre sur l'\'etude des suites, nous allons appliquer les r\'esultats tr\`es g\'en\'eraux de cette section aux suites \`a valeurs dans $\ree^p$ et nous allons \'etudier quelques normes usuelles sur cet espace.}
+
+\subsection{Suites de $\ree^p$.}
+
+\noi D'apr\`es le th\'eor\`eme \ref{normequiv}, on peut d\'efinir la convergence d'une suite de $\ree^p$ en consid\'erant n'importe quelle norme sur $\ree^p$.
+(En particulier, dans les exercices, on peut choisir une norme qui arrange...)
+Nous allons commencer cette section par l'\'etude de 3 normes usuelles sur $\ree^p$.
+
+\begin{itemize}
+
+\item {\bf \underline{La norme $N_1$}:}  pour $x=(x_1, \hdots, x_p)$, $$N_1(x)=\ds \sum_{i=1}^p |x_i|$$ o\`u $|~~|$ est la valeur absolue sur $\ree$. V\'erifions point par point que $N_1$ est une norme.
+\begin{description}
+\item[i.~~] Soit $x \in \ree^p$ tel que $\ds \sum_{i=1}^p |x_i|$=0. Alors pour $i=1, \dots, p$, $|x_i|=0$ donc $x=0$. 
+\item[ii.~] Soient $x,y \in \ree^p$. On a
+$$N_1(x+y)=\ds \sum_{i=1}^p |x_i+y_i| \leq \ds \sum_{i=1}^p |x_i|+|y_i|=N_1(x)+N_1(y).$$
+\item[iii.] Soit $x \in \ree^p$ et $\lambda \in \ree$. On a 
+$$N_1(\lambda \, x)=\ds \sum_{i=1}^p | \lambda \, x_i| = \ds \sum_{i=1}^p |\lambda| \, |x_i|=|\lambda|\,N_1(x).$$
+\end{description}
+
+\item {\bf \underline{La norme $N_2$}:}  pour $x=(x_1, \hdots, x_p)$, $$N_2(x)=\ds \sqrt{\sum_{i=1}^p x_i^2}.$$ 
+C'est la norme euclidienne sur $\ree^p$, qui d\'erive du produit scalaire usuel sur $\ree^p$. On peut v\'erifier aussi facilement que dans le cas de $N_1$ que $N_2$ v\'erifie les points ${\bf i.}$ et ${\bf iii.}$. Le point ${\bf ii.}$ est plus d\'elicat. Il n\'ecessite au pr\'ealable de d\'emontrer l'in\'egalit\'e de Cauchy-Schwarz:
+$$\forall x,y \in \ree^p \quad \ds\left| \sum_{i=1}^p x_i y_i \right| \leq N_2(x) . N_2(y). $$
+D\'emontrons donc cette in\'egalit\'e. Pour tout $t \in \ree$, on a 
+$$\ds \sum_{i=1}^p (x_i+t y_i)^2 \geq 0,$$
+donc le polyn\^ome du deuxi\`eme degr\'e en $t$,
+$$\left( \ds t^2 \, \sum_{i=1}^p y_i^2\right) \; +\; 2 t \left( \ds \sum_{i=1}^p x_i y_i \right)+ \left( \ds \sum_{i=1}^p x_i^2\right) $$
+est toujours positif donc son discriminant $\Delta$ est n\'egatif, c'est-\`a-dire
+$$4 \left( \ds \sum_{i=1}^p x_i y_i \right)^2 - 4\left( \ds \sum_{i=1}^p x_i^2\right) \left( \ds \sum_{i=1}^p y_i^2\right) \leq 0,$$
+ce qui nous donne exactement l'in\'egalit\'e de Cauchy-Schwarz. \\
+\noi Nous allons en d\'eduire le point {\bf ii.} qui s'appelle l'in\'egalit\'e de Minkowski dans le cas de la norme $N_2$. Soit $x,y \in \ree^p$, on a
+$$\ds \sum_{i=1}^p (x_i+y_i)^2 = \sum_{i=1}^p x_i^2 + \sum_{i=1}^p y_i^2 +2 \sum_{i=1}^p x_iy_i \leq N_2(x)^2+N_2(y)^2 + 2 N_2(x) N_2(y)$$
+d'apr\`es l'in\'egalit\'e de Cauchy-Schwarz, d'o\`u
+$$ \sum_{i=1}^p (x_i+y_i)^2 \leq ( N_2(x) + N_2(y) )^2,$$
+et $N_2$ est bien une norme sur $\ree^p$.
+
+\item  {\bf \underline{La norme $N_{\infty}$}:}  pour $x=(x_1, \hdots, x_p)$, $$N_{\infty}(x)=\ds \sup_{i=1, \hdots, p} |x_i|.$$ 
+La v\'erification directe du fait que  c'est bien une norme est laiss\'ee en exercice.
+\end{itemize}
+
+\vspace*{1cm}
+
+\noi  A partir d'une suite $(u_n)_{n \in \nee}$ \`a valeurs dans $\ree^p$, on peut d\'efinir $p$ suites de nombres r\'eels $(x^i_n)_{n \in \nee}$, pour $i=1, \hdots, p$, o\`u pour tout $n \in \nee$, $x_n^i$ est la $i$-\`eme composante du vecteur $x_n$. On a un r\'esultat similaire \`a celui obtenu dans le cas de $\cee$.
+
+\begin{prop} Une suite $(u_n)_{n \in \nee}$ de $\ree^p$ converge vers $\ell=(\ell_1, \hdots, \ell_n)$ si et seulement si pour $i=1, \hdots, p$ chaque suite $(x^i_n)_{n \in \nee}$ converge vers $\ell_i$. \\
+
+\noi Une suite $(u_n)_{n \in \nee}$ de $\ree^p$ satisfait le crit\`ere de Cauchy si et seulement si pour $i=1, \hdots, p$ chaque suite $(x^i_n)_{n \in \nee}$ le satisfait. \\
+
+\noi En particulier, $\ree^p$ est complet.
+\end{prop}
+
+\noi \proof Exercice. (Consid\'erer par exemple la norme $N_1$ et s'inspirer de la d\'emonstration faite pour $\cee$).  $\Box$
+
+\end{document}

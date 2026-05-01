@@ -1,0 +1,326 @@
+\documentclass{iacrtrans} %[runningheads]{llncs}
+
+\usepackage{pgfplots} % to plot data with Tikz figures
+\usepgfplotslibrary{groupplots,dateplot}
+
+\usepackage{tikz} % to have tikz figures
+\usetikzlibrary{shapes,arrows}
+\usetikzlibrary{positioning,fit,calc}
+\tikzstyle{block} = [draw, fill=white, rectangle,
+minimum height=3em, minimum width=6em]
+\tikzstyle{input} = [coordinate]
+\tikzstyle{output} = [coordinate]
+\usepackage{circuitikz}
+
+\usepackage{todonotes}
+
+% To customize enumerate and itemize environments layout.
+\usepackage{enumitem} 
+
+\usepackage{algorithm2e}
+\RestyleAlgo{ruled}
+
+%\usepackage{arydshln} % To have dashed lines in tabular environments
+\usepackage{graphicx}           % to handle figures
+\usepackage{caption,subcaption} % to handle subfihures environments
+
+%\usepackage[style=alphabetic]{biblatex}
+%\addbibresource{refs}
+%\newcommand{\ccite}[1]{\citeauthor{#1}\cite{#1}} %macro to cite authors  + refs
+
+\usepackage{amsmath,amssymb,amsfonts} %Math symbols and fonts
+
+\DeclareMathSymbol{\shortminus}{\mathbin}{AMSa}{"39} %Macro for shorter minus symbol
+
+\newcommand{\E}{ \mathbb{E} } % expectation 
+\renewcommand{\P}{ \mathbb{P} } % probability
+
+\let\leq\leqslant
+\let\geq\geqslant
+\let\eps\varepsilon
+\let\phi\varphi
+\newcommand{\R}{\ensuremath\mathbb{R}}
+\newcommand{\Z}{\ensuremath\mathbb{Z}}
+\newcommand{\N}{\ensuremath\mathbb{N}}
+\newcommand{\F}{\ensuremath\mathbb{F}}
+
+\newcommand{\GCD}{\ensuremath\mathrm{GCD}}
+\newcommand{\RE}{\ensuremath\mathrm{RE}}
+\newcommand{\ARE}{\ensuremath\mathrm{ARE}}
+\newcommand{\FFT}{\ensuremath\mathrm{FFT}}
+\newcommand{\out}{\ensuremath\mathrm{out}}
+\newcommand{\Refresh}{\ensuremath\mathrm{Refresh}}
+\newcommand{\SecMult}{\ensuremath\mathrm{SecMult}}
+\newcommand{\SecLin}{\ensuremath\mathrm{SecLin}}
+
+\newcommand{\EUROCRYPT}[1]{\resizebox{0.9\width}{!}{\textit{EUROCRYPT #1}}}
+\newcommand{\ASIACRYPT}[1]{\resizebox{0.9\width}{!}{\textit{ASIACRYPT #1}}}
+\newcommand{\CRYPTO}[1]{\resizebox{0.9\width}{!}{\textit{CRYPTO #1}}}
+\newcommand{\CHES}[1]{\resizebox{0.9\width}{!}{\textit{CHES #1}}}
+
+\newtheorem{exercice}{Exercice}
+%\newtheorem{solution}{Solution}
+
+\def\sumint{\mathchoice{\xsumint\displaystyle\textstyle\sum}%
+{\xsumint\textstyle\scriptstyle\Sigma}%
+{\xsumint\scriptstyle\scriptstyle\Sigma}%
+{\xsumint\scriptscriptstyle\scriptscriptstyle\Sigma}%
+\!\int}
+\def\xsumint#1#2#3{{\setbox0=\hbox{${#2#3}{#1\int}$}
+\vcenter{\hbox{$#2#3$}}\kern-.5\wd0}}
+
+\usepackage{hyperref} % for hyperlinks
+\usepackage{multicol}
+
+\begin{document}
+	
+\title{TD ACCQ 201}
+\author{Julien Béguinot, Duong Hieu Phan}
+\institute{Télécom Paris}
+\date{}
+
+\maketitle
+
+\section{Reminder}
+
+\begin{theorem}[Wilson] Let $p>1$. $p$ is prime if and only if
+        $$
+            (p-1) ! + 1 = 0 \; \mathrm{mod} \;  p 
+        $$
+\end{theorem}
+
+\begin{theorem}[Euler]
+    Let $\phi$ be Euler indicator function and $n > 1$.
+    If $k$ is coprime with $n$ then $k^{\phi(n)} = 1 \,(\mathrm{mod} \, n)$.
+\end{theorem}
+
+\begin{definition}[Legendre Symbol]
+    Let $p$ be a prime odd number.
+    The Legendre symbol $(n/p)$ is defined as 
+    $$
+    \left ( \frac{n}{p} \right ) : 
+    \begin{cases}
+        0 \text{ if $p$ divides $n$}
+        \\
+        +1 \text{ if $p$ does not divide $n$ and $n$ is a square mod $p$}
+        \\
+        -1 \text{if $p$ is not a square mod $p$}
+    \end{cases}.
+    $$
+\end{definition}
+
+\begin{theorem}[Quadratic Residuosity]
+    Let $a \in \Z, p \not| a$, $p$ odd prime.
+    $$
+        a^{\frac{p-1}{2}} =  \left ( \frac{a}{p} \right ) \,(\mathrm{mod}\, p).
+    $$
+\end{theorem}
+
+\begin{definition}[Jacobi Symbol]
+    Let $a \in \Z$ and $n \in 2 \N + 1$.
+    We assume that $n = \prod_{i=1}^k p_i$.
+    Then the Jacobi symbol generalizes the Legendre symbol as 
+    $$
+    \left ( \frac{a}{n} \right ) = \prod \left ( \frac{a}{p_i} \right ).
+    $$
+    It verifies the following properties: 
+    \begin{itemize}[nosep]
+        \item it is zero if and only if $a$ and $n$ are not co-prime 
+        \item it is multiplicative in $a$ and in $n$
+        \item if $a = b \,(\mathrm{mod} n)$ then $(a/n) = (b/n)$.
+        \item 
+        $$
+        \left ( \frac{m}{n} \right ) \left ( \frac{n}{m} \right ) = (-1)^{ \frac{(m-1)(n-1)}{4}} \qquad \left ( \frac{-1}{n} \right )  = (-1)^{ \frac{n-1}{2}} \qquad \left ( \frac{2}{n} \right )  = (-1)^{ \frac{n^2-1}{8}}
+        $$
+    \end{itemize}
+
+\end{definition}
+
+\begin{definition}
+    Let $A$ be a commutative ring. A $\mathrm{GCD}$ for $A$ is a mapping $\mathrm{GCD} : (a,b) \in A^2 \mapsto d \in A$ such that 
+    \begin{itemize} 
+        \item $d$ divides both $a$ and $b$
+        \item If $e$ divides $a$ and $b$ then $d$ divides $d$.
+    \end{itemize} 
+\end{definition}
+
+\begin{definition}
+    The fraction field of the integral ring $A$ is the smallest field that contains $A$.
+    For instance the fraction field of $\Z$ is $\mathbb{Q}$.
+\end{definition}
+
+\begin{definition} A unitary polynomial is a polynomial whose leading coefficient is equal to $1$.
+\end{definition}
+
+\begin{definition}
+    A polynomial with coefficient in a factorial ring $A$ is said to be primitive if the greatest common divisors of its coefficient is $1$. 
+\end{definition}
+
+%\begin{definition} 
+%    Let $A$ be a ring endowed with a $\mathrm{GCD}$ and $K$ be its fraction field.
+%    Every polynomial $P$ in $K[X]$ is the product of a constant in $K$ and a primitive polynomial in $A[X]$.
+%    The inverse of this constant denoted $c(P)$ is termed the content of $P$ and is defined up to a product by an 
+%    invertible of $A$. Further $c(P) \in A$ if and only if $P \in A[X]$. 
+%\end{definition}
+
+\begin{definition}
+    A field $K$ is said to be algebraicaly closed if every polynomial $P$ of $K[X]$ of degree 
+    at least $1$ admits at least one root in $K$. 
+\end{definition}
+
+\begin{theorem} The following assertions are equivalent:
+    \begin{itemize}[nosep]
+        \item All non constant polynomials of $K[X]$ splits as a product of polyniomial of degree $1$ in $K[X]$
+        \item All non constant polynomials of $K[x]$ admits at least one root in $K$.
+        \item All irreducible polynomials of $K[X]$ is of degree $1$. 
+    \end{itemize}
+\end{theorem}
+
+\begin{definition}[Field Extension] 
+    An extension $L$ of a field $K$ is a field that contains $K$.
+    The extension degree $[L : K]$ is the dimension of $L$ seen as $K$-vectorial space.
+    The extension $L$ is said to be algebraic if all elements of $L$ is the root of a polynomial in $K[X]$, else it is said to be transcendant.  
+\end{definition}
+
+\begin{theorem}
+    The extension degree is multiplicative. Namely if $K \subseteq L \subseteq M$ then 
+    $$
+        [K : M] = [K : L] [L : M]. 
+    $$
+\end{theorem}
+
+\begin{definition}[Minimal Polynomial]
+    Let $K$ be a field and $L$ an algebraic extension of $K$. 
+    Let $a \in L$.  
+    The minimal polynomial $\mu_a \in K[X]$ of $a$ over $K$ is the 
+    unitary polynomial with minimal degree such that $\mu_a(a) = 0$.
+    This polynomial is always irreducible.
+\end{definition}
+
+\begin{definition} 
+    The other roots of $\mu_a$ are termed the \textbf{conjugates} of $a$.
+\end{definition}
+
+\begin{definition}[Rupture/Splitting Field]
+    Let $P$ be a polynomial over the field $K$, irreducible over $K$.
+    A rupture field of $K$ is a minimal extension $L$ of $K$ such that $P$ has a root in $a$.
+    A splitting field of $P$ is a minimal extension $L$ of $K$ such that $P$ splits has a product of factors 
+    of degree $1$ in $L$.
+    For instance $\mathbb{C}$ is a rupture/splitting field of $X^2 + 1 \in \R[X]$.
+\end{definition}
+
+\begin{theorem}
+    Let $P$ be a polynomial over the field $K$, irreducible over $K$.
+    The splitting field of $P$ is unique up to isomorphism. 
+\end{theorem}
+
+\begin{theorem}
+        Let $d = \mathrm{deg} \mu_a$. 
+        Let $K \subseteq M \subseteq L$ be a rupture field of $\mu_a$, then $[M : K] = d$.
+        We also write $M \triangleq K(a) = K[X]/(\mu_a)$ the smallest subfield of $L$ containing $a$.
+        In particular $K(a)$ can be seen as a $K$ vectorial space with basis $(1,a,\ldots,a^{d-1})$.
+\end{theorem}
+
+%\begin{theorem}[Unicity]
+%    Let $p$ be a prime number and $d>0$.
+%    There exist a unique (up to isomorphism) finite field $K$ of cardinality $q=p^d$ denoted $\F_q$ in the sequel.
+%\end{theorem}
+
+%\begin{definition}
+%    A field $K$ is said to be prime if it does not contain any field different from itself.
+%    The prime subfield of a field $K$ is the intersection of all the subfield of $K$. 
+%\end{definition}
+
+%\begin{theorem}
+%    \begin{itemize}[nosep]
+%        \item $\mathbb{Q}$ is a prime field.
+%        \item For any prime $p$, $\F_p$ is a prime field.
+%    \end{itemize}
+%\end{theorem}
+
+%\begin{theorem}
+%    Let $K$ be a field, $c$ its characteristic and $P$ its prime subfield.
+%    \begin{itemize}[nosep]
+%        \item If $c = 0$, $P$ is isomorphic to $\mathbb{Q}$
+%        \item If $c \neq 0$, then $c$ is prime and $P$ is isomorphic to $\F_c$.
+%    \end{itemize}
+%\end{theorem}
+
+\newpage
+\section{Exercices}
+
+\begin{exercice} 
+    Let $G \subset K^*$ be a finite subgroup of the group of invertible of the field $K$.
+    Prove that $G$ is a cyclic group. As a consequence $\Z_p^*$ is cyclic.
+\end{exercice}
+
+\begin{exercice}
+    Let $n \geq 2$ and $a_1,\ldots,a_n$ distinct elements of $\Z$. Show that $P(X) = (X-a_1)\ldots(X-a_n)-1$ is 
+    irreducible in $\Z[X]$.
+\end{exercice}
+
+\begin{exercice}[Gauss Lemma]
+    The product of two primitive polynomial in $\Z[X]$ is primitive.
+    A polynomial $P \in \Z[X]$ is irreducible in $\Z[X]$ is and only if it is irreducible in $\mathbb{Q}[X]$ and primitive in $\Z[X]$. 
+    We show Gauss lemma in a step by step proof.
+    \begin{itemize}[nosep]
+        \item Show that the product of two primitive polynomial in $\Z[X]$ is primitive.
+        \item Prove that $c(PQ) = c(P) c(Q)$ for $P,Q \in \Z[X]$ where $C(P)$ is the GCD  of the coefficent of the polynomial.
+        \item Concludes the proof.
+    \end{itemize}
+\end{exercice}
+
+\begin{exercice}[Eisenstein]
+    Let 
+    $
+        P(X) = a_n X^n + \ldots + a_1 X + a_0
+    $ 
+    be a polynomial in $\Z[X]$. Let $p$ be a prime number such that
+    \begin{multicols}{3} 
+    \begin{itemize}[nosep]
+        \item $p | a_i$ for $i=0,\ldots,n-1$
+        \item $p \not| a_n$ 
+        \item $p^2 \not| a_0$
+    \end{itemize}
+    \end{multicols}
+    then $P(X)$ is irreducible in $\mathbb{Q}[X]$. 
+    If further $GCD(a_0,\ldots,a_n) = 1$ then it is irreducible in $\mathbb{Z}[X]$. 
+\end{exercice}
+
+\begin{exercice}
+    Show that $3 X^2 + 25 X + 10$ is ireducible in $\mathbb{Q}[X]$
+\end{exercice}
+
+\begin{exercice} 
+    Show that in $\mathbb{Q}[X]$ there exists irreducible polynomials of all degrees $n \geq 1$.
+\end{exercice}
+
+\begin{exercice} 
+    Let $p$ be a prime number. 
+    Let $\Phi_{p}(X) = \sum_{i=0}^{p-1} X^i$. 
+    Show that $\Phi_{p}(X)$ is irreducible in $\Z[X]$.
+\end{exercice}
+
+\begin{exercice}
+    Compute $\left ( \frac{2585}{5031} \right ), \left ( \frac{122}{237} \right )$.
+\end{exercice}
+
+\begin{exercice}
+    Determine when $q=3,11$ is a square modulo $p$.
+\end{exercice}
+
+\begin{exercice}[Finite Fields Cannot Be algebraically Closed]
+    Show that a finite field cannot be algebraically closed.
+\end{exercice}
+
+\begin{exercice}[D'Alembert's Theorem]
+    Prove that $\mathbb{C}$ is algebraically closed.
+\end{exercice}
+
+\noindent Finally I give this nice results that is out of the scope of the class but has a nice proof by Ram Murty.
+\begin{theorem}[Cohn's Criterion]
+        Let $b \in \N$, $b \geq 2$, and $P(X) = \sum a_k X^k$ with $a_k \in {0,\ldots,b-1}$.
+        If $P(b)$ is a prime integer then $P$ is irreducible in $\Z[X]$ and as a consequence over $\mathbb{Q}[X]$.
+\end{theorem}
+
+\end{document}

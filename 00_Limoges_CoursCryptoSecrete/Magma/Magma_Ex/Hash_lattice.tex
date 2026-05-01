@@ -1,0 +1,35 @@
+// Hash function with lattice
+size:=100;
+n:=size;
+m:=Round(n*Log(q));
+q:=RandomPrime(n^3);
+Zq:=IntegerRing(q);
+
+A:=RandomMatrix(Zq,n,m);
+
+M:= Transpose(Matrix(Zq, 1,m, [Random(1): i in [1..m]]));
+/*
+M:=RandomMatrix(Zq,m,1);
+for i in [1..m] do
+	M[i,1]:= Zq!Random(1);
+end for;
+*/
+hash:=A*M;
+hash;
+
+
+/*
+//M := MatrixRing(IntegerRing(), size);
+//A := M ! [Random(q): i,j in [1..size]];
+
+t:=Random(2^m);
+sm:=Intseq(t,2);
+while (#sm lt m) do
+	Append(~sm,0);
+end while;
+sm;
+V := RSpace(Zq, m); 
+vec_m:=V![sm[i]:i in [1..m]];
+hash:=vec_m*A;
+hash;
+*/

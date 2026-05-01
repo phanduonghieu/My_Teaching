@@ -1,0 +1,53 @@
+
+/*
+L'un des deux points de E de coordonnée t_1 vaut r_1*Q = r_1*k*P. Notons-le R. Alors k^{-1}R = r_1*P, dont on extrait,
+par définition, s_1. On en déduit la valeur de t_2.
+*/
+
+/*
+Pseudo-code:
+
+u <- k^{-1}
+R <- l'un des deux points de coordonnée x égale à t_1
+s_1 <- la coordonnée x de u*R;
+r_2 <- la coordonnée x de s_1 * P;
+t_2_calculé <- la coordonnée x de r_2 * k * P;
+Si t_2_calculé != t_2 alors
+	Choisir l'autre point pour R et recommencer
+Sinon
+	Calculer le reste de la suite
+FinSi
+*/
+
+
+u := IntegerRing()!InverseMod(k, n);
+
+i := 1;
+repeat
+
+	R := Points(E, t[0])[i];
+	s1 := IntegerRing()!ElementToSequence(u*R)[1];
+	r2 := IntegerRing()!ElementToSequence(s1*P)[1];
+	t2 := ElementToSequence(r2*k*P)[1];
+	i := i + 1;
+
+until (t2 eq t[1]);
+
+s := IntegerRing()!ElementToSequence(r2*P)[1];
+
+T := AssociativeArray();
+T[0] := t[0];
+T[1] := t[1];
+
+i := 2; //compteur, le tableau T est indexé de 0 à 109 inclus
+
+while i ne 110 do
+
+	r := IntegerRing()!ElementToSequence(s*P)[1];
+	s := IntegerRing()!ElementToSequence(r*P)[1];
+	T[i] := ElementToSequence(r*Q)[1];
+	i := i + 1;
+
+end while;
+
+//ici on a donc T[i] = t[i] pour tout i de 0 à 99. 

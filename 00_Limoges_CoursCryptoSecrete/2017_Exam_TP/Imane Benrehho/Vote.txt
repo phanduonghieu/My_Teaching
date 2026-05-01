@@ -1,0 +1,28 @@
+VoteElectronique := function(Suite)
+	
+	p := RandomPrime(256); // On génére p un nombre premier aléatoire de taille 256 bits 
+	q := RandomPrime(256); // De la même manière on génère q
+	while p eq q do
+		q := RandomPrime(256);
+	end while;
+	
+	N := p*q; // On définit le module N = p*q
+	
+	//Chiffrement des éléments de la suite
+	R := 1;
+	N2 := N^2;
+	
+	for i:=1 to 1000 do
+		a := IntegerRing()!Suite[i]; // On prend le bit i comme étant un entier pour l'utiliser comme exposant
+		x := (1+N)^a mod N2;
+		r_i := Random(1,N-1);
+		y := r_i^N mod N2;
+		C_i := x*y;
+		R := R * C_i;
+	end for;
+	
+	R := R mod N2;
+
+	return p,q,R;
+
+end function;

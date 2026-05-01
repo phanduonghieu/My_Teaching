@@ -1,0 +1,23 @@
+// Programme 2;
+
+load "Bennani-prog1.txt";
+/*Récupération des éléments du prog1 : */
+
+P1:= ElementToSequence(P);
+Q1:= ElementToSequence(Q);
+n;
+/* Génération de nombre aléatoire <n */
+s:=Random(n);
+/* Création de la table des ti */
+t:=AssociativeArray();
+
+
+/* La boucle suivante nous retourne les t */
+for i in [1..100] do
+	r:=(s*P)[1];
+	r:=IntegerRing()!r;
+	s:=(r*P)[1];
+	s:=IntegerRing()!s;
+	t[i]:=(r*Q)[1];
+	/*print t;*/
+end for;

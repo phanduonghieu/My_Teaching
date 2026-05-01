@@ -1,0 +1,573 @@
+
+%\documentclass[twoside,12pt]{article}
+\usepackage{amsmath,amssymb,fullpage}
+%\usepackage{chapterbib}
+\usepackage[french]{babel}
+\usepackage{fancyheadings}
+%\pagestyle{myheadings}
+
+\textwidth 15cm
+\textheight 24cm
+\oddsidemargin 0.5cm
+\evensidemargin 0.5cm
+\parskip 0.3cm
+%%%%%%%%%%% package des en tetes
+
+
+
+%%%%%%%  remember chapter title
+
+%%%%%%\renewcommand{\sectionmark}[6]
+%%%%%%%%%                  {\markboth{\, {\textit{- Chapitre}}
+%%%%%%%%%%\thechapter \, - \ }{}}
+
+%%%%%%%  section number and title
+
+%%%%%%%%\renewcommand{\sectionmark}[1]%%%%%%%%%%%                  {\markright{\S \, \thesection\ \hbox{\textit{ \small{#1}}}}}
+%%%%%%% headings 
+
+
+
+
+\newcommand{\clearemptydoublepage}{\newpage{\pagestyle{empty}\cleardoublepage}}
+
+
+\usepackage{graphicx}
+\newtheorem{lem}{L\`emme}
+\newtheorem{teo}{Th\'eor\`eme}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollaire}
+\newtheorem{res}{R\'esultat}
+\newtheorem{rem}{Remarque}
+\newtheorem{ann}{R\'esultat annexe}
+
+
+
+
+\newcommand{\qee}{\mathbb{Q}}
+
+\newcommand{\cee}{\mathbb{C}}
+\newcommand{\proof}{{\sc D\'emonstration.} }
+\newcommand{\ov}{\operatornamewithlimits}
+\newcommand{\noi}{\noindent}
+\newcommand{\ree}{\mathbb{R}}
+\newcommand{\nee}{\mathbb{N}}
+\newcommand{\ds}{\displaystyle}
+\newtheorem{fdefi}{D\'efinition}
+\newtheorem{flem}{Lemme}
+\newtheorem{fteo}{Th\'eor\`eme}
+\newtheorem{fcor}{Corollaire}
+\newtheorem{fres}{R\'esultat}
+\newtheorem{frem}{Remarque}
+\newtheorem{exemple}{Exemple}
+\newtheorem{exo}{Exercice}
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%% PAGE DE GARDE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\thispagestyle{empty}
+
+
+\begin{center} {\Large S\'eries de fonctions 2005-2006} \end{center}
+
+\vspace*{1cm}
+ 
+\begin{center} {\huge {\bf S\'eries enti\`eres. }}\end{center}
+
+\vspace*{0.5cm}
+ 
+\begin{center} {\large {\it Support de cours, C. Carlet (d'apr\`es T. Guilbaud). }}\end{center}
+
+
+\vspace*{1cm}
+
+\tableofcontents
+
+\newpage
+
+\section{G\'en\'eralit\'es}
+
+\subsection{D\'efinitions.}
+
+\begin{fdefi}{\bf [S\'erie enti\`ere.]} On appelle \underline{s\'erie enti\`ere} d'une variable complexe toute s\'erie de la forme $\sum a_n z^n$, o\`u $z \in \cee$ et $(a_n)_{n \in \nee}$ est une suite \`a  valeurs dans  $\cee$.
+\end{fdefi}
+
+\noi C'est en particulier une s\'erie de fonctions, pour laquelle toute la th\'eorie d\'evelopp\'ee dans le chapitre pr\'ec\'edent va \^etre utilisable. Int\'eressons-nous tout d'abord \`a la convergence simple d'une telle s\'erie. Notons $D$ le domaine de convergence simple d'une s\'erie enti\`ere $\sum a_n z^n$, c'est-\`a-dire
+$$D= \{z \in \cee, \quad \sum a_n z^n \; \; {\rm converge \;
+  simplement.} \}.$$
+On peut d\'ej\`a remarquer que $0$ appartient toujours \`a $D$.
+\begin{exemple} D\'eterminons $D$ sur quelques exemples.
+\begin{itemize}
+\item $\sum n! z^n$: $D=\{0\}.$ \\
+
+\noi En effet, pour $z=0$, tous les termes de la s\'erie sont nuls sauf le premier. Pour  $z \neq 0$, le terme g\'en\'eral de la s\'erie ne tend pas vers $0$ donc la s\'erie diverge.
+
+\item $\sum \ds  \frac{z^n}{n^2}$: $D=\{z \in \cee, \quad |z| \leq 1\}.$ \\
+
+
+\noi Pour $|z| \leq 1$, $\ds  \frac{|z|^n}{n^2} \leq \frac{1}{n^2}$, et
+donc la s\'erie est absolument convergente. Pour $|z| >  1$, $\ds
+\frac{|z|^n}{n^2}  \rightarrow +\infty$ donc le terme de la s\'erie ne
+tend pas vers 0, donc la s\'erie ne converge pas.
+
+
+\item $\sum \ds  \frac{z^n}{n}$: $D=\{z \in \cee, \quad |z| \leq 1\} \backslash \{1\}.$ \\
+
+\noi  Pour  $z <1$, la r\`egle de d'Alembert permet de conclure puisque
+$$\ds \lim_{n \rightarrow +\infty} \frac{n |z|^{n+1}}{ (n+1) |z|^n}=|z|,$$
+et donc la s\'erie est absolument convergente. Pour $z=1$,on sait que la s\'erie harmonique diverge, et on a d\'ej\`a rencontr\'e la s\'erie $\sum \ds \frac{e^{i\theta}}{n}$, qui converge lorsque $\theta \not\in 2\pi \mathbb{Z}$. \\
+
+\noi \item $\sum \ds  \frac{z^n}{n!}$: $D=\cee.$ \\
+
+\noi On applique la r\`egle de d'Alembert, pour tout $z \in \cee^*$,
+$$\ds \lim_{n \rightarrow +\infty} \frac{n! |z|^{n+1}}{ (n+1)! |z|^n}=0.$$
+donc la s\'erie est absolument convergente pour tout $z \in \cee$.
+\end{itemize}
+\end{exemple}
+
+\noi Dans la section suivante, nous allons g\'en\'eraliser ce qui appara\^{\i}t sur tous ces exemples: $D$ est toujours un disque centr\'e en 0 (l'appartenance des \'el\'ements de la fronti\`ere \'etant \`a discuter suivant les cas.) Rappelons pr\'ecis\'ement ce qu'est un disque de $\cee$.
+
+\begin{fdefi}{\bf [Disque ouvert, ferm\'e.]} On appelle \underline{disque ouvert} de rayon $R \geq 0$ et de centre $a \in \cee$, l'ensemble not\'e $D(a,R)$ d\'efini par
+$$D(a,R)=\{ z \in \cee, \quad |z-a| <R\}.$$
+On appelle \underline{disque ferm\'e} de rayon $R \geq 0$ et de centre $a \in \cee$, l'ensemble not\'e $\overline{D(a,R)}$ d\'efini par
+$$\overline{D(a,R)}=\{ z \in \cee, \quad |z-a| \leq R\}.$$
+\end{fdefi}
+
+
+\subsection{Rayon de convergence.}
+
+\begin{flem}{\bf [Abel]} Soit $(a_n)_{n \in \nee}$ une suite de $\cee$. S'il existe $Z \in \cee^*$ tel que la suite   $(a_n Z^n)_{n \in \nee}$ est born\'ee, alors, pour tout $z \in \cee$ tel que $|z|<|Z|$, la s\'erie $\sum a_n z^n$ est absolument convergente.
+
+\end{flem}
+
+\noi \proof  Notons $M$ un majorant de la suite $(|a_n| |Z|^n)_{n \in \nee}$. Pour tout $z \in \cee$, on a 
+$$\forall n \in \nee\quad |a_n \, z^n| = |a_n| \ds \left| \frac{z}{Z}\right|^n |Z|^n\leq M \left| \frac{z}{Z}\right|^n.$$
+Si  $|z|<|Z|$, la s\'erie g\'eom\'etrique de raison $\ds \left| \frac{z}{Z}\right|$ est convergente, ce qui permet de conclure.  $\Box$
+
+\noi Gr\^ace \`a ce lemme, on obtient le r\'esultat voulu sur la nature ``g\'eom\'etrique'' de $D$.
+
+\begin{prop} Soit $\sum a_n z^n$ une s\'erie enti\`ere. Il existe $R \geq 0$ tel que $$D(0,R) \subset D \subset \overline{D(0,R)}.$$
+
+\end{prop}
+
+\noi \proof  Notons $R= \sup \{|z|, \; \sum a_n z^n \; \; {\rm converge}. \}$ \\
+\noi Par d\'efinition de $R$, si $|z|>R$, la s\'erie $\sum a_n z^n$ diverge, donc $D \subset \overline{D(0,R)}.$\\
+\noi Si $|z| <R$, par d\'efinition de la borne sup\'erieure, il existe $Z \in \cee$ tel que $|z| < |Z| <R$ et tel que $\sum a_n Z^n$ converge. Mais alors la suite $(a_n Z^n)_{n \in \nee}$ est born\'ee, et le lemme d'Abel nous assure que 
+$\sum a_n z^n $ converge. Ainsi,  $D(0,R) \subset D$. $\Box$
+
+\begin{fdefi}{\bf [Rayon de convergence, disque de convergence.]} Le nombre $R$ et le disque ouvert $D(0,R)$ s'appellent respectivement le \underline{rayon de convergence} et \\
+le \underline{disque de convergence} de la s\'erie enti\`ere $\sum a_n z^n$.
+\end{fdefi}
+
+\noi Il est \`a remarquer que la th\'eorie g\'en\'erale ne dit rien sur ce qui se passe sur la fronti\`ere du disque de convergence: tous les cas de figure sont envisageables, comme le montrent les exemples que nous avons d\'ej\`a rencontr\'es. \\
+
+\begin{frem} La d\'emonstration de la proposition pr\'ec\'edente nous montre que sur son disque de convergence (ouvert), une s\'erie enti\`ere est absolument convergente. \label{absconv}
+\end{frem}
+
+\noi Etant donn\'e une s\'erie enti\`ere, le probl\`eme que l'on se pose maintenant est de calculer son rayon de convergence. Nous allons voir que les r\`egles de Cauchy et d'Alembert vont nous fournir un moyen pratique de calcul.
+
+\begin{prop} Soit $\sum a_n z^n$ une s\'erie enti\`ere de rayon de convergence $R$. Supposons que 
+$$ \ds \lim_{n \rightarrow +\infty} \sqrt[n]{|a_n|}= \ell \in \ree^+.$$ 
+Alors $$R= \ds \frac{1}{\ell}$$
+
+\noi (avec la convention que si $\ell=0$, $\ds \frac{1}{\ell}=+\infty$).
+\end{prop}
+
+\noi \proof  La d\'emonstration repose uniquement sur la r\`egle de Cauchy appliqu\'ee \`a $\sum a_n z^n$. En effet,   $z \in \cee$, on a 
+$$\ds \lim_{n \rightarrow +\infty} \sqrt[n]{|a_n| |z|^n}= \ell |z|.$$
+$\Box$
+
+
+\begin{frem} On peut obtenir une formule tout \`a fait g\'en\'erale, m\^eme dans le cas o\`u $ \ds \lim_{n \rightarrow +\infty} \sqrt[n]{|a_n|}$ n'existe pas, en utilisant la {\it limite sup\'erieure} de la suite (qui, elle, est toujours d\'efinie). La formule est la suivante
+
+$$ \ds \frac{1}{R}= \limsup_{n \rightarrow +\infty} \sqrt[n]{|a_n|}$$
+
+\noi (avec la m\^eme convention que dans la proposition si la limsup est nulle).
+\end{frem}
+
+\noi Toutefois, dans la pratique, c'est plut\^ot la r\`egle de d'Alembert, plus facile \`a utiliser, dont on se servira.
+
+
+\begin{prop} Soit $\sum a_n z^n$ une s\'erie enti\`ere de rayon de convergence $R$. Supposons que 
+$$ \ds \lim_{n \rightarrow +\infty} \frac{|a_{n+1}|}{|a_n|}= \ell \in \ree^+.$$ 
+Alors $$R= \ds \frac{1}{\ell}$$
+
+\noi (avec la convention que si $\ell=0$, $\ds \frac{1}{\ell}=+\infty$).
+\end{prop}
+
+\noi \proof  On a vu dans la chapitre sur les s\'eries de $\ree$ ou $\cee$ que 
+si $ \ds \lim_{n \rightarrow +\infty} \frac{|a_{n+1}|}{|a_n|}= \ell$ alors $ \ds \lim_{n \rightarrow +\infty} \sqrt[n]{|a_n|}= \ell$. (``D'alembert $\Rightarrow$ Cauchy''.)  $\Box$
+
+\subsection{Somme et Produit.}
+
+\noi A partir de deux s\'eries enti\`eres, on peut former la somme et le produit des ces deux s\'eries et d\'efinir ainsi de nouvelles s\'eries enti\`eres.
+
+\begin{prop}{\bf [Somme.]} Soient $\sum a_n z^n$ et $\sum b_n z^n$ deux s\'eries enti\`eres de rayon de convergence, respectivement, $R_1$ et $R_2$. Alors 
+$$\sum (a_n +b_n) z^n$$
+est une s\'erie enti\`ere \'egale \`a la somme des autres et son rayon de convergence $R$ satisfait
+$$\begin{array}{ll}
+R= \min(R_1, R_2) \; \; &\mbox{si $R_1 \neq R_2$}, \\
+
+R \geq  \min(R_1, R_2) \; \; &\mbox{si $R_1= R_2$}, \\
+  
+\end{array}$$
+
+\end{prop}
+
+\noi \proof Dans le cas o\`u $R_1 \neq R_2$, si $|z|< \min(R_1, R_2)$, la s\'erie  $\sum (a_n +b_n) z^n$ est la somme de deux s\'eries (absolument) convergentes, elle est donc convergente. Si $|z|> \min(R_1, R_2)$, cette s\'erie est la somme d'une s\'erie convergente et d'une s\'erie divergente, elle est donc divergente, ce qui prouve que  $R= \min(R_1, R_2)$.  $\Box$
+
+\begin{exemple} Dans le cas o\`u $R_1= R_2$, consid\'erons la s\'erie $\sum n!z^n$ dont le rayon de convergence est nul, de m\^eme que celui de  $\sum -n!z^n$. La somme de ces deux s\'eries est nulle partout, son rayon de convergence est donc $+\infty$. 
+\end{exemple}
+
+\begin{prop}{\bf [Produit.]} Soient $\sum a_n z^n$ et $\sum b_n z^n$ deux s\'eries enti\`eres de rayon de convergence, respectivement, $R_1$ et $R_2$.  La 
+s\'erie-produit $\sum c_n z^n$ d\'efinie par
+$$c_n=\ds \sum_{k=0}^n a_k b_{n-k}, \quad n \in \nee,$$ 
+admet un rayon de convergence $R \geq \min(R_1,R_2)$ et pour tout $z \in D(0, R)$,
+$$\sum c_n z^n=\left( \sum a_n z^n \right) \left( \sum b_n z^n \right).$$
+\end{prop}
+
+
+\noi \proof Ce r\'esultat est un corollaire imm\'ediat d'un th\'eor\`eme
+non trait\'e dans ce cours: le {\it produit de convolution} de s\'eries
+absolument convergentes. $\Box$
+
+\subsection{Convergence normale.}
+
+\noi Pour d\'efinir le disque de convergence d'une s\'erie enti\`ere, on
+n'avait utilis\'e que la convergence simple. On a vu ensuite qu'\`a
+l'exclusion des points du bord du disque, la convergence est absolue. On
+va voir qu'en fait, \`a condition de rester \`a une distance non nulle du
+bord (mais arbitrairement petite), on a beaucoup plus que la convergence simple.
+
+\begin{prop} Soit $\sum a_n z^n$ une s\'erie enti\`ere de rayon de convergence $R$. Alors, pour tout $r \in ]0,R[$, la s\'erie est normalement convergente sur le disque ferm\'e $\overline{D(0,r)}$. \label{convnorm}
+
+\end{prop}
+
+
+\noi \proof Puisque $r<R$, la s\'erie $\sum a_n r^n$ est absolument convergente (voir la remarque \ref{absconv}). Pour tout $z \in \overline{D(0,r)}$, on a 
+$$|a_n z^n| \leq |a_n|r^n \quad \forall n \in \nee,$$
+donc $\sum a_n z^n$ est bien normalement convergente sur $\overline{D(0,r)}$. $\Box$
+
+\noi On a vu, dans le chapitre sur les s\'eries de fonctions, que la convergence normale d'une s\'erie implique la convergence uniforme. La fonction somme d'une s\'erie enti\`ere va donc h\'eriter de certaines propri\'et\'es  des fonctions
+$$z \mapsto a_n z^n.$$
+
+
+\section{Etude de la fonction somme d'une s\'erie enti\`ere.}
+\subsection{Continuit\'e.}
+
+
+\noi Dans cette section, nous allons \'etudier la continuit\'e d'un fonction de $\cee$ dans $\cee$. Nous utiliserons en particulier le fait que pour tout $n \in \nee$, l'application
+$$\begin{array}{lcl}
+\cee &\rightarrow &\cee \\
+z & \mapsto & z^n
+\end{array}$$
+est continue (ce qui se montre tr\`es facilement par r\'ecurrence). 
+
+
+\begin{prop}{\bf [Continuit\'e.]} Soit $\sum a_n z^n$ une s\'erie enti\`ere de rayon de convergence $R$. Sa somme $f$ est continue sur $D(0,R)$.
+\end{prop}
+
+\noi \proof Chaque fonction $z \mapsto a_n z^n$ est continue de $\cee$ dans $\cee$. D'apr\`es le proposition \ref{convnorm}, pour $r<R$, la s\'erie $\sum a_n z^n$ est uniform\'ement convergente sur $\overline{D(0,r)}$ donc sa somme $z \mapsto f(z)$ est continue sur $\overline{D(0,r)}$. Comme cela est vrai pour tout $r<R$, elle est continue sur $D(0,R)$.  $\Box$
+
+
+\noi Une cons\'equence de cette proposition est que la fonction somme d'une s\'erie enti\`ere admet toujours des d\'eveloppements limit\'es \`a tous les ordres sur son disque de convergence (ouvert).
+
+\begin{prop}{\bf [D\'eveloppement limit\'e.]} Soit $\sum a_n z^n$ une s\'erie enti\`ere de rayon de convergence $R$. Pour tout $N \in \nee$, sa somme $f$ admet un d\'eveloppement limit\'e \`a l'ordre $N$.
+\end{prop}
+
+\noi \proof Pour tout $z \in D(0,R)$, $f(z)= \ds \sum_{k=0}^N a_kz^k + \sum_{k=N+1}^{+\infty} a_kz^k$. Montrons que $$\rho_N(z)=\sum_{k=N+1}^{+\infty} a_kz^k=o(|z^N|).$$
+
+\noi Pour tout $z \in D(0,R)$, $\ds \frac{\rho_N(z)}{z^N}=z\ds \sum_{k=0}^{+\infty} a_{k+N+1} z^k$. La fonction $z \mapsto \sum_{k=0}^{+\infty} a_{k+N+1} z^k$ est continue sur $D(0,R)$ d'apr\`es la proposition pr\'ec\'edente donc $$\ds \lim_{z \rightarrow 0} \sum_{k=0}^{+\infty} a_{k+N+1} z^k = a_{N+1},$$
+et $\ds \lim_{z \rightarrow 0} \; \frac{\rho_N(z)}{z^N}=0$. $\Box$
+
+\subsection{S\'eries d\'eriv\'ee et primitive.}
+
+\noi Sur le disque de convergence ouvert d'une s\'erie enti\`ere, on peut d\'efinir deux s\'eries dites respectivement s\'erie d\'eriv\'ee et s\'erie  primitive de la s\'erie initiale qui ont le m\^eme rayon de convergence. Ces s\'eries sont celles que l'on obtient en d\'erivant, respectivement en int\'egrant  formellement sous le signe somme (la d\'erivabilit\'e des fonctions de $\cee$ dans $\cee$ ne fait pas partie du programme de ce cours). Nous verrons dans le cas des s\'eries enti\`eres \`a variables r\'eelles qu'il s'agit bien de la d\'eriv\'ee et de la primitive de la fonction somme, au sens o\`u on l'entend habituellement.
+
+\begin{prop}Soit $\sum a_n z^n$ une s\'erie enti\`ere de rayon de convergence $R$. La s\'erie enti\`ere $\sum n a_n z^{n-1}$  (resp. $\sum \frac{1}{n+1} a_n z^{n+1}$) appel\'ee \underline{s\'erie d\'eriv\'ee} (resp. \underline{s\'erie primitive}) admet $R$ pour rayon de convergence.
+\end{prop}
+
+\noi \proof Commen\c cons par la s\'erie d\'eriv\'ee. Soit $R_d$ son rayon de convergence et $z \in \cee$ tel que $|z|<R_d$. On a
+$$\forall n \in \nee \quad |a_n z^n| \leq n |a_n z^{n-1}||z|, $$ 
+puisque $\sum |n a_n z^{n-1}|$ converge, on en tire que $\sum a_n z^n$ converge et donc $R_d \leq R$. \\
+Soit $0<r<R$ et  $z \in \cee$ tel que $|z| \leq r$. On a
+$$\forall n \in \nee \quad n |a_n z^{n-1}| = n |a_n| r^{n} \frac{|z^{n-1}|}{r^{n-1}} \frac{1}{r}. $$
+Puisque $\ds \lim_{n \rightarrow +\infty} n \frac{|z^{n-1}|}{r^{n-1}} =0,$ 
+pour $n$ assez grand 
+$$\ds n |a_n z^{n-1}|  \leq  |a_n| r^{n} \frac{1}{r}, $$
+donc $\sum n a_n z^{n-1}$ converge et donc $R_d \geq r$. Finalement $R=R_d$.
+
+\noi Pour la s\'erie primitive, on conclut en remarquant que $\sum a_n z^n$ est la s\'erie d\'eriv\'ee de $\sum \frac{1}{n+1} a_n z^{n+1}$. Elles ont donc m\^eme rayon de convergence. $\Box$ \\
+
+\bigskip
+
+
+\noi Etudions plus pr\'ecis\'ement le cas o\`u des s\'eries enti\`eres \`a variables r\'eelles.
+
+\begin{prop} Soit $\sum a_n z^n$ une s\'erie enti\`ere de rayon de convergence $R>0$. On d\'efinit la fonction somme $f$ sur l'intervalle (de $\ree$) $]-R,+R[$ par
+$$x \mapsto \sum a_n x^n, \quad \forall x \in ]-R,+R[.$$
+Alors $f$ est de classe $C^{\infty}$ sur $]-R,+R[$ et pour tout $k \in \nee$,
+$$\forall x \in ]-R,+R[ \quad f^{(k)}(x)= \ds \sum_{n=k}^{+\infty} n(n-1) \hdots (n-k+1) a_n x^{n-k}.$$
+
+\end{prop}
+
+\noi \proof Commen\c cons par la d\'eriv\'ee premi\`ere de $f$. On sait
+que $\sum a_n x^n$ converge uniform\'ement sur $]-r, +r[$ pour tout
+$0<r<R$. 
+On sait d'apr\`es la proposition pr\'ec\'edente que $\sum n a_n x^{n-1}$  converge uniform\'ement sur $]-r, +r[$ pour tout
+$0<r<R$, d'apr\`es la proposition \ref{convnorm}. Puisque pour tout $n
+\geq 1$, $(a_nx^n)'= n a_n x^{n-1}$, le th\'eor\`eme de d\'erivation des
+s\'eries de fonctions nous assure que $f$ est d\'erivable sur $]-R, +R[$ et que 
+$$\forall x \in ]-R,+R[, \quad f'(x)=\sum n a_n x^{n-1}.$$  \hfill   $\Box$\\
+
+Puisque, pour $n \geq 1$,  chaque fonction $x \mapsto n a_n x^{n-1}$ est continue, $f'$ est continue sur  $]-R, +R[$ et donc $f$ est de classe $C^1$ sur  $]-R, +R[$.   \\
+
+\noi Finissons de d\'emontrer la proposition par r\'ecurence. Supposons que $f$ soit de classe $C^k$ et que 
+$$\forall x \in ]-R,+R[ \quad f^{(k)}(x)= \ds \sum_{n=k}^{+\infty} n(n-1) \hdots (n-k+1) a_n x^{n-k}.$$
+Alors, on peut appliquer le m\^eme raisonnement que pr\'ec\'edemment \`a
+$f^{(k)}$. On sait que sa s\'erie d\'eriv\'ee $\sum n(n-1) \hdots
+(n-k+1)(n-k) a_n x^{n-k-1}$ converge uniform\'ement sur $]-r, +r[$ pour
+tout $0<r<R$. Puisque pour tout $n \geq k$, $$(n(n-1) \hdots (n-k+1) a_n x^{n-k})'= n(n-1) \hdots (n-k+1)(n-k) a_n x^{n-k-1},$$ le th\'eor\`eme de d\'erivation des s\'eries de fonctions nous assure que $f$ est d\'erivable et qu'on a bien 
+$$\forall x \in ]-R,+R[ \quad\left( f^{(k)}\right)'(x)= \ds \sum_{n=k+1}^{+\infty} n(n-1) \hdots (n-k+1)(n-k) a_n x^{n-k-1}.$$
+La convergence \'etant uniforme, cette fonction est continue et donc $f$ est de classe $C^{k+1}$. Ceci est donc vrai pour tout $k \in \nee$. \hfill $\Box$ \\
+
+\bigskip
+
+
+\noi Notons le fait remarquable suivant. Si $\sum a_n x^n$ est une
+s\'erie enti\`ere de rayon de convergence non nul, alors
+n\'ecessairement, sa somme $f$ v\'erifie  
+\begin{center}
+\begin{tabular}{|l|}
+\hline \\ 
+$a_n = \ds \frac{f^{(n)}(0)}{n!} \quad \forall n \in \nee.$\\ \\
+
+\hline
+\end{tabular}
+\end{center}
+ 
+\section{D\'eveloppement en s\'erie enti\`ere.}
+
+\noi On conna\^{\i}t maintenant certaines propri\'et\'es de la fonction
+somme d'une s\'erie enti\`ere. A l'inverse, \'etant donn\'e une fonction
+de $\ree$ dans $\ree$, on se demande maintenant  si elle est la fonction
+somme d'une s\'erie enti\`ere. (Une fonction qui v\'erifie une telle
+propri\'et\'e est dite {\it analytique}).
+
+\subsection{D\'efinition.}
+
+\begin{fdefi}{\bf [Fonction d\'eveloppable en s\'erie enti\`ere.]} Soit
+  $f$ une fonction de $\ree$ dans $\ree$. On dit que $f$ est
+  d\'eveloppable en s\'erie enti\`ere (au voisinage de 0) s'il existe une s\'erie enti\`ere $\sum a_n x^n$ de rayon de convergence $R>0$, telle que
+$$\forall x \in ]-R, +R[ \quad f(x)=\sum a_n x^n$$
+\end{fdefi}
+
+\noi D'apr\`es ce que l'on a vu pr\'ec\'edemment, une condition n\'ecessaire pour que $f$ soit d\'eveloppable en s\'erie enti\`ere est qu'elle soit de classe $C^{\infty}$. Dans ce cas, on a aussi n\'ecessairement
+$$a_n = \ds \frac{f^{(n)(0)}}{n!} \quad \forall n \in \nee.$$
+
+\begin{fdefi}{\bf [S\'erie de Taylor.]} Soit $f$ une fonction de $\ree$
+  dans $\ree$ de classe $C^{^\infty}$ au voisinage de 0. On appelle \underline{s\'erie de Taylor} associ\'ee \`a $f$ la s\'erie enti\`ere d\'efinie par $\sum \ds \frac{f^{(n)}(0)}{n!} x^n $ (\'eventuellement de rayon de convergence nul).
+\end{fdefi}
+
+\noi Etant donn\'e une fonction de $\ree$ dans $\ree$de classe $C^{^\infty}$ au voisinage de 0, deux questions se posent.
+\begin{enumerate}
+\item Est-ce que sa s\'erie de Taylor converge?
+\item Si elle converge, est-ce  vers $f$?
+\end{enumerate}
+
+
+\begin{exemple} {\bf [Tr\`es classique, d\^u \`a Cauchy.]} Consid\'erons la fonction d\'efinie de $\ree$ dans $\ree$ par
+$$f(x) \; = \; \; \left\{ \begin{array}{cl}
+\ds \exp \left(- \frac{1}{t^2}\right), \quad & \mbox{si $x \neq 0$} \\ \\
+
+0 , \quad & \mbox{sinon.} 
+\end{array} \right .$$
+
+\noi Il est facile de v\'erifier par r\'ecurrence que $f$ est de classe $C^{\infty}$ et que $f^{(n)}(0)=0$ pour tout $n \in \nee$. Sa s\'erie de Taylor est donc identiquement nulle, de rayon de convergence infini mais $f$ est strictement positive partout sauf en $0$. Il n'existe donc pas d'intervalle $]-r,r[$, avec $r>0$ sur lequel $f$ et sa s\'erie de Taylor coincide. 
+\end{exemple}
+
+\noi Nous allons \'etablir une condition suffisante, facile \`a v\'erifier, pour qu'une fonction soit d\'eveloppable en s\'erie enti\`ere. Pour cela, rappelons la formule de Mac-Laurin \`a l'ordre $n$, pour une fonction $f$ de classe $C^{\infty}$ sur un intervalle $]-R,R[$, $R>0$. Pour tout $x \in ]-R,R[$, on a 
+$$f(x)=\ds \sum_{k=0}^n \frac{f^{(k)}(0)}{k!} x^k \; \; + \; \; \frac{x^{n+1}}{(n+1)!} f^{(n+1)}(\theta x), \quad \theta \in ]0,1[. $$    
+On en tire que
+$$\ds \left| f(x)- \sum_{k=0}^n \frac{f^{(k)}(0)}{k!} x^k \right| \leq \frac{|x|^{n+1}}{(n+1)!} M^{n+1}(x),$$
+o\`u $M^{n+1}(x)= \ds \sup_{t \in [0,x]} |f^{(n+1)}(t)|.$
+\noi Si l'on parvient \`a montrer que la suite de fonctions
+$$r_n: \; x \mapsto \frac{|x|^{n+1}}{(n+1)!} M^{n+1}(x)$$
+converge simplement vers $0$ sur un intervalle $]-r,r[$, avec $r>0$, alors $f$ est d\'eveloppable en s\'erie enti\`ere. Ce sera en particulier le cas s'il existe $M>0$ (ind\'ependant de $x$ et de $n$) tel que
+$$\forall n \in \nee \quad |f^{(n)}(x)| \leq M, \quad \forall x \in ]-r,r[.$$ 
+En effet, dans ce cas
+$$\forall x \in ]-r,r[ \quad |r_n(x)| \leq M \ds \frac{|x|^{n+1}}{(n+1)!} \; \ov{\rightarrow}_{n \rightarrow +\infty} 0.$$
+R\'esumons ceci dans la proposition suivante.
+\begin{prop} Soit $f$ une fonction de classe $C^{\infty}$ telle qu'il existe $M>0$ et $r>0$ tels que
+$$\forall n \in \nee \quad |f^{(n)}(x)| \leq M, \quad \forall x \in ]-r,r[.$$
+Alors $f$ est d\'eveloppable en s\'erie enti\`ere sur $]-r,r[$: $\forall x \in ]-r,r[ \quad f(x) =\sum \ds \frac{f^{n}(0)}{n!} x^n.$ \label{derborne}
+\end{prop}
+
+\subsection{Fonctions usuelles.}
+
+\noi Dans cette section nous allons \'etablir le d\'eveloppement en s\'erie enti\`ere de quelques fonctions usuelles. Ceux-ci sont \`a conna\^{\i}tre ``par c\oe ur'' et doivent pouvoir \^etre retrouv\'es sans difficult\'es. Tous les r\'esultats sont rassembl\'es dans le tableau suivant, $DSE$ signifiant D\'eveloppement en S\'erie Enti\`ere et $RC$ Rayon de Convergence.  \noi Nous allons d\'emontrer la validit\'e de ces d\'eveloppements en s\'erie enti\`ere pour chacune de ces fonctions, dans l'ordre d'apparition dans le tableau. \\    
+
+$\bullet \; f(x)=e^x:$  $f$ est de classe $C^{\infty}$ et pour tout $n \in \nee
+\; \; f^{(n)}(x)=e^x$.On a donc, quelque soit $r>0$,
+$$|f^{(n)}(x)| \leq e^r \quad \forall x \in ]-r,r[.$$
+D'apr\`es la proposition \ref{derborne}, $f$ est donc d\'eveloppable en s\'erie enti\`ere sur $]-r,r[$, et ceci pour tout $r>0$. C'est donc vrai sur $\ree$ tout entier. On a donc
+$$e^x = \ds \sum_{n \geq 0} \, \frac{f^{(n)}(0)}{n!}x^n =\sum_{n \geq 0} \, \frac{x^n}{n!} \quad x \in \ree.$$
+
+$\bullet \; f(x)=\sinh(x):$ pour $x \in \ree$, $f(x)=\ds \frac{e^x-e^{-x}}{2}$.On applique le r\'esultat sur la somme de deux s\'eries enti\`eres pour obtenir
+$$\sinh(x) \ds =\sum_{n \geq 0} \left( \frac{x^n}{n!}+(-1)^n \frac{x^n}{n!}  \right) \quad x \in \ree.$$ 
+
+$\bullet \; f(x)=\cosh(x):$ pour $x \in \ree$, $f(x)=\ds \frac{e^x+e^{-x}}{2}$. La d\'emonstration est la m\^eme que pour $\sinh$.
+
+
+$\bullet \; f(x)=\sin(x):$ calculons les d\'eriv\'ees successives de $f$. 
+$$\forall x \in \ree \quad f'(x)=\cos \, x, \quad f^{''}(x)=-\sin\,x, \quad f^{'''}(x)=-\cos\,x \hdots. $$
+On montre facilement par r\'ecurrence que
+$$\forall n \in \nee \quad \forall x \in \ree \quad \quad \left\{ 
+\begin{array}{lcl}
+f^{(2n)}(x) &=& (-1)^n \sin \, x \\ \\
+f^{(2n+1)}(x) &=& (-1)^n \cos \, x 
+\end{array}\right .$$
+On peut alors appliquer la proposition \ref{derborne}, puisque 
+$$\forall n \in \nee \quad \forall x \in \ree \quad \quad |f^{(n)}(x)| \leq 1,
+$$
+Par ailleurs, $\sin \, 0=0$, donc
+$$\forall x \in \ree \quad f(x) =\ds \sum_{n \geq 0} (-1)^n \frac{\cos \, 0}{(2n+1)!}x^{2n+1}.$$  
+
+$\bullet \; f(x)=\cos(x):$ d\'emonstration similaire \`a la pr\'ec\'edente. \\
+
+$\bullet \; f(x)=\ds \frac{1}{1-x}:$ on retrouve la s\'erie g\'eom\'etrique bien connue; le d\'eveloppement en s\'erie enti\`ere est valable sur $]-1,1[$. \\
+
+$\bullet \; f(x)=\ds \frac{1}{(1-x)^2}:$ on applique la proposition 10 directement \`a la s\'erie g\'eom\'etrique ($a_n=1, \; \; \forall n \in \nee$). \\
+
+$\bullet \; f(x)=\ds \frac{1}{(1-x)^p}:$ idem. \\
+
+$\bullet \; f(x)=\ds \log(1+x):$ on prend cette fois la primitive de $$x \mapsto \ds \frac{1}{1+x}=\ds \sum_{n \geq 0} (-1)^n x^n, \quad x \in ]-1,1[.$$
+
+
+$\bullet \; f(x)=\ds (1+x)^{\alpha}:$ remarquons que dans le cas o\`u
+$\alpha \in \nee$, $f$ est un polyn\^ome donc une s\'erie enti\`ere de
+rayon de convergence infini. Ce cas ne pr\'esente pas
+d'int\'er\^et. Etudions le cas o\`u $\alpha \in \ree$. La fonction $f$
+est d\'efinie sur $]-1, +\infty[$. Le rayon de convergence de son
+d\'eveloppement en s\'erie enti\`ere est donc au plus 1. Il existe
+diff\'erente fa\c con de trouver le d\'eveloppement en s\'erie
+enti\`ere de $f$. Nous utilisons ici la m\'ethode dite de l'\'equation 
+diff\'erentielle, qui est assez classique. On v\'erifie facilement que 
+$f$ est une solution de l'\'equation diff\'erentielle 
+$$\left\{ \begin{array}{l}
+(1+x)y(x)=\alpha y'(x), \quad x>-1 \\ \\
+
+y(0)=1 
+\end{array} \right .$$ 
+R\'eciproquement, on trouve comme solutions de l'\'equation diff\'erentielle
+$$(1+x)y(x)=\alpha y'(x), \quad x>-1$$
+des fonctions de la forme $x \mapsto \lambda(1+x)^{\alpha}$, o\`u
+$\lambda \in \ree$. La fonction $f$ est donc l'unique solution de cette
+\'equation diff\'erentielle qui prend la valeur 1 en 0. Cherchons alors
+une solution de cette \'equation sous la forme d'une s\'erie enti\`ere
+$$g(x)=\ds \sum_{n \in \nee} a_n x^n,$$
+de rayon de convergence $1>R>0$, telle que $g(0)=1$. On sait que pour tout $x \in ]-R,+R[$
+$$g'(x)=\ds \sum_{n \geq 1} n a_n x^{n-1}.$$ La s\'erie doit donc v\'erifier:
+$$(1+x)\ds \sum_{n \in \nee} a_n x^n=\ds \alpha\sum_{n \in \nee}n a_n x^n, $$
+ou encore
+$$\ds \sum_{n \geq 0} (n+1) a_{n+1} x^n+ \ds \sum_{n \geq 1} n a_{n} x^{n}=
+\alpha \sum_{n \in \nee} n a_{n} x^{n}.$$
+On obtient donc les relations suivantes:
+$$\left\{ \begin{array}{l}
+a_0=1 \\ \\
+
+a_{n+1}=\ds \frac{\alpha-n}{n+1} a_n.  \quad n \geq 0.
+\end{array} \right .$$ 
+On montre facilement par r\'ecurrence que la suite $(a_n)_{n \in \nee}$ d\'efinie par
+$$a_n= \ds \frac{\alpha (\alpha -1) \hdots (\alpha-n+1)}{n!}$$ 
+satisfait cette relation, et que le rayon de convergence de la  s\'erie
+enti\`ere associ\'ee \`a cette suite vaut 1. Par unicit\'e de la
+solution de l'\'equation diff\'erentielle, on obtient bien le
+d\'eveloppement de $f$ attendu.
+
+ 
+
+
+\begin{center}
+\begin{figure}
+\begin{tabular}{|c|c|c|}
+\hline
+ & &\\
+~~~~~~Fonction~~~~~~ & ~~~~~~~~~~$DSE$~~~~~~~~~~ & $RC$ \\
+ & &\\ 
+\hline
+\hline
+& &\\
+$\quad \quad e^x \quad \quad $ & \quad \quad \quad \quad $\ds \sum_{n \geq 0} \, \frac{x^n}{n!}$ \quad \quad \quad \quad & \quad \quad \quad $+\infty$ \quad \quad  \quad \\ 
+& & \\ 
+\hline 
+ & &\\
+$\sinh(x)$ & \quad \quad $\ds \sum_{n \geq 0} \, \frac{x^{2n+1}}{(2n+1)!}$ \quad \quad & \quad $+\infty$ \quad \\ 
+ & & \\
+\hline 
+ & &\\
+$\cosh(x)$ & \quad \quad $\ds \sum_{n \geq 0} \, \frac{x^{2n}}{(2n)!}$ \quad \quad & \quad $+\infty$ \quad \\ 
+ & &\\
+\hline 
+& & \\
+$\sin(x)$ & \quad \quad $\ds \sum_{n \geq 0} \, (-1)^n \frac{x^{2n+1}}{(2n+1)!}$ \quad \quad & \quad $+\infty$ \quad \\ 
+& &\\
+\hline 
+& &\\
+$\cos(x)$ & \quad \quad $\ds \sum_{n \geq 0} \, (-1)^n \frac{x^{2n}}{(2n)!}$ \quad \quad & \quad $+\infty$ \quad \\ 
+& &\\
+\hline 
+ & &\\
+$\ds \frac{1}{1-x}$ &$\quad \quad \ds \sum_{n \geq 0} \, x^n \quad \quad$ &$ \quad $1$ \quad$ \\ 
+& &\\
+\hline 
+& &\\
+$ \ds \frac{1}{(1-x)^2}$ &$\quad \quad \ds \sum_{n \geq 1} \, n x^{n-1} \quad \quad$ & $\quad $1$ \quad$ \\ 
+& &\\
+\hline 
+& &\\ 
+ $\ds \frac{1}{(1-x)^p}$ & $\quad \quad \ds \sum_{n \geq p-1} \, {\rm C}^{p-1}_n x^{n-p+1} \quad \quad$ & $\quad $1$ \quad$ \\ 
+& &\\
+\hline 
+& &\\
+$ \ds \log(1+x)$ & $\quad \quad \ds \sum_{n \geq 1} \, (-1)^{n-1} \frac{x^n}{n} \quad \quad$ & $\quad $1$ \quad$ \\ 
+& & \\
+\hline 
+& &\\
+$ \ds (1+x)^{\alpha}$ & $\quad \quad \ds \sum_{n \geq 0} \,  \frac{\alpha (\alpha -1)\hdots (\alpha-n+1)}{n!}x^n \quad \quad$ & $\quad $1$ \quad$ \\ 
+& &\\
+\hline
+\end{tabular}
+\caption{D\'eveloppement en s\'erie enti\`ere de quelques fonctions usuelles.}
+\end{figure}
+\end{center}
+
+
+\begin{exemple} Nous allons utiliser le tableau de d\'eveloppement en s\'erie enti\`ere des fonctions usuelles pour obtenir le DSE des fonctions
+$$x \mapsto \ds \frac{1}{\sqrt{1-x^2}}.$$
+On utilise le DSE de la fonction $x \mapsto (1+x)^{\alpha}$ pour $\alpha= -\ds \frac{1}{2}$. On obtient
+$$\forall x \in ]-1,1[ \quad \ds \frac{1}{\sqrt{1-x}}= \ds \sum_{n \geq 0} -\frac{1}{2} \left(- \frac{1}{2}-1  \right) \hdots \left(- \frac{1}{2}-n+1  \right) \, \frac{(-1)^n x^n}{n!}.$$
+On a
+$$\begin{array}{ll}
+\forall n \in \nee \quad \ds -\frac{1}{2} &\ds \left(- \frac{1}{2}-1  \right) \hdots \left(- \frac{1}{2}-n+1  \right) \ds = - \frac{1}{2} \left( \frac{-1-2}{2} \right) \hdots \left( \frac{-1-2n+2}{2} \right) \\ \\
+
+& = (-1)^n \ds \left( \frac{1}{2} \right)^n 3.5.\hdots.(2n-3)(2n-1) \\ \\
+
+& =  (-1)^n \ds \left( \frac{1}{2} \right)^n \frac{(2n)!}{2.4. \hdots .(2n)} \\ \\
+
+& = (-1)^n \ds \left( \frac{1}{2} \right)^n \left( \frac{1}{2} \right)^n \frac{(2n)!}{n!}. \\
+\end{array}$$
+On en d\'eduit
+$$\forall x \in ]-1,1[ \quad \ds \frac{1}{\sqrt{1-x}} \; = \; \ds \sum_{n \geq 0} \frac{1}{4^n} \, C^n_{2n} \, x^n, $$
+et donc
+$$\forall x \in ]-1,1[ \quad \ds \frac{1}{\sqrt{1-x^2}} \; = \; \ds \sum_{n \geq 0} \frac{1}{4^n} \, C^n_{2n} \, x^{2n}.$$
+
+\noi En  int\'egrant cette  s\'erie enti\`ere, on obtient encore
+$$\forall x \in ]-1,1[ \quad  \arcsin \, x \; = \; \ds \sum_{n \geq 0} \frac{1}{4^n} \,  C^n_{2n} \, \frac{ x^{2n+1}}{2n+1}.$$ 
+\end{exemple}
+
+
+
+
+
+\end{document}

@@ -1,0 +1,11 @@
+%% On connait t1 qui est la x-coordonnée de r1*Q, ainsi que k tel que Q=kP.
+En calculant k*t1, on obtient la x-coordonnée de r1*k*Q=r1*P, c'est à dire s1.
+De même, à partir de t2 on obtient s2.
+On peut donc calculer r3, puis s3 et t3 à l'aide de l'algorithme EC_DRBG, et ainsi de suite on détermine toute la suite pseudo-aléatoire t(i) jusqu'ou l'on veut.%%
+
+s:=k*t[2];
+for i in [3..110]
+r:= ElementToSequence(s*P)[1];
+s:= ElementToSequence(r*P)[1];
+t[3]:= ElementToSequence(r*Q)[1];
+end for

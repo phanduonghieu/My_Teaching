@@ -1,0 +1,890 @@
+<html>
+<head>
+<title>The NetHack 3.0 Spoilers, revision 7.00</title>
+</head>
+<body>
+<img align=right src="pictures/character.gif" alt="Hooded Character">
+<h1><a name = "The Character">The Character</a></h1>
+	<ul>
+	<li><a href = "index.html#Contents">Back to the Table of Contents</a>
+	<li><a href = "commonalities.html#Commonalities and Generalities">Previous Chapter (Commonalities and Generalities)</a>
+	<li><a href = "beasts.html#The Beasts">Next Chapter (The Beasts)</a>
+	<li><a href = "#Alignment">Alignment</a>
+	<li><a href = "#Carrying Capacity">Carrying Capacity</a>
+	<li><a href = "#Character Classes">Character Classes</a>
+	<li><a href = "#Character Stats">Character Stats</a>
+	<li><a href = "#Score">Score</a>
+	<li><a href = "#Status Line">Status Line</a>
+	</ul>
+<hr>
+<h2><a name = "Alignment">Alignment.</a></h2>
+Every character and monster in NetHack has an alignment. Even some objects
+(specifically artifacts, or named weapons) have alignments. Describing
+exactly what alignment is and what it entails is tricky, however. Expressed
+simply, alignment is what side you've aligned yourself with - good, evil, or
+neither. What is considered "good" and "evil" in NetHack is very much the
+traditional medieval picture of good and evil. Thus, a brief description of
+the three alignments and the behavior expected from a character of that
+alignment follows:
+<p>
+<h4>Chaotic</h4>
+A chaotic character has basically aligned him/herself with the side
+of evil. He/she likes doing things that would normally be considered "bad"
+just for the joy of it. Chaotics tend to have the attitude of "looking out
+for number one." A chaotic character will probably kill anything that walks,
+just for fun, and will tend to rob shops as a principle.
+<p>
+<h4>Neutral</h4>
+Neutrality tends to be a refusal to take sides. The attitude of a
+neutral is basically "live and let live." A character who is neutral
+probably won't kill creatures that aren't bothering it, but won't have any
+qualms about killing those that do. A neutral character won't really care
+about robbing from shops, as long as it will benefit him/her.
+<p>
+<h4>Lawful</h4>
+A lawful character has aligned him/herself with the side of good.
+He/she will tend to follow societal rules, even if it won't benefit him/her.
+A lawful character will have the attitude that "there is a higher good."
+Lawful characters usually will try to befriend other creatures, but may
+attempt to hunt down and kill those creatures that are by their very nature
+"evil." (Chaotic monsters especially would be considered to be "evil" by a
+lawful type.) A lawful character would never even think of robbing a shop.
+<p>
+Now, here's how alignment works in NetHack: there is a number associated
+with your alignment, which will determine if you are "stridently aligned,"
+etc. This number is increased for every action you perform which is in
+keeping with your alignment, and decreased for every action you perform which
+would be against your alignment. Thus, if a lawful character were to rob a
+shop or kill a lawful creature, this alignment would be decreased. If a
+chaotic character, on the other hand, were to do the very same thing, the
+number would be increased.
+<p>
+<hr>
+<h2><a name = "Carrying Capacity">Carrying Capacity.</a></h2>
+In order to compute the carrying capacity of a character, you need to know
+three things: the character's strength, level, and if either leg is wounded.
+Strength is divided into two parts, and is shown as str/nn. Str ranges from
+1 to 18 (and can jump to 25 with gauntlets of power), and nn ranges from 01
+to ** (** is used since 100 won't fit in the two digit space).
+<p>
+There are two different methods for computing your carrying capacity,
+depending on how your game of NetHack was originally compiled. On most
+systems, NetHack is compiled with the HARD option set to on. If that is the
+case on your system, use Method 1 for computing your carrying capacity. If
+your system has HARD set to off, use Method 2 for computing your carrying
+capacity.
+<p>
+In either case, how strength affects carrying capacity varies depending upon
+the strength. The character's level is always multiplied by five and added
+into the carrying capacity (although in Method 1, you only can count the
+first 16 levels for this), and finally, for each wounded leg (either the
+left, right, or both can be wounded) you have to subtract ten from the
+carrying capacity. Thus, the formulae for figuring out your carrying
+capacity are as follows:
+<p>
+Method 1:
+<font size=2>
+<pre>
+---------------------------------------------------------------
+| Strength | Capacity                                         |
+|-------------------------------------------------------------|
+| 1-18     | 5*level + 5*str - 10*(wounded legs)              |
+| 18/01-25 | 5*level(up to level 16) + 40 - 10*(wounded legs) |
+---------------------------------------------------------------
+</pre>
+</font>
+Method 2:
+<font size=2>
+<pre>
+----------------------------------------------------------------
+| Strength    | Capacity                                       |
+|--------------------------------------------------------------|
+| 1-18        | 5*level + 5*str - 10*(wounded legs)            |
+| 18/01-18/50 | 5*level + 90 + nn - 10*(wounded legs)          |
+| 18/51-18/75 | 5*level + 140 + 2*(nn-50) - 10*(wounded legs)  |
+| 18/76-18/90 | 5*level + 190 + 3*(nn-75) - 10*(wounded legs)  |
+| 18/91-18/95 | 5*level + 235 + 5*(nn-90) - 10*(wounded legs)  |
+| 18/96-18/99 | 5*level + 260 + 10*(nn-95) - 10*(wounded legs) |
+| 18/**       | 5*level + 410 - 10*(wounded legs)              |
+| 25          | 5*level + 380 - 10*(wounded legs)              |
+----------------------------------------------------------------
+</pre>
+</font>
+Interestingly enough, with Method 2, a strength of 25 doesn't allow as much
+of a carrying capacity as 18/** does.
+<p>
+In either case, when you are levitating, your carrying capacity is
+automatically at maximum.
+<p>
+<hr>
+<h2><a name = "Character Classes">Character Classes.</a></h2>
+	<ul>
+	<li><a href = "#CLA">The Archeologist</a>
+	<li><a href = "#CLB">The Barbarian</a>
+	<li><a href = "#CLC">The Caveman</a>
+	<li><a href = "#CLE">The Elf</a>
+	<li><a href = "#CLH">The Healer</a>
+	<li><a href = "#CLK">The Knight</a>
+	<li><a href = "#CLP">The Priest</a>
+	<li><a href = "#CLR">The Rogue</a>
+	<li><a href = "#CLS">The Samurai</a>
+	<li><a href = "#CLT">The Tourist</a>
+	<li><a href = "#CLV">The Valkyrie</a>
+	<li><a href = "#CLW">The Wizard</a>
+	</ul>
+<h4><a name = "CLA">The Archeologist</a></h4>
+<font size=2>
+<pre>
+---------------------------------------------------
+| Starting equipment:                             |
+| 1 uncursed or blessed +2 bull whip              |
+| 1 uncursed of blessed +0 leather armor          |
+| 1 uncursed or blessed +0 fedora                 |
+| 3 uncursed food rations                         |
+| 1 uncursed or blessed +(random) pick axe        |
+| 1 uncursed or blessed tinning kit               |
+| 1 uncursed sack                                 |
+| 10% chance of 1 uncursed tin opener - otherwise |
+| 25% chance of 1 uncursed lamp - otherwise       |
+| 10% chance of 1 uncursed magic marker           |
+|-------------------------------------------------|
+| Level | Title        | Intrinsics               |
+|-------------------------------------------------|
+| 1     | Digger       | speed, stealth           |
+| 2     | Digger       |                          |
+| 3-5   | Field Worker |                          |
+| 6-9   | Investigator |                          |
+| 10    | Exhumer      | searching                |
+| 11-13 | Exhumer      |                          |
+| 14-17 | Excavator    |                          |
+| 18-21 | Spelunker    |                          |
+| 22-25 | Speleologist |                          |
+| 26-29 | Collector    |                          |
+| 30    | Curator      |                          |
+---------------------------------------------------
+</pre>
+</font>
+<i>Alignment</i>: Lawful
+<p>
+The archeologist in NetHack is basically an Indiana Jones clone. The
+clothing is the same, the abilities are the same, and to all intents and
+purposes, the goals are the same: survive, explore, and bring back lots of
+exotic treasures!
+<p>
+The archeologist starts with the innate ability to identify any gem.
+<p>
+<h4><a name = "CLB">The Barbarian</a></h4>
+<font size=2>
+<pre>
+---------------------------------------------
+| Starting Equipment:                       |
+| 1 uncursed or blessed +0 two-handed sword |
+| 1 uncursed or blessed +0 axe              |
+| 1 uncursed or blessed +0 ring mail        |
+| 1 uncursed food ration                    |
+| 17% chance of 1 uncursed lamp             |
+|-------------------------------------------|
+| Level | Title        | Intrinsics         |
+|-------------------------------------------|
+| 1     | Plunderer    | poison resistance  |
+| 2     | Plunderer    |                    |
+| 3-5   | Pillager     |                    |
+| 6     | Bandit       |                    |
+| 7     | Bandit       | speed              |
+| 8-9   | Bandit       |                    |
+| 10-13 | Brigand      |                    |
+| 14    | Raider       |                    |
+| 15    | Raider       | searching          |
+| 16-17 | Raider       |                    |
+| 18-21 | Reaver       |                    |
+| 22-25 | Slayer       |                    |
+| 26-29 | Chieftain    |                    |
+| 30    | Conqueror    |                    |
+---------------------------------------------
+</pre>
+</font>
+<i>Alignment</i>: Chaotic
+<p>
+Conan was, is, and always will be the classic example of a barbarian. Good
+wine, good food, good money, and good women are what a barbarian considers to
+be the most important aspects of life, and they will do almost anything in
+their pursuit of these things, including delving deep into the dungeons of
+NetHack.
+<p>
+<h4><a name = "CLC">The Caveman</a></h4>
+<font size=2>
+<pre>
+------------------------------------------
+| Starting Equipment:                    |
+| 1 uncursed or blessed +1 club          |
+| 1 uncursed or blessed +1 bow           |
+| 13-42 uncursed or blessed +0 arrows    |
+| 1 uncursed or blessed +0 leather armor |
+|----------------------------------------|
+| Level | Title        | Intrinsics      |
+|----------------------------------------|
+| 1-2   | Troglodyte   |                 |
+| 3-5   | Aborigine    |                 |
+| 6     | Wanderer     |                 |
+| 7     | Wanderer     | speed           |
+| 8-9   | Wanderer     |                 |
+| 10-13 | Vagrant      |                 |
+| 14    | Wayfarer     |                 |
+| 15    | Wayfarer     | warning         |
+| 16-17 | Wayfarer     |                 |
+| 18-21 | Roamer       |                 |
+| 22-25 | Nomad        |                 |
+| 26-29 | Rover        |                 |
+| 30    | Pioneer      |                 |
+------------------------------------------
+</pre>
+</font>
+<i>Alignment</i>: Lawful
+<p>
+"You Jane, Me Stupid." That about sums up the eloquent vocabulary, stunning
+personality, and puissant brain-power of a caveman.
+<p>
+<h4><a name = "CLE">The Elf</a></h4>
+<font size=2>
+<pre>
+----------------------------------------------------
+| Starting Equipment:                              |
+| 1 uncursed or blessed +0 elven short sword       |
+| 1 uncursed or blessed +0 elven bow               |
+| 16-35 uncursed or blessed +0 elven arrows        |
+| 50% chance of 1 uncursed or blessed +0 mithril   |
+|   otherwise 1 uncursed or blessed +0 elven cloak |
+| 2 uncursed lembas wafers                         |
+| 20% chance of 1 uncursed blindfold - otherwise   |
+| 17% chance of 1 uncursed lamp                    |
+|--------------------------------------------------|
+| Level | Title        | Intrinsics                |
+|--------------------------------------------------|
+| 1     | Edhel        | searching, see invis.     |
+|       |              | sleep res., speed         |
+| 2-5   | Edhel        |                           |
+| 6-9   | Ohtar        |                           |
+| 10-13 | Kano         |                           |
+| 14-17 | Arandur      |                           |
+| 18-21 | Hir          |                           |
+| 22-25 | Aredhel      |                           |
+| 26-29 | Ernil        |                           |
+| 30    | Elentar      |                           |
+----------------------------------------------------
+</pre>
+</font>
+<i>Alignment</i>: Lawful
+<p>
+Elves are hardy folk of humanoid stock. NetHack elves are fashioned after
+Tolkien's elves, and as such are tall, thin, and light of foot. Elves have
+excellent vision, and thus are more likely to notice things like secret
+doors.
+<p>
+<h4><a name = "CLH">The Healer</a></h4>
+<font size=2>
+<pre>
+---------------------------------------------------
+| Starting Equipment:                             |
+| 1 uncursed or blessed +0 scalpel                |
+| 1 uncursed or blessed +1 pair of leather gloves |
+| 1 uncursed stethoscope                          |
+| 4 uncursed or blessed potions of healing        |
+| 4 uncursed or blessed potions of extra healing  |
+| 1 uncursed or blessed wand of sleep             |
+| 1 blessed spellbook of healing                  |
+| 1 blessed spellbook of extra healing            |
+| 5 uncursed apples                               |
+| 4% chance of 1 uncursed lamp                    |
+|-------------------------------------------------|
+| Level | Title         | Intrinsics              |
+|-------------------------------------------------|
+| 1-2   | PreMed        | poison resistance       |
+| 3-5   | Med Student   |                         |
+| 6-9   | Medic         |                         |
+| 10-13 | Intern        |                         |
+| 14    | Doctor        |                         |
+| 15    | Doctor        | warning                 |
+| 16-17 | Doctor        |                         |
+| 18-21 | Physician     |                         |
+| 22-25 | Specialist    |                         |
+| 26-29 | Surgeon       |                         |
+| 30    | Chief Surgeon |                         |
+---------------------------------------------------
+</pre>
+</font>
+<i>Alignment</i>: Lawful
+<p>
+The healer has dedicated his life to medicine and have the capability to
+restore hit points through their spells. Healers are not trained in the
+skills of fighting, but when in need, healers can turn their sharpened
+scalpel against a foe.
+<p>
+<h4><a name = "CLK">The Knight</a></h4>
+<font size=2>
+<pre>
+---------------------------------------------------
+| Starting Equipment:                             |
+| 1 uncursed or blessed +0 long sword             |
+| 1 uncursed or blessed +2 spear                  |
+| 1 uncursed or blessed +1 ring mail              |
+| 1 uncursed or blessed +0 helmet                 |
+| 1 uncursed or blessed +0 small shield           |
+| 1 uncursed or blessed +0 pair of leather gloves |
+|-------------------------------------------------|
+| Level | Title        | Intrinsics               |
+|-------------------------------------------------|
+| 1-2   | Gallant      |                          |
+| 3-5   | Esquire      |                          |
+| 6     | Bachelor     |                          |
+| 7     | Bachelor     | speed                    |
+| 8-9   | Bachelor     |                          |
+| 10-13 | Sergeant     |                          |
+| 14-17 | Knight       |                          |
+| 18-21 | Banneret     |                          |
+| 22-25 | Chevalier    |                          |
+| 26-29 | Seignieur    |                          |
+| 30    | Paladin      |                          |
+---------------------------------------------------
+</pre>
+</font>
+<i>Alignment</i>: Lawful
+<p>
+The knight is considered by many to be one of the hardest NetHack characters
+to play. The knight does not start with exceptional items, does not gain
+much as he goes along, and is constrained by many more rules than normal
+characters, because of the code of chivalry that a knight must follow.
+<p>
+<h4><a name = "CLP">The Priest</a></h4>
+<font size=2>
+<pre>
+-----------------------------------------------------
+| Starting Equipment:                               |
+| 1 blessed +1 mace                                 |
+| 1 uncursed or blessed +0 chain mail               |
+| 1 uncursed or blessed +0 small shield             |
+| 4 potions of holy water                           |
+| 1 uncursed clove of garlic                        |
+| 2 uncursed or blessed random spellbooks *         |
+| 10% chance of 1 uncursed magic marker - otherwise |
+| 10% chance of 1 uncursed lamp                     |
+|---------------------------------------------------|
+| Level | Title        | Intrinsics                 |
+|---------------------------------------------------|
+| 1-2   | Aspirant     |                            |
+| 3-5   | Acolyte      |                            |
+| 6     | Adept        |                            |
+| 7     | Adept        | warning                    |
+| 8-9   | Adept        |                            |
+| 10-13 | Priest       |                            |
+| 14-17 | Curate       |                            |
+| 18-19 | Canon        |                            |
+| 20    | Canon        | fire resistance            |
+| 21    | Canon        |                            |
+| 22-25 | Lama         |                            |
+| 26-29 | Patriarch    |                            |
+| 30    | High Priest  |                            |
+-----------------------------------------------------
+</pre>
+</font>
+<i>Alignment</i>: Neutral
+<p>
+The priest is a cleric who has set him/herself apart for service to his/her
+deity. Priests begin the game blessed with the ability to immediately
+determine whether items are cursed, uncursed, or blessed. Also, since many
+orders have injunctions against the shedding of blood, priests are trained in
+kicking instead, and get bonuses when doing so.
+<p>
+<h4><a name = "CLR">The Rogue</a></h4>
+<font size=2>
+<pre>
+------------------------------------------
+| Starting Equipment:                    |
+| 1 uncursed or blessed +0 short sword   |
+| 6-15 uncursed +0 daggers               |
+| 1 uncursed or blessed +1 leather armor |
+| 1 uncursed potion of sickness          |
+| 1 uncursed lock pick (9 charges)       |
+| 1 uncursed sack                        |
+| 20% chance of 1 uncursed blindfold     |
+|----------------------------------------|
+| Level | Title        | Intrinsics      |
+|----------------------------------------|
+| 1     | Footpad      | stealth         |
+| 2     | Footpad      |                 |
+| 3-5   | Cutpurse     |                 |
+| 6-9   | Rogue        |                 |
+| 10    | Pilferer     | searching       |
+| 11-13 | Pilferer     |                 |
+| 14-17 | Robber       |                 |
+| 18-21 | Burglar      |                 |
+| 22-25 | Filcher      |                 |
+| 26-29 | Magsman      |                 |
+| 30    | Thief        |                 |
+------------------------------------------
+</pre>
+</font>
+<i>Alignment</i>: Chaotic
+<p>
+The rogue is an outlaw, a bandit who makes his living off of the misery of
+others. Killing, maiming, and despoiling passing strangers gives a rogue
+great glee.
+<p>
+<h4><a name = "CLS">The Samurai</a></h4>
+<font size=2>
+<pre>
+----------------------------------------------------
+| Starting Equipment:                              |
+| 1 uncursed or blessed +0 katana (long sword)     |
+| 1 uncursed or blessed +0 wakizashi (short sword) |
+| 9 uncursed or blessed shurikens (throwing stars) |
+| 1 uncursed or blessed +0 splint mail             |
+| 3 uncursed or blessed fortune cookies            |
+| 20% chance of 1 uncursed blindfold               |
+|--------------------------------------------------|
+| Level | Title        | Intrinsics                |
+|--------------------------------------------------|
+| 1     | Chigo        | speed                     |
+| 2     | Chigo        |                           |
+| 3-5   | Bushi        |                           |
+| 6-13  | Genin        |                           |
+| 14    | Chunin       |                           |
+| 15    | Chunin       | stealth                   |
+| 16-21 | Chunin       |                           |
+| 22-30 | Jonin        |                           |
+----------------------------------------------------
+</pre>
+</font>
+<i>Alignment</i>: Lawful
+<p>
+The samurai is an ancient order of Japanese warrior, the oriental equivalent
+of a european knight. The samurai follows the code of bushido, much like the
+knight follows the code of chivalry.
+<p>
+Samurai get bonuses when kicking due to their martial arts training.
+<p>
+<h4><a name = "CLT">The Tourist</a></h4>
+<font size=2>
+<pre>
+----------------------------------------------------
+| Starting Equipment:                              |
+| 21-40 uncursed or blessed +2 darts               |
+| 10 uncursed random food items                    |
+| 2 uncursed or blessed potions of extra healing   |
+| 4 uncursed or blessed scrolls of magic mapping   |
+| 1 uncursed expensive camera                      |
+| 1 uncursed or blessed +0 hawaiian shirt          |
+| 1 uncursed credit card                           |
+| 4% chance of 1 uncursed tin opener - otherwise   |
+| 4% chance of 1 uncursed magic marker - otherwise |
+| 4% chance of 1 uncursed leash                    |
+|--------------------------------------------------|
+| Level | Title        | Intrinsics                |
+|--------------------------------------------------|
+| 1-2   | Rambler      |                           |
+| 3-5   | Sightseer    |                           |
+| 6-9   | Excursionist |                           |
+| 10    | Peregrinator | searching                 |
+| 11-13 | Peregrinator |                           |
+| 14-17 | Traveler     |                           |
+| 18-19 | Journeyer    |                           |
+| 20-21 | Journeyer    | poison resistance         |
+| 22-25 | Voyager      |                           |
+| 26-29 | Explorer     |                           |
+| 30    | Adventurer   |                           |
+----------------------------------------------------
+</pre>
+</font>
+<i>Alignment</i>: Neutral
+<p>
+"Oh Wanda! Take a look at that beautiful lake! (<i>CLICK</i>)"  Tourists are
+just what they sound like - loud, hungry, overweight people carrying cameras
+and wearing ugly clothing who have no business being where they are. As
+adventurers, it must be said that playing a tourist is truly a challenge.
+<p>
+<h4><a name = "CLW">The Valkyrie</a></h4>
+<font size=2>
+<pre>
+----------------------------------------------
+| Starting Equipment:                        |
+| 1 uncursed or blessed +1 long sword        |
+| 1 uncursed or blessed +0 dagger            |
+| 1 uncursed or blessed +3 small shield      |
+| 1 uncursed food ration                     |
+| 17% chance of 1 uncursed lamp              |
+|--------------------------------------------|
+| Level | Title         | Intrinsics         |
+|--------------------------------------------|
+| 1     | Stripling     | stealth, cold res. |
+| 2     | Stripling     |                    |
+| 3-5   | Skirmisher    |                    |
+| 6     | Fighter       |                    |
+| 7     | Fighter       | speed              |
+| 8-9   | Fighter       |                    |
+| 10-13 | Woman-at-arms |                    |
+| 14-17 | Warrior       |                    |
+| 18-21 | Swashbuckler  |                    |
+| 22-25 | Heroine       |                    |
+| 26-29 | Champion      |                    |
+| 30    | Lady          |                    |
+----------------------------------------------
+</pre>
+</font>
+<i>Alignment</i>: Chaotic
+<p>
+These women warriors out of norse mythology are among the fiercest fighters
+known. This, of course, is because their main mission in life is to fight
+glorious battles and then escort the fallen warriors to the halls of
+Valhalla.
+<p>
+<h4><a name = "CLW">The Wizard</a></h4>
+<font size=2>
+<pre>
+------------------------------------------------------
+| Starting Equipment:                                |
+| 1 blessed +1 athame                                |
+| 1 uncursed or blessed +0 cloak of magic resistance |
+| 1 uncursed or blessed random wand *                |
+| 2 uncursed or blessed random rings *               |
+| 3 uncursed or blessed random potions *             |
+| 3 uncursed or blessed random scrolls *             |
+| 1 uncursed or blessed random spellbook *           |
+| 20% chance of 1 uncursed magic marker              |
+| 20% chance of 1 uncursed blindfold                 |
+|----------------------------------------------------|
+| Level | Title        | Intrinsics                  |
+|----------------------------------------------------|
+| 1-2   | Evoker       |                             |
+| 3-5   | Conjurer     |                             |
+| 6-9   | Thaumaturge  |                             |
+| 10-13 | Magician     |                             |
+| 14    | Enchanter    |                             |
+| 15    | Enchanter    | warning                     |
+| 16    | Enchanter    |                             |
+| 17    | Enchanter    | teleport control            |
+| 18-21 | Sorcerer     |                             |
+| 22-25 | Necromancer  |                             |
+| 26-29 | Wizard       |                             |
+| 30    | Mage         |                             |
+------------------------------------------------------
+</pre>
+</font>
+<i>Alignment</i>: Neutral
+<p>
+Wizards are considered by many to be a difficult character to play, because
+they are very poor fighters when they start. However, with a little bit of
+luck, a wizard can end up being one of the most powerful characters in the
+game.
+<p>
+* There some are limitations on the generation of random magic items. These
+are delineated as follows:
+<ul>
+<li>No "useless" items will be generated. The following items are considered
+(by the game) to be useless items:
+<dl>
+<dd>potion of hallucination
+<dd>scroll of amnesia
+<dd>scroll of fire
+<dd>ring of aggravate monster
+<dd>ring of hunger
+<dd>wand of nothing
+</dl>
+<li>No ring of levitation will be generated.
+<li>It is impossible to begin the game with both polymorph and polymorph
+control. In other words, if your character has a ring, wand, or spellbook of
+polymorph, he/she will not have a ring of polymorph control, and vice-versa.
+<li>Two of the same ring will not be generated.
+</ul>
+<hr>
+<h2><a name = "Character Stats">Character Stats.</a></h2>
+The following is information about each of the major character stats. They
+are listed in the order in which they appear on the status line - not in
+alphabetical order. All stats can be increased by quaffing potions of gain
+ability.
+	<ul>
+	<li><a href = "#St">Strength</a>
+	<li><a href = "#Dx">Dexterity</a>
+	<li><a href = "#Co">Constitution</a>
+	<li><a href = "#In">Intelligence</a>
+	<li><a href = "#Wi">Wisdom</a>
+	<li><a href = "#Ch">Charisma</a>
+	</ul>
+<p>
+<h4><a name = "St">Strength</a>(St):</h4>
+<font size=2>
+<pre>
+----------------------
+|St.        |Hit|Dam |
+|--------------------|
+|01-05      |-2 | -1 |
+|06-07      |-1 |  0 |
+|08-15      | 0 |  0 |
+|16         | 0 | +1 |
+|17         |+1 | +1 |
+|18         |+1 | +2 |
+|18/01-18/50|+1 | +3 |
+|18/51-18/75|+2 | +3 |
+|18/76-18/90|+2 | +4 |
+|18/91-18/99|+2 | +5 |
+|18/**-25   |+3 | +6 |
+----------------------
+</pre>
+</font>
+Strength affects various aspects of combat in NetHack (see the
+<a href = "game.html#Hit Probability">Hit Probability</a> and
+<a href = "game.html#Damage">Damage</a> sections for details on how these bonuses
+work). Additionally, strength affects your carrying capacity (see
+<a href = "#Carrying Capacity">
+Carrying Capacity</a> for more details). Also, the distance you
+can throw objects, your chances of bashing down a door or kicking open
+a lock, and your chances of opening a stuck door (among other things)
+are affected by your strength. It is possible to increase strength by
+eating royal jelly, giant corpses, or wearing gauntlets of power.
+<p>
+<h4><a name = "Dx">Dexterity</a>(Dx):</h4>
+<font size=2>
+<pre>
+--------------------
+|Dx.   | Mle | Msl |
+|------------------|
+|01-03 |  -3 |  -3 |
+|04-05 |  -2 |  -2 |
+|06-07 |  -1 |  -1 |
+|08-14 |   0 |   0 |
+|15    |  +1 |   0 |
+|16    |  +2 |  +1 |
+|17    |  +3 |  +2 |
+|*     |   * |   * |
+|25    | +11 | +10 |
+--------------------
+</pre>
+</font>
+Your dexterity is your ability to dodge, your agility,
+and your manual dexterity, all rolled into one.
+Dexterity affects how likely you are to hit (see
+<a href = "game.html#Hit Probability">Hit Probability</a>
+for more information). Note that on the
+table to the right, to hit bonuses are different for
+melee than they are for missile weapons. In other
+words, if you are fighting hand to hand, you receive a
+different bonus that if you are using a bow, sling,
+etc.) Dexterity also affects how well you can use a
+harp. To increase your dexterity, wear gauntlets of
+dexterity.
+<p>
+* Each bonus continues to increase by one as the stat increases by one,
+up to 25, which is the maximum the stat can reach.
+<p>
+<h4><a name = "Co">Constitution</a>(Co):</h4>
+<font size=2>
+<pre>
+----------------
+|Co.       |HP+|
+|--------------|
+|3         |-2 |
+|4-6       |-1 |
+|7-14      | 0 |
+|15-16     |+1 |
+|17        |+2 |
+|18        |+3 |
+----------------
+</pre>
+</font>
+Constitution is a measure of how healthy you are.
+Constitution affects how quickly your character heals, but
+the major benefit of constitution is extra hit points as
+each level is gained. When a character gains a higher
+experience level, the character's current and maximum hit
+points are raised by a random amount. This random amount
+is modified by a bonus which is determined by the
+constitution of the character (see the table above).
+<p>
+<h4><a name = "In">Intelligence</a>(In):</h4>
+<p>
+Intelligence plays an important part in determining if you will be able to
+memorize a spell by reading a spellbook. It also is factored into your
+chances of casting any given spell that you have memorized (see
+<a href = "game.html#Magic">Magic</a> for
+more details on both of these). Finally, intelligence determines how often
+your power will recharge (wisdom determined how many points recharge each
+time). Your intelligence can also be increased by wearing a helm of
+brilliance.
+<p>
+<h4><a name = "Wi">Wisdom</a>(Wi):</h4>
+<p>
+Wisdom is taken into account when you pray to your god. It also affects how
+many energy points you will gain when you go up an experience level, and how
+many power points you will recharge each time you recharge (intelligence
+affects how often they recharge). Wisdom can be increased by wearing a helm
+of brilliance.
+<p>
+<h4><a name = "Ch">Charisma</a>(Ch):</h4>
+<font size=2>
+<pre>
+-------------------
+|Ch.     |  Mod   |
+|-----------------|
+|3-5     | x 2.00 |
+|6-7     | x 1.66 |
+|8-10    | x 1.33 |
+|11-15   | x 1.00 |
+|16-17   | x 0.75 |
+|18      | x 0.66 |
+|19+     | x 0.50 |
+-------------------
+</pre>
+</font>
+"Beauty is only skin deep." Well, in NetHack beauty is
+charisma, and charisma affects a couple of key things in
+the game. First of all, charisma affects the prices a
+shopkeeper will give you in a shop (see the table
+above for price modifiers). The other major affect is
+that charisma adds to your chances of having a beneficial
+encounter when faced with a succubus/incubus. It is
+possible to increase charisma with a ring of adornment
+(which nymphs happen to love).
+<p>
+<hr>
+<h2><a name = "Score">Score.</a></h2>
+The following formula can be used to compute what any character's score is
+(see below for an explanation of the various entries):
+<font size=2>
+<pre>
+  player gold
++ real experience
++ max dungeon level bonus
+-------------------------
+x ascension bonus
++ gem values
++ amulet values
++ pet bonus
+-------------------------
+  total score
+</pre>
+</font>
+<i>Player gold</i>: take the amount of gold the character has in
+his/her possession, and subtract 10% if the character died or was
+killed (not if the character ascended, escaped, or quit).
+<p>
+<i>Real experience</i>: this is the number of experience points that
+have actually been gained from slaying monsters, not including
+experience points that may have been gained via potions of gain level,
+eating wraith corpses, etc.
+<p>
+<i>Max dungeon level bonus</i>: compute this bonus as follows: (50 x
+maximum dungeon level visited) + 1000 for each level between 21 and 30
+attained (a level is considered "attained" if the maximum dungeon level
+visited is greater than that level)
+<p>
+<i>Ascension bonus</i>: if the character has ascended to
+demigod(dess)hood, multiply the score computed up to this point by 2.
+Otherwise, just keep it the way it is.
+<p>
+<i>Gem values</i>: if you escaped or ascended, add the gold value of
+each gem currently possessed by the character to the score (see the
+<a href = "items.html#Gems">Gems</a>
+section for exact gold values).
+<p>
+<i>Amulet values</i>: if you escaped or ascended, add 2 points for each
+amulet possessed with a negative value (i.e. a -2 amulet of
+protection), add 500 points for each non-negative amulet possessed
+(i.e. an amulet of reflection), and add 5000 points if the Amulet of
+Yendor is in your character's possession.
+<p>
+<i>Pet bonus</i>: if you escaped or ascended, and you did so with pets,
+add the maximum hit points of each pet.
+<p>
+<hr>
+<h2><a name = "Status Line">Status Line.</a></h2>
+At the bottom of the NetHack screen appears a status line. This status line
+(which is really two lines) will give you a lot of information about the
+character being played at a glance. The following is a sample status line:
+<font size=2>
+<pre>
+Endiel the Evoker  St:9 Dx:16 Co:15 In:15 Wi:10 Ch:13  Neutral S:132
+Dlvl:3  G:325  HP:21(35) Pw:8(11) AC:4  Xp:3/53 T:461
+</pre>
+</font>
+Now, item by item we will describe what each part of the status line means:
+<ul>
+<li>"Endiel the Evoker" is the name and rank of the character. The name
+will be either your account name or a name that you have chosen (see
+<a href = "commonalities.html#Common Questions">Common Questions</a> for more information about
+how to name your
+character). The rank is dependent upon your character class (i.e.
+wizard, samurai, barbarian, etc.) and your experience level (see the
+various <a hreg = "#Classes">classes</a> for a list of the ranks).
+<li>"St: 9 Dx:16 Co:15 In:15 Wi:10 Ch:13" is a listing of what the
+character's
+stats are. Respectively, this line would mean that the character's strength
+is 9, dexterity is 16, constitution is 15, intelligence is 15, wisdom is 10,
+and charisma is 13 (see
+<a href = "#Character Stats">Character Stats
+</a> for more information about what these
+stats mean).
+<li>"Neutral" is the character's alignment. Alignment can be one of three
+things: "Chaotic," "Neutral," or "Good." Alignment is a tricky subject, but
+in general it determines whether you tend to be on the side of "good" or
+"evil" or just sit the fence, and your character's actions are judged
+accordingly. Alignment is initially determined by character class, but can
+also be changed during play via several different methods (see
+<a href = "#Alignment">Alignment</a> for more details).
+<li>"S:132" is the character's score. If the character were to quit the game
+at this moment, the score listed would be the score received. There is a
+score penalty for dying. Some compilations of NetHack will not show score.
+(For more information on how to compute score, see
+<a href = "#Score">Score</a>.)
+<li>"Dlvl:3" means that this character is on dungeon level three, or the
+third
+level down. In NetHack, dungeon levels are counted downwards, so the first
+level you encounter is level one, and then you go down through levels two,
+three, four, and so on. Level fifty is the lowest level in the dungeon.
+<li>"G:325" is the amount of gold ($) the character has. This character has
+325 gold pieces in his/her possession.
+<li>"HP:21(35)" is two measurements: the character's current and maximum hit
+points (HP). The current hit points are how many you have right now, and the
+maximum is what you can raise your current hit points to. Basically, hit
+points are a measure of how alive you are. Your current hit points are
+decreased when you are hit by a monster, caught in a trap, or do many other
+things that damage you. Hit points are healed naturally over time, or can be
+increased via potions of healing, praying, etc. Maximum hit points is raised
+automatically whenever you go up an experience level, or may be increased via
+praying, quaffing healing potions while your current hit points are equal to
+the maximum, etc.
+<li>"Pw:8(11)" is also two measurements: your current and maximum power.
+Current power is used to cast spells that have been memorized from spell
+books. It is regenerated naturally over time, or can be increased via
+potions of gain energy. Maximum power is increased whenever the character
+increases an experience level, or can be increased by quaffing potions of
+gain energy while current energy is at maximum.
+<li>"AC:4" is the character's armor class. Armor class (AC) is a measure of
+how well protected the character is against blows from hostile monsters.
+Armor class starts at 10, and goes downwards as it gets better. Thus, a
+character with an AC of -10 would be much better than a character with an AC
+of 5. AC can be improved by wearing more or better or more enchanted armor,
+by wearing rings of protection, by having your deity grant you intrinsic
+protection, or by other methods.
+<li>"Xp:3/53" is, once again, two measurements: the character's experience
+level and experience points. Experience points (always the second and larger
+figure) are gained by killing monsters, quaffing potions of gain level, etc.,
+and are the determining factor for what your experience level is. Experience
+points also affect your score. A character's experience level (or just
+"level" for short) determines many other factors about the character, such as
+maximum hit points, power, some intrinsics, ability to convert altars, etc.
+In general, the higher the character's experience level, the better the
+character is.
+<li>"T:461" shows the "time," or the number of moves that the character has
+made. Every time the character does anything, this counter is incremented by
+one. This timer is optional, and can be turned on or off by using the "O"
+key for the options command. In most compilations of NetHack it is set to
+off by default.
+</ul>
+
+<hr>
+Last changed: Tuesday, March 7th, 1995.
+<address>
+The WWW NetHack 3.0 Spoilers, revision 7.00 
+/ <a href="../../homepage.html">Boudewijn Wayers</a>
+/ dedos4@win.tue.nl
+</address>
+</body>
+</html>

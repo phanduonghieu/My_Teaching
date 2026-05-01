@@ -1,0 +1,197 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Local Definitions ADIT 1
+%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\ProvidesPackage{adit1_main}
+
+\RequirePackage{research5}
+\RequirePackage{fancyhdr}
+\RequirePackage{epsfig,psfrag}
+%\RequirePackage{amscd,color,curves}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Seitenlayout
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\pagestyle{fancy}
+
+\setlength{\parindent}      { 0.0cm}
+\setlength{\topmargin}      {-1.5cm} 
+\setlength{\evensidemargin} { 0.0cm}
+\setlength{\oddsidemargin}  { 0.0cm}
+\setlength{\textwidth}      {16.5cm}
+\setlength{\textheight}     {24.2cm}
+\setlength{\footskip}       { 1.2cm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Kopf
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Vordefinition:
+\newcommand{\problemname}{}
+\newcommand{\problemtitel}{}
+
+% Header
+\newcommand{\kopf}
+{
+  \noindent
+%  \parbox[b]{16cm}
+  %{
+    \Large{\sffamily{\bfseries{Master MICAS: Cryptography, MICAS931} }\\
+      \large{\sffamily{Hieu Phan and Mich\`ele Wigger}}}
+  %}
+    %\vspace{-1.0cm}   % sorgt dafuer, dass das Logo auf die richtige Hoehe
+                                % zu liegen kommt
+    
+%  \hfill \epsfig{file=isilogo_left.eps, height=1.8cm}
+  
+  \vspace*{3mm} 
+  \begin{center}
+    \Large{\sffamily{\bfseries{\titeltext}}}
+  \end{center}          
+  \vspace*{-5mm} 
+  %\bigskip
+
+%  \noindent
+
+  %\normalsize
+ %   {\sffamily
+   %   {http://www.isi.ee.ethz.ch/teaching/lectures/adit1
+                                % \hfill \datum
+      %}
+    %}
+ 
+  \rule{\textwidth}{0.4mm}
+}
+
+% \newcommand{\kopf}
+% {
+%   \noindent
+%   \parbox[b]{10cm}
+%   {
+%     \Huge{\sffamily{\bfseries{Applied Digital\\[-1mm]  
+%           Information Theory I}}\\[-1mm] 
+%       \normalsize{\sffamily{Prof.~Dr.~A.~Lapidoth}}}
+%   }
+%   \hfill \epsfig{file=isilogo.eps, width=5.5cm} \hskip-9mm
+%                               % (Neutralisiert die Breite 
+%                               %  des Logo-Schwanzes)
+%   \vspace*{1mm}
+%   \begin{center}
+%     \Large{\sffamily{\bfseries{\titeltext}}}
+% %   \Large{\sffamily{\bfseries{Exercise \nummer}}}
+%   \end{center}          
+
+%   \bigskip
+
+%   \noindent
+
+%   \normalsize
+%     {\sffamily
+%       {http://www.isi.ee.ethz.ch/education/lectures/adit1/index.en.html
+% %                    \hfill \datum
+%       }
+%     }
+ 
+%   \rule{\textwidth}{0.2mm}
+% }
+
+
+\newcommand{\problemkopf}
+{
+  \large \textbf{\begin{minipage}[t]{6cm}\problemname\end{minipage}\hfill
+    \begin{minipage}[t]{10cm}\flushright\textit\problemtitel\end{minipage}}
+  %\large \textbf{\problemname \hfill \textit{\problemtitel}}
+
+  \medskip \normalsize
+}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Footer (copyright)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headwidth}{\textwidth}
+\lhead{}
+\chead{}
+\rhead{}
+\lfoot{}
+\cfoot{\thepage}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Definitionen fuer Theoreme, Lemmas etc.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newtheorem{theorem}{Theorem}
+%\newtheorem{theorem}{Theorem}[chapter]
+%\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{note}[theorem]{Note}
+\newtheorem{remark}[theorem]{Remark}
+
+\newtheorem{exercise}{Exercise}
+%\newtheorem{exercise}{Exercise}[section]
+\newtheorem{example}[exercise]{Example}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Sonstige lokale Definitionen
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\newcommand{\xx}{$\square\!\!\!\!$\ding{52}}
+\newcommand{\oo}{$\square$}
+
+\newcommand{\WW}{\const{W}}  %The constant W used to denote bandwidth. 
+\newcommand{\TT}{\const{T}}  %The constant T used to denote symbol period
+\newcommand{\Ts}{\const{T}_{\textnormal{s}}}  %The constant T used to
+                                              %denote symbol period 
+\newcommand{\RR}{\const{R}}  %Bit rate
+%% \newcommand{\EE}{\const{E}}
+\newcommand{\MM}{\const{M}}  %Number of hypotheses, number of codewords.
+\newcommand{\LL}{\const{L}}
+\newcommand{\JJ}{\const{J}}
+\newcommand{\KK}{\const{K}}  %dimensionality of the problem.
+
+
+\newcommand{\Pe}{\const{P}_{\textnormal{e}}}
+\newcommand{\WC}{\textnormal{WC}}
+\newcommand{\df}{d_{\textnormal{f}}}
+\newcommand{\DB}{D_{\textnormal{B}}}
+\newcommand{\Nf}{\const{N}_{\textnormal{f}}}
+\newcommand{\Rt}{\const{R}_{\textnormal{t}}}
+\newcommand{\Expec}{\mathsf{E}}
+
+\newcommand{\ul}[1]{\underline{#1}}
+
+\newcommand{\Rc}{R_{\text{c}}}
+\newcommand{\Rcrit}{R_{\text{crit}}}
+\newcommand{\EB}{E_{\text{B}}}
+\newcommand{\EG}{E_{\text{G}}}
+\newcommand{\EV}{E_{\text{V}}}
+\newcommand{\Pmin}{P_{\text{min}}}
+\newcommand{\PBs}{P'_{\text{B}}}
+
+\newcommand{\mb}[1]{\ensuremath{\mathbf {#1}}}
+\newcommand{\lcm}{\textnormal{lcm}}
+\newcommand{\dmin}{d_{\textnormal{min}}}
+\newcommand{\wmin}{w_{\textnormal{min}}}
+\newcommand{\wmax}{w_{\textnormal{max}}}
+\newcommand{\wavg}{w_{\textnormal{avg}}}
+
+\newcommand{\etaf}{\eta_{\text{f}}}
+
+\newcommand{\score}{d^{(n)}}
+\newcommand{\Qn}{Q^{(n)}}
+\newcommand{\Wn}{W^{(n)}}
+\newcommand{\dH}{d_{\text{H}}}
+\newcommand{\comp}{\text{c}}
+\newcommand{\proofend}{\hfill$\square$}

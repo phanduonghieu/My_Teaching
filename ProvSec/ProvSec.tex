@@ -1,0 +1,239 @@
+\documentclass[twoside,12pt]{article}
+\usepackage{amsmath,amssymb,fullpage}
+%\usepackage{chapterbib}
+\usepackage[frenchb]{babel}
+%\usepackage{fancyheadings}
+%\pagestyle{myheadings}
+\usepackage[T1]{fontenc}
+\usepackage[utf8x]{inputenc}
+
+\textwidth 15cm
+\textheight 24cm
+\oddsidemargin 0.5cm
+\evensidemargin 0.5cm
+\parskip 0.3cm
+%%%%%%%%%%% package des en tetes
+
+
+
+%%%%%%%  remember chapter title
+
+%%%%%%\renewcommand{\sectionmark}[6]
+%%%%%%%%%                  {\markboth{\, {\textit{- Chapitre}}
+%%%%%%%%%%\thechapter \, - \ }{}}
+
+%%%%%%%  section number and title
+
+%%%%%%%%\renewcommand{\sectionmark}[1]%%%%%%%%%%%                  {\markright{\S \, \thesection\ \hbox{\textit{ \small{#1}}}}}
+%%%%%%% headings 
+
+
+
+
+\newcommand{\clearemptydoublepage}{\newpage{\pagestyle{empty}\cleardoublepage}}
+
+
+\usepackage{graphicx}
+\newtheorem{lem}{L\`emme}
+\newtheorem{teo}{Th\'eor\`eme}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollaire}
+\newtheorem{res}{R\'esultat}
+\newtheorem{rem}{Remarque}
+\newtheorem{ann}{R\'esultat annexe}
+
+\newcommand{\qee}{\mathbb{Q}}
+
+\newcommand{\cee}{\mathbb{C}}
+\newcommand{\proof}{{\sc D\'emonstration.} }
+\newcommand{\ov}{\operatornamewithlimits}
+\newcommand{\noi}{\noindent}
+\newcommand{\ree}{\mathbb{R}}
+\newcommand{\nee}{\mathbb{N}}
+\newcommand{\ds}{\displaystyle}
+\newtheorem{fdefi}{D\'efinition}
+\newtheorem{flem}{Lemme}
+\newtheorem{fteo}{Th\'eor\`eme}
+\newtheorem{fcor}{Corollaire}
+\newtheorem{fres}{R\'esultat}
+\newtheorem{frem}{Remarque}
+\newtheorem{exemple}{Exemple}
+\newtheorem{exo}{Exercice}
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%% PAGE DE GARDE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%\thispagestyle{empty}
+%
+%
+%\begin{center} {\Large S\'eries de fonctions 2005-2006} \end{center}
+
+%\vspace*{1cm}
+% 
+%\begin{center} {\huge {\bf Suites et s\'eries de fonctions. }}\end{center}
+%
+%\vspace*{0.5cm}
+% 
+%\begin{center} {\large {\it Support de cours, C. Carlet (d'apr\`es T. Guilbaud). }}\end{center}
+%
+%
+%\vspace*{1cm}
+%
+%\tableofcontents
+
+%\newpage
+
+
+\newcommand{\handout}[5]{
+   \renewcommand{\thepage}{#1-\arabic{page}}
+   \noindent
+   \begin{center}
+   \framebox{
+      \vbox{
+    \hbox to 5.78in { {Cours de Master ``Protection de
+    l'information''} \hfill #2 }
+       \vspace{4mm}
+       \hbox to 5.78in { {\Large \hfill {\bf Cryptographie
+       prouvable}  \hfill} }
+       \vspace{3mm}
+       \hbox to 5.78in { {\it #3 \hfill #4} }
+      }
+   }
+   \end{center}
+   \vspace*{4mm}
+}
+
+\newcommand{\lecture}[3]{\handout{#1}{#2}{Enseignant: Duong
+Hieu Phan}{}{}}
+
+\def\squarebox#1{\hbox to #1{\hfill\vbox to #1{\vfill}}}
+
+\lecture{}%
+{}%
+{}
+
+%************************************************
+%***********************************************/
+
+
+\section*{Séance 1 : Introduction à la cryptographie prouvable}
+\begin{description}
+%\item[Les principes de Kerchoff ]:
+%
+%\begin{itemize}
+%\item Principe 2,3 définit le concept de chiffrement symétrique
+%\item Chiffrement asymétrique extends le principe 2.
+%\end{itemize}
+
+%\item[Impossibilité de la sécurité inconditionnelle] 
+   \item[Preuve par réduction]
+   \item[Hypothèses algorithmiques]
+   \item[Notions de sécurité de base :] difficile à inverser
+   (onwayness) face aux attaques de base (modélisées par des
+   machine Turing probabiliste)
+   \item[Exemple d'une preuve de sécurité :] Schéma Rabin est
+   sûr sous l'hypothèse de la difficulté du problème de factorisation
+   \item[Introduction aux notions de sécurité importantes (de
+   façon informelle) :] Sécurité sémantique, Indistinguiabilité,
+   Non-malléabilité   
+   \item[Introduction aux notions des modèles attaques avancés
+   :] attaques à clairs choisis, à chiffrés choisis
+\end{description}
+
+%************************************************
+%***********************************************/
+
+\section*{Séances 2 - 3 - 4 : Cryptographie symétrique }
+\subsection*{Primitives fondamentales}
+\begin{description}
+   \item[Notions :] fonctions pseudo-aléatoires, permutations
+   pseudo-aléatoires, générateur pseudo-aléatoire
+   \item[Théorème Goldreich-Levin :] Hard-core predicate à
+   partir des one-way function
+   \item[Construction :] Application du théorème Goldreich-Levin
+   aux constructions des générateurs pseudo-aléatoires, fonctions pseudo-aléatoires
+\end{description}
+
+\subsection*{Construction des permutations pseudo-aléatoires à partir des fonctions pseudo-aléatoires}
+\begin{description}
+   \item Construction de Luby-Rackoff 
+   \item Preuve de sécurité pour cette construction
+\end{description}
+
+\subsection*{Chiffrement symétrique}
+\begin{description}
+   \item[Formalisation des notions de sécurité]: Sécurité
+   sémantique (SEM), indistinguibilité (IND)...
+   \item[Equivalence entre SEM et IND]
+   \item[Sécurité des modes d'opération :] EBC, CBC...
+   \item[Message Authentication Code]
+\end{description}
+
+%Laest une technique pour édifier des See note de Naor et Reingold : http://www.wisdom.weizmann.ac.il/~naor/PAPERS/lr.ps
+
+\section*{Séances 5 - 6 -7 -8 : Chiffrement asymétrique } 
+
+\subsection*{Notions de sécurité ; attaques à plusieurs schémas
+de base}
+\begin{description}
+   \item[Candidat pour les fonctions à sens unique :] RSA, Diffie-Hellman...
+   \item[Formalisation des notions de sécurité :] XXX-YYY, où XXX = OW, IND, NM et YYY =  CPA, CCA1, CCA2
+   \item[Relations entre les notions de sécurité]
+   \item[Preuves de (in)sécurité pour les schéma standard]
+   \item[Objectif pour la suite :] construction des schémas IND-CCA2
+\end{description}
+
+\subsection*{Sécurité des schémas dans la modèles d'oracle aléatoire} 
+\begin{description}
+%	\item[Modèles idéales]:
+%	\begin{itemize}
+%		\item Random oracle model
+%		\item Ideal-cipher model
+%		\item Generic model
+%	\end{itemize}
+   \item[Modèles d'oracle aléatoire]
+   \item[Construction de OAEP] 
+   \item[Attaque de Shoup]
+   \item[RSA-OAEP et les autres variants d'OAEP]
+\end{description}
+
+\subsection*{Non-interactive zero-knowledge et schéma Naor-Yung}
+\begin{description}
+   \item[NIZK]
+   \item[Preuve de sécurité IND-CCA2 du schéma Naor-Yung]
+   \item[Avantage :] Sécurité sous l'hypothèse général de
+   l'existance des permutations à sens-unique à trappe
+   \item[Désavantage :] Inefficace
+\end{description}
+
+\subsection*{Schéma Cramer-Shoup}
+\begin{description}
+   \item[Point de départ : ] Schéma Elgamal
+   \item[Construction de Cramer-Shoup]
+   \item[Preuve de sécurité]
+\end{description}
+ 
+\section*{Séances 9 : Preuves de sécurité pour les signatures
+digitales} 
+\begin{description}
+   \item[Notions de sécurité :] Forgery with chosen message
+   attacks... 
+   \item[Construction de base]
+   \item[Construction RSA-PSS]
+\end{description}
+
+
+\section*{Séances 10 - 11 -12 : Sujets avancés }
+\subsection*{Multi-parties computations}
+
+\subsection*{Schéma de commitement}
+
+\subsection*{Broadcast Encryption/ Traitor Tracing } 
+\begin{description}
+   \item[Révocation/traîtres :] Différent type de pirates
+   \item[Schémas : ] CFN, KY, BF...
+\end{description}
+
+\end{document}
+
+

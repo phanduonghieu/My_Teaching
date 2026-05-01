@@ -1,0 +1,81 @@
+BBSGenerator:=function(b, t)
+	R:=[];
+	b2:=b div 2; // number of bits of p, q
+	repeat
+		p:=RandomPrime(b2);
+	until (p mod 4 eq 3);
+	repeat
+		q:=RandomPrime(b2);
+	until (q mod 4 eq 3);
+	N:=p*q; // Modulus
+	s:=Random(N); // Seed
+	s:=s^2 mod N;
+	for i in [1..t] do
+		s:=s^2 mod N;
+		if (s mod 2 eq 1) then
+			R[i]:=1;
+		else
+			R[i]:=0;
+		end if;
+	end for;
+	return R;
+end function;
+
+Z := IntegerRing();
+
+p := RandomPrime(256);
+repeat
+	q:=RandomPrime(256);
+until (p ne q);
+
+N := p*q;
+N2 := N^2;
+lambda := LCM(p-1, q-1);
+mu := InverseMod(lambda, N);
+mu := elt< Z | mu >;
+
+encrypt := function(m)
+    r:= Random(1, N-1);
+    c1:=Modexp(1+N, m, N2);
+    c2:=Modexp(r, N, N2);
+    c:=Modexp(c1*c2, 1, N2);
+    return c;
+end function;
+
+L := function(x)
+    return (x-1) div N;
+end function;
+
+decrypt := function(c)
+    m1 := Modexp(c, lambda, N2);
+    Z := IntegerRing();
+    z1 := elt< Z | L(m1) >;
+    return (z1 * mu) mod N;
+end function;
+
+voting := function()
+    S := BBSGenerator(1024, 1000); // generate 1000 random bits using BBS generator with 1024-bit modulo.
+    print S;
+    result := 1;
+    for i in [1..1000] do
+        result := (result * encrypt(S[i])) mod N2;
+    end for;
+    return result;
+end function;
+
+"Parameters";
+print "N = ", N;
+print "p = ", p;
+print "q = ", q;
+
+R := voting();
+m := decrypt(R);
+"The number of votes for A is ", m;
+if m gt 500 then
+    "A is the winner";
+elif m eq 500 then
+    "There is no winner";
+else
+    "B is the winner";
+end if;
+

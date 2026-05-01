@@ -1,0 +1,34 @@
+\documentclass[preview]{standalone}
+\usepackage{tikz}
+\usepackage{circuitikz} 
+
+\begin{document}
+\begin{figure}
+\centering
+\begin{tabular}{ccc}
+\begin{tikzpicture}[baseline=-4ex,inner sep=0pt,font=\tiny,text height=3pt,text width=15pt]
+\draw (0,0) node[rotate=90,and port] (andp) {};
+
+% labels W1,W2,W
+\node[left=-0.12cm,yshift=1pt] at (andp.in 1) {$W_0$};
+\node[right=0.01cm,yshift=1pt] at (andp.in 2) {$W_1$};
+\node[right=0.01cm,yshift=-4pt] at (andp.out) {$W$};
+
+% other labels
+\draw (andp.in 1) --++(0,-0.5) node[pos=0.65,xshift=-16pt]{$w_0^0 / w_0^1$};
+\draw (andp.in 2) --++(0,-0.5) node[right,pos=0.65,xshift=1pt]{$w_1^0 / w_1^1$};
+\draw (andp.out) --++(0,0.5) node[right,pos=0.55,xshift=1pt]{$w^0 / w^1$};
+\end{tikzpicture}
+&
+\hspace{1em}
+&
+$\begin{array}{c|c||c}
+        W_0 & W_1 & W \\ \hline
+        0 & 0 & 0 \\
+        0 & 1 & 0 \\
+        1 & 0 & 0 \\
+        1 & 1 & 1 \\
+    \end{array}$
+\end{tabular}
+\end{figure} 
+\end{document}

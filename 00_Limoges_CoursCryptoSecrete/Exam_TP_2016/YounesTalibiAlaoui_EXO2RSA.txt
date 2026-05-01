@@ -1,0 +1,91 @@
+clear;
+
+
+#la fonction de hashage choisie
+hash := function(x,N)
+	temp:=x+1;
+	temp:=Modexp(temp, 2, N);
+	return  temp;
+end function;
+
+
+#exemple d'utilisation
+exemple:=hash(5,5);
+print exemple;
+
+
+
+
+#generation des clés RSA
+
+P:=RandomPrime(512);
+Q:=RandomPrime(512);
+N:=P*Q;
+e:=3;
+phi:=(P-1)*(Q-1);
+while (Gcd(e, phi) ne 1) do
+	P:=RandomPrime(512);
+	Q:=RandomPrime(512);
+	N:=P*Q;
+	e:=65537;
+	phi:=(P-1)*(Q-1);
+	end while;
+d:=InverseMod(e, phi);
+	
+	
+
+FDHRSA := function(msg,N,e,d)
+	temp:=hash(msg,N);
+	sign:=Modexp(temp, d, N);
+	return sign;
+end function;
+
+
+VerifyFDHRSA:= function(msg,sign,e,N)
+	y:=Modexp(sign, e, N);
+	yy:=hash(msg);
+	if(y eq yy) then
+		return 1;
+	else
+		return 0;
+	end if;
+end function;
+
+
+msg:=2;
+exemple2:=FDHRSA(msg,N,e,d);
+print exemple2;
+
+
+# première attaque(attaque exhaustive)
+msg:= Random(N-1);
+Attaque1:= function(msg,N,e)
+	for i:=1 to N do
+		if (VerifyFDHRSA(msg,i,e,N) eq 1)
+			return i;
+		end if;
+	end for;
+end function;
+
+
+#le d va etre utilisé juste dans l'oracle, l'attaquant ne le connait pas
+#l'attaquant peut avoir la signature de n'importe quel msg il désire
+
+Attaque2:= function(msg,N,e,d)
+	msg1:= Random(N-1);
+	sign1:=FDHRSA(msg,N,e,d);
+	msg2:=msg*(InverseMod(msg1, N));
+	sign2:=FDHRSA(msg2,N,e,d);
+	sign:=Modexp(sign1*sign2, 1, N);
+	return sign;
+end function;
+	
+	
+	
+	
+	
+	
+
+
+
+

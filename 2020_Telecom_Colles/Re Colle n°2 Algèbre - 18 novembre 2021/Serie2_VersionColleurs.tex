@@ -1,0 +1,960 @@
+% vim: set fenc=utf-8 ft=latex
+% !Mode:: "TeX:UTF-8"
+% !TEX encoding = UTF-8 Unicode 
+% -*- mode: latex -*-
+% -*- coding: UTF-8 -*-
+% kate: encoding utf-8;
+
+
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm,tikz,hyperref,answers,enumerate,soul}
+ \usepackage{stmaryrd}
+
+\theoremstyle{definition}
+\newtheorem{exercise}{\hypertarget{sol:\theexercise}{}\hyperlink{ex:\theexercise}{Exercice}}
+
+
+\Newassociation{sol}{solution}{ans}
+
+\renewcommand{\solutionlabel}[1]{\hyperlink{sol:#1}{ \textbf{Solution #1.}}\hypertarget{ex:#1}{}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MATHRM %%
+%%%%%%%%%%%%%%%%%
+\def\rA{{\mathrm{A}}} \def\rB{{\mathrm{B}}} \def\rC{{\mathrm{C}}}
+\def\rD{{\mathrm{D}}} \def\rE{{\mathrm{E}}} \def\rF{{\mathrm{F}}}
+\def\rG{{\mathrm{G}}} \def\rH{{\mathrm{H}}} \def\rI{{\mathrm{I}}}
+\def\rJ{{\mathrm{J}}} \def\rK{{\mathrm{K}}} \def\rL{{\mathrm{L}}}
+\def\rM{{\mathrm{M}}} \def\rN{{\mathrm{N}}} \def\rO{{\mathrm{O}}}
+\def\rP{{\mathrm{P}}} \def\rQ{{\mathrm{Q}}} \def\rR{{\mathrm{R}}}
+\def\rS{{\mathrm{S}}} \def\rT{{\mathrm{T}}} \def\rU{{\mathrm{U}}}
+\def\rV{{\mathrm{V}}} \def\rW{{\mathrm{W}}} \def\rX{{\mathrm{X}}}
+\def\rY{{\mathrm{Y}}} \def\rZ{{\mathrm{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MATHBB %%
+%%%%%%%%%%%%%%%%%
+\def\AA{{\mathbb{A}}} \def\BB{{\mathbb{B}}} \def\CC{{\mathbb{C}}}
+\def\DD{{\mathbb{D}}} \def\EE{{\mathbb{E}}} \def\FF{{\mathbb{F}}}
+\def\GG{{\mathbb{G}}} \def\HH{{\mathbb{H}}} \def\II{{\mathbb{I}}}
+\def\JJ{{\mathbb{J}}} \def\KK{{\mathbb{K}}} \def\LL{{\mathbb{L}}}
+\def\MM{{\mathbb{M}}} \def\NN{{\mathbb{N}}} \def\OO{{\mathbb{O}}}
+\def\PP{{\mathbb{P}}} \def\QQ{{\mathbb{Q}}} \def\RR{{\mathbb{R}}}
+\def\SS{{\mathbb{S}}} \def\TT{{\mathbb{T}}} \def\UU{{\mathbb{U}}}
+\def\VV{{\mathbb{V}}} \def\WW{{\mathbb{W}}} \def\XX{{\mathbb{X}}}
+\def\YY{{\mathbb{Y}}} \def\ZZ{{\mathbb{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MATHBF %%
+%%%%%%%%%%%%%%%%%
+\def\bA{{\mathbf{A}}} \def\bB{{\mathbf{B}}} \def\bC{{\mathbf{C}}}
+\def\bD{{\mathbf{D}}} \def\bE{{\mathbf{E}}} \def\bF{{\mathbf{F}}}
+\def\bG{{\mathbf{G}}} \def\bH{{\mathbf{H}}} \def\bI{{\mathbf{I}}}
+\def\bJ{{\mathbf{J}}} \def\bK{{\mathbf{K}}} \def\bL{{\mathbf{L}}}
+\def\bM{{\mathbf{M}}} \def\bN{{\mathbf{N}}} \def\bO{{\mathbf{O}}}
+\def\bP{{\mathbf{P}}} \def\bQ{{\mathbf{Q}}} \def\bR{{\mathbf{R}}}
+\def\bS{{\mathbf{S}}} \def\bT{{\mathbf{T}}} \def\bU{{\mathbf{U}}}
+\def\bV{{\mathbf{V}}} \def\bW{{\mathbf{W}}} \def\bX{{\mathbf{X}}}
+\def\bY{{\mathbf{Y}}} \def\bZ{{\mathbf{Z}}}
+
+\def\ba{{\mathbf{a}}} \def\bb{{\mathbf{b}}} \def\bc{{\mathbf{c}}}
+\def\bd{{\mathbf{d}}} \def\be{{\mathbf{e}}} \def\bf{{\mathbf{f}}}
+\def\bg{{\mathbf{g}}} \def\bh{{\mathbf{h}}} \def\bi{{\mathbf{i}}}
+\def\bj{{\mathbf{j}}} \def\bk{{\mathbf{k}}} \def\bl{{\mathbf{l}}}
+\def\bm{{\mathbf{m}}} \def\bn{{\mathbf{n}}} \def\bo{{\mathbf{o}}}
+\def\bp{{\mathbf{p}}} \def\bq{{\mathbf{q}}} \def\br{{\mathbf{r}}}
+\def\bs{{\mathbf{s}}} \def\bt{{\mathbf{t}}} \def\bu{{\mathbf{u}}}
+\def\bv{{\mathbf{v}}} \def\bw{{\mathbf{w}}} \def\bx{{\mathbf{x}}}
+\def\by{{\mathbf{y}}} \def\bz{{\mathbf{z}}}
+
+\def\bDelta{{\mathbf{\Delta}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MATHCAL %%
+%%%%%%%%%%%%%%%%%%
+\def\cA{{\mathcal{A}}} \def\cB{{\mathcal{B}}} \def\cC{{\mathcal{C}}}
+\def\cD{{\mathcal{D}}} \def\cE{{\mathcal{E}}} \def\cF{{\mathcal{F}}}
+\def\cG{{\mathcal{G}}} \def\cH{{\mathcal{H}}} \def\cI{{\mathcal{I}}}
+\def\cJ{{\mathcal{J}}} \def\cK{{\mathcal{K}}} \def\cL{{\mathcal{L}}}
+\def\cM{{\mathcal{M}}} \def\cN{{\mathcal{N}}} \def\cO{{\mathcal{O}}}
+\def\cP{{\mathcal{P}}} \def\cQ{{\mathcal{Q}}} \def\cR{{\mathcal{R}}}
+\def\cS{{\mathcal{S}}} \def\cT{{\mathcal{T}}} \def\cU{{\mathcal{U}}}
+\def\cV{{\mathcal{V}}} \def\cW{{\mathcal{W}}} \def\cX{{\mathcal{X}}}
+\def\cY{{\mathcal{Y}}} \def\cZ{{\mathcal{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MATHGOTH %%
+%%%%%%%%%%%%%%%%%%%
+\def\gA{{\mathfrak{A}}} \def\gB{{\mathfrak{B}}} \def\gC{{\mathfrak{C}}}
+\def\gD{{\mathfrak{D}}} \def\gE{{\mathfrak{E}}} \def\gF{{\mathfrak{F}}}
+\def\gG{{\mathfrak{G}}} \def\gH{{\mathfrak{H}}} \def\gI{{\mathfrak{I}}}
+\def\gJ{{\mathfrak{J}}} \def\gK{{\mathfrak{K}}} \def\gL{{\mathfrak{L}}}
+\def\gM{{\mathfrak{M}}} \def\gN{{\mathfrak{N}}} \def\gO{{\mathfrak{O}}}
+\def\gP{{\mathfrak{P}}} \def\gQ{{\mathfrak{Q}}} \def\gR{{\mathfrak{R}}}
+\def\gS{{\mathfrak{S}}} \def\gT{{\mathfrak{T}}} \def\gU{{\mathfrak{U}}}
+\def\gV{{\mathfrak{V}}} \def\gW{{\mathfrak{W}}} \def\gX{{\mathfrak{X}}}
+\def\gY{{\mathfrak{Y}}} \def\gZ{{\mathfrak{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ga{{\mathfrak{a}}}
+\def\gb{{\mathfrak{b}}}
+\def\gi{{\mathfrak{i}}}
+\def\gm{{\mathfrak{m}}}
+\def\gn{{\mathfrak{n}}}
+\def\gp{{\mathfrak{p}}}
+\def\gq{{\mathfrak{q}}}
+
+
+
+
+\DeclareMathOperator{\ppcm}{ppcm}       %identity
+\DeclareMathOperator{\pgcd}{pgcd}       %identity
+\DeclareMathOperator{\id}{id}       %identity
+\DeclareMathOperator{\Aut}{Aut}     %automorphisms
+\DeclareMathOperator{\supp}{supp}   %support
+\DeclareMathOperator{\im}{im}       %image
+\DeclareMathOperator{\vol}{vol}     %Volume
+\DeclareMathOperator{\diam}{diam}   %diameter
+\DeclareMathOperator{\Div}{div}     %divergence
+\DeclareMathOperator{\grad}{grad}   %gradient
+\DeclareMathOperator{\rot}{rot}     %rotationel
+\DeclareMathOperator{\curl}{curl}   %
+\DeclareMathOperator{\dist}{dist}   %distance
+\DeclareMathOperator{\ord}{ord}     %order
+\DeclareMathOperator{\End}{End}     %endomorphisms
+\DeclareMathOperator{\Hom}{Hom}     %homomorphisms
+\DeclareMathOperator{\Span}{span}   %spanned vector space
+\DeclareMathOperator{\diag}{diag}   %diagonal
+\DeclareMathOperator{\spec}{Spec}   %spectra
+\DeclareMathOperator{\trace}{trace} %trace
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\res}{res}     %restriction or residue
+\DeclareMathOperator{\coker}{coker} %cokernel
+\DeclareMathOperator{\Char}{Char}   %characteristic
+\DeclareMathOperator{\ind}{ind}     %indices
+\DeclareMathOperator{\sgn}{sgn}     %sign
+\DeclareMathOperator{\Ric}{Ric}     %Ricci curvature
+\DeclareMathOperator{\scal}{scal}   %scalar curvature
+\DeclareMathOperator{\meas}{meas}   %measure, in English
+\DeclareMathOperator{\mes}{mes}     %mesure, in French
+\DeclareMathOperator{\dirlim}{dirlim}
+\DeclareMathOperator{\invlim}{invlim}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\disc}{disc}
+
+\DeclareMathOperator{\td}{td}
+\DeclareMathOperator{\rem}{rem}
+\DeclareMathOperator{\mdeg}{mdeg}
+
+
+\newcommand{\leg}[2]{\left( \frac{#1}{#2} \right)} %symbole legendre
+\newcommand{\ps}[2]{ \left\langle #1, #2 \right\rangle } % produit scalaire
+
+\newcommand{\SVP}{\textsf {SVP} }
+\newcommand{\CVP}{\textsf {CVP} }
+\newcommand{\LLL}{\textsf {LLL} }
+\newcommand{\RSA}{\textsf {RSA} }
+\newcommand{\TFD}{\textsf {TFD} }
+\newcommand{\LWE}{\textsf {LWE} }
+
+\newcommand{\TInv}{\textsc{TInv}{} }
+\newcommand{\LUP}{\textsc{LUP}{} }
+\newcommand{\Inv}{\textsc{Inv}{} }
+
+
+\newenvironment{tikzpic}{\shorthandoff{!} \shorthandoff{:}  \begin{tikzpicture}}{\end{tikzpicture}  \shorthandon{!} \shorthandon{:} }
+
+\newenvironment{ctikzpic}{ \begin{center} \shorthandoff{!} \shorthandoff{:} \begin{tikzpicture}}{\end{tikzpicture}   \end{center} \shorthandon{!} \shorthandon{:} }
+
+
+
+\begin{document}
+
+\title{Colle \no 2 : ressources pour les colleurs}
+\author{MDI 111}
+\date{jeudi 18 novembre 2021 - 11h50/12h35}
+\maketitle
+
+\Opensolutionfile{ans}[ans-TP]
+
+
+\paragraph{Avis aux colleurs :} Les exercices XXXX ont été donnés aux étudiants à préparer à la maison. Vous commencez par interroger chaque étudiant sur un exercice distinct préparé chez soi, puis vous enchaînez sur des exercices non-préparés jusqu'à la fin de la séance.
+
+On vous demande d'insister sur la qualité du raisonnement produit par les élèves. 
+
+\paragraph{Barème pour les notes :} L'objectif de la colle reste avant tout de faire des exercices avec un tutorat quasi individuel, pas de piéger les élèves. Cela dit, on demande une note pour que cela soit fait sérieusement. Voici quelques éléments pour câler votre notation
+\begin{itemize}
+    \item $<10$ : cours non maîtrise
+    \item 12 : cours su, capable de refaire des exemples et des exercices semblables à ceux faits en cours  
+    \item 14 : bonne démarche mathématique sur des exercices inconnus
+    \item 16 : grande autonomie pour résoudre tout seul la plupart des exercices.
+\end{itemize}
+
+
+\begin{exercise}
+Quel est le rang de la matrice
+$$ \bA = 
+\begin{pmatrix}
+1 & 1 & 2 & 1 & 1 \\
+2 & 1 & 1 & 1 & 1 \\
+1 & 1 & 1 & 2 & 1 \\
+2 & 1 & 1 & 1 & 1 \\
+1 & 1 & 1 & 1 & 2
+\end{pmatrix} ? 
+$$
+Donner une base échelonnée réduite de l'espace des lignes de $\bA$.
+Donner une base échelonnée réduite de l'espace des colonnes  de $\bA$.
+\begin{sol}
+L'espace des lignes de $\bA$ est l'espace engendré par les vecteurs : 
+$$\begin{pmatrix}
+1 \\
+1 \\
+2 \\
+1 \\
+1 \\
+\end{pmatrix},
+\begin{pmatrix}
+2 \\
+1 \\
+1 \\
+1 \\
+1 \\
+\end{pmatrix},
+\begin{pmatrix}
+1 \\
+1 \\
+1 \\
+2 \\
+1 \\
+\end{pmatrix},
+\begin{pmatrix}
+2 \\
+1 \\
+1 \\
+1 \\
+1 \\
+\end{pmatrix},
+\begin{pmatrix}
+1 \\
+1 \\
+1 \\
+1 \\
+2 \\
+\end{pmatrix}. $$
+
+On effectue une mise sous forme échelonnée réduite (action sur les lignes).
+On obtient la nouvelle matrice
+$$ \bA' = 
+\begin{pmatrix}
+1 & 0 & 0 & 0 & -1 \\
+0 & 1 & 0 & 0 & 5 \\
+0 & 0 & 1 & 0 & -1 \\
+0 & 0 & 0 & 1 & -1 \\
+0 & 0 & 0 & 0 & 0\end{pmatrix} 
+$$
+ce qui montre que la matrice est de rang 4 car il y a quatre 1 directeurs et qui fournit une base formée des vecteurs
+$$
+\begin{pmatrix}
+1 \\
+0 \\
+0 \\
+0 \\
+-1 \\
+\end{pmatrix},
+\begin{pmatrix}
+0 \\
+1 \\
+0 \\
+0 \\
+5 \\
+\end{pmatrix},
+\begin{pmatrix}
+0 \\
+0 \\
+1 \\
+0 \\
+-1 \\
+\end{pmatrix},
+\begin{pmatrix}
+0 \\
+0 \\
+0 \\
+1 \\
+-1 \\
+\end{pmatrix}.
+ $$
+
+
+
+L'espace des colonnes est engendré par les vecteurs
+$$\begin{pmatrix}
+1 \\
+2 \\
+1 \\
+2 \\
+1 \\
+\end{pmatrix},
+\begin{pmatrix}
+1 \\
+1 \\
+1 \\
+1 \\
+1 \\
+\end{pmatrix},
+\begin{pmatrix}
+2 \\
+1 \\
+1 \\
+1 \\
+1 \\
+\end{pmatrix},
+\begin{pmatrix}
+1 \\
+1 \\
+2 \\
+1 \\
+1 \\
+\end{pmatrix},
+\begin{pmatrix}
+1 \\
+1 \\
+1 \\
+1 \\
+2 \\
+\end{pmatrix}. $$
+On effectue une mise sous forme échelonnée réduite (action sur les lignes) sur $\bA^\top$. On obtient  la matrice 
+$$ \bA'' = 
+\begin{pmatrix}
+1 & 0 & 0 & 0 & 0 \\
+0 & 1 & 0 & 1 & 0 \\
+0 & 0 & 1 & 0 & 0 \\
+0 & 0 & 0 & 0 & 1 \\
+0 & 0 & 0 & 0 & 0
+\end{pmatrix} 
+$$
+Cela donne par ailleurs la base suivante : 
+$$
+\begin{pmatrix}
+1 \\
+0 \\
+0 \\
+0 \\
+0 \\
+\end{pmatrix},
+\begin{pmatrix}
+0 \\
+1 \\
+0 \\
+1 \\
+0 \\
+\end{pmatrix},
+\begin{pmatrix}
+0 \\
+0 \\
+1 \\
+0 \\
+0 \\
+\end{pmatrix},
+\begin{pmatrix}
+0 \\
+0 \\
+0 \\
+0 \\
+1 \\
+\end{pmatrix}.
+$$
+\end{sol}
+\end{exercise}
+
+
+\begin{exercise}
+Soit $n\ge 2$ et $\bM = (\!( m_{i,j} )\!)_{1 \le i,j |e m} \in \RR^{ n \times n}$ la matrice définie par $\forall (i,j) \in \llbracket 1,n \rrbracket^2$, $m_{i,j} = i^{j-1}$. Montrer que $\bM$ est inversible.  
+\begin{sol} Source = HEC 2016.
+La matrice est
+$$ 
+\bM = 
+\begin{pmatrix} 
+1 & 1 & \dots & 1 \\
+1 & 2 & \dots & 2^{n-1} \\
+\vdots \\
+1 & n  & \dots & n^{n-1}
+\end{pmatrix}
+$$
+Fixons la notation $\bx = (a_0, \dots, a_{n-1})$. Pour montrer qu'elle est inversible, on étudie le système $\bM \bx  = 0$ et on montre qu'il n'y a qu'une seule solution. Posons $P (X) = a_0 + a_1 X + \dots + a_{n-1} X^{n-1}$. L'égalité $\bM \bx  = 0$ équivaut à $P(1) = P(2) = \dots = P(n) = 0$. Or un polynôme de degré $n-1$ avec $n$ racine est le polynôme nul.
+
+\end{sol}
+\end{exercise}
+
+
+\begin{exercise}
+Soient $\bA \in \RR^{2n \times 2n}$ et $\bU = (\!( 1 )\!)_{1 \le i,j \le 2n} $ deux matrices.
+\begin{enumerate}
+\item Montrer que l'application $\RR \to \RR$ définie par $x \mapsto \det( \bA + x \bU)$ est affine.
+\item En déduire que, si $\bA$ est antisymétrique, alors
+$$\forall x \in \RR, \quad \det( \bA + x \bU ) = \det (\bA).$$
+\end{enumerate}
+\begin{sol}
+\begin{enumerate}
+\item Notons $\ba_1$, $\ba_2$, \dots, $\ba_{2n}$ les colonnes de $\bA$ et $\bu$ le vecteur tout à 1. Alors
+$$ \det( \bA + x \bU) = \det (\ba_1 + x \bu, \ba_2 + x \bu, \dots, \ba_{2n} + x \bu)$$
+Ce déterminant peut être développé en $2^{2n}$ déterminants par linéarité sur chacune des colonnes. Quand deux colonnes sont égales, le déterminant vaut 0. Aussi
+$$ \det( \bA + x \bU) = \det (\ba_1 , \ba_2 , \dots, \ba_{2n}  \bu) + x \det ( \bu, \ba_2 , \dots, \ba_{2n} ) + \cdots + x \det (\ba_1 , \ba_2 , \dots, \bu)$$
+ce qui prouve que $x \mapsto \det( \bA + x \bU)$ est affine.
+\item Lorsque $\bA$ est antisymétrique (ie $\bA = -\bA^\top$), on a pour tout $x$ réel, 
+$$ \det( \bA - x \bU) = \det( -\bA^\top - x \bU) = (-1)^{2n} \det (\bA + x \bU ) = \det (\bA + x \bU ).$$
+La fonction $x \mapsto \det( \bA + x \bU)$  est donc  paire. Or une fonction affine paire est forcément constante. Pour $x=0$, elle prend la valeur $\det \bA$. Aussi $\det( \bA + x \bU) = \det \bA$ pour tout $x$. 
+\end{enumerate}
+
+\end{sol}
+\end{exercise}
+
+\begin{exercise}
+Soit $\bA \in \KK^{n \times n}$ une matrice ($n \ge 2$). Nous appelons $\ba_1$,$\ba_2$, \dots, $\ba_n \in \KK^n$ les colonnes de $\bA$. On définit une matrice $\bB  \in \KK^{n \times n}$ par ses colonnes $\bb_1$, \dots, $\bb_n \in \KK^n$ en posant pour tout $j$ compris entre 1 et $n$
+$$ \bb_j = \sum_{i \in \llbracket 1, n \rrbracket \smallsetminus \{ j \} } \ba_i. $$
+Calculer le déterminant de $\bB$.
+\begin{sol}
+On remarque que 
+$$ \bB = \bA  \bJ$$
+où $\bJ$ est la matrice
+$$
+\begin{pmatrix}
+0 & 1 & \cdots & 1 \\
+1 & 0 & \ddots & \vdots \\
+\vdots & \ddots & \ddots & 1\\
+1 & \cdots & 1 & 0
+\end{pmatrix}$$
+On en déduit que 
+$$\det \bB = \det \bJ \det \bA .$$
+
+Pour calculer $\det \bJ$, on somme toutes les colonnes à la première. On obtient 
+$$ |\bJ | =
+\begin{vmatrix}
+n-1 & 1 & \cdots & 1 \\
+n-1 & 0 & \ddots & \vdots \\
+\vdots & \ddots & \ddots & 1\\
+n-1 & \cdots & 1 & 0
+\end{vmatrix}$$
+On retranche la première ligne à toutes les suivantes.
+$$ |\bJ | =
+\begin{vmatrix}
+n-1 & 1 & \cdots & \cdots & 1 \\
+0 & -1 & 0 & \cdots & 0 \\
+0 & 0 & - 1 &  \ddots & \vdots \\
+\vdots & \vdots&  \ddots & \ddots & 0\\
+0 &0 &\cdots & 0 & -1
+\end{vmatrix}$$
+qui se calcule en 
+$$ |\bJ| =  (-1)^{n-1} (n-1)  . $$
+Finalement, on a $\det \bB = (-1)^{n-1} (n-1) \det \bA $
+\end{sol}
+\end{exercise}
+
+\begin{exercise}
+Soit $\bA \in \CC^{n\times n}$ avec $n\ge 2$ vérifiant 
+$$ \forall \bX \in \CC^{n \times n}, \quad \det (\bA + \bX) = \det \bA + \det \bX.$$
+Montrer que $\det \bA = 0$ puis que $\bA $ est la matrice nulle.  
+\begin{sol}
+On choisit $\bX = \bA$, on obtient 
+$$ \det (2\bA) = \det \bA  + \det \bA$$
+c'est-à-dire
+$$2^n \det(\bA) = 2 \det \bA. $$
+Comme $n \ge 2$, on doit avoir $\det \bA = 0$.
+L'hypothèse est désormais
+$$\det(\bA + \bX) = \det (\bX). $$
+
+Supposons que $\bA$ soit non-nulle et raisonnons pour aboutir à une contradiction. On note $r$ le rang de $\bA$. Quitte à échanger des colonnes, on peut supposer que les $r$ premières colonnes de $\bA$ sont linéairement indépendantes et forment une base de l'espace des colonnes de~$\bA$. Nous appelons $\ba_1$, \dots, $\ba_r$ ces colonnes. Par le théorème de la base incomplète, on peut trouver $n-r$ vecteurs, $\bb{r+1}$, \dots, $\bb_n$ tels que  $-\ba_1$, \dots, $-\ba_r$ , $\bb_{r+1}$, \dots, $\bb_n$ soit une base de $\KK^n$. Nous exploitons l'égalité avec la matrice $\bX$  dont les colonnes sont $-\ba_1$, \dots, $-\ba_r$ , $\bb_{r+1}$, \dots, $\bb_n$. D'une part $\det(\bA + \bX) $ vaut zéro, car la première colonne est nulle, d'autre par $\det \bX$ est non-nul. 
+\end{sol}
+\end{exercise}
+
+\begin{exercise}
+Pour $x \in \RR$, calculer le déterminant
+$$ D_n(x) = 
+\begin{vmatrix}
+2 \cos x  &1  & 0 & \dots & 0 \\
+1 &  2 \cos x  &1  & \ddots & \vdots \\
+0 & 1 &  2 \cos x  & \ddots & 0\\
+\vdots & \ddots  & \ddots &  \ddots & 1\\
+0 & \dots & 0 & 1 &  2 \cos x
+\end{vmatrix}
+$$
+\begin{sol} On développe par rapport à la première colonne. Ensuite, on développe dans le second terme par rapport à la première ligne. On obtient la relation de récurrence
+$$ D_{n+2}(x) = (2 \cos x) D_{n+1}(x) - D_{n-1}(x).$$
+Il s'agit donc d'une suite linéaire récurrente. 
+
+On calcule les termes initiaux : 
+$$ D_1 = 2 \cos x \quad \text{et} \quad D_2 = 4 \cos^2 x - 1.$$
+
+On résout l'équation caractéristique
+$$ r^2 - 2 \cos x r + 1,$$
+qui possède deux racines évidentes : $e^{i x}$ et $e^{-i x}$.
+
+Si $x \equiv 0 \mod 2 \pi$, les deux racines sont confondues et valent 1. On obtient alors
+$$D_n(x) = n+1. $$
+
+Si $x \equiv 0 \mod 2 \pi$, les deux racines sont confondues et valent $-1$. On obtient alors
+$$D_n(x) = (-1)^n  (n+1). $$
+
+Enfin, si $x \not \equiv 0 \mod \pi$, les deux racines sont distinctes. On obtient alors
+$$ D_n(x) = \frac{\sin (n+1) x}{\sin x} .$$
+
+\end{sol}
+\end{exercise}
+
+\begin{exercise}
+Soient $E$ le $\RR$-espace vectoriel des fonctions $\RR \to \RR$ et des réels  $a_1$, $a_2$, \dots, $a_n$ tous distincts . On appelle 
+$$ F = \left\{ f \in E ; f(a_1) = f(a_2) = \cdots  = f(a_n) \right\}.$$
+Déterminer un supplémentaire de $F$ dans $E$.
+\begin{sol} On peut prendre l'espace de dimension $n$ engendré par les applications $x \mapsto x-a_i$.
+\end{sol}
+\end{exercise}
+
+
+\begin{exercise} Soit $E$ un $\KK$-espace vectoriel.
+\begin{enumerate}
+\item Soient $F$ et $G$ deux sous-espaces vectoriels de $E$. Montrer que $F \cup G$ est un sous-espace vectoriel de $E$ si et seulement si $F \subseteq G$ ou $G \subseteq F$.
+\item Soit $H$ un troisième sous-espace vectoriel de $E$. Montrer que si $G \subseteq F$, alors $F \cap (G+H) = G + (F \cap H)$.
+\end{enumerate}
+\begin{sol}
+\begin{enumerate}
+\item Nous raisonnons par double implication. 
+\begin{itemize}
+\item Sens direct. Nous faisons l'hypothèse que $F \cup G$ est un sous-espace vectoriel. Nous raisonnons par l'absurde :  nous supposons que  nous n'avons pas \og $F \subseteq G$ ou $G \subseteq F$ \fg, c'est à dire qu'il existe un vecteur $\bg \in G \smallsetminus F$ et un vecteur $\bf \in F \smallsetminus G$. Alors, comme $F \cup G$ est un espace vectoriel $\bf + \bg$ appartient à $F \cup G$, autrement dit $\bf + \bg$ appartient à $F $ ou à$ G$. Disons que $\bf + \bg$ appartient à $F$ (le même raisonnement s'applique si $\bf + \bg$ appartient à $G$). Dans ce cas, $\bg =  (\bf + \bg) - \bf$ appartient à $F$ ce qui est absurde.
+\item Sens indirect. Si $F \subseteq G$ ou $G \subseteq F$, alors $F \cup G$ vaut $G$ ou $F$ qui est bien un espace vectoriel.
+\end{itemize}
+\item On suppose que $G \subseteq F$. 
+\begin{itemize}
+\item Montrons que $F \cap (G+H) \subseteq G + (F \cap H)$. Soit $\bx \in F \cap (G+H)$. Alors il existe $\by \in G$ et $\bz \in H$ tels que  $\bx  = \by+ \bz$. Comme $G \subseteq F$, $\by \in F$. Mais alors $\bz = \bx - \by$ avec $\bx $ et $\by$ dans $F$. Donc $ \bz \in F$ et ainsi $\bz \in F \cap H$. 
+Ceci montre que $\by + \bz \in G + (F \cap H)$.
+\item Montrons que $F \cap (G+H) \supseteq G + (F \cap H)$. Soit $\bx \in  G + (F \cap H)$. Il existe $\by \in G$ et $\bz \in (F \cap H)$ tels que $\bx = \by + \bz$.  Mais alors, comme $G \subseteq F$, $\by \in F$. Donc par sommation, $\bx = \by + \bz \in F$.  D'autre part, $\by \in G$ et $\bz \in H$ montre que $\bx \in  G+H$. Donc $\bx  \in F \cap (G+H)$.
+\end{itemize}
+
+\end{enumerate}
+\end{sol}
+\end{exercise}
+
+\begin{exercise}
+Dans l'espace $E = \RR^4$, on se donne cinq vecteurs
+$$
+\bv_1 = 
+\begin{pmatrix}
+1 \\ 1 \\ 1 \\ 1 
+\end{pmatrix}, \quad
+\bv_2 = 
+\begin{pmatrix}
+1 \\ 2 \\ 3 \\ 4 
+\end{pmatrix}, \quad
+\bv_3 = 
+\begin{pmatrix}
+3 \\ 1 \\ 4 \\ 2 
+\end{pmatrix}, \quad
+\bv_4 = 
+\begin{pmatrix}
+10 \\ 4 \\ 13 \\ 7 
+\end{pmatrix}, \quad
+\bv_5 = 
+\begin{pmatrix}
+1 \\ 7 \\ 8 \\ 14 
+\end{pmatrix}.
+ $$
+ À quelles conditions un vecteur 
+ $$\bb = 
+\begin{pmatrix}
+b_1 \\ b_2 \\ b_3 \\ b_4 
+\end{pmatrix}.
+ $$
+ appartient-il au sous-espace engendré $F = \langle \bv_1, \bv_2, \bv_3, \bv_4, \bv_5 \rangle$. Définir ce sous-espace à l'aide d'une ou plusieurs équations.
+\begin{sol}
+On met la matrice
+$$ 
+\begin{pmatrix}
+1 & 1 & 1 & 1 \\
+1 & 2 & 3 & 4 \\
+3 & 1 & 4 & 2 \\
+10 & 4 & 13 & 7 \\
+1 & 7 & 8 & 14
+\end{pmatrix},
+$$
+dont les lignes sont $\bv_1$, \dots, $\bv_5$,
+sous forme échelonnée réduite. On obtient
+$$ 
+\begin{pmatrix}
+1 & 0 & 0 & -1 \\
+0 & 1 & 0 & 1 \\
+0 & 0 & 1 & 1 \\
+0 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0
+\end{pmatrix}
+$$
+Les trois premiers vecteurs lignes donnent une base de l'espace : 
+$$\bu_1 = \begin{pmatrix}
+1 \\
+0 \\
+0 \\
+-1 \\
+\end{pmatrix}, \bu_2 =
+\begin{pmatrix}
+0 \\
+1 \\
+0 \\
+1 \\
+\end{pmatrix}, \bu_3 =
+\begin{pmatrix}
+0 \\
+0 \\
+1 \\
+1 \\
+\end{pmatrix}.$$
+
+Un vecteur $$\bb = 
+\begin{pmatrix}
+b_1 \\ b_2 \\ b_3 \\ b_4 
+\end{pmatrix}.
+ $$
+doit satisfaire
+$$ b_4 = -b_1 + b_2+ b_3.$$
+pour appartenir à l'espace engendré par $\bu_1$, $\bu_2$, $\bu_3$.
+\end{sol}
+\end{exercise}
+
+
+\begin{exercise}
+On se place dans l'espace $E  = \RR^4$ et on définit les vecteurs :  
+$$
+\bv_1 = 
+\begin{pmatrix}
+1 \\ 0 \\ 1 \\ 1 
+\end{pmatrix}, \quad
+\bv_2 = 
+\begin{pmatrix}
+-1 \\ -2 \\ 3 \\ -1 
+\end{pmatrix}, \quad
+\bv_3 = 
+\begin{pmatrix}
+-5 \\ -3 \\ 1 \\ -5 
+\end{pmatrix}, \quad
+\bw_1 = 
+\begin{pmatrix}
+-1 \\ -1 \\ 1 \\ -1 
+\end{pmatrix}, \quad
+\bw_2 = 
+\begin{pmatrix}
+4 \\ 1 \\ 2 \\ 4
+\end{pmatrix}.
+ $$
+Comparer les sous-espace engendrés $F =  \langle \bv_1, \bv_2, \bv_3  \rangle$ et $G =  \langle  \bw_1, \bw_2 \rangle$.
+\begin{sol}
+On met la matrice 
+$$\bA = 
+\begin{pmatrix}
+1 & 0 & 1 & 1 \\
+-1 & -2 & 3 & -1 \\
+-5 & -3 & 1 & -5
+\end{pmatrix}.
+$$
+sous forme échelonnée réduit. On obtient
+$$\bA '= 
+\begin{pmatrix}
+1 & 0 & 1 & 1 \\
+0 & 1 & -2 & 0 \\
+0 & 0 & 0 & 0
+\end{pmatrix}.
+ $$
+
+On met la matrice 
+$$\bB = 
+\begin{pmatrix}
+-1 & -1 & 1 & -1 \\
+4 & 1 & 2 & 4
+\end{pmatrix}.
+$$
+sous forme échelonnée réduit. On obtient
+$$\bB'= 
+\begin{pmatrix}
+1 & 0 & 1 & 1 \\
+0 & 1 & -2 & 0 \\
+\end{pmatrix}.
+ $$
+
+On en conclut que  $F =  \langle \bv_1, \bv_2, \bv_3  \rangle$ et $G =  \langle  \bw_1, \bw_2 \rangle$ sont tous les deux l'espace de dimension 2 dont une base est 
+$$\begin{pmatrix}
+1 \\
+0 \\
+1 \\
+1 \\
+\end{pmatrix},
+\begin{pmatrix}
+0 \\
+1 \\
+-2 \\
+0 \\
+\end{pmatrix}$$
+\end{sol}
+\end{exercise}
+
+
+\begin{exercise}
+Peut-on déterminer deux réels $x$ et $y$ tels que le vecteur
+$$ \bv  = \begin{pmatrix}
+-2 \\ x \\ y \\ 3
+\end{pmatrix}$$
+appartienne au sous-espace vectoriel engendré par le système $(\bw_1, \bw_2)$ où
+$$\bw_1 = 
+\begin{pmatrix}
+1 \\ -1 \\ 1 \\ 2 
+\end{pmatrix}, \quad
+\bw_2 = 
+\begin{pmatrix}
+-1 \\ 2 \\ 3 \\ 1
+\end{pmatrix}  ?
+ $$
+\begin{sol}
+On cherche une solution au système 
+$$ \lambda_1 \bw_1 + \lambda_2 \bw_2 = \bv.$$
+On obtient, en se concentrant sur la ligne 1 et 4 : 
+$$  \lambda_1 = 1/3 \text{ et } \lambda_2 =  7/3. $$
+On en déduit
+$$ x= 13/3 \text{ et } y = 22/3.$$
+\end{sol}
+\end{exercise}
+
+
+\begin{exercise}
+Soient $n \ge 2$ et  $E = \KK[X]_{\le n }$ l'espace vectoriel des polynômes de degré $\le n$. Pour tout scalaire $a$, on définit 
+$$ E_a = \left \{P \in E ; P(a) = 0 \right\} .$$
+\begin{enumerate}
+\item Montrer que si $a \neq b$, il existe un couple de scalaires $(c,d)$ tels que $c(X-a) + d(X-b) =1$.
+\item En déduire que $E = E_a + E_b$.
+\item La somme  $ E_a + E_b$  est-elle directe ? 
+\end{enumerate}
+\begin{sol}
+\begin{enumerate}
+\item Il faut résoudre le système
+$$ 
+\begin{pmatrix}
+1 & 1 \\
+-a & -b 
+\end{pmatrix}
+\begin{pmatrix}
+c \\ d 
+\end{pmatrix}
+=
+\begin{pmatrix}
+0 \\ 1 
+\end{pmatrix}
+$$
+On tire
+$$ c= \frac{1}{a-b} , \; d = \frac{1}{b-a}.$$
+\item Soit $P$ un polynôme dans $E$. 
+On a 
+$$ P(X) = P(X) - P(a) + P(a) = \left( P(X) - P(a)  \right) + P(a) \cdot 1 $$
+On en déduit
+$$ P(X) =  \left( P(X) - P(a)  \right) + P(a) \cdot  \left( c(X-a) + d(X-b) \right) $$
+Ou encore
+$$ P(X) = \underbrace{ \left( P(X) - P(a)  + c(X-a)  \right) }_{\in E_a}+ \underbrace{ P(a) \cdot  \left(  d(X-b) \right) }_{\in E_b}.$$
+
+
+\item La somme  $ E_a + E_b$  n'est pas directe. En effet, le polynôme $(X-a)(X-b)$ appartient à $E_a \cap E_b$ sans être nul.
+\end{enumerate}
+
+\end{sol}
+\end{exercise}
+
+
+\begin{exercise}
+Déterminer pour quelles valeurs du scalaire $t \in \KK$ les vecteurs 
+$$
+\bv_1 = 
+\begin{pmatrix}
+1 \\ 0 \\ t 
+\end{pmatrix}, \quad
+\bv_2 = 
+\begin{pmatrix}
+1 \\ 1 \\ t 
+\end{pmatrix}, \quad
+\bv_3 = 
+\begin{pmatrix}
+t \\ 0 \\ 1
+\end{pmatrix} \in \KK^3
+$$
+forment une base de $\KK^3$.
+\begin{sol} On calcule le déterminant
+$$
+\begin{vmatrix}
+1 & 1 & t \\
+0 & 1 & 0 \\
+t & t & 1
+\end{vmatrix} = 1-t^2
+$$
+Il est non nul si $t \neq \pm 1$.
+\end{sol}
+\end{exercise}
+
+
+\begin{exercise}
+Soit $(S)$ le système 
+$$
+\left\{
+\begin{matrix}
+x + 3y + 2 z &=&0 \\
+x  +y + z + t & = & 0 \\
+x-t &=& 0
+\end{matrix}
+\right. $$
+et $F$ l'ensemble de ses solutions. Pourquoi $F$ est-il un espace vectoriel ? Déterminer la dimension et une base de $F$.
+\begin{sol}
+Le système est homogène : résultat vu en cours !
+
+La forme échelonnée réduite de la matrice 
+$$
+\bA = 
+\begin{pmatrix}
+1 & 3 & 2 & 0 \\
+1 & 1 & 1 & 1 \\
+1 & 0 & 0 & -1
+\end{pmatrix}
+$$
+est
+$$
+\bA ' = 
+\begin{pmatrix}
+1 & 0 & 0 & -1 \\
+0 & 1 & 0 & -3 \\
+0 & 0 & 1 & 5
+\end{pmatrix}
+$$
+et fournit
+$$ x = t, \; y=3; \; z = -5t.$$
+L'espace est une droite engendrée par le vecteur
+$$\begin{pmatrix}
+1 \\
+3 \\
+-5 \\
+1
+\end{pmatrix}
+$$
+\end{sol}
+\end{exercise}
+
+
+\begin{exercise}
+Les vecteurs
+$$
+\bv_1 = 
+\begin{pmatrix}
+1 \\ -1 \\ \gi  
+\end{pmatrix}, \quad
+\bv_2 = 
+\begin{pmatrix}
+-1 \\ \gi \\ 1 
+\end{pmatrix}, \quad
+\bv_3 = 
+\begin{pmatrix}
+\gi \\ 1 \\ -1
+\end{pmatrix} \in \CC^3
+$$
+forment-il une base de $\CC^3$ ? 
+\begin{sol}
+Le déterminant
+$$\begin{vmatrix}
+1 & -1 & \gi \\
+-1 & \gi & 1 \\
+\gi & 1 & -1\end{vmatrix} = -2\gi
+$$
+est non nul : on a bien une base.
+\end{sol}
+\end{exercise}
+
+\begin{exercise}
+On se place dans l'espace $E = \KK[X]_{\le 2}$. On définit les polynômes
+$$P_0 = \frac{(X-1)(X-2)}{2} $$
+$$P_1 = \frac{X(X-1)}{2} $$
+$$P_2 =  2X(X-2)  $$
+$$P_3 = \frac{(X-1)(X-3)}{3}. $$
+\begin{enumerate}
+\item Montrer que la famille $\cB = (P_0, P_1, P_2)$ est une base de $E$. 
+\item Soit $\cC = (1, X, X^2)$ la base canonique de $E$. Exprimer les matrices de passage $\bP_{\cC, \cB}$ et  $\bP_{ \cB, \cC}$.
+\item On note $F = \langle P_0, P_1 \rangle$ et $G = \langle P_2, P_3 \rangle$. Calculer les dimensions de $F$, de $G$, de $F+G$ et de $F\cap G$. 
+\item Vérifier que 
+$$ \dim F+G = \dim F + \dim G - \dim F \cap G.$$
+\end{enumerate}
+\begin{sol}
+\begin{enumerate}
+\item On peut noter qu'il s'agit de multiples de polynômes de Lagrange (il a été vu en cours qu'on avait une base). Sinon, 
+le plus simple est de considérer directement la matrice de passage 
+$$
+\bP_{\cC, \cB}
+=
+\begin{pmatrix}
+1 & 0 & 0 \\
+-\frac{3}{2} & -\frac{1}{2} & -4 \\
+\frac{1}{2} & \frac{1}{2} & 2
+\end{pmatrix}
+$$
+qui a pour déterminant 
+$1$.
+\item 
+$$
+\bP_{\cC, \cB}
+=
+\begin{pmatrix}
+1 & 0 & 0 \\
+-\frac{3}{2} & -\frac{1}{2} & -4 \\
+\frac{1}{2} & \frac{1}{2} & 2
+\end{pmatrix}
+$$
+et 
+$$
+\bP_{\cB, \cC}
+= \bP_{\cC, \cB}^{-1}
+=
+\begin{pmatrix}
+1 & 0 & 0 \\
+1 & 2 & 4 \\
+-\frac{1}{2} & -\frac{1}{2} & -\frac{1}{2}
+\end{pmatrix}
+$$
+\item 
+Comme $P_0$ et $P_1$ ne sont pas proportionnels,  $F$ est de dimension 2. De même $G$ est de dimension 2.
+
+L'espace $F+G$ est de dimension 3 car  $\cB = (P_0, P_1, P_2)$ est une base de $E$ et $P_3 \in E$.
+
+Pour déterminer $F \cap G$, on cherche $a_0$, $a_1$, $a_2$ et $a_3$ tels que $a_0 P 0 + a_1 = a_2 P_2 + a_3 P_3$. On évalue cette égalité en $X=0$, en $X=1$, en $X=2$ et en $X=3$. On obtient les équations
+$$
+\begin{matrix}
+a_0 &=& a_3\\
+ 0 &=& -2a_2\\
+   a_1 &=& -1/3 a_3\\ 
+   a_0+3a_1&=&6a_2 
+   \end{matrix}
+   $$
+On obtient les solutions avec $a_0 = 3t$, $a_1=-t$, $a_2=0$ et $a_3 = 3t$. L'intersection est de dimension 1, engendrée par $3P_0 - P_1$.
+\item La formule 
+$$ \dim F+G = \dim F + \dim G - \dim F \cap G$$
+est vérifiée.
+\end{enumerate}
+\end{sol}
+\end{exercise}
+
+
+%\begin{exercise}
+%modèle
+%\begin{sol}
+%\end{sol}
+%\end{exercise}
+%
+
+
+
+\Closesolutionfile{ans}
+
+\newpage
+\section*{\'El\'ements de corrig\'es}
+
+Il est un peu long pour nous de rédiger entièrement chaque corrigé. On compte sur vous pour insister sur le formalisme habituel qu'on attend d'étudiants qui apprennent à faire des preuves.
+
+\input{ans-TP}
+
+
+
+\end{document}

@@ -1,0 +1,147 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2016-2017}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color,url}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\newcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+%\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+\def\G{\cal G}
+\def\E{\cal E}
+\def\D{\cal D}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+\title{ Master 2 Math - CRYPTIS\\[2mm]
+Examen Écrit - Cryptographie à clée secrète} % 
+\begin{document}
+\maketitle
+%\thispagestyle{empty}
+%\begin{itemize}
+%\item Dur\'ee 3h.
+%\item Manuscrits et documents autoris\'es. Les documents du voisin ne sont pas des documents autoris\'es. 
+%%\item La consultation d'un terminal  mobile (et notamment d'un t\'el\'ephone) est formellement interdite, pour quelque raison que ce soit. 
+%\item Pour chaque programme, on rédigera des explications et on joindra le fichier source magma associé
+%\item Les documents électroniques sont à envoyer par mail à \url{duong-hieu.phan@unilim.fr} avant la fin de l'épreuve 
+%
+%\end{itemize}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\begin{exo}
+
+\section*{Problème 1: Fonctions à sens unique - Générateur pseudo-aléatoire }
+
+\begin{enumerate}
+\item (fonctions à longueur réservée) : Une fonction $f$ est dite à \emph{longueur réservé} si pour tout $x \in \bits^\star$ : $|f(x)| = |x|$. Montrer que s'il existe des fonctions à sens unique, alors il existe aussi des fonctions à sens unique de longueur réservée.
+\item Supposons qu'il existe une fonction à sens unique $f: \{0,1\}^\star \to \{0,1\}^\star $ à longueur réservée, dénotons $h$ un prédicat ``hard-core'' de la fonction $f$. On définit une fonction $G$ de la façon suivante : sur une entrée $x \in \{0,1\}^n$, retourner $(f(x)||h(x))$.
+$$ G(x) := f(x)||h(x)$$
+Déterminer si $G$ est un générateur pseudo-aléatoire.
+\end{enumerate}
+
+
+\section*{Problème 2: Fonctions de hachage }
+Soit $E : \{0,1\}^n \times \{0,1\}^n  \to  \{0,1\}^n  $ un chiffrement par blocs qui utilise des clés de $n$ bits pour chiffrer des messages de $n$ bits ({\it c.a.d} $E(k,m)$ chiffre le message $m$ avec la clé $k$). Déterminer si les fonctions de hachages $h_1,h_2,h_3: \{0,1\}^n \times \{0,1\}^n$ suivantes sont résistantes à la pré-image :
+\begin{enumerate} 
+\item $f_1(m,k) = E(k,m)$
+\item $f_2(k,m) = E(k,m) \oplus k$
+\item $f_3(k,m)= E(k,k)\oplus m$
+\end{enumerate}
+
+\section*{Problème 3 : Permutation pseudo-aléatoire - Structure Feistel \`a trois tours}
+
+\begin{center}
+\includegraphics[scale=0.2]{Feistel.png}
+\end{center}
+
+Soit ${\cal F}$ une famille de fonctions pseudo-aléatoires de $\{0,1\}^n$ vers $\{0,1\}^n$.
+
+%\subsection*{Problème 3.1}
+Considérons la famille des schémas de {\sc Feistel} \`a trois tours dans laquelle la fonction centrale $f_1,f_3$ sont choisi aléatoirement de ${\cal F}$, et $f_2 \in {\cal F} $ est définie par $f_2\,:\,x\longmapsto x\oplus i(x)$, o\`u la fonction $i$ est aléatoirement choisi parmi les fonctions involutives de $\in {\cal F}$, c'est-\`a-dire vérifie $i(i(x))=x$ pour tout $x\in\{0,1\}^n$.
+\begin{enumerate}
+\item Montrer que $f_2(i(x))=f_2(x)$, pour tout $x\in\{0,1\}^n$.
+\item En déduire qu'alors, la famille de bijections obtenue {\sc Feistel} \`a trois tours n'est pas pseudo-aléatoire@.
+
+{\it Indication}: chercher deux requêtes différentes qui donneront la même partie gauche $L_3=L'_3$ avec ce shéma.
+
+\end{enumerate}
+
+
+\section*{Problème 4 : Signature}
+
+{\it Bijections sans pince (claw-free permutation) : }
+%\defi[pince de deux bijections]\index{pince}%
+Soient $f_0$ et $f_1$ deux bijections sur un même domaine ${\cal D}$. Un triplet $(x,y,z)$ d'éléments de $\cal D$ est une pince de $f_0$ et $f_1$ si $f_0(x)=f_1(y)=z$.
+
+Une famille de bijections est dite {\it sans pince} s'il est difficile de trouver une pince pour deux d'entre elles.
+
+\begin{enumerate}
+\item \`A partir d'une famille de bijections sans pince, construire une famille de fonctions de hachage résistante aux collisions.
+
+{\it Indication:} considérer 
+\begin{eqnarray*}
+H_s\,:\,\{0,1\}^n&\longrightarrow&{\cal D}\\
+(x_1,\ldots,x_n)&\longmapsto& f_{x_n}\circ\cdots\circ f_{x_1}(s)
+\end{eqnarray*}
+\item (bonus) Simplifier la construction de signature numérique UF-CMA sûr dans le cours, en utilisant une famille de fonctions de hachage résistante aux collisions.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,104 @@
+// Fonction de génération de la Cle secrete p et q
+gene := function()
+	
+		p := RandomPrime(256);
+		q := RandomPrime(256);
+		while(p  eq q) do
+			q := RandomPrime(256);				
+		end while;
+		return p,q;		
+end function;
+
+// Le chiffrement de Paillier
+Paillier := function(m,r,N)
+
+		N_carre := N*N;
+		P1 := Modexp( (1+N),m, N_carre);
+		P2 := Modexp( r, N, N_carre);	
+		P:= P1*P2 mod N_carre ;
+		return P;
+end function;
+
+// Exemple de chiffrement de Paillier 
+p , q := gene();
+N := p*q;
+m := Random(0,N);
+r := Random(1,N);
+P := Paillier(m,r,N);
+	print "Exemple de chiffrement de Paillier ";
+	print " Le N = ";
+	print N ;
+	print " Le m = ";
+	print m ;
+	print " Le r = ";
+	print r ;
+	print "Le chiffrement de (m,r) = ";
+	print P;
+
+
+// Génération de suite de 1000 bits aléatoire + Le Stockage dans un tableau Suite 
+	Suite := AssociativeArray();
+	for i := 1 to 1000 do
+		Suite[i] := Random(0,1);
+	end for;
+
+// Le chiffrement  de la suite de 1000 bits aléatoire Par Paillier 
+	Suite_chiff := AssociativeArray();
+	for i := 1 to 1000 do
+		r := Random(1,N);
+		Suite_chiff[i] := Paillier(Suite[i],r,N);
+	end for;
+// Produit de toutes les chiffrées 
+	R := 1;
+	for i := 1 to 1000 do
+		R := R *Suite_chiff[i] ; 
+	end for;
+	R := R mod N*N;
+
+// Description de la fonction de déchiffrement 
+// On C =[((1+ N )^m) *( r^N)] mod (N^2)
+// Donc   C/(r^N) = (1+N)^m mod (N^2)
+// D'ou  C/(r^N) = 1 + Nm + N^2 + N^2*(.............)   mod (N^2)  
+// donc  C* (r ^ (-N)) = 1 + Nm
+// D'ou le r = C ^((N-1) mod (p-1)*(q-1)) mod N
+// et le message clair m est 
+// m = [ [( c*(r^(-N)) mod (N^2) ] - 1 ] / N
+
+// Fonction de déchiffrement de Paillier 
+Dechiff := function(c , p , q, N)
+
+	phi := (p-1)*(q-1);
+	a := (N-1) mod phi ;
+	Nn := N*N;
+	r := Modexp(c,a,N);
+	r:= IntegerRing()!r;
+	r := Modexp(r,N,Nn);
+r:= IntegerRing()!r;
+r := InverseMod(r,Nn);
+	m:= c*r mod Nn ;
+	m:= m - 1;
+	m:= m div N ;
+	m:= m mod N;
+	return m ;	 
+end function;  
+
+M := Dechiff(R , p , q, N);
+
+ResultatVote := function(M)
+if (M gt 500)
+ print "A gagne";
+
+
+else 
+print " B gagne";
+enf if;
+
+
+
+
+end function;
+
+
+
+
+

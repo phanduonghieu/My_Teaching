@@ -1,0 +1,86 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2017-2018}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Examen : Complexit\'e et calculabilit\'e} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+\begin{itemize}
+\item Duration 1h30.
+\item Manuscripts and documents are authorized.  Neighbour's documents are not authorized. 
+\item The use of any mobile terminal (e.g. phone) is strictly forbidden.
+\item The scale is indicative.
+\end{itemize}
+
+\begin{exo}{{\bf Machines} [5 points]}
+  Is the map $x \mapsto 2 \times (x + 3)$ from $\mathbb{N} \to \mathbb{N}$ computable by a registers machine ?  Is it
+  computable by a binary Turing machine~?  In case of affirmative answers, give strong evidences by building the
+  corresponding machines.
+\end{exo}
+
+\begin{exo}{{\bf Languages} [6 points]}
+  For a language~$L$, its complement is denoted $\bar{L}$. The class co-NP is defined as the class of languages $L$
+  such that $\bar{L}$ is NP.
+\begin{enumerate}
+\item Show that the problem to decide if a Boolean formula is always true belongs to the co-NP class.
+\item Show that the assertion NP $\subseteq$ co-NP, implies NP $=$ co-NP.
+%\item Montrer que P est contenu dans co-NP
+\item Show that, if there exists an NP-complete language $L$ such that $L$ belongs to co-NP, then NP = co-NP.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{{\bf NP-complete} [9 points]} 
+Let $G = (V, E)$ be a graph.
+\begin{enumerate}
+\item Reminder: a vertices cover $S$ of $G$ is a subset of $V$ such that all edges of $G$ are incident to at least one
+  vertex in $S$.  For any integer $k$, the problem to decide if $G$ admits a vertices cover with cardinality at most~$k$ is a NP-complete problem.
+\item A dominant set $C$ for the graph $G$ is a subset of $V$ such that : any vertex of $G$ is either in $C$ or
+a neighbour of a vertex in $C$.
+\end{enumerate}
+Let $G = (V, E)$ be a connected graph. We now build a graph $G^\star =(V^\star, E^\star)$ from $G$ such that:
+\begin{itemize}
+\item $V^\star = V \cup E$ ;
+\item $E^\star = E \cup \{(v, a) | v \in V, a \in E$, when $v$ is an end of edge $a$ in $G$\}
+\end{itemize}
+Show that:
+\begin{enumerate}
+\item If $S$ is a vertices cover for the graph $G$, then $S$ is a dominant set for $G^\star$.
+\item If $S^\star$ is a dominant set for $G^\star$, then there exists a vertices cover $S\subseteq V$ of $G$ with cardinality at most equal to the one of $S^\star$.
+\item Show that the following decision problem is NP-complete:
+\begin{itemize}
+\item Input : a graph $G = (V, E)$ and an integer $k$
+\item Decide if there exists a dominant set for $G$ with cardinal $k$. 
+\end{itemize}
+\end{enumerate}
+\end{exo}
+
+\end{document}

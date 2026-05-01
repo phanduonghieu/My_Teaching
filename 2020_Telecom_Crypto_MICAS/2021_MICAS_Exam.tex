@@ -1,0 +1,191 @@
+
+%%******************************************************************
+%%
+%% Examen of MICAS Crypto's Course
+%%
+%%******************************************************************
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsfonts,newcent,epsfig}
+%\usepackage[french]{babel}
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\newcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+
+\def\Sig{{\mathsf{Sign}}}
+
+\def\Gen{{\mathsf{Gen}}}
+\def\rsa{{\mathsf{rsa}}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+\def\G{\cal G}
+\def\E{\cal E}
+\def\D{\cal D}
+
+%%******************************************************************
+%% Definitions de macros
+%%******************************************************************
+\makeatletter
+\topmargin 6pt
+\advance \topmargin by -\headheight
+\advance \topmargin by -\headsep
+\textheight 23cm
+\textwidth 15.5cm
+\oddsidemargin .21cm
+\evensidemargin .21cm
+\marginparwidth 83pt
+\marginparsep 10pt
+\footskip 30pt
+\marginparwidth 0.5in
+
+\def\squareforqed{\hbox{\rlap{$\sqcap$}$\sqcup$}}
+\def\qed{\ifmmode\squareforqed\else{\unskip\nobreak\hfil
+\penalty50\hskip1em\null\nobreak\hfil\squareforqed
+\parfillskip=0pt\finalhyphendemerits=0\endgraf}\fi}
+
+\reversemarginpar
+
+\newcommand{\article}[4][0]%
+{\bigskip
+{\samepage
+{\noindent\marginpar{\hfill%
+{\Large$\ifcase#1
+\or\star
+\or{\star\star}
+\or{\star\!\star\!\star}
+\or{\star\!\star\!\star\star}\fi$}}
+{\large\hspace*{-.7ex}\bf\emph{#2}}\par\smallskip\nopagebreak 
+\noindent {\em #3}}}\par\bigskip\nopagebreak
+\addcontentsline{loa}{subsection}{
+\hspace*{-5em}\hbox to 5em{\hfill
+{$\ifcase#1
+\or\star
+\or{\star\star}
+\or{\star\!\star\!\star}
+\or{\star\!\star\!\star\star}\fi$}\hspace*{1em}}{#2}}
+\textsf{\textbf{Resume~:} #4}\par\medskip\nopagebreak}
+\def\endarticle{\par\nopagebreak\centerline{\rule{5cm}{.1pt}}\par}
+
+\def\theme#1{
+\newpage
+\subsection{#1}
+\addcontentsline{loa}{section}{#1}}
+
+\newcommand\listofarticles{
+\@starttoc{loa}}
+%% Utilisation :
+%% -----------
+%% \begin{article}[note]{Titre}{Auteurs}{R�sum�}
+%% Barratin
+%% \end{article}
+\makeatother
+
+
+
+\newcommand{\Enc}{\mathsf{Enc}}
+\newcommand{\Dec}{\mathsf{Dec}}
+
+
+\newcommand {\ZZ} {\mathbb{Z}}
+\newcommand {\FF} {\mathbb{F}}
+\newcommand {\NN} {\mathbb{N}}
+\newcommand {\RR} {\mathbb{R}}
+
+\def \SD {\mathsf{SD}}
+\def \hinf {H_{\infty}}
+
+\def \poly {\mathsf{poly}}
+\def \negl {\mathsf{negl}}
+
+\def \GroupGen {\mathsf{GroupGen}}
+\def \G {\mathbb{G}}
+
+
+
+%%******************************************************************
+%%  Document
+%%******************************************************************
+
+\begin{document}
+
+\begin{center}
+{\Huge \sc Examen} \\ [1em]
+
+\end{center}
+
+
+
+\section*{Problem 1 (Aggregate Signature) }
+Given the RSA key generation which produces a pair of a public key $(N,e)$ and a secret key $(p,q,d)$. Recall that, the RSA signature on a message $M \in (\mathbb{Z}/N\mathbb{Z})$ is $\sigma=M^d \bmod N$. 
+\begin{enumerate}
+\item Given $\ell$ signatures $\sigma_1,\dots, \sigma_\ell$ under the same key. By using the multiplicative of RSA function, propose a method to verify simultaneously if the set of the $\ell$ signatures is valid with $2(\ell-1)$ multiplication and just one exponentiation. 
+\item Given $\ell$  valid signatures $ (m_1,\sigma_1),\dots,(m_\ell,\sigma_\ell)$. Given $\alpha_1,\dots, \alpha_\ell \in   (\mathbb{Z}/N\mathbb{Z})$ such that $ \Sigma_{i=1}^\ell \alpha_i = 1 \bmod N $, determine if the previous method will validate the set $ (m_1, \alpha_1\sigma_1),\dots,(m_\ell \alpha_\ell,\sigma_\ell)$. Discuss if the proposed method is a secure aggregate signature.
+\end{enumerate}
+
+\section*{Problem 2 (Public-key Encryption) }
+
+Consider a variant of the Cramer-Shoup scheme:
+\begin {description}
+\item [Parameters:] Suppose we have a cyclic group $ G $ of order $ q $ - a large prime number and a  collision-resistant hash function $ H $.%(it is difficult for any adversary to return two pre-images $ x \ neq y $ such that $ H (x) = H (y) $).
+\item [Key generator:] $ g_1, g_2 $ are randomly chosen in $ G $. Then, $ x_1, x_2, y_1, y_2 $ are also randomly chosen in  $\mZ_q$. Then the elements of the group  $ G $ 
+$$ c = g_1 ^ {x_1} g_2 ^ {x_2}, d = g_1 ^ {y_1} g_2 ^ {y_2}, h = g_1 ^ {z} $$
+are calculated.
+
+\begin {itemize}
+\item the public key is $ (g_1, g_2, c, d, h, H) $
+\item the secret key is $( x_1, x_2, y_1, y_2, z )$
+\end {itemize}
+\item [Encryption:] To encrypt a message $ m \in G $ , a $ r  \in \mZ_q $ is randomly chosen, then:
+	$$u_1 = g_1^r, u_2 = g_2^r, e = h^rm, \alpha = H(u_1,u_2,e), v_1 = c^r, v_2 = d^{r \alpha} $$
+are calculated. The ciphertext is set to be:
+$$ (u_1, u_2, e, v_1, v_2) $$
+\item [Decryption:] Given a ciphertext $ (u_1, u_2, e, v_1, v_2) $, first calculate $ \alpha = H (u_1, u_2, e) $, then test whether:
+	$$ v_1 = u_1^{x_1}u_2^{x_2}, v_2 = u_1^{\alpha x_1}u_2^{\alpha x_2}$$ 
+	If these conditions are not verified, return `` invalid ciphertext'', otherwise return the message $ m = e / u_1 ^ z $
+\end {description}
+Show that this scheme is not IND-CCA (not semantically secure against chosen-ciphertext attacks).
+
+\end{document}

@@ -1,0 +1,87 @@
+    Ovaj text je objavljen bez ikakvog znanja i dozvole autora. Naravno,
+necemo mu dati nikakvu naknadu (niti za psihicku bol, niti za materijalnu
+stetu koja mu je pricinjena ovim objavljivanjem). 
+
+                                        Vlatka Paunovic web-admin (kery@fly)
+
+P.S> Inace, bilo bi zgodno reci za pokretanje netscape-a u koracima: 1., 2.,
+3. ...:
+
+1. logirati se preko "x-login" prozora na pinus
+2. Ako ste se logirali, predite na tocku 13. 
+3. minimizirajte "x-login" prozor
+4. kliknite na slicicu na kojoj pise login (ili slicno),..
+5. upisite rijec "pinus" (bez navodnika, ma sto to znacilo) i stisnite enter
+6. upisite svoj login (onaj sa pinusa --> to je onaj sa brojkama)
+7. upisite svoj password (onaj sa pinusa)
+8. ako vam opet pise login, znaci da ste fulali ili login ili pasword pa se
+vratite na tocku 6.
+9. ako ste uspjesno prosli kroz prosle korake, na ekranu vam se izlastalo niz
+linija, a u zadnjoj pise:  pinus$
+10. izlogirajte se naredbom: exit (a mozete koristiti i naredbu: logout)
+11. kliknite dvaput na xlogin koji ste u 3. koraku minimizirali
+12. predite na tocku 1.
+13. napisite /usr/local/bin/ssh vas_login_na_flyu@fly.srk.fer.hr
+14. ako vam ispise poruku: 
+	Host key not found from the list of known hosts.
+	Are you sure you want to continue connecting (yes/no)?
+    napisite yes (ne samo y nego punu rijec yes...)
+15. napisite password (onaj sa fly-a...)
+16. ako se niste ulogirali na fly, predite na tocku 13.
+17. napisite /usr/local/bin/netscape &
+18. netscape vam radi!!!!!
+
+Ako ste pazljivo pratili ove nadasve zabavne i jednostavne upute, i uspjesno
+dosli do cilja, onda sada vjerojatno veselo surfate internetom... 
+
+VAZNA NAPOMENA: Nigdje, *nigdje* nije spomenuto podesavanje varijable
+DISPLAY , to ima svojih razloga... Osnovni je: "VI NESMIJETE PODESAVATI TU
+VARIJABLU!!!!". 
+
+Ako i dalje imate bilo kakvih problema i netscape kao takav vam ne radi,
+posaljite e-mail na helpdesk@srk.fer.hr
+
+-----8<---(sada ide originalan tekst)----(kao...)---
+
+Dakle, trudom vasih omiljenih administratora, Zorana 'Jelly' Dzelajlije i
+nizepotpisanog, sada vise nije tako jednostavno sniffati passworde i
+privatne mailove sa terminala u auli.
+
+Pravila upotrebe terminala su od sada ponesto drugacija: nakon bootanja,
+prikazat ce vam se login prozor na pinusu. Ukoliko se ulogirate preko njega,
+uci cete u X sucelje na pinusu preko kojeg mozete doci i do flya, ali samo
+ssh-om, inace vam nece raditi X aplikacije. ssh se na pinusu nalazi u
+direktoriju /usr/local/bin i koristi se ovako nekako:
+
+pinus% /usr/local/bin/ssh -l vas_login_na_flyu fly.srk.fer.hr
+
+Jos uvijek radi i ona ikona 'Login' kojom se mozete telnetirati kud zelite.
+Zapravo, ne bas kuda zelite, nego ste ograniceni na fly, pinus, cydoniu i
+ostale bliske strojeve. 
+
+Sva pitanja glede koristenja ssh i konfiguracije uputite na
+helpdesk@fly.srk.fer.hr.
+
+PS. Terminali se od sada bootaju sa flya. Ukoliko netko bude prckao po
+konfiguraciji terminala, moguce je da vrati konfiguraciju na onakvu kakva je
+bila. To mozete provjeriti na slijedeci nacin:
+
+Pritisntete stop-a, dobiti cete ok prompt. Onda napisete:
+
+printenv boot-device
+
+Rezultat bi trebao biti nesto u stilu:
+
+boot-device	net:161.53.70.130,,161.53.73.<ip-adresa-terminala>,161.53.73.254
+
+ako je konfiguracija zbrckana, onda ce pisati samo:
+
+boot-device	net
+
+a to mozete promijeniti naredbom:
+
+setenv boot-device net:161.53.70.130,,161.53.73.<ip-adresa-terminala>,161.53.73.254
+
+ili navratiti u fly lab i pitati nekog od administratora da vam pomogne.
+
+UnreaL.

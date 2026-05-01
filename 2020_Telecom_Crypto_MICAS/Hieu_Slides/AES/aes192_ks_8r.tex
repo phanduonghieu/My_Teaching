@@ -1,0 +1,114 @@
+\documentclass{standalone}
+\usepackage{tikz}
+
+%% Custom TikZ addons
+\usetikzlibrary{crypto.symbols}
+\tikzset{shadows=no}        % Option: add shadows to XOR, ADD, etc.
+
+%% Document
+\begin{document}
+\begin{tikzpicture}[scale=0.4]
+  
+  \begin{scope}[xshift=0cm]
+    \draw (0,0) rectangle ++(6,4);
+    \draw (0,1) -- +(6,0);
+    \draw (0,2) -- +(6,0);
+    \draw (0,3) -- +(6,0);
+    \draw (1,0) -- +(0,4);
+    \draw (2,0) -- +(0,4);
+    \draw (3,0) -- +(0,4);
+    \draw (4,0) -- +(0,4);
+    \draw (5,0) -- +(0,4);
+    \draw[ultra thick] (0,0) rectangle ++(4,4);
+    \draw[ultra thick] (4,0) rectangle ++(2,4);
+    \path (-0.5,2) node[anchor=east] {$k_{-1}$};
+    \path ( 6.5,2) node[anchor=west] {$k_{0}^L$};
+    \draw[edge] (3,0) -- node[right] {\small KS}++(0,-2);
+  \end{scope}
+
+  \begin{scope}[yshift=-6cm]
+    \draw (0,0) rectangle ++(6,4);
+    \draw (0,1) -- +(6,0);
+    \draw (0,2) -- +(6,0);
+    \draw (0,3) -- +(6,0);
+    \draw (1,0) -- +(0,4);
+    \draw (2,0) -- +(0,4);
+    \draw (3,0) -- +(0,4);
+    \draw (4,0) -- +(0,4);
+    \draw (5,0) -- +(0,4);
+    \draw[ultra thick] (0,0) rectangle ++(2,4);
+    \draw[ultra thick] (2,0) rectangle ++(4,4);
+    \path (-0.5,2) node[anchor=east] {$k_{0}^R$};
+    \path ( 6.5,2) node[anchor=west] {$k_{1}$};
+    \draw[edge] (3,0) -- node[right] {\small KS}++(0,-2);
+  \end{scope}
+
+  \begin{scope}[yshift=-12cm]
+    \draw (0,0) rectangle ++(6,4);
+    \draw (0,1) -- +(6,0);
+    \draw (0,2) -- +(6,0);
+    \draw (0,3) -- +(6,0);
+    \draw (1,0) -- +(0,4);
+    \draw (2,0) -- +(0,4);
+    \draw (3,0) -- +(0,4);
+    \draw (4,0) -- +(0,4);
+    \draw (5,0) -- +(0,4);
+    \draw[ultra thick] (0,0) rectangle ++(4,4);
+    \draw[ultra thick] (4,0) rectangle ++(2,4);
+    \path (-0.5,2) node[anchor=east] {$k_{2}$};
+    \path ( 6.5,2) node[anchor=west] {$k_{3}^L$};
+    \draw[edge] (3,0) -- node[right] {\small KS}++(0,-2);
+  \end{scope}
+
+  \begin{scope}[yshift=-18cm]
+    \draw (0,0) rectangle ++(6,4);
+    \draw (0,1) -- +(6,0);
+    \draw (0,2) -- +(6,0);
+    \draw (0,3) -- +(6,0);
+    \draw (1,0) -- +(0,4);
+    \draw (2,0) -- +(0,4);
+    \draw (3,0) -- +(0,4);
+    \draw (4,0) -- +(0,4);
+    \draw (5,0) -- +(0,4);
+    \draw[ultra thick] (0,0) rectangle ++(2,4);
+    \draw[ultra thick] (2,0) rectangle ++(4,4);
+    \path (-0.5,2) node[anchor=east] {$k_{3}^R$};
+    \path ( 6.5,2) node[anchor=west] {$k_{4}$};
+    \draw[edge] (3,0) -- node[right] {\small KS}++(0,-2);
+  \end{scope}
+
+  \begin{scope}[yshift=-24cm]
+    \draw (0,0) rectangle ++(6,4);
+    \draw (0,1) -- +(6,0);
+    \draw (0,2) -- +(6,0);
+    \draw (0,3) -- +(6,0);
+    \draw (1,0) -- +(0,4);
+    \draw (2,0) -- +(0,4);
+    \draw (3,0) -- +(0,4);
+    \draw (4,0) -- +(0,4);
+    \draw (5,0) -- +(0,4);
+    \draw[ultra thick] (0,0) rectangle ++(4,4);
+    \draw[ultra thick] (4,0) rectangle ++(2,4);
+    \path (-0.5,2) node[anchor=east] {$k_{5}$};
+    \path ( 6.5,2) node[anchor=west] {$k_{6}^L$};
+    \draw[edge] (3,0) -- node[right] {\small KS}++(0,-2);
+  \end{scope}
+
+  \begin{scope}[yshift=-30cm]
+    \draw (0,0) rectangle ++(6,4);
+    \draw (0,1) -- +(6,0);
+    \draw (0,2) -- +(6,0);
+    \draw (0,3) -- +(6,0);
+    \draw (1,0) -- +(0,4);
+    \draw (2,0) -- +(0,4);
+    \draw (3,0) -- +(0,4);
+    \draw (4,0) -- +(0,4);
+    \draw (5,0) -- +(0,4);
+    \draw[ultra thick] (0,0) rectangle ++(2,4);
+    \draw[ultra thick] (2,0) rectangle ++(4,4);
+    \path (-0.5,2) node[anchor=east] {$k_{6}^R$};
+    \path ( 6.5,2) node[anchor=west] {$k_{7}$};
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}

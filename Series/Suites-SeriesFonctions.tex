@@ -1,0 +1,464 @@
+
+\documentclass[twoside,12pt]{article}
+\usepackage{amsmath,amssymb,fullpage}
+%\usepackage{chapterbib}
+\usepackage[french]{babel}
+\usepackage{fancyheadings}
+%\pagestyle{myheadings}
+
+\textwidth 15cm
+\textheight 24cm
+\oddsidemargin 0.5cm
+\evensidemargin 0.5cm
+\parskip 0.3cm
+%%%%%%%%%%% package des en tetes
+
+
+
+%%%%%%%  remember chapter title
+
+%%%%%%\renewcommand{\sectionmark}[6]
+%%%%%%%%%                  {\markboth{\, {\textit{- Chapitre}}
+%%%%%%%%%%\thechapter \, - \ }{}}
+
+%%%%%%%  section number and title
+
+%%%%%%%%\renewcommand{\sectionmark}[1]%%%%%%%%%%%                  {\markright{\S \, \thesection\ \hbox{\textit{ \small{#1}}}}}
+%%%%%%% headings 
+
+
+
+
+\newcommand{\clearemptydoublepage}{\newpage{\pagestyle{empty}\cleardoublepage}}
+
+
+\usepackage{graphicx}
+\newtheorem{lem}{L\`emme}
+\newtheorem{teo}{Th\'eor\`eme}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollaire}
+\newtheorem{res}{R\'esultat}
+\newtheorem{rem}{Remarque}
+\newtheorem{ann}{R\'esultat annexe}
+
+
+
+
+\newcommand{\qee}{\mathbb{Q}}
+
+\newcommand{\cee}{\mathbb{C}}
+\newcommand{\proof}{{\sc D\'emonstration.} }
+\newcommand{\ov}{\operatornamewithlimits}
+\newcommand{\noi}{\noindent}
+\newcommand{\ree}{\mathbb{R}}
+\newcommand{\nee}{\mathbb{N}}
+\newcommand{\ds}{\displaystyle}
+\newtheorem{fdefi}{D\'efinition}
+\newtheorem{flem}{Lemme}
+\newtheorem{fteo}{Th\'eor\`eme}
+\newtheorem{fcor}{Corollaire}
+\newtheorem{fres}{R\'esultat}
+\newtheorem{frem}{Remarque}
+\newtheorem{exemple}{Exemple}
+\newtheorem{exo}{Exercice}
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%% PAGE DE GARDE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\thispagestyle{empty}
+
+
+\begin{center} {\Large S\'eries de fonctions 2005-2006} \end{center}
+
+\vspace*{1cm}
+ 
+\begin{center} {\huge {\bf Suites et s\'eries de fonctions. }}\end{center}
+
+\vspace*{0.5cm}
+ 
+\begin{center} {\large {\it Support de cours, C. Carlet (d'apr\`es T. Guilbaud). }}\end{center}
+
+
+\vspace*{1cm}
+
+\tableofcontents
+
+\newpage
+\section{Suites de fonctions.}
+\subsection{Convergence simple.}
+
+\noi Soit $X$ un ensemble non vide et soit $E=\ree$ ou $\mathbb{C}$. On note ${\cal E}={\cal F}(X,E)$, l'ensemble des applications de $X$ dans $E$.
+
+\begin{fdefi}{\bf [Suite de fonctions.]} Une \underline{suite de fonctions}  $(f_n)_{n \in \nee}$ est une suite d'\'el\'ements de ${\cal E}$, c'est-\`a-dire que pour chaque $n \in \nee$, $f_n: X \rightarrow E$ est une application de $X$ dans $E$.
+\end{fdefi}
+
+\noi Fixons $x \in X$. On peut alors d\'efinir la suite $(f_n(x))_{n \in \nee}$. C'est une suite de nombres r\'eels ou complexes, dont on sait caract\'eriser la convergence. Si pour chaque $x \in X$, la suite $(f_n(x))_{n \in \nee}$ admet une limite, on peut d\'efinir une fonction $f:X \rightarrow E$ de la fa\c con suivante:
+$$\forall x \in X \quad f(x)=\ds \lim_{n \rightarrow +\infty} f_n(x).$$ 
+\noi On a d\'efini un premier mode de convergence pour une suite de fonctions.
+
+
+\begin{fdefi}{\bf [Convergence simple.]} On dit qu'une suite de fonctions  \\
+$(f_n)_{n \in \nee}$ \underline{converge simplement} vers $f \in {\cal E}$ si pour tout $x \in X$ la suite $(f_n(x))_{n \in \nee}$ converge vers $f(x)$. Cela signifie que
+$$\forall x \in X \quad \forall \varepsilon >0, \; \; \exists N \in \nee,  \quad \forall n \geq N  \; \; |f_n(x) - f(x)| \leq \varepsilon.$$
+\end{fdefi}
+Le nombre $N$, qui d\'epend de $\varepsilon$ et de $x$, peut \^etre \'ecrit $N_{\varepsilon,x}$.
+
+\begin{exemple} Consid\'erons la suite de fonctions $(f_n)_{n \in \nee}$ d\'efinie par $$f_n: [0,1] \rightarrow \ree, \; x \mapsto x^n.$$ 
+Pour $x \in [0,1[$, $\ds \lim_{n \rightarrow +\infty} x^n=0$ et pour $x=1$, $\ds \lim_{n \rightarrow +\infty} x^n=1$. La suite converge simplement vers la fonction $f$ d\'efinie par
+$$f(x)= \left\{\begin{array}{ll}
+0 \quad & \mbox{si $x \in [0,1[$} \\
+1 \quad & \mbox{si $x = 1$}. 
+\end{array} \right.$$
+
+\end{exemple}
+
+\begin{exemple} La suite de fonctions $(f_n)_{n \geq 1}$ d\'efinie par $$f_n: [0,\pi] \rightarrow \ree, \; x \mapsto \ds \frac{1}{n} \sin(nx),$$ 
+converge simplement vers la fonction nulle.
+\end{exemple}
+
+\noi L'unicit\'e de la limite d'une suite \`a valeurs dans $E$ nous assure de l'unicit\'e de la {\it limite simple} d'une suite de fonctions.\\
+De plus, si la suite $(f_n(x))_{n \in \nee}$ satisfait, pour un certain $x\in X$, une certaine \'egalit\'e (resp. in\'egalit\'e large) de la forme $\varphi(f_n(x))=0$ (resp. $\varphi(f_n(x))\geq 0$) avec $\varphi$ continue, alors la limite satisfait la m\^eme \'egalit\'e (resp. in\'egalit\'e)  $\varphi(f(x))=0$ (resp. $\varphi(f(x))\geq 0$). On dit qu'{\em on a fait tendre $n$ vers l'infini} dans l'\'egalit\'e (resp. l'in\'egalit\'e).
+
+
+\begin{fdefi}{\bf [Domaine de convergence.]} Si la suite ne converge pas simplement sur l'ensemble $X$ tout entier, on appelle domaine de convergence le sous-ensemble de $X$ des points $x$ en lesquels la suite $(f_n(x))_{n \in \nee}$ converge. 
+\end{fdefi}
+
+
+\noi La question qui se pose maintenant est de savoir si on peut se
+satisfaire de cette notion de convergence. Or il se trouve qu'une limite
+simple a peu de  propri\'et\'es satisfaisantes. Dans le premier exemple,
+tous les \'el\'ements de la suite $(f_n)_{n \in \nee}$ sont continus
+mais la limite simple n'est pas continue en $1$. Nous verrons dans la
+suite de ce chapitre que la convergence simple ne conserve pas non plus
+les propri\'et\'es de d\'erivabilit\'e et ne permet pas de passer \`a la
+limite sous l'int\'egrale de Riemann.\\
+
+\noi Consid\'erons l'espace vectoriel ${\cal C}(X,E)$, avec $X \subset E$, l'espace des applications continues de $X$ dans $E$. Ce que montre l'exemple 1, c'est que la convergence simple ne donne pas la convergence dans ${\cal C}(X,E)$. Contrairement au cas de $\ree^n$, pour avoir convergence  dans ${\cal C}(X,E)$, il faut demander plus que la convergence composante par composante. Cela nous am\`ene naturellement \`a d\'efinir une autre notion de convergence qui fait intervenir une norme sur ${\cal C}(X,E)$.
+
+\subsection{Convergence uniforme.}
+
+\begin{fdefi} {\bf [Convergence uniforme.]} On dit qu'une suite de fonctions  \\
+$(f_n)_{n \in \nee}$ \underline{converge uniform\'ement} vers $f \in {\cal E}$ si
+$$\ds \|f_n - f  \|_{\infty} = \sup_{x \in X} |f_n(x)-f(x)| \ov{\rightarrow}_{n \rightarrow +\infty} 0. $$
+Cela signifie que
+$$\forall \varepsilon >0, \; \; \exists N  \in \nee,  \quad \forall n \geq N  \; \; \ds \sup_{x \in X} |f_n(x) - f(x)| \leq \varepsilon,$$
+ce que l'on peut r\'e\'ecrire
+$$\forall \varepsilon >0, \; \; \exists N  \in \nee,  \quad
+\forall n \geq N  \quad \left( |f_n(x) - f(x)| \leq \varepsilon \; \;
+  \forall x \in X \right).$$
+\end{fdefi}
+Le nombre $N$, qui d\'epend de $\varepsilon$ mais pas de $x$, peut \^etre \'ecrit $N_{\varepsilon}$.
+
+\begin{exemple} La suite de l'exemple 2 converge uniform\'ement vers 0. En effet, $$\|f_n-0|_{\infty}=\ds \sup_{x \in [0,\pi]} |\frac{1}{n} \sin(nx)| \leq \frac{1}{n}.$$
+
+\noi Ce n'est pas la cas pour la suite de l'exemple 1. En effet,
+$$\ds \sup_{x \in [0,1]} |x^n-f(x)|= \sup_{x \in [0,1[} |x^n|=1$$
+ne converge pas vers 0. En revanche, il est facile de v\'erifier que la suite converge uniform\'ement vers la fonction nulle sur $[0,a]$, pour tout $0<a<1$.
+\end{exemple}
+
+
+\noi Ainsi, $\varepsilon>0$ \'etant fix\'e, l'entier $N$ qui intervient dans la d\'efinition de la convergence uniforme ne d\'epend que de $\varepsilon$ et pas du point $x$, alors qu'il en d\'epend dans la d\'efinition de la convergence simple.
+
+\begin{prop} Si une suite de fonctions  $(f_n)_{n \in \nee}$ converge uniform\'ement vers $f$, alors elle converge simplement vers $f$.
+\end{prop}
+
+\noi Lorsqu'on \'etudie une suite de fonctions, on commence toujours par chercher la limite simple. On \'etudie ensuite l'uniformit\'e de cette limite.\
+
+\noi Il est important de se repr\'esenter g\'eom\'etriquement le crit\`ere de convergence uniforme. Consid\'erons une suite de fonctions $(f_n)_{n \in \nee}$ de $I \subset \ree$ dans $\ree$. La convergence uniforme de la suite vers une fonction $f$ peut s'interpr\^eter de la fa\c con suivante: soit un $\varepsilon>0$ quelconque, alors pour tout $n$ assez grand le graphe de la fonction $f_n$ est dans le tube compris entre le graphe de $f+\varepsilon$   et $f-\varepsilon$.
+
+\underline{Pratiquement}, lorsqu'il y a convergence simple, pour d\'efinir s'il y a convergence uniforme, on calcule pour chaque $n$ le maximum de $|f_n(x)-f(x)|$ et on montre sa convergence vers 0. On peut aussi proc\'eder comme suit: pour tout $x\in X$ et pour tout $\varepsilon >0$, on d\'etermine le plus petit entier $N_{\varepsilon,x}$ tel que $n \geq N$ implique $|f_n(x) - f(x)| \leq \varepsilon$. Pour cela, on r\'esout l'in\'equation $|f_n(x) - f(x)| \leq \varepsilon$. Il y a convergence uniforme si et seulement si, pour tout $\varepsilon >0$, $\max_{x\in X}N_{\varepsilon,x}<+\infty$.
+ 
+
+\noi Enfin, on peut d\'efinir un crit\`ere de Cauchy uniforme pour les suites de fonctions et montrer son \'equivalence avec la convergence uniforme quand les fonctions sont \`a valeurs dans $\ree$ ou $\mathbb{C}$ (ou n'importe quel espace complet).  
+
+\begin{fteo}{\bf [Crit\`ere de Cauchy uniforme.]} Une suite de fonctions $(f_n)_{n \in \nee}$ est uniform\'ement convergente si et seulement si elle est uniform\'ement de Cauchy:
+$$\forall \varepsilon >0, \; \; \exists N  \in \nee,  \quad \forall n,m \geq N  \; \; \ds \sup_{x \in X} |f_n(x) - f_m(x)| \leq \varepsilon.$$
+
+\end{fteo}
+
+\noi \proof  $\Rightarrow$: l'implication est \'evidente. \\
+$\Leftarrow$ Si la suite est uniform\'ement de Cauchy, alors pour tout $x \in X$ la suite $(f_n(x))_{n \in \nee}$ est de Cauchy et donc convergente puisque $E$ est complet. La suite de fonctions admet donc une limite simple $f$. Montrons qu'elle est uniforme. Soit $\varepsilon>0$, il existe $N \in \nee$ tel que
+$$\forall n,m \geq N \quad |f_n(x)-f_m(x)| \leq \varepsilon \; \; \forall x \in X.$$ 
+En faisant tendre $m$ vers $+\infty$ dans l'in\'egalit\'e pr\'ec\'edente, on obtient  bien 
+$$\forall n \geq N \quad |f_n(x)-f(x)| \leq \varepsilon \; \; \forall x \in X.$$
+$\Box$
+
+
+
+\section{Propri\'et\'es de la limite uniforme.}
+
+\noi Nous allons \'etudier comment un certain nombre de propri\'et\'es
+passent \`a la limite uniforme.  Dans toute cette section, nous
+supposerons que l'ensemble $X$ de d\'epart des fonctions
+est un intervalle $I$ de $\ree$.
+
+\subsection{Continuit\'e, double limite.}
+
+\noi Nous avons vu pr\'ec\'edemment qu'une limite simple de fonctions continues n'est pas n\'ecessairement continue. Le th\'eor\`eme suivant montre que la continuit\'e est conserv\'ee en passant \`a la limite uniforme.
+
+\begin{fteo} {\bf [Continuit\'e.]} Soit $(f_n)_{n \in \nee}$ une suite d'\'el\'ements de ${\cal E}$ qui converge {\it uniform\'ement} vers $f \in {\cal E}$. Si, pour tout $n \in \nee$, $f_n$ est continue, alors $f$ est continue. 
+
+\end{fteo}
+
+
+
+
+
+\noi \proof Il faut montrer que 
+$$\forall \varepsilon >0 \; \; \exists \eta>0 \quad \forall x \in I \; \; |x-a|\leq \eta \Rightarrow |f(x)-f(a)| \leq \varepsilon.$$
+Soit $\varepsilon >0$. Puisque $(f_n)_{n \in \nee}$ converge uniform\'ement vers $f$, il existe $N \in \nee$ tel que
+$$\forall n \geq N \quad |f_n(x')-f(x')| \leq \ds \frac{\varepsilon}{3}, \; \, \forall x' \in I.$$
+Prenons $n=N$. Par hypoth\`ese,  $f_N$ est continue donc il existe $\eta>0$ tel que 
+$$\forall x\in I \; \; |x-a| \leq \eta \; \; \Rightarrow \; \; |f_N(x)-f_N(a)| \leq \ds \frac{\varepsilon}{3}. $$
+En utilisant le fait que
+$$|f(x)-f(a)|=|f(x)-f_N(x)+f_N(x)-f_N(a)+f_N(a)-f(a)|, $$
+pour ce  $\eta>0$, on a pour tout $x\in I$,
+$$|x-a| \leq \eta \; \; \Rightarrow |f(x)-f(a)| \leq |f(x)-f_N(x)|+|f_N(x)-f_N(a)|+|f_N(a)-f(a)| \leq 3 \ds \frac{\varepsilon}{3}=\varepsilon.$$
+La fonction $f$ est donc bien continue. $\Box$
+
+\noi Ce th\'eor\`eme pourra servir, par exemple, \`a montrer l'absence de limite uniforme. En effet, si on \'etudie une suite de fonctions continues qui converge simplement vers une fonction discontinue, alors, gr\^ace au th\'eor\`eme pr\'ec\'edent, on est s\^ur que la limite n'est pas uniforme.\\
+
+
+\begin{frem} Si une suite de fonctions continues converge simplement vers une fonction discontinue, alors la convergence ne peut donc \^etre uniforme. La r\'eciproque est fausse, car il existe des suites de fonctions continues dont la limite est continue et pour lesquelles la convergence n'est pas uniforme. Par exemple, soit $f_n(x)=\frac{2^nx}{1+n2^nx^2}$, $x\in [0,1]$. Cette suite de fonctions converge sur $[0,1]$ vers la fonction nulle (traiter s\'epar\'ement le cas $x=0$  et le cas $x\neq 0$). Calculons, pour tout $n$, le maximum de la fonction $f_n$. On a $f'_n(x)=\frac{2^n(1+n2^nx^2)-n2^{2n+1}x^2}{(1+n2^nx^2)^2}=\frac{2^n-n2^{2n}x^2}{(1+n2^nx^2)^2}$. La fonction atteint donc son maximum en $x=\frac{1}{\sqrt{n2^n}}$ (qui appartient bien \`az $[0,1]$) et ce maximum vaut $\frac{2^n}{2\sqrt{n2^n}}=\sqrt{\frac{2^n}{4n}}$ et tend vers $+\infty$ quand $n$ tend vers $+\infty$.
+\end{frem}
+
+\noi Le th\'eor\`eme suivant est une extension du r\'esultat sur la continuit\'e. 
+
+
+\begin{fteo} {\bf [Interversion des limites.]} Soit $(f_n)_{n \in \nee}$ une suite d'\'el\'ements de ${\cal E}$ qui converge {\it uniform\'ement} vers $f \in {\cal E}$.
+Soit $a \in I$ (ou m\^eme $a\in \overline{I}$, o\`u $\overline{I}$ est l'intervalle contenant celles des bornes de $I$ qui sont finies). On suppose que, pour tout $n \in \nee$, $\ds \lim_{x \rightarrow a} f_n(x)=b_n$ existe. Alors 
+\begin{itemize}
+\item  $\ds \lim_{n \rightarrow +\infty} b_n=b$ existe,
+\item $\ds \lim_{x \rightarrow a} f(x)$ existe et vaut $b$.
+\end{itemize} 
+En d'autres termes, on peut intervertir les deux limites:
+\begin{center}
+\begin{tabular}{|l|}
+\hline \\
+$\ds \lim_{x \rightarrow a} \; \left( \lim_{n \rightarrow +\infty} \; f_n(x)\; \right) \; = \; \;  \lim_{n \rightarrow +\infty} \;\left(  \lim_{x \rightarrow a} \; f_n(x)\right) .$\\ \\
+
+\hline
+\end{tabular}
+\end{center}
+\end{fteo}
+
+\noi \proof Montrons d'abord que la limite $b$ existe. La suite $(b_n)_{n \in \nee}$ est \`a valeurs dans $E$ qui est complet. Pour montrer qu'elle est convergente, nous allons montrer qu'elle est de Cauchy. La suite $(f_n)_{n \in \nee}$ est uniform\'ement de Cauchy. Soit $\varepsilon>0$. Il existe $N \in \nee$ tel que 
+$$\forall n, m \geq N \quad |f_n(x)-f_m(x)| \leq \ds \frac{\varepsilon}{3}.$$ 
+Par ailleurs, par d\'efinition de la suite $(b_n)_{n \in \nee}$, pour $n$ fix\'e, si $x \in I$ 
+est suffisamment proche de $a$, 
+$$|f_n(x)-b_n| \leq \ds \frac{\varepsilon}{3}.$$
+Pour chaque paire d'entiers $n$ et $m$, fixons $x$ tel que $|f_n(x)-b_n| \leq \ds \frac{\varepsilon}{3}$ et $|f_m(x)-b_m| \leq \ds \frac{\varepsilon}{3}$ ($x$ d\'epend donc de $n$ et $m$, et c'est pourquoi nous avons besoin de la convergence uniforme). On a
+$$\forall n,m \geq N \quad |b_n-b_m|\leq |b_n-f_n(x)|+|f_n(x)-f_m(x)|+|b_m-f_m(x)| \leq \varepsilon.$$
+ La suite $(b_n)_{n \in \nee}$ est donc bien de Cauchy. Elle admet une limite $b$. \\
+
+\noi Montrons alors que $\ds \lim_{x \rightarrow a} f(x)=b$ (d\'emonstration similaire \`a celle du th\'eor\`eme pr\'ec\'edent).
+Soit $\varepsilon >0$. Puisque $(f_n)_{n \in \nee}$ converge uniform\'ement vers $f$, il existe $N \in \nee$ tel que
+$$\forall n \geq N \quad |f_n(x')-f(x')| \leq \ds \frac{\varepsilon}{3}, \; \, \forall x' \in I,$$
+et, quitte \`a prendre $N$ plus grand, 
+$$\forall n \geq N \quad |b_n-b| \leq \ds \frac{\varepsilon}{3}.$$
+Prenons $n=N$. Par hypoth\`ese,  $\ds \lim_{x \rightarrow a} f_N(x)=b_N$ donc il existe $\eta>0$ tel que 
+$$\forall x\in I \; \; |x-a| \leq \eta \; \; \Rightarrow \; \; |f_N(x)-b_N| \leq \ds \frac{\varepsilon}{3}. $$
+En utilisant le fait que
+$$|f(x)-b|=|f(x)-f_N(x)+f_N(x)-b_N+b_N-b|, $$
+pour ce  $\eta>0$, on a pour tout $x\in I$,
+$$|x-a| \leq \eta \; \; \Rightarrow |f(x)-f(a)| \leq |f(x)-f_N(x)|+|f_N(x)-b_N|+|b_N-f(a)| \leq 3 \ds \frac{\varepsilon}{3}=\varepsilon.$$
+$\Box$.
+
+
+\begin{frem} On pourrait refaire la m\^eme d\'emonstration dans le cas plus g\'en\'eral o\`u $a$ est {\it adh\'erent} \`a $X$. Cela inclut le cas o\`u $a= \pm \infty$.
+\end{frem}
+
+
+
+
+\subsection{Int\'egration.}
+
+Dans cette section, on prend $I=[a,b]$ avec $a<b \in \ree$. La question
+que l'on se pose est peut-on passer \`a la limite sous l'int\'egrale de
+Riemann? Si l'on consid\`ere la limite simple, la r\'eponse est
+n\'egative (on verra un contre-exemple en exercice). En revanche, elle est
+positive si l'on consid\`ere la limite uniforme, c'est l'objet du
+th\'eor\`eme de cette section.
+
+\begin{fteo}{\bf [Int\'egration.]} Soit $(f_n)_{n \in \nee}$ une suite de fonctions continues  de ${\cal E}$ qui converge {\it uniform\'ement} vers $f \in {\cal E}$. Alors
+$$\ds  \lim_{n \rightarrow +\infty} \int_a^b f_n(x) dx \; =\; \int_a^b f(x) dx.$$
+
+\noi De plus, la suite de fonctions $(F_n)_{n  \in \nee}$ d\'efinie sur $[a,b]$ par 
+$$F_n(x)= \ds \int_a^x f_n(t)dt$$
+converge uniform\'ement vers la fonction $F: \; x \mapsto \ds \int_a^x f(t)dt.$
+\end{fteo}
+
+\noi  \proof D'abord, la convergence \'etant uniforme, la fonction $f$ est continue donc int\'egrable. Pour $\varepsilon>0$:
+$$\exists N \in \nee \; \; \forall n \geq N \quad  |f_n(x)-f(x)| \leq \varepsilon \; \; \forall x \in I,$$  
+donc, pour $n \geq N$,
+$$\left| \ds \int_a^b f_n(x)dx- \int_a^b f(x)dx \right| \leq \int_a^b |f_n(x)-f(x)|dx
+\leq \varepsilon(b-a).$$
+Cela signifie exactement que
+$$\ds  \lim_{n \rightarrow \nee} \int_a^b f_n(x) dx \; =\; \int_a^b f(x) dx.$$
+De m\^eme, pour $n \geq N$,
+$$\left| \ds \int_a^x f_n(t)dt- \int_a^x f(t)dt \right| \leq \varepsilon(b-a) \; \; \forall x \in I,$$
+ce qui prouve la convergence uniforme de $(F_n)_{n \in \nee}$ vers $F$. $\Box$ 
+
+\subsection{D\'erivabilit\'e.}
+\noi Concernant la d\'erivabilit\'e, on peut naturellement se poser deux types de questions. La limite uniforme d'une suite de fonctions d\'erivables est-elle d\'erivable? A-t-on \'egalit\'e entre la d\'eriv\'ee de la limite et la limite des d\'eriv\'ees? Les r\'eponses sont n\'egatives comme le montrent les deux exemples suivants.
+
+\begin{exemple} Consid\'erons la suite de fonctions, $(f_n)_{n \geq 1}$ d\'efinie par $$f_n: [-1,+1] \rightarrow \ree, \; x \mapsto \ds \sqrt{x^2+\frac{1}{n^2}}.$$
+Il est facile de montrer qu'elle converge uniform\'ement vers  $f: \; x \mapsto |x|$. Chaque $f_n$ est d\'erivable sur $[-1,+1]$ mais $f$ n'est pas d\'erivable en $0$.
+\end{exemple}
+
+\begin{exemple} Consid\'erons la suite de fonctions de l'exemple 2, $(f_n)_{n \geq 1}$ d\'efinie par $$f_n: [0,\pi] \rightarrow \ree, \; x \mapsto \ds \frac{1}{n} \sin(nx).$$
+On a vu qu'elle converge uniform\'ement vers  $f$ la fonction nulle. Chaque $f_n$ est d\'erivable ainsi que $f$: $f'=0$. Mais pour $x \in [0,\pi]$, $f_n'(x)=\cos(nx)$ et la suite  $(f_n')_{n \geq 1}$ n'admet aucune limite.
+
+\end{exemple}
+
+\noi La convergence uniforme seule ne suffit donc pas. On a toutefois le r\'esultat suivant. Pour ce th\'eor\`eme, on se placera dans le cas o\`u $I$ est un intervalle de $\ree$.
+
+\begin{fteo}{\bf [D\'erivabilit\'e.]} Soit $(f_n)_{n \in \nee}$ une suite d'\'el\'ements de ${\cal E}$ qui converge {\it simplement} vers $f \in {\cal E}$. On suppose que
+\begin{itemize}
+\item pour tout $n \in \nee$, $f_n$ est d\'erivable,
+\item la suite de fonctions $(f_n')_{n \in \nee}$ converge uniform\'ement vers $g \in {\cal E}$.
+\end{itemize}
+Alors:
+\begin{itemize}
+\item $f$ est d\'erivable,
+\item $f'=g$,
+\item $(f_n)_{n \in \nee}$ converge uniform\'ement vers $f$ sur tout ensemble born\'e inclus dans $I$. 
+\end{itemize}
+\end{fteo}
+
+
+
+\noi \proof Soit $x_0 \in I$. On d\'efinit la suite $(\varphi_n)_{n \in \nee}$ d'\'el\'ements de ${\cal E}$ par
+$$\forall n \in \nee \quad \varphi_n(x) = \frac{f_n(x)-f_n(x_0)}{x-x_0} \quad  \mbox{si $x \neq x_0$}.$$
+On va montrer que $(\varphi_n)_{n \in \nee}$ converge uniform\'ement vers la fonction $\varphi$, d\'efinie par 
+$$\varphi(x) = \frac{f(x)-f(x_0)}{x-x_0} \quad  \mbox{si $x \neq x_0$}.$$
+On pourra alors montrer les deux premiers points en appliquant le th\'eor\`eme d'interversion des limites.
+
+\noi D'abord, il est clair que $(\varphi_n)_{n \in \nee}$ admet $\varphi$ pour limite simple, puisque $(f_n)_{n \in \nee}$ converge simplement vers $f$. On va montrer que $(\varphi_n)_{n \in \nee}$ satisfait le crit\`ere de Cauchy uniforme. Soit $\varepsilon>0$. Puisque $(f_n)_{n \in \nee}$ converge uniform\'ement, 
+$$\exists N \in \nee \; \; \forall n, m \geq N \quad |f_n'(x)-f_m'(x)| \leq \varepsilon \; \; \forall x \in I.$$ 
+En utilisant le th\'eor\`eme des accroissements finis appliqu\'e \`a la fonction $f_n-f_m$ sur l'intervalle $[x, x_0]$ ou $[x_0,x]$, on obtient, pour tout $x \in I$,
+$$|f_n(x)-f_m(x)-f_n(x_0)+f_m(x_0)| \leq \varepsilon |x-x_0|. \quad \quad (1)$$
+On en tire que pour tout $x \neq x_0$, 
+$$|\varphi_n(x)-\varphi_m(x)| \leq \varepsilon.$$
+La suite  $(\varphi_n)_{n \in \nee}$ est donc uniform\'ement convergente vers $\varphi$.  On en tire que 
+$$ \ds \lim_{x \rightarrow x_0} \frac{f(x)-f(x_0)}{x-x_0} \; \; {\rm existe} \; \; {\rm et \; vaut} \; \; g(x_0).$$
+Refaisant ce raisonnement pour tout $x_0 \in I$, on obtient que $f$ est d\'erivable et que $f'=g$.
+
+\noi Il reste \`a montrer le second point du th\'eor\`eme. Soit $I$ une partie born\'ee de $I$, $x_0 \in I$ et $\varepsilon>0$. Reprenons l'in\'egalit\'e $(1)$. En utilisant le fait que
+$$|f_n(x)-f_m(x)|-|f_n(x_0)-f_m(x_0)| \leq |f_n(x)-f_m(x)-f_n(x_0)+f_m(x_0)|$$
+on obtient
+$$\exists N \in \nee \; \; \forall n, m \geq N \quad |f_n(x)-f_m(x)| \leq \varepsilon |x-x_0| +|f_n(x_0)-f_m(x_0)| \; \; \forall x \in I.$$
+L'expression $ |x-x_0|$ \'etant born\'ee sur $I$, on peut majorer l'expression pr\'ec\'edente par un r\'eel positif aussi petit que l'on veut et le second point est d\'emontr\'e.   $\Box$
+
+
+\section{S\'eries de fonctions.}
+
+\noi Reprenons le cadre g\'en\'eral du d\'ebut de ce chapitre: $X$ est un ensemble non vide, $E=\ree$ ou $\mathbb{C}$ et ${\cal E}={\cal F} (X,E)$. Comme on peut  l'imaginer, une s\'erie de fonctions est une s\'erie dont le terme g\'en\'eral est d\'efini \`a partir d'une suite de fonctions. On retrouvera donc dans la suite de cette section une grande partie du formalisme utilis\'e dans l'\'etude des s\'eries de $\ree$ ou $\mathbb{C}$, et de nombreux r\'esultats qui sont une simple transposition des r\'esultats obtenus pour les suites de fonctions. 
+
+\subsection{D\'efinitions, convergence normale.}
+
+\begin{fdefi}{\bf [S\'erie de fonctions.]} Soit $(f_n)_{n \in \nee}$ une suite d'\'el\'ements de  $E$. On appelle \underline{s\'erie de fonctions} de terme g\'en\'eral $f_n$, not\'ee $\sum f_n$ la suite $\left(\sum_{k=0}^n f_k \right)_{n \in \nee}$ de $ {\cal E}$.
+\end{fdefi}
+
+\noi Comme dans le cas des s\'eries de $\ree$ ou $\cee$, on appelle \underline{{\it somme partielle}}:
+$$S_n: \; x \mapsto \ds \sum_{k=0}^n f_k(x).$$
+
+\noi Si la s\'erie converge simplement (voir ci-dessous), on appelle \underline{{\it reste}}:
+$$R_n: \; x \mapsto \ds \sum_{k=n+1}^{+\infty} f_k(x).$$
+
+\noi La convergence d'une s\'erie revenant \`a la convergence de la suite de ces sommes partielles, on peut d\'efinir diff\'erents modes de convergence pour une s\'erie de fonctions.
+
+\begin{fdefi}{\bf [Convergence simple, absolue, uniforme, normale.]} Soit $\sum f_n$ une s\'erie de fonctions. On dit que la s\'erie $\sum f_n$ est \underline{simplement} (resp. \underline{absolument}, \underline{uniform\'ement}, \underline{normalement})   \underline{convergente} vers une fonction $S \in {\cal E}$ quand la suite des sommes partielles converge simplement (resp. absolument, uniform\'ement, uniform\'ement absolument) vers $S$.
+\end{fdefi}
+La convergence normale correspond donc au fait que la s\'erie (\`a termes positifs) $\sum \|f_n\|_{\infty}$ converge.
+
+\noi On peut d\'efinir un  crit\`ere de Cauchy uniforme pour les s\'eries de fonctions. Dans notre cas, $E=\ree$ ou $\cee$, il est  \'equivalent \`a la convergence uniforme de la s\'erie.
+
+\begin{fteo} Soit $\sum f_n$ une s\'erie de fonctions. Elle est uniform\'ement convergente si et seulement si elle satisfait le crit\`ere de Cauchy des s\'eries:
+$$\forall \varepsilon>0 \; \; \exists N \in \nee, \quad \forall n>m\geq N \quad\sup_{x \in X} \left| \ds \sum_{k=m+1}^n f_k(x) \right| \leq \varepsilon.$$
+\end{fteo}
+
+\noi On a encore la condition n\'ecessaire de convergence uniforme suivante.
+
+\begin{prop} Si la s\'erie de fonctions $\sum f_n$ est simplement (resp. uniform\'ement) convergente alors la suite de fonctions de terme g\'en\'eral $f_n$ converge simplement (resp. uniform\'ement) vers 0.
+\end{prop}
+
+\noi La d\'emonstration est \'evidente. Ce r\'esultat servira essentiellement \`a rep\'erer les cas o\`u il n'y a pas convergence uniforme.
+
+ 
+
+\begin{exemple} La s\'erie $\sum \ds \frac{\sin(nx)}{n^2}$ est normalement convergente sur $\ree$; on a 
+$$\forall n \in \nee \quad \left| \ds \frac{\sin(nx)}{n^2}\right| \leq \ds \frac{1}{n^2},$$
+et $\ds \frac{1}{n^2}$ est convergente.
+\end{exemple}
+
+
+\subsection{Applications des r\'esultats sur les suites de fonctions.}
+
+\noi Dans cette partie, nous \'enon\c cons les r\'esultats concernant la continuit\'e et la d\'erivabilit\'e des limites uniformes de s\'eries de fonctions. Il suffit pour les obtenir d'appliquer les th\'eor\`emes de la section pr\'ec\'edente (``suites de fonctions'') \`a la suite des sommes partielles associ\'ee \`a la s\'erie. Pour toute d\'emonstration, on utilise le fait qu'une somme finie de fonctions continues (resp. d\'erivables) est continue (resp. d\'erivable).
+Dans toute cette section, nous
+supposerons que l'ensemble que l'ensemble $X$ de d\'epart des fonctions
+est un intervalle $I$ de $\ree$.
+
+
+\noi {\bf Continuit\'e.} Soit $\sum f_n$ une s\'erie de fonctions de
+${\cal E}$ qui converge uniform\'ement vers $S$. Si pour tout $n \in
+\nee$, $f_n$ est continue sur $I$ alors $S$ est continue sur $I$ . \\
+
+
+\noi {\bf Double limite.} Soit $\sum f_n$ une s\'erie de fonctions de ${\cal E}$ qui converge uniform\'ement vers $S$. On suppose que, pour tout $n \in \nee$, $\ds \lim_{x \rightarrow a} f_n(x)=b_n$ existe. Alors 
+\begin{itemize}
+\item   $\sum b_n$ converge vers $b$,\\
+
+\item $\ds \lim_{x \rightarrow a} S(x)$ existe et vaut $b$.
+\end{itemize} 
+\noi En d'autres termes, on peut intervertir la limite et la somme:
+\begin{center}
+\begin{tabular}{|l|}
+\hline \\
+$\ds \lim_{x \rightarrow a} \; \sum_{0}^{\infty} f_n(x)\;  \; = \; \;  \sum_{n=0}^{+\infty}\; \lim_{x \rightarrow a} \; f_n(x).$\\ \\
+
+\hline
+\end{tabular}
+\end{center} 
+
+\bigskip
+
+
+\noi {\bf D\'erivabilit\'e.} $X=[a,b]$ avec $a, \; b \in \ree $, $a<b$. Soit $\sum f_n$ une suite d' \'el\'ements continus de ${\cal E}$ qui converge {\it simplement} vers $S \in {\cal E}$. On suppose que
+\begin{itemize}
+\item pour tout $n \in \nee$, $f_n$ est d\'erivable,
+\item la s\'erie de fonctions $\sum f_n'$ converge uniform\'ement vers $g \in {\cal E}$.
+\end{itemize}
+Alors:
+\begin{itemize}
+\item $S'=g$,
+\item $\sum f_n$ converge uniform\'ement vers $S$ sur tout ensemble born\'e inclus dans $X$. 
+\end{itemize}
+
+En d'autres termes, quand toutes les hypoth\`eses sont v\'erifi\'ees, on peut d\'eriver sous le signe somme: pour $x \in ]a,b[$
+\begin{center}
+\begin{tabular}{|l|}
+\hline \\
+$\ds  \left( \sum_{0}^{\infty} f_n \right)' (x)\;  \; = \; \;  \sum_{n=0}^{+\infty}\; f_n'(x).$\\ \\
+
+\hline
+\end{tabular}
+\end{center}
+
+\bigskip
+
+
+\noi {\bf Int\'egration.} $X=]a,b[$ avec $a \in \ree \cup \{-\infty\}$ et $b \in \ree \cup \{+\infty\}$, $a<b$. Soit $\sum f_n$ une suite d' \'el\'ements de ${\cal E}$ qui converge {\it uniform\'ement} vers $S \in {\cal E}$. Alors
+$$\ds \sum_{n=0}^{+\infty}   \int_a^b f_n(x) dx \; =\; \int_a^b S(x) dx.$$
+
+\noi On peut intervertir les deux signes somme.
+
+\noi De plus, la s\'erie de fonctions $(F_n)_{n  \in \nee}$ de terme g\'en\'eral d\'efinie sur $[a,b]$ par 
+$$F_n(x)= \ds \int_a^x f_n(t)dt$$
+converge uniform\'ement vers la fonction $F: \; x \mapsto \ds \int_a^x S(t)dt.$
+
+\newpage
+
+\end{document}
+

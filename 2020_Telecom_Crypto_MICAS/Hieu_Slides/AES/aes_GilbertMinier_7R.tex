@@ -1,0 +1,400 @@
+\documentclass{standalone}
+\usepackage{tikz}
+
+%%% Public TikZ libraries
+\usetikzlibrary{patterns}
+
+%% Document
+\begin{document}
+\begin{tikzpicture}[scale=0.32]
+  
+  \begin{scope}[yshift=16cm,xshift=15cm]
+  
+  	\fill[pattern=north east lines] (0,3) rectangle +(1,1);
+	\fill[pattern=north east lines] (1,2) rectangle +(1,1);
+	\fill[pattern=north east lines] (2,1) rectangle +(1,1);
+	\fill[pattern=north east lines] (3,0) rectangle +(1,1);
+	
+    \draw (0,0) rectangle (4,4);
+    \draw (0,1) -- +(4,0);
+    \draw (0,2) -- +(4,0);
+    \draw (0,3) -- +(4,0);
+    \draw (1,0) -- +(0,4);
+    \draw (2,0) -- +(0,4);
+    \draw (3,0) -- +(0,4);
+    
+    \path[anchor=west] (4.5,2) node {Structure of $2^{32}$ chosen plaintexts};
+    
+    \draw (0,2) -- ++(-1.5,0) -- +(0,-6.4);
+  \end{scope}
+  
+  \begin{scope}[yshift=+10cm, xshift=9cm]
+
+    \draw (4.5,2) circle (0.3);
+
+    \begin{scope}[xshift=-1cm]
+
+		\path[shift={(0.5,0.5)}] (0,3) node {$\star$};
+		\path[shift={(0.5,0.5)}] (1,2) node {$\star$};
+		\path[shift={(0.5,0.5)}] (2,1) node {$\star$};
+		\path[shift={(0.5,0.5)}] (3,0) node {$\star$};
+    
+		\draw (0,0) rectangle (4,4);
+		\draw (0,1) -- +(4,0);
+		\draw (0,2) -- +(4,0);
+		\draw (0,3) -- +(4,0);
+		\draw (1,0) -- +(0,4);
+		\draw (2,0) -- +(0,4);
+		\draw (3,0) -- +(0,4);
+		\path[anchor=east] (-0.5,2) node {\small $k_{0}$};
+      
+		\draw[->] (4,2) -- node[below] {\tiny ARK} +(3,0);
+    \end{scope}
+
+    \begin{scope}[xshift=6cm]
+  
+		\fill[pattern=north east lines] (0,3) rectangle +(1,1);
+		\fill[pattern=north east lines] (1,2) rectangle +(1,1);
+		\fill[pattern=north east lines] (2,1) rectangle +(1,1);
+		\fill[pattern=north east lines] (3,0) rectangle +(1,1);
+
+		\draw (0,0) rectangle (4,4);
+		\draw (0,1) -- +(4,0);
+		\draw (0,2) -- +(4,0);
+		\draw (0,3) -- +(4,0);
+		\draw (1,0) -- +(0,4);
+		\draw (2,0) -- +(0,4);
+		\draw (3,0) -- +(0,4);
+		\path (2,-0.5) node {\small $x_0$};
+      
+		\draw[->] (4,2) -- node[above] {\tiny SB} +(2,0);
+    \end{scope}
+
+    \begin{scope}[xshift=12cm]
+  
+		\fill[pattern=north east lines] (0,3) rectangle +(1,1);
+		\fill[pattern=north east lines] (1,2) rectangle +(1,1);
+		\fill[pattern=north east lines] (2,1) rectangle +(1,1);
+		\fill[pattern=north east lines] (3,0) rectangle +(1,1);
+
+		\draw (0,0) rectangle (4,4);
+		\draw (0,1) -- +(4,0);
+		\draw (0,2) -- +(4,0);
+		\draw (0,3) -- +(4,0);
+		\draw (1,0) -- +(0,4);
+		\draw (2,0) -- +(0,4);
+		\draw (3,0) -- +(0,4);
+		\path (2,-0.5) node {\small $y_0$};
+      
+		\draw[->] (4,2) -- node[above] {\tiny SR} +(2,0);
+    \end{scope}
+
+    \begin{scope}[xshift=18cm]
+  
+		\fill[pattern=north east lines] (0,0) rectangle +(1,4);
+    
+		\draw (0,0) rectangle (4,4);
+		\draw (0,1) -- +(4,0);
+		\draw (0,2) -- +(4,0);
+		\draw (0,3) -- +(4,0);
+		\draw (1,0) -- +(0,4);
+		\draw (2,0) -- +(0,4);
+		\draw (3,0) -- +(0,4);
+		\path (2,-0.5) node {\small $z_0$};
+      
+		\draw[->] (4,2) -- node[above] {\tiny MC} +(2,0);
+    \end{scope}
+
+    \begin{scope}[xshift=24cm]
+  
+		\fill[pattern=north east lines] (0,3) rectangle +(1,1);
+
+		\draw (0,0) rectangle (4,4);
+		\draw (0,1) -- +(4,0);
+		\draw (0,2) -- +(4,0);
+		\draw (0,3) -- +(4,0);
+		\draw (1,0) -- +(0,4);
+		\draw (2,0) -- +(0,4);
+		\draw (3,0) -- +(0,4);
+		\path (2,-0.5) node {\small $w_0$};
+      
+		\draw[->] (4,2) -- ++(2,0) -- ++(0,-3.3) -- ++(-25.5,0) -- ++(0,-3) -- ++(1.5,0);
+		\path[anchor=west] (8,2) node {Round 0};
+      
+    \end{scope}
+  \end{scope}
+  
+  
+  %%
+  %% Second round for 4R with ID
+  %%
+  \begin{scope}[xshift=15cm,yshift=4cm]
+		\draw (0,1) rectangle node{\small 4-round Distinguisher} ++(22,2);
+		\draw[->] (22,2) -- ++(2,0) -- ++(0,-2.3) -- ++(-25.5,0) -- ++(0,-3) -- ++(1.5,0);
+		\path[anchor=west] (26,2) node {Round 1-4};
+  \end{scope}  
+  
+  \begin{scope}[yshift=-1cm]
+  
+		\begin{scope}[xshift=15cm]
+    
+      	\fill[pattern=north east lines] (0,0) rectangle +(4,4);	
+      
+		\path[shift={(0.5,0.5)}] (0,3) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (0,2) node {$\bullet$};
+		  
+	    \draw (0,0) rectangle (4,4);
+	    \draw (0,1) -- +(4,0);
+	    \draw (0,2) -- +(4,0);
+	    \draw (0,3) -- +(4,0);
+	    \draw (1,0) -- +(0,4);
+	    \draw (2,0) -- +(0,4);
+	    \draw (3,0) -- +(0,4);
+		\path (2,-0.5) node {\small $x_5$};
+	    \draw[->] (4,2) -- node[above] {\tiny SB} +(2,0);
+		\end{scope}  
+	  
+		\begin{scope}[xshift=21cm]
+    
+		\fill[pattern=north east lines] (0,0) rectangle +(4,4);	
+      
+		\path[shift={(0.5,0.5)}] (0,3) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (0,2) node {$\bullet$};
+	    
+	    \draw (0,0) rectangle (4,4);
+	    \draw (0,1) -- +(4,0);
+	    \draw (0,2) -- +(4,0);
+	    \draw (0,3) -- +(4,0);
+	    \draw (1,0) -- +(0,4);
+	    \draw (2,0) -- +(0,4);
+	    \draw (3,0) -- +(0,4);
+		\path (2,-0.5) node {\small $y_5$};
+	    \draw[->] (4,2) -- node[above] {\tiny SR} +(2,0);
+		\end{scope}  
+	  
+		\begin{scope}[xshift=27cm]
+    
+		\fill[pattern=north east lines] (0,0) rectangle +(4,4);	
+      
+		\path[shift={(0.5,0.5)}] (0,3) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (3,2) node {$\bullet$};
+	  
+	    \draw (0,0) rectangle (4,4);
+	    \draw (0,1) -- +(4,0);
+	    \draw (0,2) -- +(4,0);
+	    \draw (0,3) -- +(4,0);
+	    \draw (1,0) -- +(0,4);
+	    \draw (2,0) -- +(0,4);
+	    \draw (3,0) -- +(0,4);
+		\path (2,-0.5) node {\small $z_5$};
+	    \draw[->] (4,2) -- node[above] {\tiny MC} +(2,0);
+		\end{scope}  
+	  
+		\begin{scope}[xshift=33cm]
+    
+		\fill[pattern=north east lines] (0,0) rectangle +(4,4);	
+	    
+	    \draw (0,0) rectangle (4,4);
+	    \draw (0,1) -- +(4,0);
+	    \draw (0,2) -- +(4,0);
+	    \draw (0,3) -- +(4,0);
+	    \draw (1,0) -- +(0,4);
+	    \draw (2,0) -- +(0,4);
+	    \draw (3,0) -- +(0,4);
+		\path (2,-0.5) node {\small $w_5$};
+	    \draw (4,2) -- ++(2,0) -- ++(0,-3.3) -- ++(-25.5,0) -- ++(0,-3);
+	    
+		\path[anchor=west] (8,2) node {Round 5};
+		\end{scope}  
+  \end{scope}  
+  
+  \begin{scope}[yshift=-7cm, xshift=9cm]
+
+    \draw (4.5,2) circle (0.3);
+
+    \begin{scope}[xshift=-7cm]
+
+		\path[shift={(0.5,0.5)}] (0,3) node {\small\texttt{1}};
+		\path[shift={(0.5,0.5)}] (3,2) node {\small\texttt{1}};
+	  
+		\draw (0,0) rectangle (4,4);
+		\draw (0,1) -- +(4,0);
+		\draw (0,2) -- +(4,0);
+		\draw (0,3) -- +(4,0);
+		\draw (1,0) -- +(0,4);
+		\draw (2,0) -- +(0,4);
+		\draw (3,0) -- +(0,4);
+		\path[anchor=east] (-0.5,2) node {\small $u_{6}$};
+      
+		\draw[->] (4,2) -- node[above] {\tiny MC} +(2,0);
+    \end{scope}
+
+    \begin{scope}[xshift=-1cm]
+		\draw (0,0) rectangle (4,4);
+		\draw (0,1) -- +(4,0);
+		\draw (0,2) -- +(4,0);
+		\draw (0,3) -- +(4,0);
+		\draw (1,0) -- +(0,4);
+		\draw (2,0) -- +(0,4);
+		\draw (3,0) -- +(0,4);
+		\path (2,-0.5) node {\small $k_6$};
+      
+		\draw[->] (4,2) -- node[below] {\tiny ARK} +(3,0);
+    \end{scope}
+
+    \begin{scope}[xshift=6cm]
+    
+		\fill[pattern=north east lines] (0,0) rectangle +(4,4);	
+      
+		\path[shift={(0.5,0.5)}] (3,0) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (3,1) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (3,2) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (3,3) node {$\bullet$};
+      
+		\path[shift={(0.5,0.5)}] (0,0) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (0,1) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (0,2) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (0,3) node {$\bullet$};
+
+		\draw (0,0) rectangle (4,4);
+		\draw (0,1) -- +(4,0);
+		\draw (0,2) -- +(4,0);
+		\draw (0,3) -- +(4,0);
+		\draw (1,0) -- +(0,4);
+		\draw (2,0) -- +(0,4);
+		\draw (3,0) -- +(0,4);
+		\path (2,-0.5) node {\small $x_6$};
+      
+		\draw[->] (4,2) -- node[above] {\tiny SB} +(2,0);
+    \end{scope}
+
+    \begin{scope}[xshift=12cm]
+    
+		\fill[pattern=north east lines] (0,0) rectangle +(4,4);	
+      
+		\path[shift={(0.5,0.5)}] (3,0) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (3,1) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (3,2) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (3,3) node {$\bullet$};
+      
+		\path[shift={(0.5,0.5)}] (0,0) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (0,1) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (0,2) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (0,3) node {$\bullet$};
+
+		\draw (0,0) rectangle (4,4);
+		\draw (0,1) -- +(4,0);
+		\draw (0,2) -- +(4,0);
+		\draw (0,3) -- +(4,0);
+		\draw (1,0) -- +(0,4);
+		\draw (2,0) -- +(0,4);
+		\draw (3,0) -- +(0,4);
+		\path (2,-0.5) node {\small $y_6$};
+      
+		\draw[->] (4,2) -- node[above] {\tiny SR} +(2,0);
+    \end{scope}
+
+    \begin{scope}[xshift=18cm]
+    
+		\fill[pattern=north east lines] (0,0) rectangle +(4,4);	
+      
+		\path[shift={(0.5,0.5)}] (0,3) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (3,2) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (2,1) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (1,0) node {$\bullet$};
+
+      
+		\path[shift={(0.5,0.5)}] (3,3) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (2,2) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (1,1) node {$\bullet$};
+		\path[shift={(0.5,0.5)}] (0,0) node {$\bullet$};
+
+		\draw (0,0) rectangle (4,4);
+		\draw (0,1) -- +(4,0);
+		\draw (0,2) -- +(4,0);
+		\draw (0,3) -- +(4,0);
+		\draw (1,0) -- +(0,4);
+		\draw (2,0) -- +(0,4);
+		\draw (3,0) -- +(0,4);
+		\path (2,-0.5) node {\small $z_{6}$};
+      
+		\draw[->] (4,2) -- node[above] {\tiny MC} +(2,0);
+		\path[anchor=west] (14,2) node {Round 6};
+    \end{scope}
+
+    \begin{scope}[xshift=24cm]
+		\fill[pattern=north east lines] (0,0) rectangle +(4,4);	
+
+		\draw (0,0) rectangle (4,4);
+		\draw (0,1) -- +(4,0);
+		\draw (0,2) -- +(4,0);
+		\draw (0,3) -- +(4,0);
+		\draw (1,0) -- +(0,4);
+		\draw (2,0) -- +(0,4);
+		\draw (3,0) -- +(0,4);
+      
+		\draw (4,2) -- ++(2,0) -- ++(0,-3) -- ++(-25.5,0) -- ++(0,-3.3);
+    \end{scope}
+
+  \end{scope}
+
+  \begin{scope}[yshift=-13cm, xshift=9cm]
+
+    \draw (4.5,2) circle (0.3);
+
+    \begin{scope}[xshift=-7cm]
+
+		\path[shift={(0.5,0.5)}] (0,3) node {\small\texttt{1}};
+		\path[shift={(0.5,0.5)}] (3,2) node {\small\texttt{1}};
+		\path[shift={(0.5,0.5)}] (2,1) node {\small\texttt{1}};
+		\path[shift={(0.5,0.5)}] (1,0) node {\small\texttt{1}};
+	  
+		\path[shift={(0.5,0.5)}] (3,3) node {\small\texttt{1}};
+		\path[shift={(0.5,0.5)}] (2,2) node {\small\texttt{1}};
+		\path[shift={(0.5,0.5)}] (1,1) node {\small\texttt{1}};
+		\path[shift={(0.5,0.5)}] (0,0) node {\small\texttt{1}};
+	  
+		\draw (0,0) rectangle (4,4);
+		\draw (0,1) -- +(4,0);
+		\draw (0,2) -- +(4,0);
+		\draw (0,3) -- +(4,0);
+		\draw (1,0) -- +(0,4);
+		\draw (2,0) -- +(0,4);
+		\draw (3,0) -- +(0,4);
+		\path[anchor=east] (-0.5,2) node {\small $u_{7}$};
+      
+		\draw[->] (4,2) -- node[above] {\tiny MC} +(2,0);
+    \end{scope}
+    
+    \begin{scope}[xshift=-1cm]
+
+		\draw (0,0) rectangle (4,4);
+		\draw (0,1) -- +(4,0);
+		\draw (0,2) -- +(4,0);
+		\draw (0,3) -- +(4,0);
+		\draw (1,0) -- +(0,4);
+		\draw (2,0) -- +(0,4);
+		\draw (3,0) -- +(0,4);
+		\path (2,-0.5) node {\small $k_{7}$};
+      
+		\draw[->] (4,2) -- node[below] {\tiny ARK} +(3,0);
+    \end{scope}
+
+    \begin{scope}[xshift=6cm]
+  
+		\fill[pattern=north east lines] (0,0) rectangle +(4,4);	
+
+		\draw (0,0) rectangle (4,4);
+		\draw (0,1) -- +(4,0);
+		\draw (0,2) -- +(4,0);
+		\draw (0,3) -- +(4,0);
+		\draw (1,0) -- +(0,4);
+		\draw (2,0) -- +(0,4);
+		\draw (3,0) -- +(0,4);
+		\path[anchor=west] (4.5,2) node {\small Ciphertexts};
+      
+    \end{scope}
+  \end{scope}
+
+\end{tikzpicture}
+\end{document}

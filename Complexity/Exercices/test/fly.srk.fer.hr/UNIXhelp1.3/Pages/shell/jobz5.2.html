@@ -1,0 +1,72 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN//2.0">
+<HTML>
+<!-- Copyright University of Edinburgh -->
+<!-- Version 1.3 -->
+<!-- shell/jobz5.2.html -->
+
+<HEAD>
+<TITLE>Examples of using the kill command</TITLE>
+</HEAD>
+
+<BODY>
+<H1>Examples of using the kill command</H1>
+
+<P>To kill a single process:</P>
+
+<PRE WIDTH=80>   <STRONG>ps</STRONG>
+     PID TT STAT  TIME COMMAND
+     9408 p9 S     0:00 ue temp2.xdh
+     9450 pa S     0:01 -Tcsh (Tcsh)
+     9501 pa T     0:00 less csh.1
+     9503 pa R     0:00 ps
+   <STRONG>kill 9501</STRONG>
+</PRE>
+
+<P>This kills process number <SAMP>9501</SAMP>. Notice that the ps
+command which is entered to check on the process ID's has
+the latest process number.</P>
+
+<HR>
+
+<P>To kill a process that refuses to die:</P>
+
+<PRE WIDTH=80>   <STRONG>kill -9 9352</STRONG>
+</PRE>
+
+<P>This makes a certain kill of process number <SAMP>9352</SAMP>.</P>
+
+<HR>
+
+<P>To kill a background job:</P>
+
+<PRE WIDTH=80>   <STRONG>jobs</STRONG>
+   [1]  + Running              xterm -g 70x55
+   <STRONG>kill %1</STRONG>
+   [1]    Done                 xterm -g 70x55
+</PRE>
+
+<P>This kills job number <SAMP>1</SAMP> (one); the only job that is currently
+running. The <A HREF="oview2.1.html">Bourne shell</A> does not support this feature.</P>
+
+<HR>
+
+<P>To kill more than one process:</P>
+
+<PRE WIDTH=80>   <STRONG>kill 8939 9543</STRONG>
+</PRE>
+
+<P>This kills processes <SAMP>8939</SAMP> and <SAMP>9543</SAMP>.</P>
+
+<!--Footer-->
+<HR>
+<ADDRESS>
+<A HREF="../index.html"><IMG SRC="../Images/weetop.gif" ALT="[Home]"></A>
+<A HREF="http://fly.cc.etf.hr/cgi-bin/unixhelp_search"><IMG SRC="../Images/weesearch.gif" ALT="[Search]"></A>
+<A HREF="../index/index.html"><IMG SRC="../Images/weeindex.gif" ALT="[Index]"></A>
+ This site maintained by
+<A HREF="mailto:ivac@fly.cc.etf.hr">ivac@fly.cc.etf.hr</A>
+
+</ADDRESS>
+
+</BODY>
+</HTML>

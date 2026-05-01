@@ -1,0 +1,102 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Diese Datei kann mit include in eine andere geladen werden, in welcher
+%% der Befehl \let\maybe=\relax steht.
+%%
+%% conditionals inserted by HP.Schmid, 20.9.95
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\let\maybe=\relax
+
+\documentclass[a4paper,11pt]{article}
+\usepackage{adit1_main}
+
+\newcommand{\titeltext}{Solutions to Problem Set 3}
+
+\begin{document}
+
+  \kopf
+
+
+  \bigskip
+  \bigskip
+  
+
+  \renewcommand{\problemname}{Problem 1}
+    \renewcommand{\problemtitel}{Derived Hash Functions}
+    \problemkopf
+ 
+ Let $\bf{H}\colon \mathcal{M}\to \{0,1\}^{256}$ be a collision resistant hash function. 
+     
+    Which of the following derivates $\bf{H}'$ is also a secure hash function? 
+    \begin{enumerate}
+    	\item     It is secure. From an attack on $\bf{H}'$, one can construct an attack on $\bf{H}$. In fact, assume that the two pairs  $(m_1, t_1)$, $(m_2,t_2)$ form a collision  on $\bf{H}'$. 
+	
+	Define  then  $\tilde{m}_1={\bf{H}}(m_1)$ and $\tilde{m}_2={\bf{H}}(m_2)$. If  $\tilde{m}_1=\tilde{m}_2$, we found the desired collision  on the original hash function ${\bf{H}}$ (namely $(m_1, t_1)$ and $(m_2,t_2)$. Otherwise, we continue to evaluate  $\tilde{\tilde{m}}_1={\bf{H}}(\tilde{m}_1)$ and $\tilde{\tilde{m}}_2={\bf{H}}(\tilde{m}_2)$. If $\tilde{\tilde{m}}_1=\tilde{\tilde{m}}_2$, we found the desired collision  on  ${\bf{H}}$ (namely $(\tilde{m}_1, \tilde{\tilde{m}}_1)$ and $(\tilde{m}_2,\tilde{\tilde{m}}_2)$.  Otherwise, we continue to   evaluate  $t_1={\bf{H}}(\tilde{\tilde{m}}_1)$ and $t_2={\bf{H}}(\tilde{\tilde{m}}_2)$. Since $t_1=t_2$, we found the desired collision on ${\bf{H}}$: $(\tilde{\tilde{m}}_1, t_1)$ and $(\tilde{\tilde{m}}_2, t_2)$.
+    	\item It is secure. From an attack on $\bf{H}'$, one can construct an attack on $\bf{H}$. In fact, assume that the pairs $(m_1, t_1||t_1)$ and  $(m_2, t_2||t_2)$ form a collision on ${\bf{H}'}$. Then, the pairs $(m_1,t_1)$ and $(m_2,t_2)$  form a collision for ${\bf{H}}$. 
+    	\item  It is secure. Again, from an attack  on ${\bf{H}'}$, one can construct an attack on ${\bf{H}}$. Define $h \triangleq   {\bf{H}}(1\cdots1)$ and let the pairs  $(m_1, t_1)$ and  $(m_2,t_2)$ be a collision on ${\bf{H}'}$. Then the pairs $(m_1,t_1 \oplus h)$ and $(m_2, t_2 \oplus h)$ form a collision on ${\bf{H}}$  because for any message $m$ we have $H(m \oplus \bar{m})= H(1\cdots 1)= h$.
+ 
+    	\item    It is not secure. Using the birthday attack, one can produce a collision in $O(2^{16})$ attempts.
+\end{enumerate}
+	  \bigskip
+  \bigskip		    
+
+  \renewcommand{\problemname}{Problem 2}
+  \renewcommand{\problemtitel}{Three-way Collisions}
+  \problemkopf
+
+Consider $q$ evaluations of the hash function $\bf{H}$. The probability of having any three values of $\bf{H}$ coincide is approximately $\frac{1}{|\mathcal{T}|^2}$. And there are $\binom q 3 =\frac{q(q-1)(q-2)}{6}$ different triples in the set of $q$ function values. By the union bound the probability of any triple of function values to be identical can  be upper bounded by $\frac{q(q-1)(q-2)}{6 | \mathcal{T}|^2}$. So, if $q=o(|\mathcal{T}|^{2/3})$ the probability of a three-way collision is negligible for large alphabets $\mathcal{T}$. 
+  
+      \bigskip
+  
+\bigskip
+
+% \renewcommand{\problemname}{Problem 3}
+%    \renewcommand{\problemtitel}{Compression Function from AES}
+%    \problemkopf
+%
+%No, this is not a collision-resistant hash function, because a simple birthday attack allows to find  a collision with approximately $2^{64}$ AES evaluations (including the final XOR with the message). 
+%%Consider the AES construction:
+%%	\begin{figure}[h!]
+%%				\begin{center}
+%%				\includegraphics[width=5cm]{AES_Scheme.pdf}
+%%					\end{center}
+%%			\end{figure}
+%%Consider now a pair $(m_1, k_1)$ and perform the AES key expansion algorithm to obtain $k_1[1],\ldots, k_1[10]$. Produce then the new message-key pair 
+%%\begin{eqnarray}
+%%m_2 &=& m_1 \oplus k_1[1]\\ 
+%%\end{eqnarray}
+%  \bigskip
+%\bigskip
+%
+%
+%
+%
+%   
+
+  \renewcommand{\problemname}{Problem 3}
+  \renewcommand{\problemtitel}{CBC Authentication Attack}
+  \problemkopf
+  
+Recall that AES encoding operates on 16-bytes block. We thus see that the CBC ciphertext consists of only two blocks as depicted in the following picture. 
+
+	\begin{figure}[h!]
+				\begin{center}
+				\includegraphics[width=3cm]{CBC.pdf}
+					\end{center}
+			\end{figure}
+		
+The first block is  the IV and the second block encrypts the message $m[0]=$Pay Bob 100\$. We  can easily change the plaintext in the second block, by adding a difference vector to the first block. Specifically, if we change the IV block to IV $\oplus$ D, then this implies that the first message is also changed from $m_0$  to $m_0'=m_0 \oplus$ D.  
+
+Each symbol is encoded in a ASCII table using 1 byte (8 bits), and we will be interested in the  hexadecimal representation of these bytes. For example, the symbol 5 corresponds to the ASCII code 35  in hexadecimal representation  and the  symbol 1 corresponds to the ASCII code 31 in hexadecimal representation.
+
+If we wish to change the message $m_0=$Pay Bob 100\$  to $m_0'=$Pay Bob 500\$, we have to create a difference vector $D$ that is the difference between the two message. Since we only have to change the $31$ to $35$ in the forth byte before last, we can set 
+\begin{equation*}
+D= \underbrace{00\ \ldots \ 00}_{\textnormal{eight $00$ pairs}} 04 \underbrace{00\  \ldots \ 00}_{\textnormal{seven $00$ pairs}} . 
+\end{equation*}
+The new cipher text is then  obtained by XORing (in hexadecimal representation) the original cipher text with (D $\|$ 0) to obtain:
+%\begin{equation*}%seems wrong
+%20814804c1767293b99f1d9c a{\color{blue}\bf{f}} 3b c3 e7 \qquad  ac1e37bfb15599e5f40eef80 5{\color{blue}\bf{0}} 88 28 1d
+%\end{equation*}
+\begin{equation*}
+20 81 48 04 c1 76 72 93 b{\color{blue}\bf{d}} 9f1d9c ab 3b c3 e7 \qquad  ac1e37bfb15599e5f40eef80 54 88 28 1d
+\end{equation*}
+\end{document}

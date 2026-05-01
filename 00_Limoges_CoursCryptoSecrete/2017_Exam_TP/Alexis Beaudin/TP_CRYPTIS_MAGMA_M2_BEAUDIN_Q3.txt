@@ -1,0 +1,49 @@
+p:=RandomPrime(256);
+print "p=";
+print p;
+q:=RandomPrime(256);
+print "q=";
+print q;
+N:=p*q;
+print "N=";
+print N;
+
+//QUESTION 3
+
+print "Application au vote electronique.";
+
+print "Suite s de 1000 chiffres.";
+s:=AssociativeArray();
+for i:=1 to 1000 do
+s[i]:=Random(0,1);
+print s[i];
+end for;
+
+print "tableau de chiffrement K";
+K:=AssociativeArray();
+R:=1;
+Rd:=1;
+//Encryption
+for i:=1 to 1000 do
+	r:=Random(1,N);
+	K[i]:=((1+N)^s[i])*Modexp(r, N, N^2);
+	K[i]:=K[i] mod N^2;
+	R:=R*K[i] mod N^2; 
+	Rd:=Rd*r mod N^2;
+	end for;
+
+//Exercice de Déchiffrement.
+print "En théorie, on sait que R est egal à E(M=m1+m2+...+m1000, Rd=r1r2...r0000).";
+print "On a donc R=(1+N)^M * Rd^pq.";
+print "Par la question 1, il existe un unique couple (M, Rd) correspondant à cette description.";
+print "On appelle u la valeur (p-1)(q-1).";
+u:=(p-1)*(q-1);
+print "u=";
+print u;
+
+print "Pour vérifier la possibilité d'inverser l'algorithme, on a extrait Rd directement de l'encryption.";
+print "Bien sûr, cela n'est qu'une vérification; il est théoriquement possible d'obtenir Rd avec u";
+
+m2:=((R*Modexp(Rd,-N,N*N)) mod N*N -1)/N;
+print "m2=";
+print m2;

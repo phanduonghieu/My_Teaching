@@ -1,0 +1,63 @@
+// TRUONG Van Minh Nhon
+
+b:=256;
+// Génération de p et q
+p:=RandomPrime(b);
+repeat
+	q:=RandomPrime(b);
+until (p ne q);
+// Calcul de N et N^2
+N:=p*q;
+N2:=N^2;
+
+// Fonction de chiffrement de Paillier
+E:=function(m,r)	
+	a:=Modexp(1+N, m, N2);
+	b:=Modexp(r, N, N2);
+	return (a*b mod N2);
+end function;
+
+// fonction qui retourne la suite de bits dans 
+// le fichier de nom F (qui est une chaine de caractères)
+ReadFile:=function(F)	
+	FP:=Open(F, "r");
+	L:=[];
+	i:=1;
+	while true do
+		c := Getc(FP);
+		if IsEof(c) then
+            break;
+        end if;
+		if (c eq "1") then
+			L[i]:=1;
+		else
+			L[i]:=0;
+		end if;
+		i:=i+1;
+	end while;
+	return L;
+end function;
+
+Chiffrement:=function()
+	R:=1;
+	L:=ReadFile("suite_binaire.txt");
+	for i in [1..1000] do
+		r:=Random(N-1);
+		a:=E(L[1], r);
+		R:=R*a mod N2;
+	end for;
+	return R;
+end function;
+
+R:=Chiffrement();
+
+
+
+
+
+
+
+
+
+
+

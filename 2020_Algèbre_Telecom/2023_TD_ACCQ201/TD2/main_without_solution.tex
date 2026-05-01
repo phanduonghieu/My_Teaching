@@ -1,0 +1,335 @@
+\documentclass{iacrtrans} %[runningheads]{llncs}
+
+\usepackage{pgfplots} % to plot data with Tikz figures
+\usepgfplotslibrary{groupplots,dateplot}
+
+\usepackage{tikz} % to have tikz figures
+\usetikzlibrary{shapes,arrows}
+\usetikzlibrary{positioning,fit,calc}
+\tikzstyle{block} = [draw, fill=white, rectangle,
+minimum height=3em, minimum width=6em]
+\tikzstyle{input} = [coordinate]
+\tikzstyle{output} = [coordinate]
+\usepackage{circuitikz}
+
+\usepackage{todonotes}
+
+% To customize enumerate and itemize environments layout.
+\usepackage{enumitem} 
+
+\usepackage{algorithm2e}
+\RestyleAlgo{ruled}
+
+%\usepackage{arydshln} % To have dashed lines in tabular environments
+\usepackage{graphicx}           % to handle figures
+\usepackage{caption,subcaption} % to handle subfihures environments
+
+%\usepackage[style=alphabetic]{biblatex}
+%\addbibresource{refs}
+%\newcommand{\ccite}[1]{\citeauthor{#1}\cite{#1}} %macro to cite authors  + refs
+
+\usepackage{amsmath,amssymb,amsfonts} %Math symbols and fonts
+
+\DeclareMathSymbol{\shortminus}{\mathbin}{AMSa}{"39} %Macro for shorter minus symbol
+
+\newcommand{\E}{ \mathbb{E} } % expectation 
+\renewcommand{\P}{ \mathbb{P} } % probability
+
+\let\leq\leqslant
+\let\geq\geqslant
+\let\eps\varepsilon
+\let\phi\varphi
+\newcommand{\R}{\ensuremath\mathbb{R}}
+\newcommand{\Z}{\ensuremath\mathbb{Z}}
+\newcommand{\N}{\ensuremath\mathbb{N}}
+\newcommand{\F}{\ensuremath\mathbb{F}}
+
+\newcommand{\GCD}{\ensuremath\mathrm{GCD}}
+\newcommand{\RE}{\ensuremath\mathrm{RE}}
+\newcommand{\ARE}{\ensuremath\mathrm{ARE}}
+\newcommand{\FFT}{\ensuremath\mathrm{FFT}}
+\newcommand{\out}{\ensuremath\mathrm{out}}
+\newcommand{\Refresh}{\ensuremath\mathrm{Refresh}}
+\newcommand{\SecMult}{\ensuremath\mathrm{SecMult}}
+\newcommand{\SecLin}{\ensuremath\mathrm{SecLin}}
+
+\newcommand{\EUROCRYPT}[1]{\resizebox{0.9\width}{!}{\textit{EUROCRYPT #1}}}
+\newcommand{\ASIACRYPT}[1]{\resizebox{0.9\width}{!}{\textit{ASIACRYPT #1}}}
+\newcommand{\CRYPTO}[1]{\resizebox{0.9\width}{!}{\textit{CRYPTO #1}}}
+\newcommand{\CHES}[1]{\resizebox{0.9\width}{!}{\textit{CHES #1}}}
+
+\newtheorem{exercice}{Exercice}
+%\newtheorem{solution}{Solution}
+
+\def\sumint{\mathchoice{\xsumint\displaystyle\textstyle\sum}%
+{\xsumint\textstyle\scriptstyle\Sigma}%
+{\xsumint\scriptstyle\scriptstyle\Sigma}%
+{\xsumint\scriptscriptstyle\scriptscriptstyle\Sigma}%
+\!\int}
+\def\xsumint#1#2#3{{\setbox0=\hbox{${#2#3}{#1\int}$}
+\vcenter{\hbox{$#2#3$}}\kern-.5\wd0}}
+
+\usepackage{hyperref} % for hyperlinks
+
+\begin{document}
+	
+\title{TD ACCQ 201}
+\author{Julien Béguinot, Duong Hieu Phan}
+\institute{Télécom Paris}
+\date{}
+
+\maketitle
+
+\section{Reminder}
+
+\begin{definition}
+    A \textbf{ring} $(A,+,\times)$ is a set $A$ equiped with two operations $+$ and $\times$
+    such that 
+    \begin{itemize}[nosep]
+        \item $(A,+)$ is an Abelian group 
+        \item there exists a neutral element $1_A$ in $A$ for $\times$
+        \item $\times$ is associative
+        \item $\times$ is distributive on $+$
+    \end{itemize}
+    If $\times$ is commutative the ring is said to be a \textbf{commutative ring}.
+\end{definition}
+
+\begin{definition}
+    A left (resp right) \textbf{ideal} $\mathcal{I}$ of the ring $A$ is an additive subgroup of $A$ stable by 
+    by multiplication by an element of $A$ on the left (resp right). If $\mathcal{I}$ is both a right and a left
+    ideal it is an ideal. 
+
+    An ideal $\mathcal{I}$ is said to be \textbf{principal} if there exists an element $x \in A$ such that 
+    $\mathcal{I} = A x A$. We use the notation $(x)$ to designate the corresponding ideal.
+    
+    More generally $(x_1,\ldots,x_n)$ is the smallest ideal containing $(x_i)$ for 
+    $i=1,\ldots,n$. An ideal that can be expressed this way is said to be of \textbf{finite type}.
+\end{definition}
+
+\begin{definition}
+    A \textbf{field} is a commutative ring with no non-trivial ideal. 
+    In other words every non-zero elements of the ring is invertible.
+\end{definition}
+
+\begin{definition}
+    An \textbf{integral ring} is a commutative ring verifying the zero product rule i.e.
+    $$
+        a b = 0 \implies a = 0 \text{ or } b = 0.
+    $$
+\end{definition}
+
+\begin{definition}
+    An integral ring is said to be \textbf{principal} if all its ideals are principal.
+\end{definition}
+
+\begin{theorem}
+    $(\Z,+,\times)$ is a principal ring.
+\end{theorem}
+
+\begin{definition}
+    Let $A$ be an integral ring and $a,b \in A$.
+    \begin{itemize}[nosep]
+        \item $a$ is said to be \textbf{irreducible} if it is non zero, non invertible 
+        and for all decomposition $a = u v$ then either $v$ or $u$ is invertible.
+        \item $a$ and $b$ are said to be \textbf{associated} if there exists an invertible element $u$
+        such that $a = u b$.
+        \item $p \in A$ is said to be \textbf{prime} if it is non zero, non invertible and for all 
+        product $a b$ if $p | a b $ then $p | a$ or $p | b$.
+    \end{itemize}
+
+    The integral ring $A$ is said to be a \textbf{factorial} ring if every elements of $A$ which 
+    is non-zero and non invertible is a product of prime elements of $A$.
+\end{definition}
+
+\begin{definition} The ideal $I$ of the commutative ring $A$ is said to be prime if
+    $$
+        \forall (a,b) \in A^2, a b \in I \implies ( a \in I \text{ or } b \in I ).
+    $$
+    This is equivalent to say that the quotient ring $A/I$ is integral.
+\end{definition}
+
+\begin{definition}
+    An \textbf{Euclidean} ring $A$ is an integral ring 
+    that can be endowed with a function\footnote{Termed stathme in French} $f : A \text{\textbackslash} \{0\} \mapsto \N$ such that
+    \begin{itemize}[nosep]
+        \item $f(a) = 0$  if and only if $a = 0$
+        \item $\forall a\in A, \forall b \in A \text{\textbackslash} \{0\}, \exists q,r \in A^2, f(r) < f(b), a = b q + r$
+    \end{itemize}
+\end{definition}
+
+
+\begin{definition} 
+    The commutative ring $A$ is said to be \textbf{Noetherian} if every ideal of $A$ is of finite type.
+    This is equivalent to say that every sequence of ideal of $A$ increasing for the inclusion 
+    is stationary.
+\end{definition}
+
+\begin{definition}
+    An ideal $I$ of the ring $A$ is \textbf{maximal} if and only if $A/I$ is a field.
+    Equivalently it is contained in exactly two ideals: itself and the whole ring.
+\end{definition}
+
+\begin{definition}
+    Let $A$ be a ring.
+    Let $f: n \in \Z \mapsto n \cdot 1_A \in A$. 
+    The $f$ is a ring morphism from the principal ring $\Z$ to $A$.
+    The \textbf{charachteristic} of $A$ is defined as:
+    \begin{itemize}[nosep]
+        \item if $\mathrm{Ker}(f) = \{0\}$ then it is zero;
+        \item else there exists a unique natural integer $c$ such that $\mathrm{Ker}(f) = c \Z$ and it is $c$. 
+    \end{itemize} 
+\end{definition}
+
+\begin{proposition} If $A$ is a ring and $I$ an ideal of $A$ then $A/I$ is integral if and 
+    only if $I$ is prime i.e. $\forall a,b \in A, ab \in I \implies ( a \in I \text{ or } b \in I)$.
+\end{proposition}
+
+\begin{theorem}
+    A finite field is commutative.
+\end{theorem}
+
+\begin{theorem}
+    Let $G \subset K^*$ be a finite subgroup of the group of invertible of the field $K$.
+    Then $G$ is a cyclic group. As a consequence $\Z_p^*$ is cyclic.
+\end{theorem}
+
+\begin{theorem}[Euler]
+    Let $\phi$ be Euler indicator function and $n > 1$.
+    If $k$ is coprime with $n$ then $k^{\phi(n)} = 1 \,(\mathrm{mod} \, n)$.
+\end{theorem}
+
+\begin{definition}[Legendre Symbol]
+    Let $p$ be a prime odd number.
+    The Legendre symbol $(n/p)$ is defined as 
+    $$
+    \left ( \frac{n}{p} \right ) : 
+    \begin{cases}
+        0 \text{ if $p$ divides $n$}
+        \\
+        +1 \text{ if $p$ does not divide $n$ and $n$ is a square mod $p$}
+        \\
+        -1 \text{if $p$ is not a square mod $p$}
+    \end{cases}.
+    $$
+\end{definition}
+
+\begin{theorem}[Quadratic Residuosity]
+    Let $a \in \Z, p \not| a$, $p$ odd prime.
+    $$
+        a^{\frac{p-1}{2}} =  \left ( \frac{a}{p} \right ) \,(\mathrm{mod}\, p).
+    $$
+\end{theorem}
+
+\begin{definition}[Jacobi Symbol]
+    Let $a \in \Z$ and $n \in 2 \N + 1$.
+    We assume that $n = \prod_{i=1}^k p_i$.
+    Then the Jacobi symbol generalizes the Legendre symbol as 
+    $$
+    \left ( \frac{a}{n} \right ) = \prod \left ( \frac{a}{p_i} \right ).
+    $$
+    It verifies the following properties: 
+    \begin{itemize}[nosep]
+        \item it is zero if and only if $a$ and $n$ are not co-prime 
+        \item it is multiplicative in $a$ and in $n$
+        \item if $a = b \,(\mathrm{mod} n)$ then $(a/n) = (b/n)$.
+        \item 
+        $$
+        \left ( \frac{m}{n} \right ) \left ( \frac{n}{m} \right ) = (-1)^{ \frac{(m-1)(n-1)}{4}} \qquad \left ( \frac{-1}{n} \right )  = (-1)^{ \frac{n-1}{2}} \qquad \left ( \frac{2}{n} \right )  = (-1)^{ \frac{n^2-1}{8}}
+        $$
+    \end{itemize}
+
+\end{definition}
+
+
+\begin{theorem}[Krull] 
+    Let $\mathcal{I}$ be a non trivial ideal of the commutative ring $A$. 
+    There exists at least one maximal ideal of $A$ that contains $\mathcal{I}$.
+    This property is a consequence of the axiom of choice.
+\end{theorem}
+
+\section{Exercices}
+
+\begin{exercice}
+    Let $A$ be a commutative ring.
+    \begin{itemize}[nosep]
+        \item If $A$ contains only the two trivial ideal then it is a field.
+        \item If $A$ is integral and contains a finite number of ideals then it is a field.
+    \end{itemize}
+\end{exercice}
+
+%\begin{exercice}
+%    Let $A$ be an integral finite ring. Show that $A$ is a field.
+%\end{exercice}
+
+%\begin{solution} 
+%    Since $A$ is finite it has a finite number of ideals. 
+%    Hence we can conclude by applying the result of the previous exercice.
+%\end{solution}
+
+\begin{exercice}
+    Let $A$ be a principal ring.
+    \begin{itemize}
+        \item Show that if every sequence of ideal of $A$ deacreasing for the inclusion is stationary then $A$ is a field.
+        \item Show that every increasing sequence of ideal of $A$ is stationnary.
+    \end{itemize} 
+\end{exercice}
+
+\begin{exercice}
+    Is the ring of  function from $\R$ to $\R$ an integral ring ?
+    Is the ring of continuous function from $\R$ to $\R$ a Noetherian ring ?
+\end{exercice}
+
+\begin{exercice}
+    Let $n \geq 2$, show that every ideal of $\Z_n$ is principal.
+    Is $\Z_n$ principal ?
+\end{exercice}
+
+\begin{exercice}
+    Let $A$ be a ring and $P$ a polynomial in $A[X]$.
+    $a \in A$ is said to be a zero/root of $P$ if $P(a)=0$.
+    Show that $a$ is a zero of $P$ if and only if $X-a|P$.
+    Show that if $A$ is integral then any non zero polynomial $P$ of degree $n$ admits at most $n$ zero in $A$.
+\end{exercice}
+
+\begin{exercice}
+    Let $A$ be an integral ring. If $p \in A$ is prime then it is irreducible.
+\end{exercice}
+
+\begin{exercice}[Characteristic of a Ring]
+    Let $A$ be a ring of finite chararchteristic $N$. Show that:
+    \begin{itemize}[nosep]
+        \item $\forall a \in A, N \cdot a = 0$.
+        \item If $A$ is integral then $N$ is prime.
+        \item If $A$ is integral then $X \mapsto x^N$ is ring morphism. 
+    \end{itemize}
+\end{exercice}
+
+\begin{exercice}
+    Let $A$ be a principal ring. $p$ irreducible $\implies (p)$ maximal $\implies A/(p)$ field $\implies (p)$ prime.  
+\end{exercice}
+
+\begin{exercice}
+    Let $A$ be a ring and $\mathcal{Z}(A)$ be the set of elements of $A$ that commutes with all elements of $A$.
+    Show that $\mathcal{Z}(A)$ called the center of $A$ is a subring of $A$.  
+\end{exercice}
+
+\begin{exercice}
+    We investigate some properties of the famoius Gauss integer ring.
+    \begin{itemize}[nosep]
+        \item Show that $\Z[i]$ is a ring
+        \item Let $N : z \in \mathbb{C} \mapsto z \bar{z} \in \R^+$.
+            \begin{itemize}[nosep]
+                \item Show that $N$ is multiplicative.
+                \item Show that if $z \in \Z[i]$ then $N(z) \in \N$.
+                \item Let $z \in \Z[i]$ be invertible. Show that $N(z)=1$.
+                \item List the invertible elements of $\Z[i]$.
+             \end{itemize}
+        \item Show that if $z \in \mathbb{C}$ then there exists $w \in Z[i]$ such that 
+        $|z-w|<1$.
+        \item Let $u,v \in \Z[i]$ show that there exists $q,r \in Z[i]$ such that 
+        $u = q v + r$ with $|r| < |v|$. Is $\Z[i]$ euclidean ? 
+        \item Show that $\Z[i]$ is principal.
+    \end{itemize}
+\end{exercice}
+ 
+\end{document}

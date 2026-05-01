@@ -1,0 +1,371 @@
+                     Experience value of monsters
+                    ==============================
+
+                by Roger Christman (dvl@psuvm.psu.edu).
+
+
+Monster XP isn't in any of the other spoilers, probably because it
+cannot be found in the source files directly. Instead, it's a function
+that is called when a monster dies. Similarly, "monster difficulty",
+which determines when a monster may appear and how valuable it is for
+sacrifices is also not easily available. This depends on whether or not
+your system admininistrator deleted the monst.c file. A few days ago I
+actually created a list of this data. All the XP values are there.
+
+Lev = hit dice of monster. This influences how likely it is to hit you,
+      and figures directly into the XP calculation. If a monster comes
+      "early" (if its standard level is a bit higher than the dungeon
+      level), it may lose a hit die. If it comes "late", it may gain a
+      hit die. XP is adjusted accordingly.
+
+Diff= relative difficulty of the monster. This is used to evaluate the
+      the corpse when it is sacrificed and also to determine whether a
+      monster will be summoned, aside from special cases: water
+      demons, mushrooms calling purple worms, etc.
+
+      The maximum difficulty of new monster is the average of dungeon
+      level and player level -- this is easily observed in play.
+
+XP  = Earned XP for killing a monster with this many hit dice. Again,
+      having more or fewer hit dice will modify this value. In
+      particular, growing brown molds before slaying gets you XP.
+      Conversely, Stormbringer and polymorphing into Vampire Lords will
+      tend to Reduce the XP you get from a monster.
+
+An ad hoc formula that seems to work:
+
+   XP >=  Lev * (Lev + 6) + 1       (more for special features, etc.)
+
+Example:     Lev   0    1    2    3    4    5    6    7    8
+             XP    1    8   13   28   41   56   73   92  113
+
+This was worked out experimentally. Higher level monsters, however nearly
+always have good AC, or deliver heavy damage, or have a special attack,
+or something, so other factors get added in.
+
+Well, here is the list, sorted by difficulty (i.e. order of appearance).
+
+ Lev Diff   XP   Name
+  0    1     1   kobold zombie         Great Pet fodder, since
+  0    1     1   newt                     they give so little XP
+  0    1     4   grid bug
+  0    1     4   jackal
+  0    1     4   sewer rat
+  0    1     6   goblin                The ability to use items is
+  0    1     6   kobold                   apparently worth 5 more XP
+  0    2     6   bat
+  1    2     8   gecko
+  1    2     8   giant rat
+  1    2     8   gnome zombie
+  1    2     8   yellow mold
+  1    2     9   acid blob
+  1    2     9   brown mold
+  1    2     9   green mold
+  1    2     9   red mold
+  1    2    13   hobbit                Again, 5 XP for weapons here
+  1    2    13   large kobold
+  3    2    28   shrieker
+  1    3     8   garter snake          "Difficult" because
+  1    3     8   manes                     these guys come
+  1    3    11   cave spider                  in large groups
+  1    3    13   Keystone Kop          Only if you rob a shop...
+  1    3    13   gnome
+  1    3    13   hobgoblin
+  1    3    13   orc
+  2    3    17   floating eye
+  2    3    17   iguana
+  2    3    17   orc zombie
+  1    3    18   kobold shaman
+  2    3    22   giant bat
+  2    3    22   homunculus
+  2    3    22   kitten
+  2    3    22   kobold lord
+  2    3    22   little dog
+  2    3    25   werejackal            Human form: +5 XP, using weapons
+  2    3    25   wererat
+  2    4    17   rothe
+  2    4    20   rabid rat
+  2    4    20   werejackal            Were form: more difficult - regenerates
+  2    4    20   wererat
+  2    4    22   Kop Sergeant          Only when you rob a shop...
+  2    4    22   dwarf
+  2    4    22   giant ant
+  2    4    22   hill orc
+  3    4    28   baby crocodile
+  3    4    28   black naga hatchling
+  3    4    28   elf zombie
+  3    4    28   golden naga hatchling
+  3    4    28   gray ooze
+  3    4    28   guardian naga hatchling
+  3    4    28   kobold mummy
+  3    4    28   red naga hatchling
+  3    4    28   rock piercer
+  3    4    29   rock mole
+  3    4    31   straw golem
+  3    4    32   fog cloud
+  3    4    32   imp
+  3    4    33   gnome lord
+  5    4    59   leprechaun
+  1    5    19   killer bee
+  3    5    28   lemure
+  3    5    31   mountain nymph
+  3    5    31   water nymph
+  3    5    31   wood nymph
+  3    5    33   Kop Lieutenant        Only when you rob a shop....
+  3    5    33   Mordor orc
+  3    5    33   Uruk-hai
+  3    5    33   bugbear
+  3    5    34   violet fungus
+  3    5    38   gnomish wizard
+  3    5    38   orc shaman
+  3    5    38   yellow light
+  4    5    41   gnome mummy
+  4    5    41   human zombie
+  4    5    44   dog
+  4    5    44   housecat
+  4    5    44   rope golem
+  4    5    45   blue jelly
+  3    6    36   fire ant
+  3    6    39   soldier ant
+  4    6    44   ape
+  4    6    44   jaguar
+  4    6    47   black unicorn
+  4    6    47   gray unicorn
+  4    6    47   white unicorn
+  4    6    48   snake
+  4    6    49   Kop Kaptain           Only when you rob a shop...
+  4    6    49   Woodland-elf
+  4    6    50   dust vortex
+  4    6    51   dwarf lord
+  4    6    51   plains centaur
+  5    6    56   brown pudding
+  5    6    56   giant beetle
+  5    6    56   lizard
+  5    6    56   orc mummy
+  5    6    57   iron piercer
+  5    6    59   quivering blob
+  5    6    59   wolf
+  5    6    61   gnome king
+  5    6    61   spotted jelly
+  5    6    64   werewolf              Human form uses weapons
+  3    7    32   quasit
+  4    7    48   water moccasin
+  5    7    59   werewolf              Were form regenerates...
+  5    7    59   yeti
+  5    7    61   attendant             |
+  5    7    61   chieftain             |
+  5    7    61   neanderthal           |  These should only
+  5    7    61   ninja                 |
+  5    7    61   ogre                  |
+  5    7    61   page                  |  appear in the appropriate
+  5    7    61   ronin                 |
+  5    7    61   student               |
+  5    7    61   thug                  |  quest areas
+  5    7    61   warrior               |
+  5    7    62   mumak
+  5    7    64   Green-elf
+  5    7    64   giant spider
+  5    7    66   orc-captain
+  5    7    66   vampire bat
+  5    7    70   ice vortex
+  6    7    73   chameleon             Usually don't see it as a chameleon..
+  6    7    73   crocodile
+  6    7    73   ettin zombie
+  6    7    73   leather golem
+  5    7    74   High-elf
+  6    7    76   elf mummy
+  6    7    76   human mummy
+  6    7    76   large cat
+  6    7    76   large dog
+  6    7    76   tengu
+  3    7    93   barrow wight
+  5    7    97   owlbear
+  5    7  1061   giant eel             +1000 XP for the ability to drown you
+  5    8    60   gremlin
+  5    8    66   forest centaur
+  5    8    67   scorpion
+  5    8    68   rust monster
+  5    8    71   acolyte               |
+  5    8    71   apprentice            |  More quest area friendlies
+  5    8    71   guide                 |
+  6    8    76   gelatinous cube
+  6    8    76   tiger
+  6    8    78   leocrotta
+  6    8    78   soldier
+  6    8    78   watchman              In the Gnome town
+  6    8    79   carnivorous ape
+  6    8    81   Grey-elf
+  6    8    83   dwarf king
+  6    8    85   red naga
+  6    8    88   ochre jelly
+  6    8    91   freezing sphere
+  7    8    92   small mimic           May be out of depth, in shops
+  7    8    92   wood golem
+  7    8    95   ettin mummy
+  7    8    95   warg
+  7    8   100   djinni
+  6    8   119   incubus
+  6    8   119   succubus
+  6    8   121   giant
+  6    8   121   stone giant
+  6    8   123   wraith
+  5    8   149   cockatrice
+  6    9    82   python
+  6    9    84   mountain centaur
+  6    9    89   pit viper
+  7    9    95   quantum mechanic
+  7    9    95   sasquatch
+  7    9    95   troll
+  6    9    97   energy vortex
+  7    9   100   ogre king
+  7    9   100   ogre lord
+  7    9   102   xan
+  7    9   105   hell hound pup
+  7    9   105   winter wolf
+  7    9   108   steam vortex
+  8    9   113   baby long worm
+  8    9   113   baby purple worm
+  8    9   113   giant zombie
+  8    9   113   large mimic
+  8    9   114   wumpus
+  8    9   116   stalker
+  6    9   125   horned devil
+  8    9   169   long worm
+  6   10    88   cobra
+  8   10   116   giant mummy
+  8   10   118   sergeant
+  8   10   122   air elemental
+  8   10   122   earth elemental
+  8   10   122   water elemental
+  8   10   128   black naga
+  8   10   133   fire elemental
+  8   10   138   fire vortex
+  7   10   157   erinyes
+  8   10   174   hill giant
+  8   10   176   barbed devil
+  9   10   186   flesh golem
+  7   10  1111   electric eel
+  8   11   123   xorn
+  8   11   126   elf-lord
+  8   11   173   vrock
+  7   11   176   marilith
+  8   11   179   water demon          Out of depth if from a sink
+  8   11   180   couatl
+  9   11   186   giant mimic
+  9   11   186   zruty
+  9   11   196   ice troll
+  9   11   199   Elvenking
+  9   11   257   fire giant
+  9   12   190   umber hulk
+  9   12   195   rock troll
+  9   12   205   queen bee
+ 10   12   214   lurker above
+ 10   12   216   ghost
+ 10   12   221   black pudding
+ 10   12   221   lieutenant
+ 10   12   221   watch captain         In the Gnomish Town
+ 11   12   249   clay golem
+  9   12   251   hezrou
+ 10   12   292   Aleax
+ 10   12   325   vampire
+ 10   13   235   golden naga
+ 11   13   239   nurse
+ 11   13   241   water troll
+ 12   13   268   baby black dragon
+ 12   13   268   baby blue dragon
+ 12   13   268   baby gray dragon
+ 12   13   268   baby green dragon
+ 12   13   268   baby orange dragon
+ 12   13   268   baby red dragon
+ 12   13   268   baby white dragon
+ 12   13   268   baby yellow dragon
+ 12   13   270   titanothere
+  9   13   271   bone devil
+ 12   13   280   oracle                Out of depth on oracle level
+ 10   13   294   ettin
+ 10   13   299   frost giant
+ 11   14   263   lich
+  9   14   269   mind flayer
+ 12   14   270   trapper
+ 12   14   273   shade
+ 12   14   275   skeleton
+ 12   14   277   captain
+ 12   14   286   hell hound
+ 12   14   287   guard
+ 11   14   331   ice devil
+ 12   14   393   vampire lord
+ 12   15   283   shopkeeper            Very out of depth in shops!
+ 12   15   297   aligned priest        Appears in temples
+ 11   15   327   nalfeshnee
+ 14   15   334   baluchitherium
+ 14   15   345   stone golem
+ 12   16   289   guardian naga
+ 13   16   308   Olog-hai
+ 13   16   404   pit fiend
+ 13   17   360   Nazgul
+ 15   17   474   purple worm           May be summoned by shrieker mushrooms
+ 15   17   504   minotaur
+ 14   18   360   demilich
+ 15   18   476   jabberwock
+ 14   18   477   Vlad the Impaler
+ 15   18   481   Goblin King           |  Quest People
+ 14   19   465   Angel
+ 15   19   485   Ashikaga Takauji      |    no wonder Elf and Samurai
+ 15   19   485   Lord Surtur           |       Quests look easy!
+ 16   19   522   ki-rin
+ 15   20   492   Dark One              |
+ 15   20   500   Master Assassin       |
+ 15   20   521   black dragon
+ 15   20   521   blue dragon           Dragons (exp pets) could
+ 15   20   521   gray dragon              conceivably grow to 22 HitDice
+ 15   20   521   green dragon
+ 15   20   521   orange dragon
+ 15   20   521   red dragon
+ 15   20   521   white dragon
+ 15   20   521   yellow dragon
+ 16   20   537   titan
+ 16   20   559   balrog
+ 17   21   474   master lich
+ 15   22   531   Ixoth                 |  Quest People
+ 16   22   541   Thoth Amon            |
+ 18   22   545   iron golem
+ 20   22   576   Twoflower             |  Quest People
+ 20   22   577   Lord Sato             |
+ 20   22   580   Earendil              |
+ 20   22   580   Elwing                |
+ 20   22   580   Hippocrates           |    At least Some values
+ 20   22   580   King Arthur           |       are consistent...
+ 20   22   580   Lord Carnarvon        |
+ 20   22   580   Norn                  |
+ 20   22   580   Pelias                |
+ 20   22   580   Shaman Karnov         |
+ 20   22   580   Wizard of Balance     |
+ 20   22   740   Croesus                  Fort Ludios
+ 20   22  1574   kraken
+ 16   23   569   Minion of Huhetol     |
+ 16   23   569   Nalzok                |
+ 16   23   580   Chromatic Dragon      |  Quest People
+ 18   23   656   Cyclops               |
+ 20   23   757   Death
+ 20   23   757   Famine
+ 20   23   757   Pestilence
+ 20   24   585   Master of Thieves     |
+ 20   25   633   Medusa
+ 19   26   706   Archon
+ 50   26  3309   Juiblex
+ 25   30  1054   Arch Priest
+ 25   30  1054   high priest
+ 56   31  4003   Yeenoghu
+ 30   34  1386   Wizard of Yendor
+ 66   36  5417   Orcus
+ 72   36  6248   Geryon
+ 78   40  7325   Dispater
+ 89   45  9223   Baalzebub
+105   53 12666   Asmodeus
+106   57 12733   Demogorgon
+
+Caveat: I've only gotten past the Castle once, and in that game my pet
+dragon ate Thoth Amon and killed Juiblex, so I haven't verified all
+these numbers.  However, it does seem consistent in those cases which I
+have experience.
+

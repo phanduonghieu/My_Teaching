@@ -1,0 +1,603 @@
+% $Header: /cvsroot/latex-beamer/latex-beamer/examples/beamerexample1.tex,v 1.46 2004/10/07 20:53:07 tantau Exp $
+
+\documentclass{beamer}
+%\documentclass{article}
+%\usepackage[envcountsect]{beamerarticle}
+
+% Do NOT take this file as a template for your own talks. Use a file
+% in the directory solutions instead. They are much better suited.
+
+% Try the class options [notes], [notes=only], [trans], [handout],
+% [red], [compress], [draft] and see what happens!
+
+% Copyright 2003 by Till Tantau <tantau@users.sourceforge.net>.
+%
+% This program can be redistributed and/or modified under the terms
+% of the LaTeX Project Public License Distributed from CTAN
+% archives in directory macros/latex/base/lppl.txt.
+
+% For a green structure color use:
+%\colorlet{structure}{green!50!black}
+
+\mode<article> % only for the article version
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+%******* COMMAND USED .....
+\def\bG{{\bf G}}
+\def\GGame{\mathbf{Game}}
+\def\calA{\ensuremath{\mathcal A}}
+\def\calC{\ensuremath{\mathcal C}}
+\def\calCF{\ensuremath{\mathcal {C}_F}}
+\def\calCG{\ensuremath{\mathcal {C}_G}}
+\def\calCH{\ensuremath{\mathcal {C}_H}}
+\def\calD{\ensuremath{\mathcal D}}
+\def\calH{\ensuremath{\mathcal H}}
+\def\calF{\ensuremath{\mathcal F}}
+\def\calG{\ensuremath{\mathcal G}}
+\def\calO{\ensuremath{\mathsf{Same}}}
+\def\test{\ensuremath{\mathsf{test}}}
+\def\calP{\ensuremath{\mathcal P}}
+\def\calS{\ensuremath{\mathcal S}}
+\def\calInP{\ensuremath{\mathcal P^{-1}}}
+\def\Abort{\ensuremath{\mathsf{Abort}}}
+\def\DecryptInit{\ensuremath{\mathsf{Decrypt{\tiret}Init}}}
+\def\DecryptTSR{\ensuremath{\mathsf{Decrypt{\tiret}TSR}}}
+\def\DecryptTSnoR{\ensuremath{\mathsf{Decrypt{\tiret}TSnoR}}}
+\def\DecryptTnoS{\ensuremath{\mathsf{Decrypt{\tiret}TnoS}}}
+\def\DecryptnoT{\ensuremath{\mathsf{Decrypt{\tiret}noT}}}
+\def\EvalP{\ensuremath{\mathsf{EvalP}}}
+\def\InvP{\ensuremath{\mathsf{InvP}}}
+\def\Chal{\ensuremath{\mathsf{Chal}}}
+\def\ChalA{\ensuremath{\mathsf{ChalAdd}}}
+\def\ChalC{\ensuremath{\mathsf{ChalC}}}
+\def\GAdd{\ensuremath{\mathsf{EvalGAdd}}}
+\def\HCha{\ensuremath{\mathsf{EvalHCha}}}
+\def\GoodB{\ensuremath{\mathsf{GoodB}}}
+
+\newcommand{\eps}{\varepsilon}
+\def\getR{\stackrel{R}{\gets}}
+\def\inR{\in_R}
+\newcommand{\set}{\leftarrow}
+
+\def\adv{\textrm{{\sf Adv}}}
+\def\suc{\textrm{{\sf Succ}}}
+\def\Guess{\textsf{Guess}}
+\def\Corrupted{\textsf{Corrupted}}
+\def\AskF{\normalfont\textsf{AskF}}
+\def\AskH{\normalfont\textsf{AskH}}
+\def\AskHA{\normalfont\textsf{AskHA}}
+\def\AskGA{\normalfont\textsf{AskGA}}
+\def\AskG{\normalfont\textsf{AskG}}
+\def\AskGHA{\normalfont\textsf{AskGHA}}
+
+\def\AskHC{\normalfont\textsf{AskHBC}}
+\def\AskRbS{\normalfont\textsf{AskRbS}}
+\def\AskSbT{\normalfont\textsf{AskSbT}}
+\newcommand{\BadP}{\ensuremath{\normalfont\textsf{BadP}}}
+
+\newcommand{\EvS}{\normalfont\textsf{S}}
+\newcommand{\ie}{\normalfont\textsl{i.e.}}
+\def\phi{\varphi}
+
+%#################
+
+\newcommand{\pdow}{\mathsf{pd}\textsf{-}\mathsf{ow}}
+\newcommand{\PDOW}{\mathsf{PD}\textsf{-}\mathsf{OW}}
+\newcommand{\spdow}{\mathsf{s}\textsf{-}\mathsf{pd}\textsf{-}\mathsf{ow}}
+\newcommand{\SPDOW}{\mathsf{S}\textsf{-}\mathsf{PD}\textsf{-}\mathsf{OW}}
+\newcommand{\ow}{\mathsf{ow}}     \newcommand{\OW}{\mathsf{OW}}
+\newcommand{\gap}{\mathsf{gap}}
+
+\newcommand{\ind}{\mathsf{ind}}   \newcommand{\IND}{\mathsf{IND}}
+\newcommand{\scca}{\mathsf{cca2}}    \newcommand{\SCCA}{\textsf{CCA2}}
+\newcommand{\wcca}{\mathsf{cca1}}   \newcommand{\WCCA}{\textsf{CCA1}}
+\newcommand{\cca}{\mathsf{cca}}    \newcommand{\CCA}{\mathsf{CCA}}
+\newcommand{\cpa}{\mathsf{cpa}}    \newcommand{\CPA}{\mathsf{CPA}}
+\newcommand{\rcca}{\mathsf{rcca}}    \newcommand{\RCCA}{\mathsf{RCCA}}
+\newcommand{\tiret}{\textsf{-}}
+\newcommand{\oaep}{\mathsf{oaep}\textsf{-}\mathsf{3}}
+
+
+\newcommand{\key}{\mathsf{k}}
+\newcommand{\kd}{\mathsf{k}_d}
+\newcommand{\ke}{\mathsf{k}_e}
+\newcommand{\sk}{\mathsf{sk}}
+\newcommand{\pk}{\mathsf{pk}}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\Ke}{\mathcal{K}_e}
+\newcommand{\Kd}{\mathcal{K}_d}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\B}{\mathcal{B}}
+
+\newcommand{\setE}{\mathrm{E}}
+\newcommand{\setF}{\mathrm{F}}
+\newcommand{\setR}{\mathrm{R}}
+\newcommand{\setX}{\mathrm{X}}
+
+
+\newcommand{\bbbN}{\mathbb{N}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+\newcommand{\arrow}[1]{\overrightarrow{#1}}
+
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\Random}{\cS_\mathsf{R}}
+\newcommand{\is}{\ensuremath{\leftarrow}}
+\newcommand{\rand}[1][R]{\ensuremath{\stackrel{#1}{\is}}}
+\newcommand{\randleft}[1][R]{\ensuremath{\stackrel{#1}{\mapsto}}}
+
+\newcommand{\testeq}{\ensuremath{\stackrel{?}{=}}}
+\newcommand{\Succ}[2]{\mathsf{Succ}^{#1}_{#2}}
+\newcommand{\Adv}[2]{\mathsf{Adv}^{#1}_{#2}}
+\newcommand{\Advf}[2]{\mathsf{Advf}^{#1}_{#2}}
+\newcommand{\Ind}{\mathsf{Ind}}
+\newcommand{\Ask}{\mathsf{Ask}}
+\newcommand{\Coll}{\mathsf{Coll}}
+\newcommand{\CollP}{\mathsf{CollP}}
+\newcommand{\CollM}{\mathsf{CollM}}
+\newcommand{\Incoh}{\mathsf{Incoh}}
+\newcommand{\AskP}{\mathsf{AskP}}
+\newcommand{\AskInP}{\mathsf{AskInvP}}
+\newcommand{\List}{\mathsf{List}}
+\newcommand{\FList}{\calF\mbox{-}\List}
+\newcommand{\GList}{\calG\mbox{-}\List}
+\newcommand{\HList}{\calH\mbox{-}\List}
+\newcommand{\DList}{\calD\mbox{-}\List}
+\newcommand{\GHList}{\calG\calH\mbox{-}\List}
+
+\newcommand{\fail}{\bot}
+\newcommand{\GAME}[1]{\mathsf{Game}_{#1}}
+
+\newcommand{\ree}{\mathbb{R}}
+\newcommand{\nee}{\mathbb{N}}
+\def\eqDef{\stackrel{\mathsf{def}}{=}}
+
+\mode<presentation>
+{
+%  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+
+  \usetheme{Darmstadt}
+%  \usefonttheme[onlysmall]{structurebold}
+}
+
+%\setbeamercolor{math text}{fg=green!50!black}
+%\setbeamercolor{normal text in math text}{parent=math text}
+
+%\usepackage{pgf,pgfarrows,pgfnodes,pgfautomata,pgfheaps,pgfshade}
+\usepackage{amsmath,amsfonts,amssymb}
+%\usepackage{amsmath,amssymb}
+\usepackage[latin1]{inputenc}
+\usepackage{colortbl}
+\usepackage[english]{babel}
+\usepackage{hyperref}
+
+%\usepackage{lmodern}
+%\usepackage[T1]{fontenc} 
+
+\usepackage{times}
+
+\setbeamercovered{dynamic}
+
+%
+% The following defintions are peculiar to this particular
+% presetation. They have nothing to do with the beamer class
+%
+
+\newcommand{\Lang}[1]{\operatorname{\text{\textsc{#1}}}}
+
+\newcommand{\Class}[1]{\operatorname{\mathchoice
+  {\text{\normalfont\small #1}}
+  {\text{\normalfont\small #1}}
+  {\text{\normalfont#1}}
+  {\text{\normalfont#1}}}}
+
+\newcommand{\DOF}{\Class{DOF}}
+\newcommand{\NOF}{\Class{NOF}}
+\newcommand{\DOFpoly}{\Class{DOF}_{\operatorname{poly}}}
+\newcommand{\NOFpoly}{\Class{NOF}_{\operatorname{poly}}}
+
+
+
+
+\newcommand{\tape}[9]{%
+  \pgfputat{#1}{%
+  \pgfsetlinewidth{0.8pt}%
+  \pgfrect[stroke]{\pgfxy(0,0)}{\pgfxy(4,0.5)}%
+  \pgfsetlinewidth{0.4pt}%
+  \pgfline{\pgfxy(0.5,0)}{\pgfxy(0.5,0.5)}%
+  \pgfline{\pgfxy(1.0,0)}{\pgfxy(1.0,0.5)}%
+  \pgfline{\pgfxy(1.5,0)}{\pgfxy(1.5,0.5)}%
+  \pgfline{\pgfxy(2.0,0)}{\pgfxy(2.0,0.5)}%
+  \pgfline{\pgfxy(2.5,0)}{\pgfxy(2.5,0.5)}%
+  \pgfline{\pgfxy(3.0,0)}{\pgfxy(3.0,0.5)}%
+  \pgfline{\pgfxy(3.5,0)}{\pgfxy(3.5,0.5)}%
+  %
+  \pgfputat{\pgfxy(0.25,0.25)}{\pgfbox[center,center]{#2}}%
+  \pgfputat{\pgfxy(0.75,0.25)}{\pgfbox[center,center]{#3}}%
+  \pgfputat{\pgfxy(1.25,0.25)}{\pgfbox[center,center]{#4}}%
+  \pgfputat{\pgfxy(1.75,0.25)}{\pgfbox[center,center]{#5}}%
+  \pgfputat{\pgfxy(2.25,0.25)}{\pgfbox[center,center]{#6}}%
+  \pgfputat{\pgfxy(2.75,0.25)}{\pgfbox[center,center]{#7}}%
+  \pgfputat{\pgfxy(3.25,0.25)}{\pgfbox[center,center]{#8}}%
+  \pgfputat{\pgfxy(3.75,0.25)}{\pgfbox[center,center]{#9}}%
+  %
+  \pgfputat{\pgfxy(0,0.7)}{\pgfbox[left,base]{\structure{tape}}}%
+  }%
+  %
+  \pgfnodecircle{n1}[virtual]{\pgfrelative{#1}{\pgfxy(0.25,0)}}{2pt}%
+  \pgfnodecircle{n2}[virtual]{\pgfrelative{#1}{\pgfxy(0.75,0)}}{2pt}%
+  \pgfnodecircle{n3}[virtual]{\pgfrelative{#1}{\pgfxy(1.25,0)}}{2pt}%
+  \pgfnodecircle{n4}[virtual]{\pgfrelative{#1}{\pgfxy(1.75,0)}}{2pt}%
+  \pgfnodecircle{n5}[virtual]{\pgfrelative{#1}{\pgfxy(2.25,0)}}{2pt}%
+  \pgfnodecircle{n6}[virtual]{\pgfrelative{#1}{\pgfxy(2.75,0)}}{2pt}%
+  \pgfnodecircle{n7}[virtual]{\pgfrelative{#1}{\pgfxy(3.25,0)}}{2pt}%
+  \pgfnodecircle{n8}[virtual]{\pgfrelative{#1}{\pgfxy(3.75,0)}}{2pt}%
+}
+
+\newcommand{\putmachine}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{computerimage}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+\newcommand{\putmachineworking}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{computerworkingimage}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+
+\newcommand{\putmachinea}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{apple}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+\newcommand{\putmachineworkinga}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{appleworking}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+
+\newcommand{\selectpos}[1]{%
+   \pgfsetlinewidth{0.6pt}%
+   \color{structure}%
+   \pgfsetendarrow{\pgfarrowto}%
+   \pgfnodeconncurve{machine}{n#1}{90}{-90}{.5cm}{.5cm}%
+}
+
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\Set}[1]{\{#1\}}
+
+\newcommand{\qee}{\mathbb{Q}}
+
+\newcommand{\cee}{\mathbb{C}}
+%\newcommand{\proof}{{\sc D\'emonstration.} }
+\newcommand{\ov}{\operatornamewithlimits}
+\newcommand{\noi}{\noindent}
+\newcommand{\ds}{\displaystyle}
+
+\newtheorem{fdefi}{D\'efinition}
+\newtheorem{flem}{Lemme}
+\newtheorem{fteo}{Th\'eor\`eme}
+\newtheorem{fcor}{Corollaire}
+\newtheorem{fres}{R\'esultat}
+\newtheorem{frem}{Remarque}
+\newtheorem{exemple}{Exemple}
+\newtheorem{exo}{Exercice}
+\newtheorem{prop}{Proposition}
+\newtheorem{preuve}{Preuve}
+
+
+\title[Provable Security ] % (optional, use only with long paper titles)
+{Cours 1 : Introduction aux preuves de sécurité en cryptographie}
+
+\subtitle
+{} % (optional)
+\author[Duong Hieu Phan]{Duong Hieu Phan}%{Dß½ng Hi®u Phan}
+
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+\institute[Université Paris 8] % (optional, but mostly needed)
+{Université Paris 8\\
+hieu.phan@univ-paris8.fr\\
+{{\color{blue} \url{http://ufr6.univ-paris8.fr/maths/phan/}}}
+}
+% - Use the \inst command only if there are several affiliations.
+% - Keep it simple, no one is interested in your street address.
+
+\date[Short Occasion] % (optional)
+{15 Octobre 2010}
+
+\subject{Talks}
+
+
+%
+% The following info should normally be given in you main file:
+%
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+%\section<presentation>*{Outline}
+
+
+%\AtBeginSubsection[]
+%{
+%  \begin{frame}<beamer>
+%    \frametitle{Outline}
+%    \tableofcontents[current,currentsubsection]
+%  \end{frame}
+%}
+
+\part<presentation>{Main Talk}
+
+%\section*{Introduction}
+
+%\begin{frame}
+%  \frametitle{Avant de commencer}
+%
+%\begin{block}{13 séances}
+%\begin{itemize}
+%\item Octobre : 15, 22, 29 
+%\item Novembre : 5, 12, 19, 26 \alert{(Examen partiel : 26 nov)}
+%\item Decembre : 3, 10, 17 
+%\item Janvier : 7, 14 \alert{(Examen final: 14 jav)}
+%\end{itemize}
+%\end{block}
+
+
+%\begin{alertblock}{Examen}
+%Résultat = FonctionSecret(note partiel, note examen) + Bonus
+%(Bonus sera mis à jour sur ma pageweb)
+%\end{alertblock}
+%
+%\end{frame}
+
+\begin{frame}
+  \frametitle{Doccuments}
+
+\begin{block}{Notes de cours et livres en ligne}
+\begin{enumerate}
+   \item  Lecture Notes on Cryptography at the MIT, S.
+   Goldwasser and M. Bellare,\\
+{{\color{blue} \url{http://www-cse.ucsd.edu/users/mihir/papers/gb.html}}}
+   \item Introduction to Modern Cryptography, Mihir Bellare and
+      Phillip Rogaway,\\ {\color{blue} \url{http://www-cse.ucsd.edu/users/mihir/cse207/classnotes.html}}
+   \item The Foundations of Cryptography, Oded Goldreich, \\
+   {\color{blue} \url{http://www.wisdom.weizmann.ac.il/~oded/frag.html}}
+\end{enumerate}
+
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Déroulement des cours}
+
+\begin{block}{}
+\begin{enumerate}
+   \item Les slides contiennent des grandes lignes (idées, l'énoncés des théorèmes...)
+  \item Les slides sont disponibles sur ma page web:\\
+\quad \quad \href{http://ufr6.univ-paris8.fr/maths/phan/}{{\color{blue}{http://ufr6.univ-paris8.fr/maths/phan/}}}
+   \item Les détails vont être présentés au tableau.
+   \item Les références seront données pour vous aider d'approfondir vos études. 
+\end{enumerate}
+
+\end{block}
+
+\end{frame}
+
+
+
+\begin{frame}
+  \frametitle{Approches de l'analyse d'un schéma }
+
+\begin{block}{Approche Classique}
+Figure
+\end{block}
+
+\begin{exampleblock}{Approche Moderne}
+Figure
+\end{exampleblock}
+\end{frame}
+
+
+
+\begin{frame}
+  \frametitle{Approche moderne : les composantes}
+
+\begin{block}{}
+\begin{description}
+\item[Formaliser des \alert{notions de sécurité}]
+\item[Formaliser des \alert{modèles d'attaque}]
+\item[Les bases des preuves : \alert{Hypothèses algorithmiques}]
+\end{description}
+
+\begin{itemize}
+\item Example : factorization est difficile
+\item Généralisation : Il existe des fonctions à sens unique
+\item ...
+\end{itemize}
+
+
+\end{block}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Technique de preuve de sécurité}
+
+\begin{block}{Réduction au sens de la complexité}
+Supposons qu'il existe un attaquant $\mathcal A$ qui arrive à casser le schéma $S$\\
+Alors, on peut fabriquer un algorithme $\mathcal B$ qui peut résoudre un problème algorithmique supposé difficile.
+\end{block}
+
+\begin{exampleblock}{Différence d'une preuve dans le cour de la complexité (master 1)}
+L'attaquant $\mathcal A$ peut avoir des ``intéraction'' avec le système et son comportement dépend du feedback du système. On est donc dans un monde ``intéractif''.
+\end{exampleblock}
+
+
+\begin{alertblock}{Simulation}
+$\mathcal B$ doit pouvoir simuler les interactions de $\mathcal A$ avec le système.
+\end{alertblock}
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Dans ce cours}
+
+\begin{block}{Etudes pour le chiffrement symétrique}
+%Figure
+
+\end{block}
+\pause
+\begin{block}{Etudes pour le chiffrement asymétrique}
+%Figure
+
+\end{block}
+\pause
+\begin{exampleblock}{Autres sujets}
+%Figure
+\begin{itemize}
+\item Signature
+\item Cryptographie bas\'e sur l'identit\'e
+\item Cryptographie ``one-to-many'': broadcast encryption, traitor tracing, group signature,...
+\end{itemize}
+
+\end{exampleblock}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Fonction à sens unique }
+
+\begin{block}{Référence :}
+Cette notion est explicitement introduit pour le premier fois dans le célèbre article :\\
+\href{http://www.cs.berkeley.edu/~christos/classics/diffiehellman.pdf}{{\color{blue} New Directions in Cryptography (Whitfield Diffie and Martin E. Hellman - 1976)}}
+\end{block}
+\pause
+\begin{exampleblock}{Fonction négligeable}
+Une fonction $\mu : \nee \to \ree$ est négligéable (en $n$) si pour tout polynome positive $p(.)$ il existe un $N$ tel que $\forall n \geq N, \mu(n) < \frac{1}{p(n)}$
+\end{exampleblock}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Fonction à sens unique (suite)}
+
+\begin{block}{Définition :}
+Une fonction $f :\{0,1\}^\star \to \{0,1\}^\star $ est dite à sens unique si elle vérifie les conditions :
+\begin{description}
+\item[Facicle à calculer : ]Il existe une machine de Turing polynomiale $M$ qui calcule $f(x)$ : $\forall x, M(x) = f(x)$.
+\item[Difficile à inverser :]Pour tout algorithme $\calA$ en temps polynomial,
+$$\Succ{\ow}{\calA,f}(n) \eqDef \Pr[\A(f(U_n),1^n) \in f^{-1}(f(U_n))]$$
+$$\Big( \eqDef \Pr[\A(f(x),1^n) \in f^{-1}(f(x)); x\rand{\{0,1\}^\star}]\Big)$$
+est une fonction négligeable.\\
+\end{description}
+\end{block}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Famille des fonctions à sens unique}
+
+\begin{block}{Définition}
+Une famille de fonction $F = \{f_{i\in I} : D_i \to \{0,1\}^\star \}$, où $I $ est un ensemble des indices et $D_i$ est un ensemble fini pour chaque $i$, est dite à sens unique si :\\
+{\color{blue} Facile à échantilonner et calculer :}
+\begin{itemize}
+\item Il existe un algorithme probabiliste $S_1(1^n) \randleft{i\in \{0,1\}^n \cap I}$ 
+\item Il existe un algorithme probabiliste $S_2(i\in I) \randleft{x\in D_i}$ 
+\item Il existe un algorithme $M(i,x) = f_i(x)$
+\end{itemize}
+{\color{blue} Difficile à inverser :}
+Pour tout algorithme $\calA$ en temps polynomial,$\Succ{\ow}{\calA,F}(n)$ est négligeable. 
+$$\Succ{\ow}{\calA,F}(n) \eqDef \Pr[\A(i,f_i(x)) \in f_i^{-1}(f_i(x)); i \rand{S_1(1^n)}, x \rand{S_2(i)}]$$
+
+\end{block}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Exercice}
+
+\begin{exampleblock}{RSA - Logarithme discrète}
+Décrire les fonctions  RSA et le logarithme discrète sous forme des familles des fonctions à sens unique.
+\end{exampleblock}
+
+\begin{block}{Référence}
+Le chiffrement RSA est paru dans le papier :
+
+\href{http://people.csail.mit.edu/rivest/Rsapaper.pdf}{{\color{blue}{A Method for Obtaining Digital
+Signatures and Public-Key Cryptosystems (R.L. Rivest, A. Shamir, and L. Adleman - 1978)}}}
+
+Ce chiffrement est breveté en 1983 et le brevet est expiré en 2000.
+%\href{http://patft.uspto.gov/netacgi/nph-Parser?Sect1=PTO2&Sect2=HITOFF&p=1&u=%2Fnetahtml%2FPTO%2Fsearch-bool.html&r=1&f=G&l=50&co1=AND&d=PTXT&s1=4,405,829.PN.&OS=PN/4,405,829&RS=PN/4,405,829}{{\color{blue} breveté en 1983}}
+\end{block}
+\end{frame}
+
+
+
+\begin{frame}
+  \frametitle{Premier théorème}
+
+\begin{alertblock}{Théorème}
+Il existe une fonction à sens unique\\
+si et seulement s'il existe une famille des fonctions à sens unique.
+\end{alertblock}
+
+\end{frame}
+\begin{frame}
+  \frametitle{Première preuve de sécurité}
+
+\begin{alertblock}{Théorème}
+Sous l'hypothèse que le problème de factorisation est difficile, le chiffrement Rabin est difficile à inverser
+\end{alertblock}
+\begin{exampleblock}{Exercice}
+Donner une démonstration pour ce théorème.\\
+Référence: 
+\href{http://www.lcs.mit.edu/publications/pubs/pdf/MIT-LCS-TR-212.pdf}{{\color{blue}{Digital signatures and public-key functions as intractable as factorization (Michael O. Rabin - 1979)}}}
+
+\end{exampleblock}
+
+
+\end{frame}
+
+
+\end{document}
+
+
+
+
+
+
+
+\begin{frame}
+  \frametitle{}
+
+\begin{block}{}
+
+
+\end{block}
+
+\end{frame}
+
+
+
+#######################################

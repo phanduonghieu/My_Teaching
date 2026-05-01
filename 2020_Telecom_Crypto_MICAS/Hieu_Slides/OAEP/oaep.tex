@@ -1,0 +1,79 @@
+\documentclass{standalone}
+\usepackage{tikz}
+
+\usetikzlibrary{calc, crypto.symbols, positioning}
+\usetikzlibrary[decorations.pathreplacing]
+
+\begin{document}
+
+\begin{tikzpicture}
+  \node [rectangle, draw, minimum height=.75cm, minimum width=3cm,
+  name=m] at (0,0) {$m$};
+
+  \draw [decoration={brace, raise=0.15cm,amplitude=7pt}, decorate]
+  (m.north west) -- (m.north east) node
+  [pos=0.5,anchor=north,yshift=1cm] {$n - k_0 - k_1$};
+  
+  \node [rectangle, draw, minimum size=.75cm, name=zero] at (2.5,0)
+  {$0 \dots 0$};
+
+  \draw [decoration={brace, raise=0.15cm,amplitude=7pt}, decorate]
+  (zero.north west) -- (zero.north east) node
+  [pos=0.5,anchor=north,yshift=1cm] {$k_1$};
+  
+  \node [rectangle, draw, minimum height=.75cm, minimum width=2cm,
+  name=r] at (6,0) {$r$};
+
+  \draw [decoration={brace, raise=0.15cm,amplitude=7pt}, decorate]
+  (r.north west) -- (r.north east) node
+  [pos=0.5,anchor=north,yshift=1cm] {$k_0$};
+
+  \node [below=of m, name=p1] {};
+  \node [below=of zero, name=p2] {};
+  
+  \node [below=of m.south west, name=x] {};
+  \node [below=of zero.south east, name=y] {};
+  
+  \node [name=p3] at ($(x)!0.5!(y)$) {};
+  
+  \node [XOR, scale=1.75, below=of p3, name=p4] {};
+  \node [name=p5] at (p4-|r) {};
+  \node [draw, circle, minimum size=.65cm, inner sep=0pt, name=G] at
+  ($(p4)!0.5!(p5)$) {$\mathsf{G}$};
+  \node [below=of p4, name=p6] {};
+  \node [XOR, scale=1.75, name=p7] at (p6 -| r) {};
+  \node [draw, circle, minimum size=.65cm, inner sep=0pt, name=H] at
+  ($(p6)!0.5!(p7)$) {$\mathsf{H}$};
+
+  \node [rectangle, draw, minimum height=.75cm, minimum width=4.5cm,
+  below=of p6, name=s] {$s$};
+
+  \draw [decoration={brace, mirror, raise=0.15cm,amplitude=7pt},
+  decorate] (s.south west) -- (s.south east) node
+  [pos=0.5,anchor=north,yshift=-.4cm] {$n - k_0$};
+
+  \node [rectangle, draw, minimum height=.75cm, minimum width=2cm,
+  name=t] at (s-|p7) {$t$};
+
+  \draw [decoration={brace, mirror, raise=0.15cm,amplitude=7pt},
+  decorate] (t.south west) -- (t.south east) node
+  [pos=0.5,anchor=north,yshift=-.4cm] {$k_0$};
+
+  \draw (m) -- (p1.center);
+  \draw (zero) -- (p2.center);
+  \draw (p1.center) -- (p2.center);
+  \draw [-latex] (p3.center) -- (p4);
+  \draw (r) -- (p5.center);
+  \draw [-latex] (p5.center) -- (G);
+  \draw [-latex] (G) -- (p4);
+  \draw [-latex] (p5.center) -- (p7);
+  \draw [-latex] (H) -- (p7);
+  \draw (p4.center) -- (p6.center);
+  \draw [-latex] (p6.center) -- (H);
+  \draw [-latex] (p6.center) -- (s);
+  \draw [-latex] (p7) -- (t);
+  
+  
+\end{tikzpicture}
+
+\end{document}

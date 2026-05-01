@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN//2.0">
+<HTML>
+<!-- Copyright University of Edinburgh -->
+<!-- Version 1.3 -->
+<!-- tasks/ftp3.2.4.1.html -->
+
+<HEAD>
+<TITLE>Examining the file transfer queue</TITLE>
+</HEAD>
+
+<BODY>
+<H1>Examining the file transfer queue</H1>
+
+<P>To examine how your file transfers are progressing in the
+queue, use the command:</P>
+
+<PRE WIDTH=80>   <STRONG>hhq</STRONG>
+</PRE>
+
+<P>This prints a summary of the transfer status. See below
+for details.</P>
+
+<HR>
+
+<P>To examine a specific file transfer, use the command:</P>
+
+<PRE WIDTH=80>   <STRONG>hhq <EM>transfer_id</EM></STRONG>
+</PRE>
+
+<P>A message similar to the following is displayed.</P>
+
+<PRE WIDTH=80>
+   Owner   Id           Address          Status     Size Files
+   erpl08  002910       castle           Pending    24   myfile
+</PRE>
+
+<P>The most important information this contains is that
+concerning the status of the transfer.  The following
+table explains the meaning of each status message.</P>
+
+<DL>
+<DT><STRONG><SAMP>Pending</SAMP></STRONG></DT>
+<DD><P>Transfer has not yet been attempted.</P></DD>
+
+<DT><STRONG><SAMP>Waiting Retry</SAMP></STRONG></DT>
+<DD><P>Transfer is to be retried.</P></DD>
+
+<DT><STRONG><SAMP>Sending</SAMP></STRONG></DT>
+<DD><P>File is currently being sent.</P></DD>
+</DL>
+
+<!--Footer-->
+<HR>
+<ADDRESS>
+<A HREF="../index.html"><IMG SRC="../Images/weetop.gif" ALT="[Home]"></A>
+<A HREF="http://fly.cc.etf.hr/cgi-bin/unixhelp_search"><IMG SRC="../Images/weesearch.gif" ALT="[Search]"></A>
+<A HREF="../index/index.html"><IMG SRC="../Images/weeindex.gif" ALT="[Index]"></A>
+ This site maintained by
+<A HREF="mailto:ivac@fly.cc.etf.hr">ivac@fly.cc.etf.hr</A>
+
+</ADDRESS>
+
+</BODY>
+</HTML>

@@ -1,0 +1,831 @@
+%-------------------------------------------------------------------------------%
+%		          	PARTIE 2 - CHAP 1 				      %
+% 		 Fonctions Booléennes et Vectorielles	                %
+%-------------------------------------------------------------------------------%
+
+
+
+%=================================================%
+%%%%%%%%%%%%...  Section 1.1  ...%%%%%%%%%%%%%
+%=================================================%
+\section{Algèbre de Boole}
+%%%%%%%%%%%%%%%%  1D  %%%%%%%%%%%%%%%%%%%
+\textcolor{magenta}{\textbf{Définition 1}}\\
+Une \textbf{Algèbre de Boole} est un ensemble A muni de deux opérations $A\times A \rightarrow A$ et une opération de $ A \rightarrow A$: \\ 
+$\indent \qquad (x,y)\mapsto x+y \vg (x,y)\mapsto x\cdot y \vg x\mapsto \overline{x} \qquad$\\ vérifiant :\\
+$\indent\textcolor{magenta}{1)}$ Il existe un élément neutre 0 pour + et un élément neutre 1 pour $\cdot$ , de plus, $x \cdot 0 =0\vg x+1=1$\\
+$\indent\textcolor{magenta}{2)}$ Idempotence: $x^{2}=x$ et $x+x=x$\\
+$\indent\textcolor{magenta}{3)}$ Commutativité: $xy=yx$ et $x+y=y+x$\\
+$\indent\textcolor{magenta}{4)}$ Associativité: $x(yz)=(xy)z$ et $x+(y+z)=(x+y)+z$\\
+$\indent\textcolor{magenta}{5)}$ Absorption: $x(x+y)=x$\\
+$\indent\textcolor{magenta}{6)}$ Distributivité: $x(y+z)=xy+xz$, en particulier: $(x+y)(x+z)=x+yz$\\
+$\indent\textcolor{magenta}{7)}$ $x.\overline{x}=0$ et $x+\overline{x}=1$\\
+$\indent\textcolor{magenta}{8)}$ Loi de Morgan: $\overline{xy}=\overline{x}+\overline{y}$ et $\overline{x+y}=\overline{x}\overline{y}$\\
+
+\textbf{Conséquence:} $\overline{0} = 1 $ et $\overline{1} = 0$\\
+
+%%%%%%%%%%%%%%%%  2E  %%%%%%%%%%%%%%%%%%%
+\textcolor{brown}{\textbf{Exemple 2}}\\
+\textcolor{brown}{1)} $E$: ensemble fini à $n$ éléments\\
+$A = \mathcal{P}(E)$: ensemble des sous-ensembles de $E$: $2^{n}$ éléments.\\
+Muni des lois: $\cup \vg \cap \vg \overline{B} = \mathcal{C}_{\epsilon}(B)$\\
+\textcolor{brown}{2)} $\{V,F\}$ ou  $\{0,1\}$ \[\begin{array}{c|cc}
++ & F & V \\
+\hline
+F & F & V \\
+V & V& V 
+\end{array} \qquad\begin{array}{c|cc}
+\cdot & F & V \\
+\hline
+F & F & F \\
+V & F & V 
+\end{array}  \qquad \overline{F} = V\]
+
+
+
+%=================================================%
+%%%%%%%%%%%%...  Section 1.2  ...%%%%%%%%%%%%%
+%=================================================%
+\subsection{Structure d'anneau associé à une algèbre de Boole}
+\textbf{Objectif:} Transformer l'algèbre de Boole $A(+,\cdot,\overline{ }\s)$ en un anneau $A(\oplus, \cdot)$ et réciproquement.\\
+
+%%%%%%%%%%%%%%%%  3P  %%%%%%%%%%%%%%%%%%%
+\textcolor{violet}{\textbf{Proposition 3}}\\
+Soit $\oplus$ la loi binaire définie par : $x\oplus y=x\overline{y} +\overline{y}x$ (différence symétrique), $A(\oplus,\cdot)$ est un anneau idempotent.\\
+\\
+
+\textbf{Preuve:} Principe\\
+1) Montrer que $(A,\oplus)$ est un groupe commutatif
+
+\textit{inverse:} $-x = x $ \s car $x\oplus x = x.\overline{x} + x.\overline{x} =0+0=0$
+
+donc $2=1+1=0$ (caractéristique de $A=2$).\\
+2)  $(A^{*},\cdot)$ : élément neutre, associativité, distributivité, addition\\
+3) $x^{2}=x$ \qquad \textit{définition 1 2)}  \\
+
+
+%%%%%%%%%%%%%%%%  4P  %%%%%%%%%%%%%%%%%%%
+\textcolor{violet}{\textbf{Proposition 4}}\\
+Soit $A(\oplus,\cdot)$ un anneau idempotent, on pose $x+y=x\oplus y\oplus xy = $ et $\overline{x} = 1\oplus x$, alors $A(+,\cdot\,,\overline{ } \s)$ est une algèbre de Boole.  \\
+
+\textbf{Remarque:} Caractéristique 2: 
+\begin{align*}
+(x \oplus 1)^{2} & = x\oplus 1\\
+x^{2} \oplus 2x \oplus 1 &= x \oplus 1\\
+x \oplus 2x \oplus 1 &= x \oplus 1\\
+2x&= 0 \qquad \forall x \in A \qquad 2=0\\
+\\
+\overline{x} +\overline{y} & = (1 \oplus x)\oplus(1\oplus y) \oplus (1 \oplus x) (1 \oplus y)\\
+&= 1 \oplus x\oplus 1 \oplus y \oplus 1 \oplus x \oplus y \oplus xy\\
+&= 1 \oplus xy\\
+\end{align*}
+
+
+%=================================================%
+%%%%%%%%%%%%...  Section 1.3  ...%%%%%%%%%%%%%
+%=================================================%
+\subsection{Relation d'ordre partielle dans une algèbre de Boole}
+%%%%%%%%%%%%%%%%  5D  %%%%%%%%%%%%%%%%%%%
+\textcolor{magenta}{\textbf{Définition 5}}\\
+$x\geq y\s $ si $\s xy=y$\\
+
+
+%%%%%%%%%%%%%%%%  6P  %%%%%%%%%%%%%%%%%%%
+\textcolor{violet}{\textbf{Proposition 6}}\\
+$x\geq y  \s\Leftrightarrow\s \textcolor{violet}{(1)}\s xy=y 
+                  \s\Leftrightarrow\s \textcolor{violet}{(2)}\s x+y=x 
+                  \s\Leftrightarrow\s \textcolor{violet}{(3)}\s \overline{x}y=0$\\
+\\
+C'est bien une relation d'ordre:
+\begin{itemize}
+\item Réflexivité : $xx=x \qquad \Rightarrow x \leq x$
+\item Anti-symétrie : $(x\leq y \Rightarrow xy=x )$ et $(y\leq z \Rightarrow yz=y)  \qquad\Rightarrow x\leq z $ 
+\item Transitivité : $x\leq y$ et $y\leq z  \qquad\Rightarrow x\leq z$\\
+$xz =(xy)z=x(yz)=xy=x$\\ 
+\end{itemize}
+
+\textbf{Preuve:} \\
+$\textcolor{violet}{(1) \Rightarrow (2)} \s xy=y \Rightarrow x+y+x=y+x \qquad\Rightarrow x=y+x \qquad$ \textit{(définition 1 5))} \\
+$\textcolor{violet}{(2) \Rightarrow (3)} \s x+y= x \Rightarrow \overline{x+y} = \overline x \Rightarrow \overline{x+y}. y = \overline x y  \Rightarrow \overline x.\overline x. y = \overline x.y \qquad \Rightarrow 0= \overline x.y$\\
+$\textcolor{violet}{(3) \Rightarrow (1)} \s x + \overline x =1 \Rightarrow y.(x+\overline  x )= y \qquad \Rightarrow  xy+\overline x.y = y \qquad (\overline x.y =0) \qquad \Box$\\
+
+\textbf{Remarque:} Dans $\mathcal{P}(E)$ : $\leq$ est l'inclusion $\subseteq$ \\
+
+\newpage
+%%%%%%%%%%%%%%%%  7P  %%%%%%%%%%%%%%%%%%%
+\textcolor{violet}{\textbf{Proposition 7}}\\
+$\indent\textcolor{violet}{1)}$ $\forall x\in A\vg 0\leq x\leq1$\\
+$\indent\textcolor{violet}{2)}$ Si $y<x$, alors $\overline{y}x\neq0$\\
+$\indent\textcolor{violet}{3)}$ Si $x\leq y$, alors $\overline{y}\leq \overline{x}$\\
+
+
+\textbf{Preuve:} \\
+\textcolor{violet}{2)} $\overline x<y \ssi (\overline y.x =0 $ et $y\leq x) \Rightarrow y=x $
+
+$x.\overline y +x.y = 1 \Rightarrow x.1=y$ 
+
+\textit{(contraposée de la proposition 6)}\\
+\textcolor{violet}{3)} $x\leq y \ssi xy=x \ssi \overline x .y = \overline x \ssi \overline x+\overline y =\overline x \ssi \overline y \leq \overline x \qquad \Box$\\
+
+
+
+%%%%%%%%%%%%%%%%  8D  %%%%%%%%%%%%%%%%%%%
+\textcolor{magenta}{\textbf{Définition 8}}\\
+Un élément $x\in A$ est appelé \textbf{un atome (ou élément minimal } si $y\leq x \s\Rightarrow\s y=0$ ou $y=x$. \\
+Un élément $x\in A$ est appelé \textbf{élément maximal } si $x\leq y \s\Rightarrow\s y=1$ ou $y=x$. \\
+
+\textbf{Remarque:} Dans $\mathcal{P}(E)$, les atomes sont les singletons $\{a\}, a\in E.$\\
+
+%%%%%%%%%%%%%%%%  9P  %%%%%%%%%%%%%%%%%%%
+\textcolor{violet}{\textbf{Proposition 9}}\\
+$x$ est un atome si et seulement si son complémentaire est maximal.\\
+
+%%%%%%%%%%%%%%%%  10P  %%%%%%%%%%%%%%%%%%%
+\textcolor{violet}{\textbf{Proposition 10}}\\
+Le produit de deux atomes distincts est nul. De plus, pour tous $x,y$ dans A, on a : $x\leq y$ ou $x\leq\overline{y}$\\
+
+\textbf{Preuve:}\\
+$\bullet$ $x_{1}, x_{2}$ 2 atomes\\
+$x_{1}x_{2} \leq x_{1} \Rightarrow x_{1}x_{2}=x_{1}$ ou $x_{1}x_{2}=0$\\
+Si $x_{1}x_{2}=x_{1} \Rightarrow x_{2}\leq x_{1} \Rightarrow x_{2}=x_{1}$ ou $x_{2}=0$ impossible car $x_{1}\neq x_{2}$, donc $x_{1}x_{2}=0$\\
+$\bullet$ On a $\forall y \in A, xy+x=x$ donc $xy\leq x$\\
+Soit $xy=x$ et x\leq y$\\
+Soit $xy=0$\\
+$x=x.1=x(y+\overline y)$\\
+$x=x.\overline y \Rightarrow x\leq \overline y \qquad \Box$ \\
+
+
+
+%%%%%%%%%%%%%%%%  11P  %%%%%%%%%%%%%%%%%%%
+\textcolor{violet}{\textbf{Proposition 11}}\\
+Soit $x\in A\vg x\neq 0,$ il existe un atome $z$ tel que $z\leq x$.\\
+
+
+\textbf{Preuve:}\\
+Si $x$ est un atome, $z=x$ convient.\\
+Sinon, il existe $x_{1}, 0<x_{1}<x$, on construit une suite $x_{1}\dots x_{2}\dots,$ $0<x_{r}<x_{r-1}<\dots<x_{1}<x$ jusqu'à obtenir un atome $x_{r}$.\\
+Cette méthode termine en un nombre fini d'étapes, car $A$ est fini. $\qquad \Box$
+\\
+
+%%%%%%%%%%%%%%%%  12T  %%%%%%%%%%%%%%%%%%%
+\textcolor{cyan}{\textbf{Théorème 12}}\\
+Tout élément $x\in A$ est la somme des atomes qu'il contient:\[ x = \bigoplus_{\substack{ z_{i} \s atomes \\ z_{i}\leq x}} z_{i} \]
+
+\newpage
+\textbf{Preuve:}\\
+Soit \[ x = \bigoplus_{\substack{ z_{i} \s atomes \\ z_{i}\leq x}} z_{i} \qquad \textrm{ : somme finie, on a } z\leq x\]
+Si $z<x, x=x.(z+\overline z) = \overbrace{xz}^{z} + \overline{xz}$\\
+$z<x \Rightarrow x. \overline z \neq0 \qquad \textit{(proposition 6)}$\\
+Il existe un atome $ y\leq x \overline z \leq x$, donc $y$ vérifie $y\leq x, y\leq z$\\
+or $y\leq \overline z \Rightarrow y=0$ impossible\\
+donc $z=x \qquad \Box$
+\\
+
+%%%%%%%%%%%%%%%%  13T  %%%%%%%%%%%%%%%%%%%
+\textcolor{cyan}{\textbf{Théorème 13}}\\
+Toute algèbre de Boole est isomorphe à l'algèbre de Boole de l'ensemble des parties d'un ensemble muni des lois $\cap, \cup$, et complémentaire.\\
+
+\textbf{Preuve:}\\
+Soit $E$ l'ensemble des atomes de $A$ \[ x \mapsto \supp(x) =\{ a \in E \tq a\leq x \} \]
+On montre que cette application est un isomorphisme d'algèbre de Boole.\\
+
+
+\textbf{Conséquence: } $^{\#}A=2^{n}$\\
+
+%==================================================%
+%%%%%%%%%%%%...  Section 1-4  ...%%%%%%%%%%%%%
+%==================================================%
+\subsection{Fonctions Booléennes}
+
+%%%%%%%%%%%%%%%%  14D  %%%%%%%%%%%%%%%%%%%
+\textcolor{magenta}{\textbf{Définition 14}}\\
+Une \textbf{fonction Booléenne} en $n$ variables est une application de $\{0,1\}^{n}$ dans $\{0,1\}$ 
+\[ \mathcal{B}_{n} = \big\{ f : \{0,1\}^{n} \rightarrow \{0,1\} \big\} \]
+
+%%%%%%%%%%%%%%%%  15E  %%%%%%%%%%%%%%%%%%%
+\textcolor{brown}{\textbf{Exemple 15}}\\
+$n=3$, Table de vérité:
+\begin{center}
+\begin{tabular}{|c||c|c|c|c|c|c|c|c|}\hline
+$x$ & 000 & 001 & 010 & 011 & 100 & 101 & 110 & 111\\
+\hline
+$f(x)$ & 1 & 1 & 0 & 1 & 0 & 0 & 1 & 0
+\\\hline
+\end{tabular}\end{center}
+Soit $F=\{ 0,1 \}$, on peut munir $F$ d'une structure d'algèbre de Boole:
+\[\begin{array}{c|cc}
++ & 0 & 1 \\
+\hline
+0 & 0 & 1 \\
+1 & 1& 1 
+\end{array} \qquad\begin{array}{c|cc}
+\cdot & 0 & 1 \\
+\hline
+0 & 0 & 0 \\
+1 & 0 & 1 
+\end{array}  \qquad \overline 0 = 1 \qquad \overline 1 =0\]
+
+
+$ \mathcal{B}_{n}$ hérite de la structure d'algèbre de Boole: \\
+$\indent (f+g)(x) = f(x) + g(x)$\\
+$\indent (fg)(x) = f(x)g(x)$\\
+$\indent \overline{f}(x)=\overline{f(x)}$\\
+
+
+\newpage
+
+
+\textbf{Représentation en algèbre à $n$ variables}: $ X_{1},\dots,X_{n},\overline{X_{1}},\dots,\overline{X_{n}}$\\
+Les fonctions booléennes sont les polynômes en $2n$ variables de degré maximum en une variable égale à 1. $\qquad X_{i}^{2}=X_{i} \qquad \overline{X_{i}}^{2} = \overline{X_{i}} $\\
+
+
+%%%%%%%%%%%%%%%%  16E  %%%%%%%%%%%%%%%%%%%
+\textcolor{brown}{\textbf{Exemple 16}}\\
+$n=2$, monômes: $1,X,Y,XY,\overline X, \overline Y, \overline X.\overline Y, X.\overline Y, \overline X.Y$
+
+$f(X,Y) = 1+X =1 \qquad \textit{(définition 1)}$
+
+$g(X,Y) = X + \overline X .Y = X(Y+\overline Y) + \overline X.Y = Y+ X.\overline Y = Y + X . \overline Y = \overline X.Y + X.\overline Y  = X+Y$
+
+
+\begin{center}
+\begin{tabular}{|c|c|c|c|}\hline
+X & Y & \overline X.Y & X + \overline X . Y\\\hline\hline
+0 & 0 & 0 & 0 \\\hline
+0 & 1 & 1 & 1 (\overline X .Y)\\\hline
+1 & 0 & 0 & 1 (X .\overline Y)\\\hline
+1 & 1 & 0 & 1 (X .Y)\\\hline
+\end{tabular}
+\[  \]
+
+\begin{tikzpicture}
+\path 
+	(0,0.7) node(x){$X$}
+	(0,-1.35) node (y) {$Y$}
+	(1,-1)node(m){$\textcircled{-}$}
+	(4,0.5)node{$+$}
+	(2,-1)node{$\bullet$}
+	(6.5,0.6)node{$X+\overline X . Y$}
+	;
+  \draw (3.5,1)  [rounded corners=8pt] -- (4.5,1) -- (4.5,0)
+                     [sharp corners] -- (3.5,0)--(3.5,1);
+  \draw (1.5,-1.5)  [rounded corners=8pt] -- (2.5,-1.5) -- (2.5,-0.5)
+                     [sharp corners] -- (1.5,-0.5)--(1.5,-1.5);
+  
+\draw (x)--(3.5,0.7);
+\draw (y)--(1.5,-1.35);
+\draw(1,0.7)--(1,-0.72);
+\draw (1.15,-0.9)--(1.5,-0.9);      
+\draw(2.5,-1)--(3,-1)--(3,0.3)--(3.5,0.3);     
+\draw(4.5,0.5)--(5.5,0.5);
+
+\end{tikzpicture}
+\end{center}
+\\
+On peut munir $F=\{0,1\}$ de la structure de corps $\F_{2}$.\\
+(\mathcal{B}_{n},\oplus,\cdot)$ est un anneau idempotent. \\
+$\mathcal{B}_{n}$ est isomorphe à $\F_{2}[X_{1},\dots,X_{n}] / < X_{1}^{2}-X_{1},\dots,X_{n}^{2}-X_{n} >$\\
+$\mathcal{B}_{n}$ est un espace vectoriel engendré par les monômes de degré au plus 1 en chaque variable:
+
+ $^{\#}\mathcal{B}_{n}=2^{2^{n}}$\\
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%  17D  %%%%%%%%%%%%%%%%%%%
+\textcolor{magenta}{\textbf{Définition 17:} Forme algébrique normale}}\\
+Toute fonction booléenne s'écrit de manière unique sous la forme:\[ f(x)=\sum_{U\in \F_{2}^{n}} f(U)X^{U}  \s \mod 2 \]
+où pas convention: $X=(X_{1},\dots,X_{n}) \vg X^{U}=X_{1}^{U_{1}}X_{2}^{U_{2}}\dots X_{n}^{U_{n}}$\\
+\\
+Si $U=010 \Rightarrow X^{U}=X_{2}=X_{1}^{0}X_{2}^{1}X_{3}^{0}$\\
+Si $U=110 \Rightarrow X^{U}=X_{2}=X_{1}X_{2}$\\
+\\
+Dans les algèbres de Boole, il y a les \textbf{fonctions linéaires}: $L=\mathcal{L}(\F_{2}^{n},\F_{2}) \subset \mathcal{B}_{n}$\\
+
+
+%%%%%%%%%%%%%%%%  18P  %%%%%%%%%%%%%%%%%%%
+\textcolor{violet}{\textbf{Proposition 18}}\\
+$L$ est le sous-espace vectoriel de $\mathcal{B}_{n}$ engendré par $\{ X_{1},X_{2},\dots,X_{n} \}$
+ \[ l(X) = \sum_{i=1}^{n} l_{i}X_{i} \vg l_{i\in \F_{2}} \]
+
+\newpage
+
+\textbf{Preuve:}\\
+$l(X)$ est linéaire, 
+\begin{align*}
+ l(x+y) & = \sum_{i=1}^{n} l_{i}(x_{i}+y_{i}) \qquad \forall x,y\in \F_{2}^{n} \\
+            & = \sum_{i=1}^{n} l_{i}x_{i} + \sum_{i=1}^{n} l_{i}y_{i} \\
+           & = l(x)+l(y)\\
+\end{align*}
+L'application linéaire associée à $X_{i}$:\begin{align*}
+X_{i} : \F_{2}^{n}        & \rightarrow \F_{2} \\
+x=(x_{1},\dots,x_{n}) & \mapsto x_{i} \qquad \textrm{projection sur la $i$-ième composante}
+\end{align*}
+$\{ X_{1},\dots,X_{n} \}$ est un système libre et $\dim L=n$.\\
+Donc c'est une base. $\qquad \Box $\\
+\\
+
+\textbf{Fonctions affines}: ce sont les fonctions booléennes de degré au plus 1.\\
+Base $ =  \{ 1,X_{1},X_{2},\dots,X_{n} \}$\\
+Dimension : $n+1$
+\[ f(X) = \sum_{i=1}^{n} \lambda_{i}X_{i} + \mu \qquad \lambda_{i}, \mu \in \F_{2} \]
+$ f(X) - f(0) \in L $
+
+
+%==================================================%
+%%%%%%%%%%%%...  Section 1-5  ...%%%%%%%%%%%%%
+%==================================================%
+\subsection{Transformée de M\"obius des fonctions booléennes}
+On définit un ordre partiel sur $\F_{2}^{n}$: \[ u \preceq v \ssi u_{i } \leq v_{i} \vg \forall\, i = 1,\dots, n \]
+\textit{exemple:} $001 \preceq 011$\\
+$011$ et $110$ ne sont pas en relation pour $\preceq$
+\[ 000 \preceq 010 \preceq \left\{\begin{array}{c}
+011\\
+100
+\end{array}\right\} \preceq 111 \]
+
+\begin{center}
+\begin{tikzpicture}
+\path (0,0) node(a){111}
+          (-1.5,-1) node (b1){011}
+          (0,-1) node (b2){101}
+          (1.5,-1) node (b3){110}
+          (-1.5,-2) node (c1){001}
+          (0,-2) node (c2){010}
+          (1.5,-2) node (c3){100}
+          (0,-3) node(d){000};
+\draw (a)--(b1)--(c1)--(d)--(c2)--(b1);
+\draw (a)--(b3)--(c3)--(d);
+\draw (a)--(b2);
+\draw (b3)--(c2);
+\draw[gray] (c1)--(b2)--(c3);
+\end{tikzpicture}
+\end{center}
+$f_{u}(X) = X^{u} \vg f_{v}(X) = X^{v} \vg  $ Si $u \preceq v \s $ alors $\s \forall\, x \vg f_{u}(x) \s\Rightarrow\s f_{v}(x)  $
+\\
+$x=(x_{1},\dots ,x_{m}) \in \Fdm \vg f_{u}(x) = x_{1}^{u_{1}}\times\dots\times x_{m}^{u_{m}}$\\
+$\supp(u) = \{ i \tq x_{i}\neq0\vg x_{i}=1 \} $ \[ f_{u}(x) = \prod_{i\in \,\supp(u)\s} x_{i} \]
+
+
+%%%%%%%%%%%%%%%%  19E  %%%%%%%%%%%%%%%%%%%
+\textcolor{brown}{\textbf{Exemple 19}}\\
+$m=4$\\
+$U=(1,0,0,1) \vg X^{U} = X_{1}X_{4} \vg f_{U}(x)=x_{1}x_{4}$\\
+$V=(1,1,0,1) \vg X^{V}=X^{U}X_{2} \vg  X_{1}X_{2}X_{4} = (X_{1}X_{4})X_{2}$\\
+$f_{U}(X)=0 \ssi x_{1}=0$ ou $ x_{2}=0 \vg x_{1}=0 $ ou $ x_{4}=0 \Rightarrow f_{V}(x)=0$\\
+\\
+
+
+%%%%%%%%%%%%%%%%  20D  %%%%%%%%%%%%%%%%%%%
+\textcolor{magenta}{\textbf{Définition 20}}\\
+Soit $g : \Fdm \rightarrow \F_{2}$ une fonction booléenne \[g(X) = \sum_{u\in\Fdm} a_{u}X^{u} \] la \textbf{transformée de M\"obius}  de la fonction $g$ est: \begin{align*}
+\mu (g) : \Fdm & \rightarrow \F_{2}\\
+u & \mapsto a_{u} 
+\end{align*} 
+(coordonnée de $g$ dans la base des monômes $X^{U}$)\\
+\\
+
+%%%%%%%%%%%%%%%%  21E  %%%%%%%%%%%%%%%%%%%
+\textcolor{brown}{\textbf{Exemple 21}}\\
+$m=3 \vg g(X) = X_{1}X_{2} + X_{3} + X_{1}X_{2}X_{3}$\\
+$g(X) = \textcolor{red}{0\times} 1 + \textcolor{red}{0\times}X_{1} +\textcolor{red}{\textcolor{violet}{1}\times} X_{3} + \textcolor{red}{\textcolor{green}{1}\times} X_{1}X_{2} + \textcolor{red}{0\times}X_{1}X_{3}+\textcolor{red}{0\times}X_{2}X_{3}+\textcolor{red}{\textcolor{blue}{1}\times} X_{1}X_{2}X_{3} = X^{(1,0,0)} + X^{(0,0,1)}+ X^{(1,1,1)}$\\
+$\mu(g)(1,1,0) = $\textcolor{green}{1}\\
+$\mu(g)(1,1,1) = $\textcolor{blue}{1}\\
+$\mu(g)(0,0,1) = $\textcolor{violet}{1}\\
+$\mu(g)(x) =0 \qquad$ pour les autres\\
+\\
+
+%%%%%%%%%%%%%%%%  22T  %%%%%%%%%%%%%%%%%%%
+\textcolor{cyan}{\textbf{Théorème 22}}\\
+La transformée de M\"obius d'une fonction booléenne $f$ est définie par: \[ \mu(f)(u) = \sum_{m} f(v) \qquad v\in \F_{2} \vg  v \preceq u \]
+
+
+%%%%%%%%%%%%%%%%  23P  %%%%%%%%%%%%%%%%%%%
+\textcolor{violet}{\textbf{Proposition 23}}\\
+$\forall\, u,v \in \Fdm \vg v^{u} =1 \ssi u \preceq v$\\
+\\
+
+\textbf{Preuve:}\begin{align*}
+v^{U} = \prod_{i=1}^{m} v_{i}^{u_{i}} = \prod_{v_{i}\neq0} v_{i}=1 &\ssi v_{i}\neq0 \vg u_{i}\neq0 \qquad \forall i\\
+& \ssi u \preceq v \qquad \Box
+\end{align*}
+
+\textbf{Preuve:} du \textcolor{cyan}{théorème 22}\\
+La \textcolor{violet}{proposition 23} implique 
+\[ f(v)=\sum_{u\preceq v} \mu (f)(u) \qquad \textrm{car} \qquad f(v)=\sum_{u} \mu (f)(u)v^{u} \qquad  \textrm{car}  \qquad   f(x)=\sum_{u} \mu (f)(u)x \]
+Donc \[     f(x)=\sum_{u\preceq v} \mu (f)(u) \]
+Il faut montrer que $\nu : f \mapsto g : v \mapsto \sum_{u\preceq v} \mu (f)(u) $ est involutive.
+\[ \nu^{2} : f \mapsto h : v \mapsto \sum_{w \preceq u}\sum_{u\preceq v} f(w) = \sum_{w\precq v} f(w) \times ^{\#}\big\{ u\in \Fdm \tq w \leq u \leq v \big\}    \]
+Le nombre de $u$ tels que $w\leq u\leq v$ est pair, sauf si $w=v$, dans ce cas il n'y a que $u=w=v$.\\
+Si $w\npreceq v$, il y a 0 élément $u$.\\
+Si $w\prec v$, par exemple $w_{1}=0$ et $v_{1}=1.$\\
+Si $w\preceq u \preceq v$, alors $u'=(u_{1}+1u_{2}\dots u_{m})$\\
+$u'=u+(1,0,0,0,0)$ vérifie $w\preceq u' \preceq v$ et $u'\neq u$, donc
+\[ \sum_{w \preceq u}\sum_{u\preceq v} f(w) =f(v) \qquad \Box\]
+
+%==================================================%
+%%%%%%%%%%%%...  Section 2-1  ...%%%%%%%%%%%%%
+%==================================================%
+\section{Critères cryptographiques sur les fonctions booléennes}
+\subsection{Equilibre}
+%%%%%%%%%%%%%%%%  24D  %%%%%%%%%%%%%%%%%%%
+\textcolor{magenta}{\textbf{Définition 24}}\\
+Une fonction booléenne $f$ à $m$ variables est \textbf{équilibrée} si sa sortie est uniformément distribuée, i-e si elle prend autant de fois la valeur 0 et la valeur 1.\\
+$\indent \qquad ^{\#}\big\{  x \in \Fdm \tq f(x) =0  \big\} \s=\s ^{\#}\big\{  x \in \Fdm \tq f(x) =1  \big\} = 2^{m-1}$\\
+\\
+
+
+%%%%%%%%%%%%%%%%  25P  %%%%%%%%%%%%%%%%%%%
+\textcolor{violet}{\textbf{Proposition 25}}\\
+Si $f$ est équilibrée, alors $\deg (f) \leq m-1$\\
+
+\textbf{Preuve:}\\
+Soit $\mathbb{1}=(1,\dots,1) \in \F_{2}^{m} \vg X^{\mathbb{1}}$ n'apparait pas dans $f(x) \ssi$\underbrace{ \mu(f)(1,\dots1)}_{\textrm{coefficient de } X^{\mathbb{1}}}=0$ \\
+or \[ \mu(f)(v)= \sum_{u\preceq v} f(u) \qquad \textrm{si} \qquad v=(1,\dots,1) \vg \forall v \in \F_{2}^{m} \vg u \preceq v\]
+donc \[ \mu(f)(1,\dots,1)= \sum_{u\in \F_{2}^{m}} f(u) \]
+Si $f$ est équilibrée, il y a $2^{m-1}u$ tels que $f(u)=0$ et $2^{m-1}v$ tels que $f(v)=1$\\
+$\mu(f)(1,\dots,1)=2^{m-1}=0 \mod 2 \qquad \Box$\\
+\\
+
+
+%%%%%%%%%%%%%%%%  26P  %%%%%%%%%%%%%%%%%%%
+\textcolor{violet}{\textbf{Proposition 26}}\\
+Si $\deg (f) = 1$ alors $f$ est équilibrée. (fonctions affines non constantes)
+
+
+%==================================================%
+%%%%%%%%%%%%...  Section 2-2  ...%%%%%%%%%%%%%
+%==================================================%
+\subsection{Degré algébrique élevé}
+Si on a des fonctions linéaires dans un système de chiffrement, on peut écrire des équations linéaires pour modéliser cette partie. Plus le degré d'un système polynomial est élevé, plus il est difficile à résoudre.\\
+
+\textbf{Exemple de système quadratique}
+\[
+\left\{
+\begin{array}{lcc}
+x_{1}x_{2}+x_{3}   & =  & 0  \\
+ x_{1}x_{3} +x_{2}  & = & 1   \\
+x_{1}+x_{2}+x_{3}  & =  & 0  
+\end{array}
+\]
+Résolution par re-linéarisation : $y_{1}=x_{1}x_{2} \vg y_{2}=x_{1}x_{3}$
+\[
+\left\{
+\begin{array}{lcc}
+y_{1}+x_{3}   & =  & 0  \\
+y_{2}+x_{2}  & = & 1   \\
+x_{1}+x_{2}+x_{3}  & =  & 0  
+\end{array}
+\]
+il y a $2^{2} = 4$ solutions; dans les solutions, on garde celles qui vérifient $y_{1}=x_{1}x_{2} $ et $ y_{2}=x_{1}x_{3}$.
+
+
+%==================================================%
+%%%%%%%%%%%%...  Section 2-3  ...%%%%%%%%%%%%%
+%==================================================%
+\subsection{Non corrélation et résilience}
+\noindent
+Recherche de biais entre une coordonnée d'entrée et une sortie. On veut que : 
+\begin{align*}
+p\big( f(x) = 0 | x_{j} =0\big) &= p\big( f(x) = 1 | x_{j} =1\big) \\
+					& = p\big( f(x) = 0 | x_{j} =1\big) \\
+					& = p\big( f(x) = 1 | x_{j} =0\big) = 1/2
+\end{align*}
+Si une entrée $x_{j}$ est fixée, la fonction reste équilibrée, i-e \[ \sum_{x \in\, \Fdm} (-1)^{f(x)+x_{j}}=0 \qquad \textcolor{red}{(\star)}\]
+$\{ x \in \F_{2}^{m} \} = \{ x \tq x_{j}=0 \} \cup \{ x \tq x_{j}=1 \}$\\
+$\textcolor{red}{(\star)}$ fait la différence entre le nombre de 0 et le nombre de 1 pris par la fonction $x \mapsto f(x)+x_{j}$\\
+On veut que $f(x)=x_{j}$ pour la moitié des $x$ et $f(x)=x_{j+1}$ pour les autres.\\
+\\
+
+
+%%%%%%%%%%%%%%%%  27D  %%%%%%%%%%%%%%%%%%%
+\textcolor{magenta}{\textbf{Définition 27}}\\
+Une fonction booléenne est dite \textbf{sans corrélations d'ordre $k$} si quelque soit le sous-ensemble $I$ de cardinal $k$ de $\{1,\dots,m\}$ et quelque soit $a\in \F_{2}^{I}$, où $\F_{2}^{I} = \big\{  (0,\dots,0,a_{i_{1}},0,\dots,0,a_{i_{k}},0,\dots,0)\tq a_{i_{j}}\in \F_{2}  \big\}$ la restriction de $f$ obtenue en fixant $x_{i}=a_{i}$ pour $i\in I$, a la même distribution de valeur que $f$ elle-même. \\
+La fonction $f$ est k-\textbf{résistante} si en plus $f$ est équilibrée:
+$p\big( f(x) = 0 | x_{I} =a_{I}\big) = p\big( f(x) = 0\big)$\\
+La résilience impose en plus: 
+$ p\big( f(x) = 0\big) = 1/2$\\
+
+%%%%%%%%%%%%%%%%  28E  %%%%%%%%%%%%%%%%%%%
+\textcolor{brown}{\textbf{Exemple 28: fonction de Geffe}}\\
+$m=3 \vg f(x)=x_{1}x_{2} + x_{2}x_{3} + x_{3}$\\
+Table de valeurs:\\
+
+\begin{tabular}{|c|c|c|c|c|}\hline
+$x_{1}  $& $ x_{2} $ &$  x_{3} $&$ f(x) $&$ f(x)+x_{1}\\\hline\hline
+0 & 0 & 0 & 0 & 0 \\\hline
+0 & 0 & 1 & 1 & 1 \\\hline
+0 & 1 & 0 & 0 & 0 \\\hline
+0 & 1 & 1 & 0 & 0 \\\hline
+1 & 0 & 0 & 0 & 1 \\\hline
+1 & 0 & 1 & 1 & 0 \\\hline
+1 & 1 & 0 & 1 & 0 \\\hline
+1 & 1 & 1 & 1 & 0 \\\hline
+\end{tabular} \qquad Equilibre ? OUI : $^{\#}\{ x \tq f(x) =0 \} =\, ^{\#}\{ x \tq f(x) =0 \} = 4$ \\
+
+
+\newpage
+
+
+Non correlation d'ordre 1 ? \\
+
+\begin{tabular}{|c|c|c|c|}\hline
+$x_2  $& $ x_3 $ &$ f(x) \vg x_{1}$=0&$ f(x) \vg x_{1}=1\\\hline\hline
+0 & 0 & 0 & 0 \\\hline
+0 & 1 & 1 & 1 \\\hline
+1 & 0 & 0 & 1 \\\hline
+1 & 1 & 0 & 1 \\\hline
+\end{tabular} \qquad $x_{1}$ non équilibrée $\Rightarrow$ correlation\\
+\\
+
+$\bullet f_{x_{1}=0}(x)$ équilibrée $\ssi  f_{x_{1}=1}(x)$ équilibrée\\
+$\indent \qquad \Rightarrow f(x) + x_{1}$ est équilibrée
+
+$\bullet f(x) $ et $ f(x) + x_{1}$  équilibrée $ \nRightarrow f_{x_{1}=0}(x)$ équilibrée
+
+
+
+
+%==================================================%
+%%%%%%%%%%%%...  Section 2-4  ...%%%%%%%%%%%%%
+%==================================================%
+\subsection{Transformée de Walsh}
+\textbf{Notations:}\[ \textrm{Soient } a,b\in \Fdm \vg a.b \,=\, <a,b> \,= \sum_{i=1}^{m} a_{i}b_{i} \mod 2\]
+\\
+Les formes linéaires (applications linéaires de $\Fdm$ dans $\F_{2}$) sont exactement les applications : \[ f_{a} : x \mapsto a.x = \sum_{i=1}^{n} a_{i}x_{i} \]
+
+%%%%%%%%%%%%%%%%  28D  %%%%%%%%%%%%%%%%%%%
+\textcolor{magenta}{\textbf{Définition 28}}\\
+Soit $f(x)$ une fonction booléenne, la \textbf{transformée de Walsh} de $f$ est l'application: 
+\begin{align*}
+\hat{f}  : \Fdm & \rightarrow \Z \\
+		a   & \mapsto \hat{f}(a) = \sum_{x \,\in\, \Fdm} (-1)^{f(x)+a.x}	\\
+\end{align*}
+\\
+$\hat{f}$ compte la différence entre le nombre de $x$ tels que $f(x)=a.x$ et le nombre de $x$ tels que $f(x)\neq a.x $\\
+\\
+Recherche d'approximation de $f(x)$ par une fonction linéaire $a.x$:
+\begin{description}
+\item[ ] Si $\hat{f}(a)=0$, cela signifie que $f(x) \neq a.x $ pour la moitié des éléments.
+\item[ ] Si $\hat{f}(a)=2^{m}$, alors $f(x) =ax$.
+\item[ ] Si $\hat{f}(a)=-2^{m}$, alors $f(x) =ax +1$.\\
+\end{description}
+En crypto, on cherche $f$ telle que $\max_{a} | \hat{f}(a) | $ est le plus petit possible.\\
+\\
+
+%%%%%%%%%%%%%%%%  29P  %%%%%%%%%%%%%%%%%%%
+\textcolor{violet}{\textbf{Proposition 29}}\\
+Une fonction $f$ est \textbf{sans corrélation d'ordre k} si et seulement si $\hat{f}(a)=0$ pour tout $a\in \Fdm$ tel que $1\leq \w(a) \leq k$ avec $\w(a)$: nombre de coordonnées non nulles.\\
+Elle est \textbf{résiliante d'ordre k } si et seulement si $\hat{f}(a) = 0 $ pour tout $a$, $0\leq\w(a) \leq k$.\\
+\\
+\textcolor{gray}{Résilience = Non Corrélation + Equilibre }\\
+
+\textbf{Preuve:}\\
+$f$ équilibrée $\ssi \hat{f}(a) = 0$ car 
+\[ \hat{f}(a) = \sum_{x\,\in\, \Fdm} (-1)^{f(x)} = ^{\#}\big\{  x \tq f(x) = 0  \big\} \setminus ^{\#}\big\{  x \tq f(x) = 1  \big\}  \]
+Soit $a$ tel que $\w(a)=1$, par exemple $a=(1,0,\dots,0)$,  
+\[ \hat{f}(a) = \sum_{x\,\in\, \Fdm} (-1)^{f(x)+x_{1}} = ^{\#}\big\{  x \tq f(x) = x_{1}  \big\} \setminus ^{\#}\big\{  x \tq f(x) =x_{1}+ 1  \big\}  \]
+La définition de la non corrélation d'ordre 1 est bien $\forall a \vg \w(a) =1$, alors $\hat{f}(a) =0$\\
+On généralise à $\, \w(a) \leq k. \qquad \Box$\\
+\\
+
+%%%%%%%%%%%%%%%%  30P  %%%%%%%%%%%%%%%%%%%
+\textcolor{violet}{\textbf{Proposition 30}}\\
+Si $f$ est sans corrélation d'ordre $k$, alors elle est de degré au plus $n-k$.\\
+Si $f$ est résiliante d'ordre $k$, alors \begin{itemize}
+\item si $k\leq m-2$, alors son degré est au plus $m-k-1$
+\item sinon, on a $k=m-1$ et son degré est 1(i-e $f$ est affine, $ f(x) = \sum_{i=1}^{m}x_{i}+\epsilon \vg \epsilon = 0$  ou 1) \\
+\end{itemize}
+
+$\hookrightarrow$ Conséquence du fait que \[ f(x) = \sum_{u\,\in\, \Fdm} f_{u}X^{u} \qquad \textrm{avec} \qquad f_{u} = \sum_{\w \preceq u} f(\w)\]
+
+%==================================================%
+%%%%%%%%%%%%...  Section 2-5  ...%%%%%%%%%%%%%
+%==================================================%
+\subsection{Non linéarité}
+On veut que $f(x)$ soit difficilement approximable par une fonction affine , i-e
+\[ \forall u \in \Fdm: \left\{\begin{array}{ll}
+ ^{\#}A_{u} =\, ^{\#}\big\{ x \tq f(x) =\, <u,x>   \big\}  & \textrm{soit petit} \\
+ ^{\#}B_{u} =\, ^{\#}\big\{ x \tq f(x) =\, <u,x> +1   \big\}  & \textrm{soit petit}    
+\end{array}\]
+or, $A_{u} \cup B_{u} = \Fdm$\\
+au mieux, $^{\#}A_{u} =\, ^{\#}B_{u} = \frac{2^{m}}{2} = 2^{m-1}$\\
+La transformée de Walsh en $u$ est : $\hat{f}(u) =\, ^{\#}A_{u} - ^{\#}B_{u}$\\
+On veut minimiser $|\hat{f}(u)|$ pour tout $u\in \Fdm$.\\
+\\
+
+%%%%%%%%%%%%%%%%  31D  %%%%%%%%%%%%%%%%%%%
+\textcolor{magenta}{\textbf{Définition 31}}\\
+La \textbf{non-linéarité} d'une fonction booléenne $f$ est :\[ N_{f} = 2^{m-1} -\frac{1}{2}\, \max_{u\, \in\, \Fdm} |\hat{f}(u)|\]
+
+Si $f$ est linéaire, il existe $u\in \Fdm$ tel que $f(x) = \, <x,u>$ 
+\[ \hat{f}(u) = \sum_{u\,\in\, \Fdm} (-1)^{f(x)+<x,u>} =2^{m} \vg N_{f}=0 \]
+
+
+La fonction qui s'éloignerait le plus des fonctions affines est telle que $^{\#}A_{u} =\, ^{\#}B_{u} = 2^{m-1} \vg \forall u\in \Fdm$ i-e $\hat{f}(u) = 0 \vg \forall u\in \Fdm$\\
+
+\textbf{Remarque:} $\hat{f}(u) =0 \vg \forall u\in \Fdm \Rightarrow f=0$\\
+\\
+On peut montrer que la meilleur valeur possible est $N_{f} = 2^{m-1} - 2^{\frac{m}{2} -1}$\\
+\\
+Dans ce cas, les coefficients de Walsh ne peuvent prendre que deux valeurs: $\hat{f}(u) = \pm  \,2^{m/2}$\\
+Les fonctions telles que $\hat{f}(u) = \pm\, 2^{m/2} \vg \forall u \in \Fdm$ sont appelées \textbf{fonctions courbes (bent functions)}. Elles n'existent que pour $m$ pair.\\
+Dans le cas impair, il existe des fonctions ``\textbf{almost bent}'' telles que $\hat{f}(u) = \pm \,2^{ \frac{m-1}{2} }$\\
+
+
+\textbf{Remarque:} Les fonctions courbes ne sont pas équilibrées car $\hat{f}(0)\neq0$. Elles sont aussi corrélées d'ordre 1.
+
+
+
+
+
+%==================================================%
+%%%%%%%%%%%%...  Section 3.1  ...%%%%%%%%%%%%%
+%==================================================%
+\section{Fonctions Vectorielles}
+\subsection{Représentation polynomiale}
+Une fonction vectorielle est une fonction de $\F_{2}^{n}$ dans $\F_{2}^{m}$. On peut représenter une fonction vectorielle par sa table de vérité.\\
+
+\textbf{Exemple:} La S-Box de PRESENT\\
+$n=m=4$ en hexadécimal, $S(0110) = S(6) = 0101 = A$
+
+
+\begin{center}
+\begin{tabular}{|c|cccccccccccccccc|}
+\hline
+$x$      & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & A & B & C & D & E & F \\\hline
+$S(x)$ & C & 5 & 6 & B & 9 & 0 & A & D & 3 & E & F & 8 & 4 & 7 & 1 & 2\\
+\hline
+\end{tabular}
+\end{center}
+
+
+\subsection*{Représentation Polynomiale:}\noindent
+Les ensembles des $(n,m)$-fonctions vectorielles est isomorphe à l'algèbre des polynômes.
+\[ R = \F_{2^{m}}[X_{1},\dots,X_{n}]  /   <X_{1}^{2} - X_{1} ,\dots,X_{n}^{2} - X_{n}> \]
+Se donner une fonction $f$, $(n,m)$ vectorielle revient à se donner $m$ fonctions $(n,1)$ booléennes, qui sont les fonctions coordonnées.
+\[ f(x) = \big( f_{1}(x),\dots,f_{n}(x) \big)  \qquad f_{i}: \F_{2}^{n} \rightarrow \F_{2}\]
+On peut construire plus de fonctions booléennes à partir de $f(x)$ en considérant toutes les combinaisons linéaires des fonctions coordonnées.
+\[ f(x) \mapsto \sum_{i=1}^{m} u_{i}f_{i}=<u,f(x)> \vg u_{i}\in \F_{2} \vg u=(u_{1},\dots, u_{m})\in \F_{2}^{m} \]
+On doit avoir $f(x+a) \neq f(x)+b \vg (a,b)\in \F_{2}^{n}\times \F_{2}^{m}
+
+%==================================================%
+%%%%%%%%%%%%...  Section 3.2  ...%%%%%%%%%%%%%
+%==================================================%
+\subsection{Non linéarité des fonctions vectorielles}\noindent
+Pour les attaques différentielles, on cherche les couples $(a,b)$ qui vérifient souvent $G(x+a)=G(x)+b$.\\
+Si $G$ est linéaire $G(x+a)=G(x)+G(a)$, dans ce cas, on pose $b=G(a)$ et on a toujours $G(x+a)=G(x)+b$.\\
+ \\
+Les fonctions linéaires sont très sensibles aux attaques différentielles.\\
+\\
+Pour tout $a\neq0$, pour tout $b$, on veut que le nombre de solutions de l'équation $G(x+a)=G(x)+b$ soit aussi petite que l'on veut. Le maximum de solutions de $G(x+a)=G(x)+b$ sur tous les couples $(a,b), a\neq0$ est au moins 2. \\
+On fixe $a$, on choisit un $x$, et on pose $b=G(x+a)+G(x)$ et cette équation a au moins pour solutions $x$ et $x+a$ \s($x+a+a=x$).\\
+ 
+
+%%%%%%%%%%%%%%%%  32D  %%%%%%%%%%%%%%%%%%%
+\textcolor{magenta}{\textbf{Définition 32}}\\
+Une $(n,n)$-fonction vectorielle $F$ est dite \textbf{presque parfaitement non linéaire} (APN: Almost Perfect Non Linear) si pour tout couple $(a,b)\in (\F_{2})^{2}, a\neq0$, l'équation $F(x+a)+F(x)=b$ a au plus deux solutions (i-e soit 2 soit 0).\\
+\\
+Pour une résistance aux attaques linéaires, on veut que les fonctions \[f_{a,b}(x) = \,<a,x>_{\F_{2}^{n}} +<b,G(x)>_{\F_{2}^{m}} \,= a\cdot x + b\cdot G(x) \qquad \textrm{avec}\qquad (a,b)\in \F_{2}^{n}\setminus\{0\}\times \F_{2}^{m} \vg x \in \F_{2}^{n}  \vg G(x)\in \F_{2}^{m}\]
+soient équilibrées.\\
+
+\textbf{Remarque:} $f_{a,b}: \F_{2}^{n} \rightarrow \F_{2}$\\
+\\
+La non-linéarité d'une fonction vectorielle $F$ est le minimum des non-linéarités des fonctions booléennes $f_{a,b}, a\neq0$.
+
+\[ NL_{f_{a,b}} = 2^{n} -\frac{1}{2} \,\max_{u\,\in \F_{2}^{n}} \,\Big| \sum_{x\,\in \F_{2}^{n}}(-1)^{f_{a,b}(x) + x.u} \, \Big| \]  
+On obtient alors
+\[ NL\,(F) = 2^{n-1} -\frac{1}{2} \,\max_{\substack{a,\in \F_{2}^{n}\setminus\{0\} \\ b\,\in \F_{2}^{n}}} \,\Big| \underbrace{\sum_{x\,\in \F_{2}^{n}}(-1)^{a.F(x) + b.x}}_{\textrm{déséquilibre de } f_{a,b}} \, \Big| \]  
+On peut montrer que:
+\[ NL\,(F) \leq 2^{n-1} - 2^{\frac{n}{2}-1} \]
+
+
+%%%%%%%%%%%%%%%%  33D  %%%%%%%%%%%%%%%%%%%
+\textcolor{magenta}{\textbf{Définition 33}}\\
+Une $(n,m)$-fonction vectorielle est dite \textbf{courbe} (Bent), si elle atteint la base
+\[ NL\,(F) = 2^{n-1} - 2^{\frac{n}{2}-1} \]
+\\
+On peut construire des fonctions courbes pour $m=n/2$.\\
+Pour $n=m$, il n'existe pas de fonction courbe, on a 
+\[ NL\,(F) = 2^{n-1} - 2^{\frac{n-1}{2}} \]
+
+
+%%%%%%%%%%%%%%%%  34D  %%%%%%%%%%%%%%%%%%%
+\textcolor{magenta}{\textbf{Définition 34}}\\
+Une $(n,n)$-fonction vectorielle est dite \textbf{presque courbe} (AB: Almost Bent), si 
+\[ NL\,(F) = 2^{n-1} - 2^{\frac{n-1}{2}} \]
+Dans ce cas, $n$ est impair.\\
+
+
+%%%%%%%%%%%%%%%%  35P  %%%%%%%%%%%%%%%%%%%
+\textcolor{violet}{\textbf{Proposition 35}}\\
+Presque courbe : AB $\s\Rightarrow\s$ Presque parfaitement non linéaire : APN 
+
+
+%=================================================%
+%%%%%%%%%%%%...  Section 3.3    ...%%%%%%%%%%%%
+%=================================================%
+\subsection{Représentation polynomiale monovariée des $(n,n)$-fonctions vectorielles}
+\textbf{\textcolor{red}{Rappel:}} \\ Dans le cas $(n,m)$, en identifiant $\F_{2}^{m}$ à $\F_{2^{m}}$ en fixant une base de $\F_{2^{m}}$ sur $\F_{2}$, les fonctions $(n,m)$ vectorielles sont isomorphes à l'ensemble des polynômes de R.
+\[  R= \F_{2^{m}}[X_{1},\dots,X_{n}] / (X_{1}^{2}+X_{1},\dots,X_{n}^{2}+X_{n})  \]
+$\hookrightarrow$ polynômes en $n$ variables dans $\F_{2^{m}}$.\\
+\\
+\\
+Si $n=m$, une fonction vectorielle est une application de $\F_{2^{n}}$ dans $\F_{2^{n}}$. On peut représenter dans l'algèbre des polynômes $\F_{2^{n}}[X] / X^{2^{n}}-X$
+\[ f(X) = \sum_{i=0}^{2^{n}-1} f_{i}X_{i} \qquad , \qquad f_{i}\in \F_{2^{n}} \]
+
+
+\textbf{\textcolor{brown}{Exemple:}} $n=3:$\\
+$\F_{2^{3}} \rightarrow \F_{2}^{3} \vg \F_{2^{3}} = \F_{2}(\alpha) \vg \alpha^{3}=\alpha+1 \vg$ base: $(1,\alpha,\alpha^{2})$
+
+\[
+\begin{array}{|c|c|c|}\hline
+1 & 1 & 100\\
+\alpha & \alpha & 010\\
+\alpha^{2} & \alpha^{2} & 001\\
+\alpha^3 & \alpha+1 & 110\\
+\alpha^4 & \alpha^2+\alpha & 011\\
+\alpha^5 & \alpha^2+\alpha+1 & 111\\
+\alpha^6 & \alpha^2+1 & 101\\
+\alpha^7 & 1 & 000\\\hline
+\end{array}
+\]
+Soit $f(X) = X^{3} \in \F_{8}[X] / X^{8}-X$
+\[
+\begin{array}{|c|c|c|c|}\hline
+            
+000 & 0 & 0 \textcolor{gray}{=f(0)}& 000\\
+100 & 1 & 1  \textcolor{gray}{=f(1)}& 100\\
+010 & \alpha & \alpha^3 = \alpha+1 & 110\\
+110 & \alpha+1=\alpha^3 & \alpha^9=\alpha^2 & 001\\
+001 & \alpha^2 & \alpha^6=\alpha^2+1 & 101\\
+101 & \alpha^2+1=\alpha^6 & \alpha^2+\alpha & 011\\
+011 & \alpha^2+\alpha=\alpha^4 & \alpha^2+\alpha+1 & 111\\
+111 & \alpha^2+\alpha+1=\alpha^5 & \alpha & 010\\\hline
+\end{array}
+\]
+
+\begin{align*}
+f(X_{1},X_{2},X_{3}) =&\, 0\times (X_{1}+1)(X_{2}+1)(X_{3}+1) \qquad \textcolor{violet}{f(0)\times\delta(X,000)}\\
++& 1 \times X_{1}(X_{2}+1)(X_{3}+1)  \qquad \textcolor{violet}{f(1)\times\delta(X,100)}\\
++& \alpha^3 \times X_{1}(X_{2}+1)(X_{3}+1)  \qquad \textcolor{violet}{(010)}\\
++& \alpha^2 \times X_{1}X_{2}(X_{3}+1)  \qquad \textcolor{violet}{(110)}\\
++& \alpha^6 \times (X_{1}+1)(X_{2}+1)X_{3}  \qquad \textcolor{violet}{(001)}\\
++& \alpha^4 \times X_{1}(X_{2}+1)X_{3}  \qquad \textcolor{violet}{(101)}\\
++& \alpha^5 \times (X_{1}+1)X_{2}X_{3}  \qquad \textcolor{violet}{(011)}\\
++& \alpha \times X_{1}X_{2}X_{3}  \qquad \textcolor{violet}{(111)}\\
+\end{align*}
+
+
+%%%%%%%%%%%%%%%%  36D  %%%%%%%%%%%%%%%%%%%
+\textcolor{magenta}{\textbf{Définition 36}}\\
+Soit $f(X)\in\F_{2}^{n}[X] / X^{2}^{n}-X$, le \textbf{degré algébrique} de $f(X)$ est le maximum du poids de Hamming de l'écriture binaire des exposants de ses monômes.\\
+\\
+
+\textbf{\textcolor{brown}{Exemple:}} $f(X)=x^{3} \vg 3=110 \vg \w(3)=2$\\
+\\
+Si Deg$_{a}(f) =1 $ alors $f(X)$ est \textit{affine}.\\
+\\
+$f(X) = f_{0}+ f_{1}X + f_{2}X^{2} + f_{4}X^{4}$\\
+$\w(1) = \w(100) =1 \vg \w(2)=1 \vg \w(1)=1$ \\
+\\
+$f(X+Y)= f_{0}+ f_{1}X +f_{1}Y+ f_{2}X^{2} + f_{2}Y^{2}+ f_{4}X^{4}+ f_{4}Y^{4}$\\
+$f(x+y) = f(x) + f(y) + f_{0}$\\
+\\
+En multivarié: $f(X_1,X_{2},X_{3}) = \sum \alpha_{i}x_{i}+f_{0}$\\
+$X^{3} = X.X^{2}$ : quadratique\\
+\\
+$\rightarrow f(X)=X \vg f(X_1,X_{2},X_{3}) = X_{1}+\alpha X_{2}+\alpha^{2}X_{3}$
+\begin{align*}
+X^{3} &= X.X^{2}\\
+ 	 &= (X_{1}+\alpha X_{2}+\alpha^{2}X_{3})(X_{1}+\alpha X_{2}+\alpha^{2}X_{3})^{2}\\
+	 &= (X_{1}+\alpha X_{2}+\alpha^{2}X_{3})(X_{1}^{2}+\alpha^{2} X_{2}^{2}+\alpha^{4}X_{3}^{2}) \qquad \textcolor{gray}{X_{i}^{2}=X_{i}}\\
+	 &= X_{1}+ \alpha^3X_{2} + \alpha^6 X_{3}+\alpha^4X_{1}X_{2}+\alphaX_{1}X_{3}+X_{2}X_{3}
+\end{align*}
+ 
+ 
+ %%%%%%%%%%%%%%%%  37T  %%%%%%%%%%%%%%%%%%%
+\textcolor{cyan}{\textbf{Théorème 37}}\\
+Le degré algébrique Deg$_{a} f(X)$ est égal au degré du polynôme multiparité correspondant.\\
+\\
+Pour résister aux attaques algébriques, il faut un degré algébrique élevé.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+

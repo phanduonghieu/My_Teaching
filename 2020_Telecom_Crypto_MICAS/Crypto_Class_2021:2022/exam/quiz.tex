@@ -1,0 +1,272 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Diese Datei kann mit include in eine andere geladen werden, in welcher
+%% der Befehl \let\maybe=\relax steht.
+%%
+%% conditionals inserted by HP.Schmid, 20.9.95
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\let\maybe=\relax
+
+\documentclass[a4paper,11pt]{article}
+\usepackage{adit1_main}
+
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\renewcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+
+\def\Sig{{\mathsf{Sign}}}
+
+\def\Gen{{\mathsf{Gen}}}
+\def\rsa{{\mathsf{rsa}}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+\def\G{\cal G}
+\def\E{\cal E}
+\def\D{\cal D}
+
+\makeatletter
+\topmargin 6pt
+\advance \topmargin by -\headheight
+\advance \topmargin by -\headsep
+\textheight 23cm
+\textwidth 15.5cm
+\oddsidemargin .21cm
+\evensidemargin .21cm
+\marginparwidth 83pt
+\marginparsep 10pt
+\footskip 30pt
+\marginparwidth 0.5in
+
+\def\squareforqed{\hbox{\rlap{$\sqcap$}$\sqcup$}}
+\def\qed{\ifmmode\squareforqed\else{\unskip\nobreak\hfil
+\penalty50\hskip1em\null\nobreak\hfil\squareforqed
+\parfillskip=0pt\finalhyphendemerits=0\endgraf}\fi}
+
+\reversemarginpar
+
+\newcommand{\article}[4][0]%
+{\bigskip
+{\samepage
+{\noindent\marginpar{\hfill%
+{\Large$\ifcase#1
+\or\star
+\or{\star\star}
+\or{\star\!\star\!\star}
+\or{\star\!\star\!\star\star}\fi$}}
+{\large\hspace*{-.7ex}\bf\emph{#2}}\par\smallskip\nopagebreak 
+\noindent {\em #3}}}\par\bigskip\nopagebreak
+\addcontentsline{loa}{subsection}{
+\hspace*{-5em}\hbox to 5em{\hfill
+{$\ifcase#1
+\or\star
+\or{\star\star}
+\or{\star\!\star\!\star}
+\or{\star\!\star\!\star\star}\fi$}\hspace*{1em}}{#2}}
+\textsf{\textbf{Resume~:} #4}\par\medskip\nopagebreak}
+\def\endarticle{\par\nopagebreak\centerline{\rule{5cm}{.1pt}}\par}
+
+\def\theme#1{
+\newpage
+\subsection{#1}
+\addcontentsline{loa}{section}{#1}}
+
+\newcommand\listofarticles{
+\@starttoc{loa}}
+%% Utilisation :
+%% -----------
+%% \begin{article}[note]{Titre}{Auteurs}{R�sum�}
+%% Barratin
+%% \end{article}
+\makeatother
+
+
+
+\newcommand{\Enc}{\mathsf{Enc}}
+\newcommand{\Dec}{\mathsf{Dec}}
+
+
+\newcommand {\ZZ} {\mathbb{Z}}
+\newcommand {\FF} {\mathbb{F}}
+\newcommand {\NN} {\mathbb{N}}
+\renewcommand {\RR} {\mathbb{R}}
+
+\def \SD {\mathsf{SD}}
+\def \hinf {H_{\infty}}
+
+\def \poly {\mathsf{poly}}
+\def \negl {\mathsf{negl}}
+
+\def \GroupGen {\mathsf{GroupGen}}
+\def \G {\mathbb{G}}
+
+
+
+\newcommand{\titeltext}{Quizz, 24 October 2021}
+
+\begin{document}
+
+  \kopf
+
+\normalsize{
+{\large %Lire les instructions suivantes avant de commencer!
+%Read the following instructions before starting to solve the exam!
+%\\}
+\textbf{Instructions:}
+%Vous disposez de 1h30 pour r\'esoudre l'examen.
+You have \textbf{20 min} to solve the quizz. Please put a cross next to each correct answer.
+
+
+  \bigskip
+
+  
+\begin{enumerate}
+\item  Is the following statement correct: ``The one-time pad is the only perfectly (information-theoretically) secure encryption scheme."?
+
+(a.)
+Yes
+
+
+(b.)
+No
+
+\item It there a construction (a mode) based on the AES encryption algorithm so that the resulting cipher text is semantically secure against a multi-query chosen plaintext attack (CPA)?
+
+
+(a.)
+Yes
+
+
+(b.)
+No
+\medskip 
+\item Let $G$ be a secure PRG. Is the following statement correct: ``The PRG $G'=G\| 1010$ is predictable but secure."?
+
+
+(a.)
+Yes
+
+
+(b.)
+No
+\medskip 
+
+\item 
+Both the  CBC mode and the Random Counter mode are semantically secure against a chosen plaintext attack (CPA). Which one can tolerate more queries $q$?
+
+
+(a.)
+CBC Mode
+
+
+(b.)
+Randomized Counter Mode
+\medskip 
+\item Is it possible to have a collision-resistant hash function with  27  bits output? 
+
+
+(a.)
+Yes
+
+
+(b.)
+No
+\medskip
+
+\item Which of the following block ciphers can be broken with a couple of computers within a few days and is therefore not considered secure anymore? 
+
+(a.)
+AES
+
+
+(b.)
+DES
+
+
+(c.)
+3DES
+\medskip
+\item Please indicate which of the following two statements is the correct one:
+
+(a.)
+``From any secure PRF one can construct a secure PRG."
+
+
+(b.)
+``It is possible to construct a secure PRG from a secure PRF only if the range of the PRF is sufficiently small. "
+\medskip
+\item Is it correct that a cipher that is semantically secure under a multiple chosen plaintext attack (CPA) is also secure under a chosen cipher text attack (CCA)? 
+
+
+(a.)
+Yes
+
+
+(b.)
+No
+\item Let  $(\bf{S},\bf{V})$ be a MAC with tag size $\{0,1\}^n$  and $\mb{F}$  a secure PRF onto $\{0,1\}^n$. Consider the Carter-Wegman construction 	\begin{equation*}
+	(r,t)= {\bf{S}}_{\textnormal{CW}}((k_1,k_2),m) = (r,{ \bf{F}}(k_1,r) \oplus {\mb{S}}(k_2,m)),
+	\end{equation*}
+	where ${r}$ is a randomness over $\{0,1\}^n$ and is freshly chosen at each application of the MAC. 
+
+	Which of the following two verification algorithms can appropriately verify the message-tag pair $({m},{t})$: 
+
+
+(a.)
+${\bf{V}}_{\textnormal{CW}}((k_1,k_2),m,(r,t))={\mathbf{V}}(k_2,m,t \oplus {\bf{F}}(k_1,r))$
+
+(b.)
+${\bf{V}}_{\textnormal{CW}}((k_1,k_2),m,(r,t))={\bf{F}}(k_1,r) \oplus {\mb{V}}(k_2,t)$
+\medskip
+\item Is the following statement correct: ``If $x \mapsto {\mathbf{H}}(\cdot)$ is a collision-resistant  hash-function and $\mathbf{R}$ a purely random function, then  $x \mapsto {\mathbf{H}}(x)\|{\mathbf{R(x)}}$ is also a collision-resistant hash function."?
+
+
+(a.)
+Yes
+
+
+(b.)
+No
+
+\end{enumerate}
+\end{document}

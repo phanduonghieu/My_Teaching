@@ -1,0 +1,111 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2016-2017}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+
+
+
+\title{ Master 1 Informatique -  Master 1 Math\'ematiques\\[2mm]
+Examen : Complexit\'e et calculabilit\'e} % 
+
+\begin{document}
+
+\maketitle
+
+\thispagestyle{empty}
+
+
+
+\begin{itemize}
+\item Dur\'ee 1h30.
+\item Manuscrits et documents autoris\'es. Les documents du voisin ne sont pas des documents autoris\'es. 
+\item La consultation d'un terminal mobile (notamment d'un t\'el\'ephone) est formellement interdite.
+\item Le bar\^eme est indicatif.
+\end{itemize}
+
+
+\begin{exo}{{\bf Machine de Turing} [7 points]} 
+
+  Soit $A =\{0,1\}$. Pour tout mot $w$ de $A^*$, on note $n_w$ le nombre dont la représentation
+binaire est $w$ (avec poids faibles à gauche), c'est-à-dire $n_w=\sum_{i=0}^{t-1} w_i2^i$ pour
+$w=w_0\cdots w_{t-1}$.
+
+Construire une machine de Turing qui reconnaît le langage :
+$$
+L = \{ w \lfloor \rfloor w' | w, w' \in A^* \mbox{ et } n_w = n_{w'}+1\},
+$$
+où $\lfloor \rfloor$ dénote un blanc.
+
+Autrement dit, construire une machine de Turing qui, sur l'entrée de deux nombres $n_w, n_{w'}$ representés en binaire, décide si $n_w = n_{w'}+1$.
+
+Donner une estimation de la complexité en temps et en espace effectuées par cette machine si les entrées $w$ et~$w'$ sont respectivement de longueur $p$ et~$p'$.
+
+\end{exo}
+
+
+
+\begin{exo}{{\bf Réduction} [6 points]} 
+  Dans la théorie des graphes, un {\em chemin hamiltonien} est un chemin qui passe une et une seule fois par chaque sommet du graphe et un {\em cycle hamiltonien} est un cycle qui passe une et une seule fois par chaque sommet du graphe.
+L'objectif est de montrer que ``cycle hamiltonien'' se réduit à ``chemin hamiltonien'' :
+
+Etant donné un graphe non orienté $G = (V;A)$ et un sommet $s\in V$, où $V$ est l'ensemble des sommets, et $A$ est l'ensemble des arêtes. Soit le nouveau graphe $G' = (V';A')$ tel que :
+\begin{itemize} 
+\item $V' = V \cup \{s',t,t'\}$, où $s',t,t'$ sont trois nouveaux sommets.
+\item $A' =  A\cup \{\{s',u\} : \{s,u\} \in A \} \cup \{\{s,t\}, \{s',t'\} \}$
+\end{itemize}
+
+\begin{enumerate}
+\item Montrer que si $G$ possède un cycle hamiltonien, alors $G'$ possède un chemin hamiltonien.
+\item Montrer que si $G'$ possède un chemin hamiltonien, alors $G$ possède un cycle hamiltonien.
+\item Montrer que ces réductions sont polynomiales.
+\end{enumerate}
+\end{exo}
+
+\begin{exo}{{\bf Problèmes NP-complets} [7 points]} 
+
+  On considère le problème d'ordonnancement, noté \textbf{O1M}, suivant.
+
+  Soient $n$ tâches $T_1,\cdots, T_n$. Pour chaque tâche $T_i$,
+on connaît sa durée $p_i$ (entier naturel), sa date de début au plus tôt $r_i$ (entier
+naturel) et sa date de fin au plus tard $d_i$ (entier naturel). On suppose bien
+sûr que pour tout $i \in \{1,\cdots,n\}, r_i+p_i\leq d_i$. Chaque tâche $T_i$ doit donc
+être exécutée dans la fenêtre temporelle $[r_i, d_i]$ en $p_i$ unités de temps consécutives.
+La question est de savoir s'il existe un ordonnancement des $n$ tâches~$T_i$ satisfaisant ces
+contraintes.
+
+\paragraph*{\textbf{Question 2.1 :}} Montrer que \textbf{O1M} est dans NP.
+\paragraph*{\textbf{Question 2.2 :}} On considère le problème de décision \textbf{PARTITION} comme suit: étant donnés un ensemble 
+$A = \{a_1, \cdots, a_n\}$ et une fonction $s : A \to \mN$ telle que
+$$\sum_{i \in \{1,\cdots ,n \}} s(a_i) = 2K;$$ la question est de savoir s'il
+existe une partie $B$ de $A$ telle que: $$\sum_{a \in B} s(a) = K$$
+On admet que \textbf{PARTITION} est NP-complet.
+
+A l'énoncé général $I = (A, s)$ de \textbf{PARTITION}, on associe l'énoncé $f(I)$
+de \textbf{O1M} dont l'ensemble des tâches est formé de:
+\begin{itemize}
+\item une tâche $T_0 (r_0 = K, p_0 =1, d_0 = K+1)$, 
+\item pour chaque $a_i \in A$, une tâche $T_i (r_i = 0, p_i = s(a_i), d_i = 2K + 1)$.
+\end{itemize}
+Démontrer que $f$ est une réduction polynomiale de \textbf{PARTITION} à \textbf{O1M} et conclure  que \textbf{O1M} est NP-complet).
+\end{exo}
+
+\end{document}

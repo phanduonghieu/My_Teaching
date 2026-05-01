@@ -1,0 +1,141 @@
+\documentclass[12pt]{Sciences}
+\UnivYear{2018-2019}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage[french]{babel}
+\usepackage{color,url}
+\usepackage{graphicx,amsmath,enumerate}
+\graphicspath{{figs/}}
+
+\def\mN{{\mathbb N}}
+
+\newcommand{\NP}{{\em NP\,}}
+\pagestyle{empty}
+
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\newcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+%\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+\def\G{\cal G}
+\def\E{\cal E}
+\def\D{\cal D}
+
+
+%%%%%%%%%% Start TeXmacs macros
+%\usepackage[french]{babel}
+\newcommand{\tmstrong}[1]{\textbf{#1}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%\newtheorem{definition}{D\'efinition}
+%{\theorembodyfont{\rmfamily\small}\newtheorem{exercise}{Exercice}}
+%%%%%%%%%% End TeXmacs macros
+\title{ Master 2 Math - CRYPTIS\\[2mm]
+Examen Écrit - Cryptographie à clée secrète} % 
+\begin{document}
+\maketitle
+%\thispagestyle{empty}
+%\begin{itemize}
+%\item Dur\'ee 3h.
+%\item Manuscrits et documents autoris\'es. Les documents du voisin ne sont pas des documents autoris\'es. 
+%%\item La consultation d'un terminal  mobile (et notamment d'un t\'el\'ephone) est formellement interdite, pour quelque raison que ce soit. 
+%\item Pour chaque programme, on rédigera des explications et on joindra le fichier source magma associé
+%\item Les documents électroniques sont à envoyer par mail à \url{duong-hieu.phan@unilim.fr} avant la fin de l'épreuve 
+%
+%\end{itemize}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%\begin{exo}
+
+
+\section*{Problème 1: Schéma de Feistel généralisés}
+On cónidère un schémas de Feistel à 4 branches suivante, où l'entrée d'un tour est constituée de 4 blocs de $k$ bits $(x_0; x_1; x_2; x_3)$ et la sortie du tour de 4 blocs de $k$ bits $(y_0; y_1; y_2; y_3)$:
+\begin{center}
+\includegraphics[scale=0.3]{FeistelGene.png}
+\end{center}
+\begin{enumerate}
+\item Montrer que le tour est inversible et préciser son inverse.
+\item Expliciter les sorties en fonction des entrées sur 4 tours.
+\item Montrer que la sortie $y_1$ (après 4 tours)  ne dépend que des entrées $x_0$ et $x_1$. En supposant la fonction $f$ inconnue, en déduire un distingueur sur 4 tours de cette construction avec une permutation aléatoire. %, dont on donnera la probabilité de succès et la probabilité de fausse détection. % (détection d'un schémas de Feistel de type I, alors
+%que la fonction de chirement n'est pas de cette forme).
+\end{enumerate}
+
+\section*{Problème 2: Générateur pseudo-aléatoire }
+Soit $G$ un générateur pseudo-aléatoire avec un facteur d'expansion $l(n) = 2n$. Reécrire $G(s) = G_0(s)||G_1(s)$ où $|G_0(s)| = |G_1(s)|$.
+ Déterminer si les fonctions $G'$ définies comme suit sont des générateurs pseudo-aléatoires :
+\begin{enumerate} 
+\item $G'(s) = G_0(G_0(s\oplus 1)) ||G_0(G_1(s\oplus 10)) ||G_1(G_0(s\oplus 11))||G_1(G_1(s\oplus 100))$
+\item  $G'(s_1||s_2) = G_0(G_1(s_1)) ||G_1(G_0( s_1 \oplus s_2)) || s_1$ (où $|s_1| \leq |s_2| \leq |s_1|+1$)
+\end{enumerate}
+
+\section*{Problème 3 : Fonction pseudo-aléatoire - chiffrement symétrique}
+Supposons qu'il existe une famille de fonctions pseudo-aléatoires ${\cal F} = \{F_K: \{0,1\}^n \to \{0,1\}^n, K \in \{0,1\}^n \}$. 
+On définit un schéma de chiffrement symétrique $\pi = (\G,\E,\D)$ de la façon suivante :
+\begin{description}
+	\item[Générateur des clés :] $\G$ $(1^n)$ retourne une clé aléatoire $K \in \{0,1\}^n$
+
+	\item[Chiffrement :] Il s'agit d'un chiffrement de $\{0,1\}^{2n}$ à $\{0,1\}^{2n}$. 
+	Pour chiffrer $M \in \{0,1\}^{2n}$, écrire d'abord $M = m_1||m_2$ avec $|m_1| = |m_2| = n$, puis tirer aléatoirement $r \in \{0,1\}^n$, et finalement retourner $(r,F_K(r) \oplus m_1, F_K(r) \oplus m_2)$ :
+	$$E_K(m_1||m_2) :=  (r,F_K(r) \oplus m_1, F_K(r) \oplus m_2)$$
+	\item[Déchiffrement :] Pour déchiffrer $(r,c_1,c_2)$, calculer 
+$$m_1 = c_1 \oplus F_K(r), m_2 = c_2 \oplus F_K(r),$$ puis retourner $M = m_1||m_2$
+\end{description}
+
+%Rappeleons les notions suivantes:
+%\begin{itemize}
+%\item Notion de sécurité IND (indistinguabilité): Un schéma de chiffrement est dit IND-sûr si l'attaquant ne peut pas distinguer les chiffrés de deux messages son choix. Plus formellement, le jeu IND est décrit comme suit : l'attaquant choisit deux messages $M_0$ et $M_1$ dans l'espace des clairs, puis reçoit un challenge $C=E_K(r,M_b)$ où $b\in \{0,1\}$ est choisi aléatoirement et l'aléa $r$ est aléatoirement tiré; l'attaquant gagne s'il peut deviner le bit $b$ avec un avantage non-négligeable par rapport à $\frac12$ et perd sinon. Le schéma est IND-sûr si tout attaquant en temps polynomial perd le jeu IND. 
+%\item Modèle d'attaque : un attaquant à clair choisi, dénoté CPA, a le droit de demander à l'oracle de chiffrement de chiffrer tout message de son choix; un attaquant à chiffré choisi, dénoté CCA, a le droit de demander à l'oracle de déchiffrement de déchiffrer tout chiffré de son choix. L'attaquant à chiffré choisi dans le jeu IND est interdit à demander le challenge à l'oracle de déchiffrement. 
+%\end{itemize}   
+
+Répondre aux questions suivantes :
+\begin{enumerate}
+	\item Le schéma de chiffrement $\pi$ est-il IND sûr ? 		
+	\item Le schéma de chiffrement $\pi$ est-il IND-CPA sûr?% face aux attaquants CPA ? 
+	\item Le schéma de chiffrement $\pi$ est-il IND-CCA sûr?%  face aux attaquants CCA ? 
+\end{enumerate}
+
+
+
+
+\end{document}

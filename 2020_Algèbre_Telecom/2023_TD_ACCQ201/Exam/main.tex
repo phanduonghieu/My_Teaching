@@ -1,0 +1,102 @@
+\documentclass{iacrtrans} %[runningheads]{llncs}
+
+\usepackage{pgfplots} % to plot data with Tikz figures
+\usepgfplotslibrary{groupplots,dateplot}
+
+\usepackage{tikz} % to have tikz figures
+\usetikzlibrary{shapes,arrows}
+\usetikzlibrary{positioning,fit,calc}
+\tikzstyle{block} = [draw, fill=white, rectangle,
+minimum height=3em, minimum width=6em]
+\tikzstyle{input} = [coordinate]
+\tikzstyle{output} = [coordinate]
+\usepackage{circuitikz}
+
+\usepackage{todonotes}
+
+% To customize enumerate and itemize environments layout.
+\usepackage{enumitem} 
+
+\usepackage{algorithm2e}
+\RestyleAlgo{ruled}
+
+%\usepackage{arydshln} % To have dashed lines in tabular environments
+\usepackage{graphicx}           % to handle figures
+\usepackage{caption,subcaption} % to handle subfihures environments
+
+%\usepackage[style=alphabetic]{biblatex}
+%\addbibresource{refs}
+%\newcommand{\ccite}[1]{\citeauthor{#1}\cite{#1}} %macro to cite authors  + refs
+
+\usepackage{amsmath,amssymb,amsfonts} %Math symbols and fonts
+
+\DeclareMathSymbol{\shortminus}{\mathbin}{AMSa}{"39} %Macro for shorter minus symbol
+
+\newcommand{\E}{ \mathbb{E} } % expectation 
+\renewcommand{\P}{ \mathbb{P} } % probability
+
+\let\leq\leqslant
+\let\geq\geqslant
+\let\eps\varepsilon
+\let\phi\varphi
+\newcommand{\R}{\ensuremath\mathbb{R}}
+\newcommand{\Z}{\ensuremath\mathbb{Z}}
+\newcommand{\N}{\ensuremath\mathbb{N}}
+\newcommand{\F}{\ensuremath\mathbb{F}}
+
+\newcommand{\GCD}{\ensuremath\mathrm{GCD}}
+\newcommand{\RE}{\ensuremath\mathrm{RE}}
+\newcommand{\ARE}{\ensuremath\mathrm{ARE}}
+\newcommand{\FFT}{\ensuremath\mathrm{FFT}}
+\newcommand{\out}{\ensuremath\mathrm{out}}
+\newcommand{\Refresh}{\ensuremath\mathrm{Refresh}}
+\newcommand{\SecMult}{\ensuremath\mathrm{SecMult}}
+\newcommand{\SecLin}{\ensuremath\mathrm{SecLin}}
+
+\newcommand{\EUROCRYPT}[1]{\resizebox{0.9\width}{!}{\textit{EUROCRYPT #1}}}
+\newcommand{\ASIACRYPT}[1]{\resizebox{0.9\width}{!}{\textit{ASIACRYPT #1}}}
+\newcommand{\CRYPTO}[1]{\resizebox{0.9\width}{!}{\textit{CRYPTO #1}}}
+\newcommand{\CHES}[1]{\resizebox{0.9\width}{!}{\textit{CHES #1}}}
+
+\newtheorem{exercice}{Exercice}
+%\newtheorem{solution}{Solution}
+
+\def\sumint{\mathchoice{\xsumint\displaystyle\textstyle\sum}%
+{\xsumint\textstyle\scriptstyle\Sigma}%
+{\xsumint\scriptstyle\scriptstyle\Sigma}%
+{\xsumint\scriptscriptstyle\scriptscriptstyle\Sigma}%
+\!\int}
+\def\xsumint#1#2#3{{\setbox0=\hbox{${#2#3}{#1\int}$}
+\vcenter{\hbox{$#2#3$}}\kern-.5\wd0}}
+
+\usepackage{hyperref} % for hyperlinks
+\usepackage{multicol}
+
+\begin{document}
+	
+\title{Suggestions ACCQ 201}
+\author{Julien Béguinot, Duong Hieu Phan}
+\institute{Télécom Paris}
+\date{}
+
+\maketitle
+
+\begin{exercice}
+    Soit $G$ un groupe dont tous les élements (sauf l'élément neutre) sont d'ordre au plus deux. Démontrer que $G$ est abélien.
+\end{exercice}
+
+\begin{exercice}
+    Soit $G$ un groupe cyclique et soit $H$ un sous-groupe de $G$. Démontrer que H est cyclique.
+\end{exercice}
+
+\begin{exercice}
+    Soit $A$ un anneau commutatif. Montrer que le Nilradical de $A$ i.e. 
+    $$
+        \mathcal{N} = \{ x \, | \,  \exists n \geq 1, \,  x^n = 0 \}
+    $$ 
+    est un idéal de $A$. 
+    Soit $a \in \mathcal{N}$ montrer que $1-a$ est inversible dans $A$.
+\end{exercice}
+
+
+\end{document}

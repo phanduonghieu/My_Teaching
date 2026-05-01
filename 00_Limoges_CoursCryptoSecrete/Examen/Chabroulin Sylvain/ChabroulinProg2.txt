@@ -1,0 +1,20 @@
+s:=Random(n);
+//s;
+si:=IntegerRing()!s;
+t:=AssociativeArray();
+l:=100;//pour l'exercice
+for i in [1..l] do
+	xP:=ElementToSequence(si*P);//on passe le point en sequence pour pouvoir extraire la coordonnée x
+	ri:= xP[1];
+	ri:=IntegerRing()!ri;
+	xP:=ElementToSequence(ri*P);
+	si:=xP[1];
+	si:=IntegerRing()!si;
+	xQ:=ElementToSequence(ri*Q);
+	ti[i]:=xQ[1];
+	end for;
+//affichage des ti
+l:=10;//necessite d'afficher les 100?
+for i in [1..l] do
+	ti[i];
+	end for;

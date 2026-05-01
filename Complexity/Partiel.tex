@@ -1,0 +1,184 @@
+%%******************************************************************
+%%
+%% Revision pour le cours Crypto Prouvable
+%%
+%%******************************************************************
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsfonts,newcent,epsfig}
+\usepackage[french]{babel}
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\def\mN{{\mathbb N}}
+\def\mR{{\mathbb R}}
+\def\mQ{{\mathbb Q}}
+\def\mC{{\mathbb C}}
+
+\newcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+
+
+%%******************************************************************
+%%   Definitions de macros
+%%******************************************************************
+\makeatletter
+\topmargin 6pt
+\advance \topmargin by -\headheight
+\advance \topmargin by -\headsep
+\textheight 23cm
+\textwidth 15.5cm
+\oddsidemargin .21cm
+\evensidemargin .21cm
+\marginparwidth 83pt
+\marginparsep 10pt
+\footskip 30pt
+\marginparwidth 0.5in
+
+\def\squareforqed{\hbox{\rlap{$\sqcap$}$\sqcup$}}
+\def\qed{\ifmmode\squareforqed\else{\unskip\nobreak\hfil
+\penalty50\hskip1em\null\nobreak\hfil\squareforqed
+\parfillskip=0pt\finalhyphendemerits=0\endgraf}\fi}
+
+\reversemarginpar
+
+\newcommand{\article}[4][0]%
+{\bigskip
+  {\samepage
+  {\noindent\marginpar{\hfill%
+      {\Large$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}}
+    {\large\hspace*{-.7ex}\bf\emph{#2}}\par\smallskip\nopagebreak 
+    \noindent {\em #3}}}\par\bigskip\nopagebreak
+    \addcontentsline{loa}{subsection}{
+    \hspace*{-5em}\hbox to 5em{\hfill
+      {$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}\hspace*{1em}}{#2}}
+    \textsf{\textbf{Résumé~:} #4}\par\medskip\nopagebreak}
+\def\endarticle{\par\nopagebreak\centerline{\rule{5cm}{.1pt}}\par}
+
+\def\theme#1{
+    \newpage
+    \subsection{#1}
+    \addcontentsline{loa}{section}{#1}}
+
+\newcommand\listofarticles{
+  \@starttoc{loa}}
+%% Utilisation :
+%% -----------
+%% \begin{article}[note]{Titre}{Auteurs}{Résumé}
+%%   Barratin
+%% \end{article}
+\makeatother
+
+%%******************************************************************
+%%   Debut du Document
+%%******************************************************************
+
+\begin{document}
+\pagestyle{empty}
+\begin{center}
+{\Huge \sc Complexité : Examen Partiel} \\ [1em]
+{\Large Enseignant : Hieu Phan } \\[1em]
+{\large Email : hieu.phan@univ-paris8.fr}
+\end{center}
+
+%\bigskip dfd
+
+
+\subsection{Problème $2$-Coloriage}
+\begin{enumerate}
+\item Soit $G$ un graphe 2-colorable. Soit $1$ la couleur du sommet $u$. Quelles sont les couleurs
+des sommets adjacents à $u$ ?
+\item Montrer que $G$ est $k$-colorable si et seulement si toutes ses composantes connexes sont
+$k$-colorables. Rappelons qu'une composante connexe de $G$ est un sous-graphe maximal de $G$ dans
+lequel il existe un chemin entre $u$ et $v$ pour tous sommets $u$ et $v$.
+\item Déduire des questions précédentes que le problèeme de la 2-colorabilitée d'un graphe $G$
+donné en entrée est décidable en temps polynomial.
+\end{enumerate}
+
+\section*{Question 1 : }
+
+Soit $A = \{ 0,1 \} $. Pour tout mot $w$ de $A^*$, on note $w^R$ le mot mirroir de $w$, c'est-à-dire le mot obtenu en épelant le mot $w$ de droite à gauche.
+
+Construire une machine de Turing qui reconnaît le langage :
+
+$$ L = \{ ww^R | w \in A^*\} $$
+
+(c'est-à-dire construire une machine de Turing qui décide si un mot $x \in A^*$ appartient à $L$.)
+
+Donner une estimation du nombre de transitions effectuées par cette machine si l'entrée $ww^R$ est de longeur $2p$.
+
+
+
+\section*{Questions 2 :}
+
+Soit $X = \{ x,y,z,t \} $ un ensemble de quatre variables booléennes et soit $C$ l'ensemble de dix clauses :
+$$\{ x \}, \{ y \},\{ z\},\{ t \},\{\bar{x},\bar{y} \},\{\bar{y},\bar{z} \},\{\bar{z},\bar{x} \},\{x, \bar{t} \},\{y, \bar{t} \},\{z, \bar{t} \}$$
+
+Montrer que toute interprétation $ \tau$ (c'est-à-dire toutes les évaluations des littéraux $x,y,z,t$) ne peut satisfaire qu'au plus sept clauses et que si elle satisfait exactement sept clauses, au moins une des variables $x,y$ ou $z$ reçcoit la valeur 1.
+
+\section*{Questions 3 :}
+
+On considère le problème $MAX-k-SAT$ :
+
+Etant donné un ensemble de clauses $C$ sur l'ensemble fini de variables $X$ où chaque clause possède au plus $k$ littéraux; un nombre entier $B$ inférieur ou égal au nombre de clauses.
+
+Existe-t-il une interprétation (c'est-à-dire toutes les évaluations des littéraux) qui satisfasse au moins $B$ clauses de $C$?
+
+\begin{enumerate}
+\item Montrer que $MAX-k-SAT$ est dans $NP$ pour $k\geq 2$
+\item Montrer que $MAX-2-SAT$ est un problème $NP-$complet.
+\end{enumerate}
+
+{\em Indice :} Faire une réduction de $3SAT$ à $MAX-2-SAT$. A chaque clause $x_1 \wedge x_2 \wedge x_3 $, ajouter une nouvelle variable $t$ et 10 clauses similaires à celles dans la Question 2 (en considérant $x_1,x_2,x_3,t$ comme $x,y,z,t$.)
+\end{document}

@@ -1,0 +1,77 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN//2.0">
+<HTML>
+<!-- Copyright University of Edinburgh -->
+<!-- Version 1.3 -->
+<!-- tasks/permissions_default.html -->
+
+<HEAD>
+<TITLE>Changing default access permissions</TITLE>
+</HEAD>
+
+<BODY>
+<H1>Changing default access permissions</H1>
+
+<P>You will need to understand 
+<A HREF="permissions_num.html">how to set file access
+permissions numerically</A> before reading this section.</P>
+
+<P>Every time you create a file or a directory, its
+access permissions are set to a predetermined value.
+This value is defined by the 
+<A HREF="../glossary/gf.html#fcmm">file-creation mode mask</A>.</P>
+
+<P>To display the value of this mask enter the command:</P>
+
+<PRE WIDTH=80>   <STRONG>umask</STRONG>
+</PRE>
+
+<P>This will produce something like:</P>
+
+<PRE WIDTH=80>   077
+</PRE>
+
+<P>Sometimes the 0 (zero) is omitted.  The values
+might be different on your system.</P>
+
+<P>Without the mask the system would set permissions of 666 for files and
+777 for directories when first created. The values in the mask are
+subtracted from these values
+to give a default value for access permissions for the
+files and directories created by you.</P>
+
+<P>For example:</P>
+
+<PRE WIDTH=80>    777     (system value for directories)
+   -077     (value of the umask)
+    ---
+    700     (default access permission of
+             rwx------)
+</PRE>
+
+<P>To change your default access permissions you use the
+command:</P>
+
+<PRE WIDTH=80>    <STRONG>umask <EM>nnn</EM></STRONG>
+</PRE>
+
+<P>Each "n" is a number from 0 to 7.</P>
+
+<UL>
+<LI><A HREF="../tips/umask_tip.html">Tip ...</A></LI>
+<LI><A HREF="../examples/umask.html">Examples</A></LI>
+<LI><A HREF="../tables/umask_permissions.html">Summary of umask permissions</A></LI>
+</UL>
+ 
+<!--Footer-->
+<HR>
+<ADDRESS>
+<A HREF="../index.html"><IMG SRC="../Images/weetop.gif" ALT="[Home]"></A>
+<A HREF="http://fly.cc.etf.hr/cgi-bin/unixhelp_search"><IMG SRC="../Images/weesearch.gif" ALT="[Search]"></A>
+<A HREF="../index/index.html"><IMG SRC="../Images/weeindex.gif" ALT="[Index]"></A>
+ This site maintained by
+<A HREF="mailto:ivac@fly.cc.etf.hr">ivac@fly.cc.etf.hr</A>
+
+</ADDRESS>
+
+</BODY>
+</HTML>

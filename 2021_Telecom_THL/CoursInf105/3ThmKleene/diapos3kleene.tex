@@ -1,0 +1,1093 @@
+% vim: set  =utf-8 ft=latex
+% !Mode:: "TeX:UTF-8"
+% !TEX encoding = UTF-8 Unicode 
+% -*- mode: latex -*-
+% -*- coding: UTF-8 -*-
+% kate: encoding utf-8;
+
+\documentclass[usenames,dvipsnames]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[francais]{babel}
+\usepackage{graphicx, verbatim, array, xspace, booktabs, tikz, url, etoolbox,multirow,tabularx,minibox,tikz-qtree, paralist}
+
+\usetikzlibrary{calc,backgrounds}
+\usetikzlibrary{shapes}
+\usetikzlibrary{arrows,shapes,snakes,automata,positioning}
+
+\usepackage{cancel}
+\usepackage{stmaryrd}
+
+%\usepackage{minted}
+
+%\usepackage[sfdefault,light,semibold]{FiraSans}
+\usetheme{metropolis}
+\definecolor{beamer@blendedblue}{rgb}{1,0,0}
+\colorlet{darkgreen}{green!50!black}
+\newcommand{\imgp}[2]{
+  \begin{figure}
+  \begin{center}
+  \includegraphics[scale=#2]{#1.pdf}
+  \end{center}
+  \end{figure}
+}
+\setbeamersize{text margin left=12pt,text margin right=12pt}
+\definecolor{mygreen}{HTML}{4F7C00}
+\makeatletter
+\renewcommand{\metropolis@colors@light}{
+  \setbeamercolor{normal text}{%
+    fg=mDarkTeal,
+    bg=red
+  }
+}
+\setbeamercolor{background canvas}{bg=white}
+\makeatother
+\setbeamercolor{alerted text}{%
+  fg=mygreen,
+}
+\setbeamerfont{alerted text}{series=\fontseries{m}}
+\newcommand{\redalert}[1]{\textcolor{red}{\fontseries{m}\selectfont #1}}
+\setbeamertemplate{navigation symbols}{}
+\makeatletter
+\newcommand{\myitemarrow}{$\rightarrow$}
+\setbeamertemplate{footline}
+{%
+  \hfill \insertframenumber/\inserttotalframenumber \hspace{0.2cm}
+  \vspace{0.2cm}
+}%
+\makeatother
+\newenvironment{changemargin}[2]{%
+  \begin{list}{}{%
+    \setlength{\topsep}{apt}%
+    \setlength{\leftmargin}{#1}%
+    \setlength{\rightmargin}{#2}%
+    \setlength{\listparindent}{\parindent}%
+    \setlength{\itemindent}{\parindent}%
+    \setlength{\parsep}{\parskip}%
+  }%
+  \item[]}{\end{list}} 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHRM %%
+%%%%%%%%%%%%%%%%%
+\def\ra{{\mathrm{a}}} \def\rB{{\mathrm{B}}} \def\rC{{\mathrm{C}}}
+\def\rD{{\mathrm{D}}} \def\rE{{\mathrm{E}}} \def\rF{{\mathrm{F}}}
+\def\rG{{\mathrm{G}}} \def\rH{{\mathrm{H}}} \def\rI{{\mathrm{I}}}
+\def\rJ{{\mathrm{J}}} \def\rK{{\mathrm{K}}} \def\rL{{\mathrm{L}}}
+\def\rM{{\mathrm{M}}} \def\rN{{\mathrm{N}}} \def\rO{{\mathrm{O}}}
+\def\rP{{\mathrm{P}}} \def\rQ{{\mathrm{Q}}} \def\rR{{\mathrm{R}}}
+\def\rS{{\mathrm{S}}} \def\rT{{\mathrm{T}}} \def\rU{{\mathrm{U}}}
+\def\rV{{\mathrm{V}}} \def\rW{{\mathrm{W}}} \def\rX{{\mathrm{X}}}
+\def\rY{{\mathrm{Y}}} \def\rZ{{\mathrm{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHBB %%
+%%%%%%%%%%%%%%%%%
+\def\aa{{\mathbb{a}}} \def\BB{{\mathbb{B}}} \def\CC{{\mathbb{C}}}
+\def\DD{{\mathbb{D}}} \def\EE{{\mathbb{E}}} \def\FF{{\mathbb{F}}}
+\def\GG{{\mathbb{G}}} \def\HH{{\mathbb{H}}} \def\II{{\mathbb{I}}}
+\def\JJ{{\mathbb{J}}} \def\KK{{\mathbb{K}}} \def\LL{{\mathbb{L}}}
+\def\MM{{\mathbb{M}}} \def\NN{{\mathbb{N}}} \def\OO{{\mathbb{O}}}
+\def\PP{{\mathbb{P}}} \def\QQ{{\mathbb{Q}}} \def\RR{{\mathbb{R}}}
+\def\SS{{\mathbb{S}}} \def\TT{{\mathbb{T}}} \def\UU{{\mathbb{U}}}
+\def\VV{{\mathbb{V}}} \def\WW{{\mathbb{W}}} \def\XX{{\mathbb{X}}}
+\def\YY{{\mathbb{Y}}} \def\ZZ{{\mathbb{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHBF %%
+%%%%%%%%%%%%%%%%%
+\def\ba{{\mathbf{a}}} \def\bB{{\mathbf{B}}} \def\bC{{\mathbf{C}}}
+\def\bD{{\mathbf{D}}} \def\bE{{\mathbf{E}}} \def\bF{{\mathbf{F}}}
+\def\bG{{\mathbf{G}}} \def\bH{{\mathbf{H}}} \def\bI{{\mathbf{I}}}
+\def\bJ{{\mathbf{J}}} \def\bK{{\mathbf{K}}} \def\bL{{\mathbf{L}}}
+\def\bM{{\mathbf{M}}} \def\bN{{\mathbf{N}}} \def\bO{{\mathbf{O}}}
+\def\bP{{\mathbf{P}}} \def\bQ{{\mathbf{Q}}} \def\bR{{\mathbf{R}}}
+\def\bS{{\mathbf{S}}} \def\bT{{\mathbf{T}}} \def\bU{{\mathbf{U}}}
+\def\bV{{\mathbf{V}}} \def\bW{{\mathbf{W}}} \def\bX{{\mathbf{X}}}
+\def\bY{{\mathbf{Y}}} \def\bZ{{\mathbf{Z}}}
+
+\def\ba{{\mathbf{a}}} \def\bb{{\mathbf{b}}} \def\bc{{\mathbf{c}}}
+\def\bd{{\mathbf{d}}} \def\be{{\mathbf{e}}} \def\bf{{\mathbf{f}}}
+\def\bg{{\mathbf{g}}} \def\bh{{\mathbf{h}}} \def\bi{{\mathbf{i}}}
+\def\bj{{\mathbf{j}}} \def\bk{{\mathbf{k}}} \def\bl{{\mathbf{l}}}
+\def\bm{{\mathbf{m}}} \def\bn{{\mathbf{n}}} \def\bo{{\mathbf{o}}}
+\def\bp{{\mathbf{p}}} \def\bq{{\mathbf{q}}} \def\br{{\mathbf{r}}}
+\def\bs{{\mathbf{s}}} \def\bt{{\mathbf{t}}} \def\bu{{\mathbf{u}}}
+\def\bv{{\mathbf{v}}} \def\bw{{\mathbf{w}}} \def\bx{{\mathbf{x}}}
+\def\by{{\mathbf{y}}} \def\bz{{\mathbf{z}}}
+
+\def\bDelta{{\mathbf{\Delta}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHCaL %%
+%%%%%%%%%%%%%%%%%%
+\def\cA{{\mathcal{A}}} \def\cB{{\mathcal{B}}} \def\cC{{\mathcal{C}}}
+\def\cD{{\mathcal{D}}} \def\cE{{\mathcal{E}}} \def\cF{{\mathcal{F}}}
+\def\cG{{\mathcal{G}}} \def\cH{{\mathcal{H}}} \def\cI{{\mathcal{I}}}
+\def\cJ{{\mathcal{J}}} \def\cK{{\mathcal{K}}} \def\cL{{\mathcal{L}}}
+\def\cM{{\mathcal{M}}} \def\cN{{\mathcal{N}}} \def\cO{{\mathcal{O}}}
+\def\cP{{\mathcal{P}}} \def\cQ{{\mathcal{Q}}} \def\cR{{\mathcal{R}}}
+\def\cS{{\mathcal{S}}} \def\cT{{\mathcal{T}}} \def\cU{{\mathcal{U}}}
+\def\cV{{\mathcal{V}}} \def\cW{{\mathcal{W}}} \def\cX{{\mathcal{X}}}
+\def\cY{{\mathcal{Y}}} \def\cZ{{\mathcal{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHGOTH %%
+%%%%%%%%%%%%%%%%%%%
+\def\ga{{\mathfrak{a}}} \def\gB{{\mathfrak{B}}} \def\gC{{\mathfrak{C}}}
+\def\gD{{\mathfrak{D}}} \def\gE{{\mathfrak{E}}} \def\gF{{\mathfrak{F}}}
+\def\gG{{\mathfrak{G}}} \def\gH{{\mathfrak{H}}} \def\gI{{\mathfrak{I}}}
+\def\gJ{{\mathfrak{J}}} \def\gK{{\mathfrak{K}}} \def\gL{{\mathfrak{L}}}
+\def\gM{{\mathfrak{M}}} \def\gN{{\mathfrak{N}}} \def\gO{{\mathfrak{O}}}
+\def\gP{{\mathfrak{P}}} \def\gQ{{\mathfrak{Q}}} \def\gR{{\mathfrak{R}}}
+\def\gS{{\mathfrak{S}}} \def\gT{{\mathfrak{T}}} \def\gU{{\mathfrak{U}}}
+\def\gV{{\mathfrak{V}}} \def\gW{{\mathfrak{W}}} \def\gX{{\mathfrak{X}}}
+\def\gY{{\mathfrak{Y}}} \def\gZ{{\mathfrak{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ga{{\mathfrak{a}}}
+\def\gb{{\mathfrak{b}}}
+\def\gm{{\mathfrak{m}}}
+\def\gn{{\mathfrak{n}}}
+\def\gp{{\mathfrak{p}}}
+\def\gq{{\mathfrak{q}}}
+
+
+
+
+\DeclareMathOperator{\ppcm}{ppcm}       %identity
+\DeclareMathOperator{\pgcd}{pgcd}       %identity
+\DeclareMathOperator{\id}{id}       %identity
+\DeclareMathOperator{\aut}{aut}     %automorphisms
+\DeclareMathOperator{\supp}{supp}   %support
+\DeclareMathOperator{\im}{im}       %image
+\DeclareMathOperator{\vol}{vol}     %Volume
+\DeclareMathOperator{\diam}{diam}   %diameter
+\DeclareMathOperator{\Div}{div}     %divergence
+\DeclareMathOperator{\grad}{grad}   %gradient
+\DeclareMathOperator{\rot}{rot}     %rotationel
+\DeclareMathOperator{\curl}{curl}   %
+\DeclareMathOperator{\dist}{dist}   %distance
+\DeclareMathOperator{\ord}{ord}     %order
+\DeclareMathOperator{\End}{End}     %endomorphisms
+\DeclareMathOperator{\Hom}{Hom}     %homomorphisms
+\DeclareMathOperator{\Span}{span}   %spanned matrix space
+\DeclareMathOperator{\diag}{diag}   %diagonal
+\DeclareMathOperator{\spec}{Spec}   %spectra
+\DeclareMathOperator{\trace}{trace} %trace
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\res}{res}     %restriction or residue
+\DeclareMathOperator{\coker}{coker} %cokernel
+\DeclareMathOperator{\Char}{Char}   %characteristic
+\DeclareMathOperator{\ind}{ind}     %indices
+\DeclareMathOperator{\sgn}{sgn}     %sign
+\DeclareMathOperator{\Ric}{Ric}     %Ricci curvature
+\DeclareMathOperator{\scal}{scal}   %scalar curvature
+\DeclareMathOperator{\meas}{meas}   %measure, in English
+\DeclareMathOperator{\mes}{mes}     %mesure, in French
+\DeclareMathOperator{\dirlim}{dirlim}
+\DeclareMathOperator{\invlim}{invlim}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\disc}{disc}
+
+\DeclareMathOperator{\td}{td}
+\DeclareMathOperator{\rem}{rem}
+\DeclareMathOperator{\mdeg}{mdeg}
+
+
+\newcommand{\leg}[2]{\left( \frac{#1}{#2} \right)} %symbole legendre
+\newcommand{\ps}[2]{ \left\langle #1, #2 \right\rangle } % produit scalaire
+
+\newcommand{\SVP}{\textsf {SVP} }
+\newcommand{\CVP}{\textsf {CVP} }
+\newcommand{\LLL}{\textsf {LLL} }
+\newcommand{\RSa}{\textsf {RSa} }
+\newcommand{\TFD}{\textsf {TFD} }
+\newcommand{\LWE}{\textsf {LWE} }
+
+\newcommand{\TInv}{\textsc{TInv}{} }
+\newcommand{\LUP}{\textsc{LUP}{} }
+\newcommand{\Inv}{\textsc{Inv}{} }
+
+
+\newenvironment{tikzpic}{\shorthandoff{!} \shorthandoff{:}  \begin{tikzpicture}}{\end{tikzpicture}  \shorthandon{!} \shorthandon{:} }
+
+\newenvironment{ctikzpic}{ \begin{center} \shorthandoff{!} \shorthandoff{:} \begin{tikzpicture}}{\end{tikzpicture}   \end{center} \shorthandon{!} \shorthandon{:} }
+
+\newenvironment{proposition}{\begin{block}{Proposition}}{\end{block}}
+\newenvironment{remarque}{\begin{block}{Remarque}}{\end{block}}
+\newenvironment{lemme}{\begin{block}{Lemme}}{\end{block}}
+\newenvironment{corollaire}{\begin{block}{Corollaire}}{\end{block}}
+
+
+
+
+\uselanguage{French}
+\languagepath{French}
+
+\title{INF 105 : Théorie des langages}
+\subtitle{Langages reconnaissables vs rationnels}
+\author{Hieu Phan}
+
+\date{Printemps 2023}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+
+
+
+\begin{frame}{Exercice de révision (I)}
+
+{\small
+Lesquels de ces automates finis sont 
+\begin{enumerate}
+\item déterministes complets (DFA) ?
+\item déterministes incomplets (DFAi) ?
+\item non-déterministes (NFA) ?
+\item non-déterministes avec transition spontanées ($\varepsilon$NFA) ?
+\end{enumerate}
+}
+
+
+\only<1>{
+Avec $\Sigma = \{\texttt{a}, \texttt{b}, \texttt{c}\}$,
+\begin{center}
+\begin{tikzpicture}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzstyle{wider}=[bend angle=60]
+\tikzstyle{narrower}=[bend angle=20]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+\node[state] (Q0) at (1,0) {$0$};
+\node[state] (Q1) at (3,0) {$1$};
+\node[state] (Q2) at (5,0) {$2$};
+\uncover<2->{\node[state] (P) at (3,-2) {$\bot$};}
+
+\node[initial] (F1) at ($(Q2)+(1,0)$) {};
+\path (Q2) edge[->, thick]  (F1);
+
+
+\path (I) edge[->, thick]  (Q0);
+\path (Q0) edge[->, thick]  node{\texttt{a}} (Q1);
+\path (Q1) edge[->, thick]  node{\texttt{b}} (Q2);
+
+\path (Q0) edge[->, thick, loop above] node {\texttt{c}} (Q0);
+\path (Q1) edge[->, thick, loop above] node {\texttt{c}} (Q1);
+\path (Q2) edge[->, thick, loop above] node {\texttt{c}} (Q2);
+
+\path<4-> (Q0) edge[->, thick]  node{\texttt{b}} (P);
+\path<5-> (Q1) edge[->, thick]  node{\texttt{a}} (P);
+\path<6-> (Q2) edge[->, thick]  node{\texttt{a}, \texttt{b}} (P);
+
+\uncover<3->{
+\path (P) edge[->, thick, loop below] node {\texttt{a}, \texttt{b},\texttt{c}} (P);
+}
+
+\end{tikzpicture}
+\end{center}
+
+}
+
+\only<2>{
+Avec $\Sigma = \{\texttt{a}, \texttt{b}\}$,
+
+\begin{center}
+\begin{tikzpicture}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+
+\node[state] (Q0) at (1,0) {$0$};
+\node[state] (Q1) at (3,0) {$1$};
+\node[state] (Q2) at (5,0) {$2$};
+
+\node[initial] (F) at ($(Q2)+(1,0)$) {};
+\path (Q2) edge[->, thick]  (F);
+
+\path (I) edge[->, thick]  (Q0);
+\path (Q0) edge[->, thick]  node{\texttt{a}} (Q1);
+\path (Q1) edge[->, thick]  node{\texttt{a},\texttt{b}} (Q2);
+
+\path (Q0) edge[->, thick, loop above] node {\texttt{a},\texttt{b}} (Q0);
+
+\end{tikzpicture}
+\end{center}
+
+}
+
+\only<3>{
+Avec $\Sigma = \{\texttt{a}, \texttt{b}\}$,
+\begin{center}
+
+\begin{tikzpicture}
+
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzstyle{wider}=[bend angle=60]
+\tikzstyle{narrower}=[bend angle=20]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+
+\node[initial] (F1) at (4,0) {};
+\node[initial] (F2) at (6,0) {};
+
+\node[state] (Z) at (1,0) {$z$};
+\node[state] (U) at (3,0) {$u$};
+\node[state] (D) at (5,0) {$d$};
+
+\path (I) edge[->, thick]  (Z);
+\path (U) edge[->, thick]  (F1);
+\path (D) edge[->, thick]  (F2);
+
+\path (Z) edge[->, thick, bend left]  node{\texttt{b}} (U);
+\path (U) edge[->, thick, bend left]  node{\texttt{b}} (D);
+\path (D) edge[->, thick, bend left]   node{\texttt{b}} (Z);
+
+
+\path (Z) edge[->, thick, loop above] node {\texttt{a}} (Z);
+\path (U) edge[->, thick, loop above] node {\texttt{a}} (U);
+\path (D) edge[->, thick, loop above] node {\texttt{a}} (D);
+
+\end{tikzpicture}
+\end{center}
+}
+
+\only<4>{
+Avec $\Sigma = \{\texttt{a}, \texttt{b}, \texttt{c}\}$,
+\begin{center}
+
+\begin{tikzpicture}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\node[initial] (I) at (0,0) {};
+
+\node[state] (Q0) at (1,0) {$0$};
+\node[state] (Q1) at (3,0) {$1$};
+\node[state] (Q2) at (5,0) {$2$};
+
+\node[initial] (F) at ($(Q2)+(1,0)$) {};
+\path (Q2) edge[->, thick]  (F);
+
+\path (I) edge[->, thick]  (Q0);
+\path (Q0) edge[->, thick]  node{$\varepsilon$} (Q1);
+\path (Q1) edge[->, thick]  node{$\varepsilon$} (Q2);
+
+\path (Q0) edge[->, thick, loop above] node {\texttt{a}} (Q0);
+\path (Q1) edge[->, thick, loop above] node {\texttt{b}} (Q1);
+\path (Q2) edge[->, thick, loop above] node {\texttt{c}} (Q2);
+
+\end{tikzpicture}
+\end{center}
+}
+
+
+\end{frame}
+
+\section{Objectif}
+
+\begin{frame}{Rappel : séance 1}
+
+\begin{definition} Un langage $L$ sur l'alphabet $\Sigma$ est \alert{rationnel} s'il s'agit de \pause
+\begin{itemize}
+\item $L = \emptyset$ (le langage vide) \pause
+\item $ L = \{ \epsilon \}$ (le langage contenant le mot vide) \pause
+\item $L = \{ x \}$, où $x \in \Sigma$ (le langage contenant le mot à une lettre) \pause
+\end{itemize} 
+ou si on peut le construire par 
+\begin{itemize}
+\item union $L = L_1 \cup L_2 $  \pause
+\item concatenation $L = L_1  L_2 $  \pause
+\item ou étoile de Kleene  $L = L_1 ^* $  
+\end{itemize}
+à partir de langages rationnels $L_1$ et $L_2$.
+\end{definition}
+
+\end{frame}
+
+\begin{frame}{Rappel : séance 2}
+
+\begin{definition} Un langage $L$ sur l'alphabet $\Sigma$ est \alert{reconnaissable} s'il existe un automate fini  tel que $L $ est le langage reconnu par l'automate.
+\end{definition}
+\pause
+
+\begin{remarque} Le modèle d'automate (DFA, DFAi, NFA ou $\varepsilon$NFA) n'a pas d'importance.
+\end{remarque}
+
+\end{frame}
+
+\begin{frame}{Cette séance : réconciliation}
+
+\begin{theorem} Les classes des langages \alert{rationnels} et \alert{reconnaissables coïncident}.
+\end{theorem}
+
+\end{frame}
+
+\section{D'une expression régulière à un automate. Constructions de Glushkov}
+
+\begin{frame}{Forme standard}
+
+\begin{lemme} Pour tout NFA $\cA$ à $q$ états, il existe un NFA équivalent $\cA'$ à $q+1$ états n'ayant qu'un \alert{unique état initial} $q_0$ et tel qu'aucune transition n'aboutisse en $q_0$.
+\end{lemme}
+
+\begin{definition} Un tel automate est dit \alert{standard}.
+\end{definition}
+
+\end{frame}
+
+\begin{frame}{Preuve : mise sous forme standard}
+
+{\small 
+\uncover<2->{On ajoute un nouvel état $q_0$.\\}%
+\uncover<3->{On ajoute des transitions $(q_0, x , q')$ s'il existe $(q,x,q') \in \Delta$ tel que $q \in I$.\\}%
+\uncover<4->{On déclare $q_0$ final si $I \cap F \neq \emptyset$.\\}%
+\uncover<5->{L'état $q_0$ est le seul initial.}
+}
+
+\begin{center}
+\tikzset{node distance=2cm,>=stealth',bend angle=30,auto}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm]
+\tikzstyle{final}=[double]
+\tikzstyle{initial}=[]
+\tikzstyle{wider}=[bend angle=60]
+\tikzstyle{narrower}=[bend angle=20]
+\tikzset{loop above/.style={above,in=120,out=60,looseness=8}}
+\tikzset{loop below/.style={below,in=-60,out=-120,looseness=8}}
+\tikzset{loop left/.style={left,in=210,out=150,looseness=8}}
+\tikzset{loop right/.style={right,in=30,out=-30,looseness=8}}
+
+\begin{tikzpicture}
+
+
+\node[initial] (I) at (-3,0) {};
+\node[initial] (F) at (7,0) {};
+
+\path (6,0) edge[->, thick]  (F);
+
+
+\draw[dashed, thick] (2,0) ellipse (4cm and 1.8cm);
+
+\uncover<2->{
+\node[state, fill=white] (Z) at (-2,0) {$q_0$};
+\path<5-> (I) edge[->, thick]  (Z);
+}
+
+\node[state] (Q1) at (0,1) {$q_1$};
+\node[state] (Q2) at (0,0) {$q_2$};
+\node[state] (Q3) at (0,-1) {$q_2$};
+\node[state] (QQ1) at (2,1) {$q_1$};
+\node[state] (QQ2) at (2,0) {$q_2$};
+\node[state] (QQ3) at (2,-1) {$q_2$};
+\node[initial] (I1) at ($(Q1)+(-1,0)$) {};
+\node[initial] (I2) at ($(Q2)+(-1,0)$) {};
+\node[initial] (I3) at ($(Q3)+(-1,0)$) {};
+
+\node[initial] (F1) at  ($(Q1)+(60:1)$) {};
+\node[initial] (F2) at  ($(Z)+(120:1)$) {};
+
+\uncover<-4>{
+\path (I1) edge[->, thick]  (Q1);
+\path (I2) edge[->, thick]  (Q2);
+\path (I3) edge[->, thick]  (Q3);
+}
+
+\path (Q1) edge[->, thick]  (F1);
+\uncover<4->{\path (Z) edge[->, thick]  (F2);}
+
+\path (Q1) edge[->, thick]  node{$x_1$} (QQ1);
+\path (Q2) edge[->, thick]  node{$x_2$} (QQ2);
+\path (Q3) edge[->, thick]  node{$x_3$} (QQ3);
+
+\uncover<3->{
+\path (Z) edge[->, thick, bend left = 60,pos=.2]  node{$x_1$} (QQ1);
+\path (Z) edge[->, thick, bend left = 23, pos=.2]  node{$x_2$} (QQ2);
+\path (Z) edge[->, thick, bend right = 60,pos=.2,below]  node{$x_3$} (QQ3);
+}
+
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+
+\begin{frame}{Union}
+
+\begin{proposition}
+Si $L_1$ et $L_2$ sont des langages reconnaissables, alors le langage \alert{$L_1 \cup L_2$} est \alert{reconnaissable}.
+\end{proposition}
+
+\end{frame}
+
+\begin{frame}{Preuve : union}
+
+Soient deux automates standards $\cA_1$ et $\cA_2$  qui reconnaissent $L_1$ et $L_2$.
+\begin{center}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=6mm, inner sep=0]
+\begin{tikzpicture}
+\draw[dashed, thick] (0,0) ellipse (1.8cm and 1.2cm) node {$\cA_1$};
+\node[state, fill=white] (Q1) at (-1.8,0) {$q_1$};
+\node (I) at  ($(Q1)+(-1,0)$) {};
+\path (I) edge[->, thick] (Q1);
+
+\node[fill, circle, inner sep = 2.5pt] (E1) at (-.8,.6) {};
+\node[fill, circle, inner sep = 2.5pt] (E2) at (-.8,-.6) {};
+\path (Q1) edge[->, thick] (E1);
+\path (Q1) edge[->, thick] (E2);
+
+\node[fill, circle, inner sep = 2.5pt] (F1) at (.9,.7) {};
+\node[fill, circle, inner sep = 2.5pt] (F2) at (1.1,0) {};
+\node[fill, circle, inner sep = 2.5pt] (F3) at (.9,-.7) {};
+\path (F1) edge[->, thick] ($(F1)+(1,0)$);
+\path (F2) edge[->, thick] ($(F2)+(1,0)$);
+\path (F3) edge[->, thick] ($(F3)+(1,0)$);
+\end{tikzpicture}
+\qquad 
+\begin{tikzpicture}
+\draw[dashed, thick] (0,0) ellipse (1.8cm and 1.2cm) node {$\cA_2$};
+\node[state, fill=white] (Q1) at (-1.8,0) {$q_2$};
+\node (I) at  ($(Q1)+(-1,0)$) {};
+\path (I) edge[->, thick] (Q1);
+
+\node[fill, circle, inner sep = 2.5pt] (E1) at (-.8,.6) {};
+\node[fill, circle, inner sep = 2.5pt] (E2) at (-.8,-.6) {};
+\path (Q1) edge[->, thick] (E1);
+\path (Q1) edge[->, thick] (E2);
+
+\node[fill, circle, inner sep = 2.5pt] (F1) at (.9,.7) {};
+\node[fill, circle, inner sep = 2.5pt] (F2) at (1.1,0) {};
+\node[fill, circle, inner sep = 2.5pt] (F3) at (.9,-.7) {};
+\path (F1) edge[->, thick] ($(F1)+(1,0)$);
+\path (F2) edge[->, thick] ($(F2)+(1,0)$);
+\path (F3) edge[->, thick] ($(F3)+(1,0)$);
+\end{tikzpicture}
+\\[1em]
+\uncover<2-4>{
+\begin{tikzpicture}
+\begin{scope}[xshift = -2.5cm]
+\draw[dashed, thick] (0,0) ellipse (1.8cm and 1.2cm);
+\node[state, fill=white] (Q1) at (-1.8,0) {$q_1$};
+\node (I) at  ($(Q1)+(-1,0)$) {};
+\path (I) edge[->, thick] (Q1);
+
+\node[fill, circle, inner sep = 2.5pt] (E1) at (-.8,.6) {};
+\node[fill, circle, inner sep = 2.5pt] (E2) at (-.8,-.6) {};
+\path (Q1) edge[->, thick] (E1);
+\path (Q1) edge[->, thick] (E2);
+
+\node[fill, circle, inner sep = 2.5pt] (F1) at (.9,.7) {};
+\node[fill, circle, inner sep = 2.5pt] (F2) at (1.1,0) {};
+\node[fill, circle, inner sep = 2.5pt] (F3) at (.9,-.7) {};
+\path (F1) edge[->, thick] ($(F1)+(1,0)$);
+\path (F2) edge[->, thick] ($(F2)+(1,0)$);
+\path (F3) edge[->, thick] ($(F3)+(1,0)$);
+\end{scope}
+
+\begin{scope}[xshift = 2.5cm]
+\draw[dashed, thick] (0,0) ellipse (1.8cm and 1.2cm);
+\node<-3>[state, fill=white] (Q2) at (-1.8,0) {$q_2$};
+\node<-3> (I) at  ($(Q2)+(-1,0)$) {};
+\path<-3> (I) edge[->, thick] (Q2);
+
+\node[fill, circle, inner sep = 2.5pt] (EE1) at (-.8,.6) {};
+\node[fill, circle, inner sep = 2.5pt] (EE2) at (-.8,-.6) {};
+\path<-3> (Q2) edge[->, thick] (EE1);
+\path<-3> (Q2) edge[->, thick] (EE2);
+
+\node[fill, circle, inner sep = 2.5pt] (FF1) at (.9,.7) {};
+\node[fill, circle, inner sep = 2.5pt] (FF2) at (1.1,0) {};
+\node[fill, circle, inner sep = 2.5pt] (FF3) at (.9,-.7) {};
+\path (FF1) edge[->, thick] ($(FF1)+(1,0)$);
+\path (FF2) edge[->, thick] ($(FF2)+(1,0)$);
+\path (FF3) edge[->, thick] ($(FF3)+(1,0)$);
+\end{scope}
+
+
+\path<3-> (Q1) edge[->, thick] (EE1);
+\path<3-> (Q1) edge[->, thick] (EE2);
+
+\end{tikzpicture}
+}
+\end{center}
+
+\end{frame}
+
+
+\begin{frame}{Concaténation de langages}
+
+\begin{proposition}
+Si $L_1$ et $L_2$ sont des langages reconnaissables, alors le langage \alert{$L_1  L_2$} est \alert{reconnaissable}.
+\end{proposition}
+
+\end{frame}
+
+\begin{frame}{Preuve : concaténation}
+
+Soient deux automates standards $\cA_1$ et $\cA_2$  qui reconnaissent $L_1$ et $L_2$.
+\begin{center}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=6mm, inner sep=0]
+\begin{tikzpicture}
+\draw[dashed, thick] (0,0) ellipse (1.8cm and 1.2cm) node {$\cA_1$};
+\node[state, fill=white] (Q1) at (-1.8,0) {$q_1$};
+\node (I) at  ($(Q1)+(-1,0)$) {};
+\path (I) edge[->, thick] (Q1);
+
+\node[fill, circle, inner sep = 2.5pt] (E1) at (-.8,.6) {};
+\node[fill, circle, inner sep = 2.5pt] (E2) at (-.8,-.6) {};
+\path (Q1) edge[->, thick] (E1);
+\path (Q1) edge[->, thick] (E2);
+
+\node[fill, circle, inner sep = 2.5pt] (F1) at (.9,.7) {};
+\node[fill, circle, inner sep = 2.5pt] (F2) at (1.1,0) {};
+\node[fill, circle, inner sep = 2.5pt] (F3) at (.9,-.7) {};
+\path (F1) edge[->, thick] ($(F1)+(1,0)$);
+\path (F2) edge[->, thick] ($(F2)+(1,0)$);
+\path (F3) edge[->, thick] ($(F3)+(1,0)$);
+\end{tikzpicture}
+\qquad 
+\begin{tikzpicture}
+\draw[dashed, thick] (0,0) ellipse (1.8cm and 1.2cm) node {$\cA_2$};
+\node[state, fill=white] (Q1) at (-1.8,0) {$q_2$};
+\node (I) at  ($(Q1)+(-1,0)$) {};
+\path (I) edge[->, thick] (Q1);
+
+\node[fill, circle, inner sep = 2.5pt] (E1) at (-.8,.6) {};
+\node[fill, circle, inner sep = 2.5pt] (E2) at (-.8,-.6) {};
+\path (Q1) edge[->, thick] (E1);
+\path (Q1) edge[->, thick] (E2);
+
+\node[fill, circle, inner sep = 2.5pt] (F1) at (.9,.7) {};
+\node[fill, circle, inner sep = 2.5pt] (F2) at (1.1,0) {};
+\node[fill, circle, inner sep = 2.5pt] (F3) at (.9,-.7) {};
+\path (F1) edge[->, thick] ($(F1)+(1,0)$);
+\path (F2) edge[->, thick] ($(F2)+(1,0)$);
+\path (F3) edge[->, thick] ($(F3)+(1,0)$);
+\end{tikzpicture}
+\\[1em]
+\uncover<2-4>{
+\begin{tikzpicture}
+\begin{scope}[xshift = -2.5cm]
+\draw[dashed, thick] (0,0) ellipse (1.8cm and 1.2cm);
+\node[state, fill=white] (Q1) at (-1.8,0) {$q_1$};
+\node (I) at  ($(Q1)+(-1,0)$) {};
+\path (I) edge[->, thick] (Q1);
+
+\node[fill, circle, inner sep = 2.5pt] (E1) at (-.8,.6) {};
+\node[fill, circle, inner sep = 2.5pt] (E2) at (-.8,-.6) {};
+\path (Q1) edge[->, thick] (E1);
+\path (Q1) edge[->, thick] (E2);
+
+\node[fill, circle, inner sep = 2.5pt] (F1) at (.9,.7) {};
+\node[fill, circle, inner sep = 2.5pt] (F2) at (1.1,0) {};
+\node[fill, circle, inner sep = 2.5pt] (F3) at (.9,-.7) {};
+\path<-2> (F1) edge[->, thick] ($(F1)+(1,0)$);
+\path<-2> (F2) edge[->, thick] ($(F2)+(1,0)$);
+\path<-2> (F3) edge[->, thick] ($(F3)+(1,0)$);
+\path<3-> (F1) edge[->, thick] (EE1);
+\path<3-> (F2) edge[->, thick] (EE1);
+\path<3-> (F3) edge[->, thick] (EE1);
+\path<3-> (F1) edge[->, thick] (EE2);
+\path<3-> (F2) edge[->, thick] (EE2);
+\path<3-> (F3) edge[->, thick] (EE2);
+
+
+\end{scope}
+
+\begin{scope}[xshift = 2.5cm]
+\draw[dashed, thick] (0,0) ellipse (1.8cm and 1.2cm);
+\node<-3>[state, fill=white] (Q2) at (-1.8,0) {$q_2$};
+\node<-3> (I) at  ($(Q2)+(-1,0)$) {};
+\path<-3> (I) edge[->, thick] (Q2);
+
+\node[fill, circle, inner sep = 2.5pt] (EE1) at (-.8,.6) {};
+\node[fill, circle, inner sep = 2.5pt] (EE2) at (-.8,-.6) {};
+\path<-3> (Q2) edge[->, thick] (EE1);
+\path<-3> (Q2) edge[->, thick] (EE2);
+
+\node[fill, circle, inner sep = 2.5pt] (FF1) at (.9,.7) {};
+\node[fill, circle, inner sep = 2.5pt] (FF2) at (1.1,0) {};
+\node[fill, circle, inner sep = 2.5pt] (FF3) at (.9,-.7) {};
+\path (FF1) edge[->, thick] ($(FF1)+(1,0)$);
+\path (FF2) edge[->, thick] ($(FF2)+(1,0)$);
+\path (FF3) edge[->, thick] ($(FF3)+(1,0)$);
+\end{scope}
+
+
+
+\end{tikzpicture}
+}
+\end{center}
+
+\end{frame}
+
+\begin{frame}{\'Etoile de Kleene d'un langage}
+
+\begin{proposition}
+Si $L$ est un langage reconnaissable, alors le langage \alert{$L^*$} est \alert{reconnaissable}.
+\end{proposition}
+
+\end{frame}
+
+\begin{frame}{Preuve : étoile de Kleene}
+
+Soient un  automate standard $\cA$ qui reconnait $L$
+\begin{center}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=6mm, inner sep=0]
+\begin{tikzpicture}
+\draw[dashed, thick] (0,0) ellipse (1.8cm and 1.2cm) node {$\cA$};
+\node[state, fill=white] (Q1) at (-1.8,0) {$q_0$};
+\node (I) at  ($(Q1)+(-1,0)$) {};
+\path (I) edge[->, thick] (Q1);
+
+\node[fill, circle, inner sep = 2.5pt] (E1) at (-.8,.6) {};
+\node[fill, circle, inner sep = 2.5pt] (E2) at (-.8,-.6) {};
+\path (Q1) edge[->, thick] (E1);
+\path (Q1) edge[->, thick] (E2);
+
+\node[fill, circle, inner sep = 2.5pt] (F1) at (.9,.7) {};
+\node[fill, circle, inner sep = 2.5pt] (F2) at (1.1,0) {};
+\node[fill, circle, inner sep = 2.5pt] (F3) at (.9,-.7) {};
+\path (F1) edge[->, thick] ($(F1)+(1,0)$);
+\path (F2) edge[->, thick] ($(F2)+(1,0)$);
+\path (F3) edge[->, thick] ($(F3)+(1,0)$);
+\end{tikzpicture}
+\\[1em]
+\uncover<2-4>{
+\begin{tikzpicture}
+
+\draw[dashed, thick] (0,0) ellipse (1.8cm and 1.2cm) ;
+\node[state, fill=white] (Q1) at (-1.8,0) {$q_0$};
+\node (I) at  ($(Q1)+(-1,0)$) {};
+\path (I) edge[->, thick] (Q1);
+
+\node[fill, circle, inner sep = 2.5pt] (E1) at (-.8,.6) {};
+\node[fill, circle, inner sep = 2.5pt] (E2) at (-.8,-.6) {};
+\path (Q1) edge[->, thick] (E1);
+\path (Q1) edge[->, thick] (E2);
+
+\node[fill, circle, inner sep = 2.5pt] (F1) at (.9,.7) {};
+\node[fill, circle, inner sep = 2.5pt] (F2) at (1.1,0) {};
+\node[fill, circle, inner sep = 2.5pt] (F3) at (.9,-.7) {};
+\path (F1) edge[->, thick] ($(F1)+(1,0)$);
+\path (F2) edge[->, thick] ($(F2)+(1,0)$);
+\path (F3) edge[->, thick] ($(F3)+(1,0)$);
+
+\path<3-> (F1) edge[->, thick] (E1);
+\path<3-> (F2) edge[->, thick] (E1);
+\path<3-> (F3) edge[->, thick] (E1);
+\path<3-> (F1) edge[->, thick] (E2);
+\path<3-> (F2) edge[->, thick] (E2);
+\path<3-> (F3) edge[->, thick] (E2);
+
+\path<4-> (Q1)  edge[->, thick]  ($(Q1)+(0,-1cm)$) {};
+
+\end{tikzpicture}
+}
+\end{center}
+
+\end{frame}
+
+\begin{frame}{Constructions de base}
+
+\only<1->{Le langage $ L (\bot) = \emptyset$ est reconnu par l'automate
+\begin{center}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm, inner sep=0]
+\begin{tikzpicture}
+\node[state, fill=white] (Q1) at (0,0) {$q_0$};
+\node (I) at  ($(Q1)+(-1,0)$) {};
+\path (I) edge[->, thick] (Q1);
+
+\end{tikzpicture}
+\end{center}
+}
+
+\uncover<2->{Le langage $ L (\underline{\varepsilon}) = \{ \varepsilon \}$ est reconnu par l'automate
+\begin{center}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm, inner sep=0]
+\begin{tikzpicture}
+\node[state, fill=white] (Q1) at (0,0) {$q_0$};
+\node (I) at  ($(Q1)+(-1,0)$) {};
+\path (I) edge[->, thick] (Q1);
+\path (Q1) edge[->, thick] ($(Q1)+(1,0)$);
+
+\end{tikzpicture}
+\end{center}
+}
+
+\uncover<3->{Le langage $L(x) = \{ x \}$ est reconnu par l'automate
+\begin{center}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm, inner sep=0]
+\begin{tikzpicture}
+\node[state, fill=white] (Q1) at (0,0) {$q_0$};
+\node[state, fill=white] (Q2) at (2,0) {$q_1$};
+\node (I) at  ($(Q1)+(-1,0)$) {};
+\path (I) edge[->, thick] (Q1);
+\path (Q1) edge[->, thick] node[below] {$x$} (Q2);
+\path (Q2) edge[->, thick] ($(Q2)+(1,0)$);
+
+\end{tikzpicture}
+\end{center}
+}
+
+\end{frame}
+
+\begin{frame}{Conséquence}
+
+\begin{theorem}
+Tout langage rationnel est reconnaissable par un automate.
+\end{theorem}
+
+\uncover<2>{
+La construction basée sur les résultats précédents conduit à l'automate dit de \alert{Glushkov}.
+}
+
+\end{frame}
+
+\begin{frame}{Exemple}
+
+Construisons l'automate de Glushkov qui reconnait $L\left( \texttt{((a*|b)c)*} \right)$.
+\vfill 
+
+\vfill 
+
+\vfill 
+
+\vfill 
+
+\vfill 
+\end{frame}
+
+\section{Autres constructions}
+
+\begin{frame}{Complémentaire}
+
+\begin{proposition} Si $L$ est un langage reconnaissable sur un alphabet $\Sigma$, alors son complémentaire $\Sigma^* \smallsetminus L$ l'est aussi.
+\end{proposition}
+
+\end{frame}
+
+\begin{frame}{Preuve : complémentaire}
+
+Soit $\cA  = (Q,q_0,F, \delta) $ un DFA qui reconnait $L$.
+\pause
+Alors $ (Q,q_0, Q \smallsetminus F, \delta) $ reconnait $\Sigma^* \smallsetminus L$.
+
+\end{frame}
+
+
+\begin{frame}{Intersection}
+
+\begin{proposition}
+Si $L_1$ et $L_2$ sont des langages reconnaissables, alors le langage \alert{$L_1 \cap L_2$} est \alert{reconnaissable}.
+\end{proposition}
+
+\end{frame}
+
+\begin{frame}{Preuve : intersection}
+Soit $\cA_1  = (Q_1,q_1,F_1, \delta_1) $ et  $\cA_2  = (Q_2,q_2,F_2, \delta_2) $ deux DFA qui reconnaissent $L_1$ et $L_2$.
+\pause
+
+On construit un DFA sur $Q_1 \times Q_2$ en posant
+$$ \delta( (q,q') , x) = ( \delta_1(q,x), \delta_2(q',x)).$$
+\pause
+Avec $F = F_1 \times F_2$ et $(q_1,q_2)$ comme état initial.
+\end{frame}
+
+\section{D'un automate à une expression régulière. \'Elimination des états}
+
+\begin{frame}{Les RNFA}
+
+\begin{definition} Un \alert{automate fini à transitions étiquetées par des expressions rationnelles} est un quintuplet $(\Sigma, Q, q_0,  \delta, F )$ où \pause 
+\begin{itemize}
+\item $\Sigma$ est un \alert{alphabet} \pause 
+\item $Q$ est un ensemble fini, appelé ensemble d'\alert{états}  \pause
+\item $I \subseteq Q$ est un ensemble d'états particuliers, appelés \alert{états initiaux} \pause
+\item $\delta : Q \times \textsf{Regexp}(\Sigma) \times Q$, où $ \textsf{Regexp}(\Sigma)$ désigne l'ensemble des expressions rationnnelles sur $\Sigma$, est une \alert{relation de 
+transition} finie.\pause
+\item $F \subseteq Q$ est un ensemble d'\alert{états} dits \alert{finaux} ou acceptants 
+\end{itemize}
+\end{definition}
+\pause
+
+Fonctionnement : d'un état à un autre, l'automate peut consommer un groupe de lettres accepté par l'expression régulière.
+\end{frame}
+
+
+\begin{frame}{Equivalence avec les autres classes d'automates}
+
+\begin{proposition} Pour tout RNFA, il existe un $\varepsilon$NFA équivalent.
+\end{proposition}
+
+\begin{proof}
+Remplacer toute transition étiquetée par une expression rationnelle $r$ par un automate reconnaissant $r$. 
+\end{proof}
+
+\end{frame}
+
+
+\begin{frame}{Elimination des états}
+
+\begin{proposition} Pour tout RNFA $\cA$, il existe une expression régulière $r$ telle que 
+$$ L(\cA) = L(r). $$ 
+\end{proposition}
+\pause 
+\begin{proof} Idée générale : se ramener à un RNFA de la forme
+
+\begin{center}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm, inner sep=0]
+\begin{tikzpicture}
+\node[state, fill=white] (Q1) at (0,0) {$q_0$};
+\node[state, fill=white] (Q2) at (2,0) {$q_1$};
+\node (I) at  ($(Q1)+(-1,0)$) {};
+\path (I) edge[->, thick] (Q1);
+\path (Q1) edge[->, thick] node[below] {$r$} (Q2);
+\path (Q2) edge[->, thick] ($(Q2)+(1,0)$);
+
+\end{tikzpicture}
+\end{center}
+avec $r \in  \textsf{Regexp}(\Sigma) $.
+
+\end{proof}
+\end{frame}
+
+
+\begin{frame}{Détails de la preuve}
+
+On commence par empaqueter l'automate RNFA entre deux états. 
+\begin{center}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=7mm, inner sep=0]
+\begin{tikzpicture}
+\draw[dashed, thick] (0,0) ellipse (2cm and 1.2cm) node {$\cA$};
+
+\node[fill, circle, inner sep = 2.5pt] (E1) at (-.8,.6) {};
+\node[fill, circle, inner sep = 2.5pt] (E2) at (-.8,-.6) {};
+
+\node[fill, circle, inner sep = 2.5pt] (F1) at (.8,.7) {};
+\node[fill, circle, inner sep = 2.5pt] (F2) at (1,0) {};
+\node[fill, circle, inner sep = 2.5pt] (F3) at (.8,-.7) {};
+
+\uncover<1>{
+\path ($(E1) + (-.6,0)$) edge[->, thick] (E1);
+\path ($(E2) + (-.6,0)$) edge[->, thick] (E2);
+\path (F1) edge[->, thick] ($(F1)+(1,0)$);
+\path (F2) edge[->, thick] ($(F2)+(1,0)$);
+\path (F3) edge[->, thick] ($(F3)+(1,0)$);
+}
+
+\uncover<2->{
+\node[state,fill=white] (I) at (-2,0) {$q_0$};
+\node[state,fill=white] (F) at (2,0) {$q_\infty$};
+\path ($(I) + (-.6,0)$) edge[->, thick] (I);
+\path (F) edge[->, thick] ($(F)+(1,0)$);
+
+\path (I) edge[->, thick] node[above] {$\varepsilon$} (E1);
+\path (I) edge[->, thick] node[above] {$\varepsilon$} (E2);
+\path (F1) edge[->, thick] node[above] {$\varepsilon$} (F);
+\path (F2) edge[->, thick] node[above] {$\varepsilon$} (F);
+\path (F3) edge[->, thick] node[above] {$\varepsilon$} (F);
+}
+
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+
+
+\begin{frame}{Détails de la preuve}
+
+Afin de supprimer l'état $q$, pour tous états $q_1$ et $q_2$, au moins un de deux distinct de $q$,
+\begin{center}
+\tikzstyle{state}=[circle,thick,draw=black,minimum size=8mm, inner sep=0]
+\begin{tikzpicture}
+\node[state, fill=white] (Q1) at (0,0) {$q_1$};
+\node[state, fill=white] (Q2) at (2,0) {$q_2$};
+\node[state, fill=white] (Q) at (60:2) {$q$};
+\path (Q1) edge[->, thick] node[below] {$r_{1,2}$} (Q2);
+\path (Q1) edge[->, thick] node[above left] {$r_{1}$} (Q);
+\path (Q) edge[->, thick] node[above right] {$r_{2}$} (Q2);
+\path (Q) edge[->, thick, loop above] node {$s$} (Q);
+
+\end{tikzpicture}
+
+devient
+\pause
+
+\begin{tikzpicture}
+\node[state, fill=white] (Q1) at (0,0) {$q_1$};
+\node[state, fill=white] (Q2) at (4,0) {$q_2$};
+\node (I) at  ($(Q1)+(-1,0)$) {};
+\path (I) edge[->, thick] (Q1);
+\path (Q1) edge[->, thick] node[below] {$\left(r_{1,2} | r_1 \,  (s)\!* r_2\right)$} (Q2);
+\path (Q2) edge[->, thick] ($(Q2)+(1,0)$);
+
+\end{tikzpicture}
+
+\end{center}
+\end{frame}
+
+\begin{frame}{Exemple 1}
+\begin{center}
+\includegraphics[height=4cm]{pictures/example1.png}
+\end{center}
+
+\end{frame}
+
+
+\begin{frame}{Exercice }
+\begin{center}
+\includegraphics[height=4cm]{pictures/example3.png}
+\end{center}
+Question: étudier le langage reconnu par cet automate. 
+\end{frame}
+
+\begin{frame}{Exercice }
+\begin{center}
+\includegraphics[height=6cm]{pictures/example2.png}
+\end{center}
+
+\end{frame}
+
+
+\begin{frame}{Identité de classe}
+
+\begin{tikzpicture}[remember picture, overlay]
+\node[xshift=-1.5cm,yshift=-1.5cm] (D) at (current page.north east) { 1956};
+\node at ($(D) + (0,-1.3cm)$) {\includegraphics[height=2cm]{pictures/kleene}};
+\node at ($(D) + (0,-2.5cm)$)  {\tiny \emph{Stephen C. Kleene}};
+\node at ($(D) + (0,-2.8cm)$) {\tiny  (1909\textdagger1994)};
+\end{tikzpicture}
+
+\begin{theorem}[Kleene] La classe des langages rationnels et celle des langages reconnaissables \alert{coïncident}.
+\end{theorem}
+
+
+\end{frame}
+
+
+\end{document}

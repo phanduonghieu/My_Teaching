@@ -1,0 +1,384 @@
+%-------------------------------------------------------------------------------%
+%		          	PARTIE 1 - CHAP 1 				      %
+% 				       Introduction				      %
+%-------------------------------------------------------------------------------%
+
+%================================================%
+%%%%%%%%%%%%...  Section 1  ...%%%%%%%%%%%%%
+%================================================%
+\section{Chiffrement par bloc et chiffrement à flot}
+Cryptographie (cryptologie) à clé secrète, Cryptographie symétrique. Deux types de chiffrements:
+\begin{description}
+\item[ Chiffrement par bloc :] demande plus de mémoire, la sécurité est en partie prouvée , par contre une erreur entraine un bloc faux.
+\item[ Chiffrement à flot :] peu gourmand en ressources, on a un très haut débit, par contre c'est fait pour des messages longs (transmission en continu). 
+\end{description}
+
+
+%================================================%
+%%%%%%%%%%%%...  Section 2  ...%%%%%%%%%%%%%
+%================================================%
+\section{Exemple de chiffrement par bloc: le DES}
+\subsection{Description générale}
+Le DES (Data Encryption System) chiffre des blocs de 64 bits en utilisant une clé de longueur 56 bits. Les blocs chiffrés ont aussi une taille de 64 bits.\\
+\\
+L'algorithme en lui-même se compose en\begin{itemize}
+\item une permutation initiale $IP$,
+\item 16 itérations d'une fonction étage $f$ de $\F^{32}_{2}$ dans lui-même dans un schéma de Feistel, 
+\item une transformation finale composée de la permutation qui échange les moitiés droite et gauche du mot de 64 bits et de la permutation initiale inversée $IP^{-1}$.\\
+\end{itemize}
+\\
+La permutation initiale $IP $ est une simple permutation bit à bit qui opère de la manière suivante : le bit numéro $i$ du premier tableau est transformé en le bit correspondant.\\
+
+
+%%% image
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=15cm]{images/DES1}
+\end{center}
+\end{figure}
+%%% image
+
+\\
+Deux manières de présenter les permutations: 
+\[\begin{array}{cccccccc}
+1  & 2  & 3 & 4 & 5 & 6 & 7 & 8  \\
+3 & 2 & 5 & 7 & 6 & 8 & 1 & 4 
+\end{array}  \qquad \textrm{ ou }\qquad (1,3,5,6,8,4,7)(2) \]
+
+
+%%% image
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=9cm]{images/DES2}
+\caption{D.E.S. : Data Encryption System}
+\end{center}
+\end{figure}
+%%% image
+\newpage
+\subsection{Fonction d'étage $f$}
+La fonction d'étage $f$ prend 32 bits en entrée et retourne 32 bits. Elle est composée :
+\begin{itemize}
+\item d'une fonction d'expansion affine $E$ qui transforme un bloc de 32 bits en bloc de 48 bits
+\item d'un $XOR$ avec la sous-clé $K_{i}$ (longue de 48 bits) de l'étage $i$
+\item d'une fonction $S$ constituée de 8 $S$-boîtes, chacune transforme un mot de 6 bits en mot de 4 bits 
+\item d'une permutation $P$ finale.\\
+\end{itemize}
+\\
+On a donc $L_{i+1} = L_{i} \oplus f(R_{i}) = L_{i} \oplus P\Big(S\big(E(R_{i}) \oplus K_{i}\big)\Big).$\\
+
+La fonction $f$:
+%%% image
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=15cm]{images/DES3}
+\end{center}
+\end{figure}
+%%% image
+%%% image
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=9cm]{images/DES4} \includegraphics[width=6cm]{images/DES5} 
+\end{center}
+\end{figure}
+%%% image
+
+Les $S$-boîtes:\\
+\\
+Il y a huit $S$-boîtes différentes. On les représente par des tableaux à 4 lignes et 16 colonnes. Les premiers et derniers bits de l'entrée déterminent une ligne du tableau, les autres bits déterminent une colonne. La valeur numérique trouvée à cet endroit indique la valeur des quatres bits de sortie.
+
+%%% image
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=18cm]{images/DES6}
+\end{center}
+\end{figure}
+%%% image
+
+\newpage
+\subsection{Génération des sous-clés}
+La clé maître $K$ de 56 bits est utilisée pour créer 16 sous-clés de tour $K_{i}$ de taille 48. \\
+\\
+Les étapes sont les suivantes :
+\begin{itemize}
+\item On applique une permutation $PC1$ à $K$.
+\item A  chaque itération, chaque moitié de la chaîne de 56 bits subit une  permutation circulaire à gauche, d'un cran aux étapes 1, 2, 9 et 16, de 2 crans aux autres.
+\item La clé de tour $K_{i}$ de 48 bits est extraite par la règle d'extraction $PC2$.
+\end{itemize}
+
+%%% image
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=15cm]{images/DES7}
+\end{center}
+\end{figure}
+%%% image
+%%% image
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=13cm]{images/DES8}
+\end{center}
+\end{figure}
+%%% image
+
+
+%================================================%
+%%%%%%%%%%%%...  Section 3  ...%%%%%%%%%%%%%
+%================================================%
+\section{Exemple de chiffrement par bloc: l'AES}
+Advanced Encryption Standard:\\
+L'AES est un algorithme itératif de chiffrement par bloc qui chiffre des blocs de longueur $B=128$ bits (dans la version initiale de Rijndael trois longueurs étaient proposées : 128, 192 ou 256 bits) sous des clés de taille $k=$128, 192 ou 256 bits. Il est composé d'une addition de clé initial (avec la sous-clé $K0$), d'un nombre variable d'étages : 10, 12 ou 14, fonction de la longueur de la clé et de celle des blocs à chiffrer :
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+Nb tours & $B=128$ & $B=192$ & $B=256$\\\hline
+$k=128$ & 10 & 12 & 14\\\hline
+$k=192$ & 12 & 12 & 14\\\hline
+$k=256$ & 14 & 14 & 14\\\hline
+\end{tabular}
+\end{center}
+
+
+Notons que la norme FIPS-197 n'autorise que le cas d'un bloc de 128 bits.Il utilise une structure parallèle mettant en \oe uvre quatre transformations où les blocs à chiffrer sont représentés par des matrices d'octets :\begin{itemize}
+\item  SubBytes : substitution non linéaire faisant appel à une boîte S pour garantir de bonnes propriétés de confusion.\item ShiftRows : application linéaire qui décale les lignes de la matrice.\item MixColumns : application linéaire (multiplication matricielle dans le corps GF (256), fondée sur lescodes MDS) garantissant une bonne diffusion.\item AddRoundKey : addition de clé classique (xor entre le bloc courant et la sous-clé de l'étage.
+\end{itemize}Notons que le dernier étage ne comporte pas la transformation MixColumns. On peut donc représenter la fonction de chiffrement par le schéma de la figure C.1.\\
+\\La fonction de déchiffrement de l'AES se déduit très facilement de la fonction de chiffrement. Il suffit, avec la même structure générale, d'utiliser les fonctions inverses des précédentes et d'inverser leur position dans le tour.\\Dans la suite, nous nous représenterons un bloc de 128 bits à chiffrer par la matrice $4 \times 4$ d'octets suivante :
+\begin{center}
+A = \begin{tabular}{|c|c|c|c|}
+\hline
+$a_{0,0}$ &$a_{0,1}$&$a_{0,2}$&$a_{0,3}$\\\hline
+$a_{1,0}$ &$a_{1,1}$&$a_{1,2}$&$a_{1,3}$\\\hline
+$a_{2,0}$ &$a_{2,1}$&$a_{2,2}$&$a_{2,3}$\\\hline
+$a_{3,0}$ &$a_{3,1}$&$a_{3,2}$&$a_{3,3}$\\\hline
+\end{tabular}
+\end{center}
+
+\subsection{La Fonction d'étage}Nous allons à présent décrire la fonction d'étage de l'AES composée de 4 transformations : SubBytes, ShiftRows, MixColumns et AddRoundKey.
+%%% image
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=9cm]{images/AES1}
+\caption{C.1 : Schéma général de l'AES}
+\end{center}
+\end{figure}
+%%% image
+
+\subsection{SubBytes}
+ L'opération SubBytes fait intervenir une boîte $S$, permutation non linéaire de $GF(256) \simeqGF (2)[x]/(x^8 + x^4 + x^3 + x + 1)$ dans lui-même, de la fa\c con suivante :
+ \begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$b_{0,0}$ &$b_{0,1}$&$b_{0,2}$&$b_{0,3}$\\\hline
+$b_{1,0}$ &$b_{1,1}$&$b_{1,2}$&$b_{1,3}$\\\hline
+$b_{2,0}$ &$b_{2,1}$&$b_{2,2}$&$b_{2,3}$\\\hline
+$b_{3,0}$ &$b_{3,1}$&$b_{3,2}$&$b_{3,3}$\\\hline
+\end{tabular} \qquad=\qquad \begin{tabular}{|c|c|c|c|}
+\hline
+$S(a_{0,0})$ &$S(a_{0,1})$&$S(a_{0,2})$&$S(a_{0,3})$\\\hline
+$S(a_{1,0})$ &$S(a_{1,1})$&$S(a_{1,2})$&$S(a_{1,3})$\\\hline
+$S(a_{2,0})$ &$S(a_{2,1})$&$S(a_{2,2})$&$S(a_{2,3})$\\\hline
+$S(a_{3,0})$ &$S(a_{3,1})$&$S(a_{3,2})$&$S(a_{3,3})$\\\hline
+\end{tabular}
+\end{center}
+
+Si on écrit un octet d'entrée $a_{i,j} = (xy)_h$ comme la concaténation de $x$ et $y$ deux mots de 4 bits, la sortie correspondante $b_{i,j}$ sera l'élément de la ligne $x$ et de la colonne $y$ de la table donnée à la figure C.2 représentant $S$.\\
+
+%%% image
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=15cm]{images/AES3}
+\caption{C.2 : La boîte $S$ de l'AES}
+\end{center}
+\end{figure}
+%%% image
+Par exemple, si l'entrée est $(53)_h$, la sortie correspondante est, toujours en hexadécimal, $(ed)_h$.La boîte $S$ utilisée dans la transformation SubBytes est la composée de deux transformations :\begin{itemize}
+\item L'inversion(avec $0-1 =0$)dans le corps $GF(256)$ représenté sous la forme $GF(256)\simeq GF(2)[x]/(x^8 + x^4 + x^3 + x + 1)$. Cette opération permet de garantir une bonne confusion la plus forte non linéarité possible, c'est à dire de rendre minimaux les coefficients utilisés en cryptanalyse différentielle et en cryptanalyse linéaire. Ici, on a $DP_S = 2^{-6}$ et $LP_{S} = 2^{-6}$.\item Une transformation affine de $GF(2)^{8}$ dans $GF(2)^{8}$  de la forme $y = A \cdot x + B$ où $A$ est une matrice $8 \times 8$ à coefficients dans $GF (2)$ et où $B$ est un vecteur colonne de taille 8 également à coefficients dans $GF(2)$. Les octets d'entrée et de sortie sont représentés sous forme d'un vecteur colonne de taille 8 à coefficients dans $GF(2)$ :
+ \end{itemize}
+ 
+ %%% image
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=9cm]{images/AES2}
+\end{center}
+\end{figure}
+%%% image
+ 
+ L'utilisation d'une transformation affine est destinée à cacher les propriétés algébriques remarquables propres à l'inversion. Cette dernière a été également choisie pour éviter la présence de points fixes (i.e. tels que S(x) = x)
+ 
+ \subsection{ShiftRows}
+ L'opération ShiftRows consiste à faire subir une permutation circulaire vers la gauche aux lignes de la matrice à chiffrer :
+ %%% image
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=12cm]{images/AES4}
+\end{center}
+\end{figure}
+%%% image
+
+ \subsection{MixColumns}
+  MixColumns peut être vu comme une multiplication matricielle portant sur chaque colonne de la matrice représentant le bloc d'entrée :
+ %%% image
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=12cm]{images/AES5}
+\end{center}
+\end{figure}
+%%% image
+Pour le calcul, on représente le corps $GF (256)$ par $GF (2)[x]/(x^8 + x^4 + x^3 + x + 1)$ et chaque octet par un polynôme de degré au plus 7. La multiplication est donc définie comme une multiplication de polynômes binaires modulo $x^8 + x^4 + x^3 + x + 1$. Par exemple, la multiplication par '02' correspond à la multiplication par $x$, les chiffres entre côtes étant exprimés en hexadécimal. On note $\bullet$ cette multiplication.
+
+\subsection{AddRoundKey} 
+L'addition de clé est un simple xor bit à bit sur tous les octets de la matrice :
+ \begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$b_{0,0}$ &$b_{0,1}$&$b_{0,2}$&$b_{0,3}$\\\hline
+$b_{1,0}$ &$b_{1,1}$&$b_{1,2}$&$b_{1,3}$\\\hline
+$b_{2,0}$ &$b_{2,1}$&$b_{2,2}$&$b_{2,3}$\\\hline
+$b_{3,0}$ &$b_{3,1}$&$b_{3,2}$&$b_{3,3}$\\\hline
+\end{tabular} \qquad=\qquad \begin{tabular}{|c|c|c|c|}
+\hline
+$a_{0,0}$ &$a_{0,1}$&$a_{0,2}$&$a_{0,3}$\\\hline
+$a_{1,0}$ &$a_{1,1}$&$a_{1,2}$&$a_{1,3}$\\\hline
+$a_{2,0}$ &$a_{2,1}$&$a_{2,2}$&$a_{2,3}$\\\hline
+$a_{3,0}$ &$a_{3,1}$&$a_{3,2}$&$a_{3,3}$\\\hline
+\end{tabular}\qquad\oplus\qquad \begin{tabular}{|c|c|c|c|}
+\hline
+$k_{0,0}$ &$k_{0,1}$&$k_{0,2}$&$k_{0,3}$\\\hline
+$k_{1,0}$ &$k_{1,1}$&$k_{1,2}$&$k_{1,3}$\\\hline
+$k_{2,0}$ &$k_{2,1}$&$k_{2,2}$&$k_{2,3}$\\\hline
+$k_{3,0}$ &$k_{3,1}$&$k_{3,2}$&$k_{3,3}$\\\hline
+\end{tabular}
+\end{center}
+
+\subsection{L'Expansion de Clé} 
+On note :\begin{itemize}
+\item  $Nr$ le nombre de tours.\item $Nb$ le nombre de colonnes des blocs à chiffrer dans la représentation matricielle, c'est à dire lalongueur des blocs divisée par 32. Ici, $Nb = 4$.\item $Nk$ le nombre de colonnes de la clé de chiffrement (=$ \frac{longueur de clé}{32}$).\\La clé étendue est représentée par un tableau de mots de 4 octets qui sont notés $W [0]$ à $W [Nb\times (Nr+1)-1]$. On note $CC$ la clé de chiffrement, représentée de la même manière. On peut alors représenter l'expansion de clé par la procédure récursive suivante :\item Les $Nk$ premières valeurs de la clé étendue (c'est à dire les $Nk$ premiers mots de 4 octets) re\c coivent les $Nk$ premières valeurs de la clé de chiffrement.\item Pour les valeurs de $j$ multiples de $Nk$, on applique la transformation suivante : $W[j] \leftarrow W[j-Nk]\oplus SubByte(W [j - 1]^{\ll 1}) \oplus Rcon[\frac{ j}{Nk} ]$ où SubByte est la boîte $S$ de Rijndael appliquée à chacun des quatre octets,  $^{\ll1}$ désigne la rotation circulaire d'un octet vers la gaucheet Rcon une table de constantes.\item Pour les valeurs $i$ telles que $i\mod Nk=0$ et $i\mod Nk=4$ pour $Nk=8$,on utilise la relation:$W[i + j] \leftarrow W[i + j - Nk] \oplus W[i + j - 1]$.\item Si dans le cas $Nk=8$ on a $i \mod Nk=4$,alors on a $W[i]\leftarrow W[i-Nk]\oplus SubByte(W[i-1])$
+\end{itemize}
+%%% image
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=13cm]{images/AES6}
+\end{center}
+\end{figure}
+%%% image
+On peut résumer l'expansion de clé par le schéma suivant :
+%%% image
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=15cm]{images/AES7}
+\end{center}
+\end{figure}
+%%% image
+\subsection{Sélection des Sous-Clés} 
+La sous-clé $i$, de taille $Nb$ est simplement donnée par les mots $W [Nb \times i]$ à $W [Nb \times (i + 1) - 1]$. On obtient par exemple le schéma suivant :
+%%% image
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=15cm]{images/AES8}
+\end{center}
+\end{figure}
+%%% image
+
+%================================================%
+%%%%%%%%%%%%...  Section 4  ...%%%%%%%%%%%%%
+%================================================%
+\section{Exemple de chiffrement à flot: RC4}
+\textit{RC4 est un algorithme de chiffrement à flot con\c cu en 1987 par Rivest et dédié aux applications logicielles. Il est largement déployé notamment dans le protocole SSL/TLS et la norme WEP pour les réseaux sans fil, IEEE 802.11. RC4 présente certaines faiblesses dues à son initialisation, qui est relativement faible, et qui ne prévoit pas de valeur initiale pour la re-synchronisation. Employé par exemple avec le protocole de re-synchronisation choisi dans la norme IEEE 802.11, RC4 s'avère extrêmement faible.}\\
+\\
+RC4 est un algorithme de chiffrement à flot destiné aux applications logicielles. Il a été con\c cu par R. Rivest en 1987 pour les laboratoires RSA. Malgré un certain nombre de faiblesses, il est encore très utilisé aujourd'hui, notamment du fait de sa vitesse élevée (7 cycles par octet sur un Pentium III par exemple). Il est employé par exemple dans SSL/TLS, protocole permettant d'assurer la confidentialité des transactions Web, dans la norme de chiffrement WEP (Wired Equivalent Privacy) pour les réseaux sans fil, IEEE 802.11b. . .\\
+\\
+
+\textbf{Paramètres}
+\begin{itemize}
+\item Longueur de clé : variable, entre 40 et 1024 bits.
+\item Pas de valeur initiale.
+\end{itemize}
+L'état interne de RC4 est formé d'un tableau de $2^{n}$ éléments de $n$ bits. A chaque instant, ce tableau correspond à une permutation des mots de $n$ bits. Généralement, on prendra $n = 8$, qui correspond à un tableau de 256 octets.\\
+\\
+
+\textbf{Description}\\
+RC4 est composé d'une phase d'initialisation, qui consiste à engendrer une permutation des mots de $n$ bits à partir de la clef secrète.\\
+Puis, à chaque instant, on modifie le tableau initial en permutant deux de ses éléments, et on produit un mot de $n$ bits de suite chiffrante, qui correspond à un élément du tableau.
+
+
+%%% image
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=17cm]{images/RC4}
+\end{center}
+\end{figure}
+%%% image
+\\
+Toutes les additions effectuées dans RC4 sont bien sûr des additions modulo $2^{n}$.\\
+\\
+\textbf{Automate:}
+\begin{description}
+\item[1^{ère} phase : ] initialisation
+\item[2^{ème} phase : ] introduction de la suite chiffrante
+\end{description}
+
+\begin{align*}
+ \overbrace{A(t)}^{\textcolor{gray}{256 \textrm{ octets }}}& \rightarrow A(t+1) \rightarrow A(t+2) \rightarrow \dots \rightarrow \\
+                  \textcolor{blue}{\varphi}  \s\downarrow& \textrm{\textcolor{blue}{ \s fonction d'extraction}} \\
+                      \underbrace{ \varphi\big( A(t) \big)}_{\textcolor{gray}{1 \textrm{ octet }}}& \qquad \varphi\big( A(t+1) \big)\\
+\end{align*}
+
+
+\textbf{Exemple sur  2 bits : }  $\{ a,b,c,d \} = \{ 0,1,2,3 \}$  \\
+\begin{align*}
+\begin{tabular}{|c|c|c|c|}
+\hline
+a & b & c & d\\
+\hline 
+\end{tabular} =\, &\begin{tabular}{|c|c|c|c|}
+\hline
+3 & 1 & 0 & 2 \\
+\hline 
+\end{tabular} \s\s \textcolor{gray}{s} \\
+& \begin{tabular}{|c|c|c|c|}
+\hline
+\textcolor{gray}{0} & \textcolor{gray}{1} & \textcolor{gray}{2} & \textcolor{gray}{3} \\
+\hline 
+\end{tabular}
+\end{align*}
+
+\boldsymbol{i=0 \vg j=0 :}\\
+i \leftarrow i+1 \qquad $\textcolor{violet}{// $i=1$}$ \\
+j \leftarrow j + S[i] = 0 + S[1] =1 \\
+\textrm{échange de $S[i]$  et } S[j] \qquad $\textcolor{violet}{// $i=j$: pas de changement}$\\
+0 \leftarrow S\big[ S[i]+S[j] \big] = S[1+1] = S[2]   \qquad \textcolor{magenta}{\rightarrow 00}\\
+\\
+i \leftarrow i+1 = 2 \\
+j \leftarrow j + S[i] = 1 + S[2] =1+0=1 \\
+\textrm{échange de $S[i]$  et } S[j] \qquad \begin{tabular}{|c|c|c|c|}
+\hline
+3 & 0 & 1 & 2 \\
+\hline 
+\end{tabular}\\
+S\big[ S[i]+S[j] \big] = S[0+1] = S[1]=0   \qquad \textcolor{magenta}{\rightarrow 00}\\
+\\
+i \leftarrow 3 \\
+j \leftarrow j + S[i] = 1 + 2 =3 \\
+\textrm{échange de $S[i]$  et } S[j] \qquad $\textcolor{violet}{// $i=j$: pas de changement}$\\
+0 \leftarrow S\big[ S[i]+S[j] \big] = S\big[ 2 + 2 \mod 4 \big]= S[0]=3   \qquad \textcolor{magenta}{\rightarrow 11}\\
+
+$\Rightarrow 00\, 00\, 11 $\\
+
+90\% des attaques sur les chiffrements à flot se font sur les phases d'initialisation.
+
+%================================================%
+%%%%%%%%%%%%...  Section 5  ...%%%%%%%%%%%%%
+%================================================%
+\section{Exemple de fonction de hachage}
+La principale application de la fonction de hachage est la signature, on s'en sert aussi pour les générations aléatoires.\\
+\\
+\textsc{Algorithme SHA-1}
+%%% image
+\begin{figure}[h]
+\begin{center}
+\includegraphics[width=18cm]{images/SHA1}
+\end{center}
+\end{figure}
+%%% image
+
+
+

@@ -1,0 +1,163 @@
+\documentclass{article}
+
+\usepackage{amsmath,amssymb}
+\usepackage[french]{babel}
+\usepackage{hyperref}
+\def\email#1{\mbox{\href{mailto:#1}{\tt #1}}}
+\def\url#1{\mbox{\href{#1}{\tt #1}}}
+
+\usepackage{url,bibunits}
+\usepackage{psfig,frbib}
+\usepackage{color,graphicx}
+
+
+\newenvironment{resume}{\begin{trivlist}\item[]{\bf L'essentiel. }\em }%
+{\samepage \hfill$\diamond$\end{trivlist}}
+
+%%%%%%%%%%%%%%%%%%%
+
+\setlength{\topmargin}{-1cm}
+\setlength{\textheight}{22cm}
+\setlength{\evensidemargin}{0mm}  
+\setlength{\oddsidemargin}{0cm}
+\setlength{\textwidth}{16cm}  
+
+%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\A}{{\cal A}}
+\newcommand{\C}{{\cal C}}
+\newcommand{\B}{{\cal B}}
+\newcommand{\Rc}{{\cal R}}
+\newcommand{\M}{{\cal M}}
+\newcommand{\Fc}{{\cal F}}
+\renewcommand{\P}{{\cal P}}
+\renewcommand{\H}{{\mathcal{H}}} 
+\renewcommand{\L}{{\mathcal{L}}} 
+
+%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\F}{{\mathbb{F}}}
+\newcommand{\N}{{\mathbb{N}}}
+\newcommand{\R}{{\mathbb{R}}}
+\newcommand{\Z}{{\mathbb{Z}}}
+\newcommand{\Q}{{\mathbb{Q}}}
+
+%%%%%%%%%%%%%%%%%%%
+
+\newtheorem{theo}{Th\' eor\`eme}
+\newtheorem{defi}{D\' efinition} 
+\newtheorem{cor}{Corollaire} 
+\newtheorem{lem}{Lemme} 
+\newtheorem{prop}{Proposition}
+\newtheorem{rem}{Remarque}
+\newtheorem{nota}{Notation}
+\newtheorem{ex}{Exemple}
+\newenvironment{proof}{\begin{trivlist}\item[]{\bf D\'emonstration~:\ 
+}}{\samepage\hfill$\Box$\end{trivlist}}
+\newenvironment{propri}{\begin{trivlist}\item[]{\bf Propri\'et\'es~:\ 
+}}{\samepage\hfill$\Box$\end{trivlist}}
+
+%%%%%%%%%%%%%%%%%%%
+
+\everymath{\displaystyle}
+
+%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%
+
+	      
+\begin{document}
+
+
+\section*{Un exemple de chiffrement \`a flot: RC4}
+
+
+
+\emph{RC4 est un algorithme de chiffrement \`a flot con\c{c}u
+  en 1987 par Rivest et d\'edi\'e aux applications
+logicielles. Il est largement d\'eploy\'e notamment dans le protocole
+SSL/TLS et la norme WEP pour les r\'eseaux sans fil, IEEE 802.11. 
+RC4 pr\'esente certaines faiblesses dues \`a son
+initialisation, qui est relativement faible, et qui ne pr\'evoit pas de
+valeur initiale pour la re-synchronisation. Employ\'e par exemple avec le
+protocole de re-synchronisation choisi dans la norme IEEE 802.11, RC4
+s'av\`ere extr\^emement faible.
+}
+
+RC4 est un algorithme de chiffrement \`a flot destin\'e aux applications
+logicielles. Il a \'et\'e con\c{c}u par R.~Rivest en 1987 pour les
+laboratoires RSA. Malgr\'e un certain nombre de
+faiblesses, il est encore tr\`es utilis\'e
+aujourd'hui, notamment du fait de sa vitesse \'elev\'ee (7 cycles par octet
+sur un Pentium~III par exemple). Il est employ\'e par exemple dans
+SSL/TLS, protocole permettant d'assurer la confidentialit\'e des
+transactions Web, dans la norme de chiffrement WEP (Wired Equivalent
+Privacy) pour les r\'eseaux
+sans fil, IEEE 802.11b\ldots
+
+\paragraph{Param\`etres.}
+\begin{itemize}
+\item Longueur de clef~: variable, entre 40 et 1024~bits.
+\item Pas de valeur initiale.
+\end{itemize}
+L'\'etat interne de RC4 est form\'e d'un tableau de \(2^n\) \'el\'ements de
+\(n\)~bits. A chaque instant, ce tableau correspond \`a une permutation
+des mots de \(n\)~bits. G\'en\'eralement, on prendra \(n=8\), qui
+correspond \`a un tableau de \(256\)~octets.
+
+\paragraph{Description.}
+RC4 est compos\'e d'une phase d'initialisation, qui consiste \`a engendrer
+une permutation des mots de \(n\)~bits \`a partir de la clef secr\`ete.
+
+Puis, \`a chaque instant, on modifie le tableau initial en permutant
+deux de ses \'el\'ements, et on produit un mot de \(n\)~bits de suite
+chiffrante, qui correspond \`a un \'el\'ement du tableau.
+
+ 
+\begin{table}[h]
+\begin{center}
+\fbox{
+\begin{minipage}{14cm}
+%\ \\
+\begin{description}
+\item[{\bf Clef secr\`ete.}] \(K\), compos\'e de \(k\)~mots de \(n\)~bits,
+  \(K[0], \ldots, K[k-1]\).
+\item[{\bf Initialisation.}] \ \\
+\begin{itemize}
+\item Pour  \(i\) de \(0\) \`a \(2^n-1\), \(S[i] \leftarrow i\).
+\item \(j \leftarrow 0\)
+\item Pour \(i\) de \(0\) \`a \(2^n-1\) faire
+\begin{itemize}
+\item \(j \leftarrow j + S[j] + K[i \bmod{k}]\)
+\item \'echanger \(S[i]\) et \(S[j]\)
+\end{itemize}
+\end{itemize}
+
+\item[{\bf G\'en\'eration de la suite chiffrante.}] \ \\
+\begin{itemize}
+\item \(i \leftarrow 0, j \leftarrow 0\)
+\item R\'ep\'eter
+\begin{itemize}
+\item \(i \leftarrow i+1\)
+\item \(j \leftarrow j+S[i]\)
+\item \'echanger \(S[i]\) et \(S[j]\).
+\item Retourner \(S[S[i] + S[j]]\)
+\end{itemize}
+\end{itemize}
+\end{description}
+\end{minipage}
+}
+\caption{RC4}
+\end{center}
+\end{table} 
+Toutes les additions effectu\'ees dans RC4 sont bien s\^ur des additions
+modulo~\(2^n\). 
+
+
+\end{document}
+
+
+%%%%%%%%%%%%%%%%%%%
+
+

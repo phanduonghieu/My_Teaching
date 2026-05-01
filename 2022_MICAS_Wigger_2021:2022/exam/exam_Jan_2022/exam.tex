@@ -1,0 +1,243 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Diese Datei kann mit include in eine andere geladen werden, in welcher
+%% der Befehl \let\maybe=\relax steht.
+%%
+%% conditionals inserted by HP.Schmid, 20.9.95
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\let\maybe=\relax
+
+\documentclass[a4paper,11pt]{article}
+\usepackage{adit1_main}
+
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\renewcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+
+\def\Sig{{\mathsf{Sign}}}
+
+\def\Gen{{\mathsf{Gen}}}
+\def\rsa{{\mathsf{rsa}}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+\def\G{\cal G}
+\def\E{\cal E}
+\def\D{\cal D}
+
+\makeatletter
+\topmargin 6pt
+\advance \topmargin by -\headheight
+\advance \topmargin by -\headsep
+\textheight 23cm
+\textwidth 15.5cm
+\oddsidemargin .21cm
+\evensidemargin .21cm
+\marginparwidth 83pt
+\marginparsep 10pt
+\footskip 30pt
+\marginparwidth 0.5in
+
+\def\squareforqed{\hbox{\rlap{$\sqcap$}$\sqcup$}}
+\def\qed{\ifmmode\squareforqed\else{\unskip\nobreak\hfil
+\penalty50\hskip1em\null\nobreak\hfil\squareforqed
+\parfillskip=0pt\finalhyphendemerits=0\endgraf}\fi}
+
+\reversemarginpar
+
+\newcommand{\article}[4][0]%
+{\bigskip
+{\samepage
+{\noindent\marginpar{\hfill%
+{\Large$\ifcase#1
+\or\star
+\or{\star\star}
+\or{\star\!\star\!\star}
+\or{\star\!\star\!\star\star}\fi$}}
+{\large\hspace*{-.7ex}\bf\emph{#2}}\par\smallskip\nopagebreak 
+\noindent {\em #3}}}\par\bigskip\nopagebreak
+\addcontentsline{loa}{subsection}{
+\hspace*{-5em}\hbox to 5em{\hfill
+{$\ifcase#1
+\or\star
+\or{\star\star}
+\or{\star\!\star\!\star}
+\or{\star\!\star\!\star\star}\fi$}\hspace*{1em}}{#2}}
+\textsf{\textbf{Resume~:} #4}\par\medskip\nopagebreak}
+\def\endarticle{\par\nopagebreak\centerline{\rule{5cm}{.1pt}}\par}
+
+\def\theme#1{
+\newpage
+\subsection{#1}
+\addcontentsline{loa}{section}{#1}}
+
+\newcommand\listofarticles{
+\@starttoc{loa}}
+%% Utilisation :
+%% -----------
+%% \begin{article}[note]{Titre}{Auteurs}{R�sum�}
+%% Barratin
+%% \end{article}
+\makeatother
+
+
+
+\newcommand{\Enc}{\mathsf{Enc}}
+\newcommand{\Dec}{\mathsf{Dec}}
+
+
+\newcommand {\ZZ} {\mathbb{Z}}
+\newcommand {\FF} {\mathbb{F}}
+\newcommand {\NN} {\mathbb{N}}
+\renewcommand {\RR} {\mathbb{R}}
+
+\def \SD {\mathsf{SD}}
+\def \hinf {H_{\infty}}
+
+\def \poly {\mathsf{poly}}
+\def \negl {\mathsf{negl}}
+
+\def \GroupGen {\mathsf{GroupGen}}
+\def \G {\mathbb{G}}
+
+
+
+\newcommand{\titeltext}{Written Exam, 10  January 2022}
+
+\begin{document}
+
+  \kopf
+
+\normalsize{
+{\large %Lire les instructions suivantes avant de commencer!
+%Read the following instructions before starting to solve the exam!
+%\\}
+\textbf{Instructions:}
+%Vous disposez de 1h30 pour r\'esoudre l'examen.
+You have \textbf{1h30} to solve the exam.
+
+Try to look at all the questions in all the four problems. You might find some of them easier than others. Moreover, sometimes you might be able to answer for example question 3.) even if you could not answer the previous question 2.).   
+Notice also that at any given time in the exam you can use all the statements that you were asked to prove in previous parts of the exam, even if you were not able to prove them. \\
+\textbf{Make sure you justify your answers! Your answers are graded  according to your justifications.} 
+
+  \bigskip
+
+  \renewcommand{\problemname}{Problem 1 (4 points)}
+  \renewcommand{\problemtitel}{Secure PRFs and Secure PRPs}
+
+\problemkopf
+Let $F\colon \{0,1\} \times \{0,1\} \to \{0,1\}^n$ be  a secure PRF. 
+\begin{enumerate}
+\item  %$F_{1}\colon \{0,1\}\times \{0,1\}^{2n} \to \{0,1\}^n$ so that for  $k,x,y\in\{0,1\}^n$:
+%\begin{equation*}
+Is $F_1(k,x,y)=F(k,x) \oplus F(k,y)$ a secure PRF? Provide a justification for your answer. 
+%\end{equation}
+\item %$F_{2}\colon \{0,1\}\times \{0,1\} \to \{0,1\}^n$ so that for  $k,x\in\{0,1\}^n$:
+%\begin{equation*}
+Is $F_2(k,x)=F(k,x)\oplus x$ a secure
+ PRF? Provide a justification for your answer. 
+%\end{equation}
+\end{enumerate}
+Let further $\pi\colon \{0,1\}^n\to \{0,1\}^n$ be a fixed  permutation so that everyone can compute $\pi(x)$ and $\pi^{-1}(x)$ for any $x\in\{0,1\}^n$.  
+\begin{enumerate}
+\item[3.]  Is  $F_3(k, x) =  \pi(x) \oplus k$ a secure PRP? Provide a justification for your answer. 
+\item[4.] Is $F_4(k, x) = \pi(x \oplus k)$ a secure PRP? Provide a justification for your answer. 
+\end{enumerate}
+  \bigskip
+
+  \renewcommand{\problemname}{Problem 2 (4 points)}
+  \renewcommand{\problemtitel}{CBC and Counter Modes}
+
+\problemkopf
+
+\begin{enumerate} 
+\item Briefly describe two differences between CBC mode encryption and counter mode encryption.
+%\item  Why use a random IV in CBC mode encryption? What goes wrong if one uses a fixed IV?
+\item  Show that the CBC MAC cannot provide ciphertext integrity without the final encryption step. 
+\item  Suppose that when implementing encrypt-then-MAC using CBC mode encryption, the implementor forgot to include the IV in the MAC calculation on the ciphertext. Briefly explain why the resulting system does not provide ciphertext integrity.
+\end{enumerate}
+
+  \bigskip
+
+  \renewcommand{\problemname}{Problem 3  (5 points)}
+  \renewcommand{\problemtitel}{Digital Signatures}
+
+\problemkopf
+
+
+Given the RSA key generation which produces a pair of a public key $(N,e)$ and a secret key $(p,q,d)$. Recall that, the RSA signature on a message $M \in (\mathbb{Z}/N\mathbb{Z})$ is $\sigma=M^d \bmod N$. 
+\begin{enumerate}
+\item Given $\ell$ signatures $\sigma_1,\dots, \sigma_\ell$ under the same key. By using the multiplicative of RSA function, propose a method to verify simultaneously if the set of the $\ell$ signatures is valid with $2(\ell-1)$ multiplication and just one exponentiation. 
+\item Given $\ell$  valid signatures $ (m_1,\sigma_1),\dots,(m_\ell,\sigma_\ell)$. Given $\alpha_1,\dots, \alpha_\ell \in   (\mathbb{Z}/N\mathbb{Z})$ such that $ \Sigma_{i=1}^\ell \alpha_i = 1 \bmod N $, determine if the previous method will validate the set $ (m_1, \alpha_1\sigma_1),\dots,$ $(m_\ell \alpha_\ell,\sigma_\ell)$. Discuss if the proposed method is a secure aggregate signature.
+\end{enumerate}
+
+
+\bigskip 
+\bigskip
+  \renewcommand{\problemname}{Problem 4  (5 points)}
+  \renewcommand{\problemtitel}{Public-key Encryption} 
+
+\problemkopf
+
+
+Consider a variant of the Cramer-Shoup scheme:
+\begin {description}
+\item [Parameters:] Suppose we have a cyclic group $ G $ of order $ q $ - a large prime number and a  collision-resistant hash function $ H $.%(it is difficult for any adversary to return two pre-images $ x \ neq y $ such that $ H (x) = H (y) $).
+\item [Key generator:] $ g_1, g_2 $ are randomly chosen in $ G $. Then, $ x_1, x_2, y_1, y_2 $ are also randomly chosen in  $\mZ_q$. Then the elements of the group  $ G $ 
+$$ c = g_1 ^ {x_1} g_2 ^ {x_2}, d = g_1 ^ {y_1} g_2 ^ {y_2}, h = g_1 ^ {z} $$
+are calculated.
+
+\begin {itemize}
+\item the public key is $ (g_1, g_2, c, d, h, H) $
+\item the secret key is $( x_1, x_2, y_1, y_2, z )$
+\end {itemize}
+\item [Encryption:] To encrypt a message $ m \in G $ , a $ r  \in \mZ_q $ is randomly chosen, then:
+	$$u_1 = g_1^r, u_2 = g_2^r, e = h^rm, \alpha = H(u_1,u_2,e), v_1 = c^r, v_2 = d^{r \alpha} $$
+are calculated. The ciphertext is set to be:
+$$ (u_1, u_2, e, v_1, v_2) $$
+\item [Decryption:] Given a ciphertext $ (u_1, u_2, e, v_1, v_2) $, first calculate $ \alpha = H (u_1, u_2, e) $, then test whether:
+	$$ v_1 = u_1^{x_1}u_2^{x_2}, v_2 = u_1^{\alpha x_1}u_2^{\alpha x_2}$$ 
+	If these conditions are not verified, return `` invalid ciphertext'', otherwise return the message $ m = e / u_1 ^ z $
+\end {description}
+Show that this scheme is not IND-CCA (not semantically secure against chosen-ciphertext attacks).
+\end{document}

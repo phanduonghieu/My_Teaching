@@ -1,0 +1,59 @@
+"-"^80;
+"HEBANT Chloe", " "^50, "07/02/17";
+" "^30, "Exam 2017";
+"";
+"";
+
+//EXERCICE 2
+// on definit les parametres de RSA
+p := RandomPrime(512);
+q := RandomPrime(512);
+N := p*q;
+e := 2^16 + 1;
+phi := (p-1)*(q-1);
+d := InverseMod( e, phi);
+
+// on definit la fonction de hachage
+H := function(x,N)
+	return (x+1)^2 mod(N);
+end function;
+
+// on deifnit la fonction de signature s = H(m)^d mod N
+FDH_RSA := function(m,d,N)
+	return Modexp( H(m, N), d, N);
+end function;
+
+m := Random(N);
+s := FDH_RSA(m,d,N);
+
+// Attaque
+// on veut trouver la signature du message m choisit en s'aidant de l'oracle de signature que l'on a
+
+// Explications : 
+// on a que H(x-1) = x^2 mod N et que H(y-1) = y^2 mod N 
+// donc H(x-1)*H(y-1) = (xy)^2 mod N 
+// 		H(x-1)*H(y-1) = H(xy-1)
+
+// vu autrement : H(x)*H(y) = H((x+1)(y+1)-1) (*)
+
+// on cherche s = H(m)^d mod N 
+// pour un m' quelconque on peut avoir s' = H(m')^d mod N
+// on a l'egalite suivante s*s' = [H(m)H(m')]^d mod N
+// on utilise la propriete (*) qu'on a remarque :
+// s*s' = H((m+1)(m'+1)-1)^d mod N
+
+// on peut demander s" = H((m+1)(m'+1)-1)^d mod N a l'oracle puisque c'est la signature de (m+1)(m'+1)-1
+// on peut calculer l'inverse de s"
+
+// s = s' * s"^-1
+
+m1 := Random(N);
+s1 := FDH_RSA(m1, d, N);
+
+s2 := FDH_RSA((m+1)*(m1+1)-1, d, N);
+s3 := InverseMod(s1,N);
+
+s4 := s2*s3 mod(N);
+
+print s4;
+print s4 eq s;

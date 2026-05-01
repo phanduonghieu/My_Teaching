@@ -1,0 +1,143 @@
+//Let us begin with the ByteSub transform. It is straightfoward to create the 8 by 8 matrix which performs the byte substitution. That matrix is given in the Rijndael specifications.
+
+seq := [
+1,1,1,1,1,0,0,0,
+0,1,1,1,1,1,0,0,
+0,0,1,1,1,1,1,0,
+0,0,0,1,1,1,1,1,
+1,0,0,0,1,1,1,1,
+1,1,0,0,0,1,1,1,
+1,1,1,0,0,0,1,1,
+1,1,1,1,0,0,0,1
+];
+L := Matrix(GF(2),8,8,seq);
+
+t:= [0,1,1,0,0,0,1,1];
+const:=Matrix(GF(2),8,1,t);
+constmax:=
+
+byte := RandomMatrix(GF(2),8,1);
+
+
+// Message 
+
+mes:=RandomMatrix(GF(2),8,16);
+
+
+
+//Mix-column
+
+m<x>:=PolynomialRing(GF(2));
+m:=x^8+x^4+x^3+x+1;
+F256<x>:=ExtensionField<GF(2), x | m>;
+
+
+c<X>:=PolynomialRing(F256);
+
+se:=[GF(2)!1,1,0,0,0,0,0,0];
+SequenceToElement(se,F256); 
+cof3:=SequenceToElement(se,F256);
+se:=[GF(2)!1,0,0,0,0,0,0,0];     
+cof2:=SequenceToElement(se,F256);
+cof1:=SequenceToElement(se,F256);
+se:=[GF(2)!0,1,0,0,0,0,0,0];     
+cof0:=SequenceToElement(se,F256);
+
+c:=cof3*X^3+cof2*X^2+cof1*X+cof0;
+
+
+col1:=Transpose(mes)[1];
+col1:=ElementToSequence(col1);  
+
+z1:=SequenceToElement(col1,F256);
+z2:=SequenceToElement(ElementToSequence(Transpose(mes)[2]),F256);
+z3:=SequenceToElement(ElementToSequence(Transpose(mes)[3]),F256);
+z4:=SequenceToElement(ElementToSequence(Transpose(mes)[4]),F256);
+poly<X>:=z1+z2*X+z3*X^2+z4*X3;
+
+
+
+
+//To create the 128 by 128 bit matrix which acts as ByteSub on all 16 bytes, we can simply do:
+
+linear_diffusion_layer := Matrix(GF(2),128,128,[0: i in [1..128^2]]);
+for j in [1..128 by 8] do
+	InsertBlock(~linear_diffusion_layer, L, j, j);
+end for;
+
+//ShiftRow transformation
+
+M := IdentityMatrix(GF(2), 16);
+SwapRows( ~M, 2, 6 );
+SwapRows( ~M, 3, 11);
+SwapRows( ~M, 4, 16);
+SwapRows( ~M, 6, 10 );
+SwapRows( ~M, 7, 15 );
+SwapRows( ~M, 8, 16 );
+SwapRows( ~M, 14, 10 );
+SwapRows( ~M, 12, 16 );
+
+//Creating the corresponding bit level matrix can be done by expanding this matrix out and inserting the 8 by 8 identity wherever the 1’s are.
+
+i8 := IdentityMatrix(GF(2), 8);
+big_M := Matrix(GF(2),128,128,[0: i in [1..128^2]]);
+for i in [1..16] do
+	for j in [1..16] do
+		if M[i][j] eq 1 then
+			InsertBlock(~big_M, i8, (i-1)*8+1, (j-1)*8+1);
+		end if;
+	end for;
+end for;
+
+// We now form the matrix which corresponds to first doing ByteSub and then ShiftRow:
+
+linear_diffusion_layer := big_M*linear_diffusion_layer;
+
+
+//The final step is the MixColumn transformation (refered to the matrix D in the Murphy/Robshaw paper).
+
+multbyt := Matrix( GF(2), 8, 8, [0: i in [1..64]] );
+for i in [1..7] do
+	multbyt[i][i+1] := 1;
+end for;
+multbyt[8][1] := 1;
+multbyt[7][1] := 1;
+multbyt[5][1] := 1;
+multbyt[4][1] := 1;
+multbytplus1 := multbyt + i8;
+
+//Let us first create a 32 by 32 matrix which represents multiplying one column of the state by c(x) mod x^4 +1.
+
+mix_col := Matrix(GF(2), 32, 32, [0: i in [1..32^2]]);
+InsertBlock(~mix_col, multbyt, 1, 1);
+InsertBlock(~mix_col, multbytplus1, 1, 9);
+InsertBlock(~mix_col, i8, 1, 17);
+InsertBlock(~mix_col, i8, 1, 25);
+InsertBlock(~mix_col, i8, 9, 1);
+InsertBlock(~mix_col, multbyt, 9, 9);
+InsertBlock(~mix_col, multbytplus1, 9, 17);
+InsertBlock(~mix_col, i8, 9, 25);
+InsertBlock(~mix_col, i8, 17, 1);
+InsertBlock(~mix_col, i8, 17, 9);
+InsertBlock(~mix_col, multbyt, 17, 17);
+InsertBlock(~mix_col, multbytplus1, 17, 25);
+InsertBlock(~mix_col, multbytplus1, 25, 1);
+InsertBlock(~mix_col, i8, 25, 9);
+InsertBlock(~mix_col, i8, 25, 17);
+InsertBlock(~mix_col, multbyt, 25, 25);
+
+//By inserting the above 32 by 32 matrix in 4 positions along the diaganol of a 128 by 128 matrix, we obatin the MixColumn matrix which corresponds to applying the finite field polynomial multiplication to all four columns of the state.
+
+big_mix_col := Matrix(GF(2),128,128,[0: i in [1..128^2]]);
+InsertBlock(~big_mix_col, mix_col, 1, 1);
+InsertBlock(~big_mix_col, mix_col, 33, 33);
+InsertBlock(~big_mix_col, mix_col, 65, 65);
+InsertBlock(~big_mix_col, mix_col, 97, 97);
+
+linear_diffusion_layer := big_mix_col*linear_diffusion_layer;
+
+//We can now check that linear diffusion layer is the same matrix that Murphy and Robshaw obtained. Due to space limitations, we do not print it out again here. The computations of the minimal and characteristic polynomial are done below. It is clear that the exponent of the linear diffusion layer matrix is 16 because the minimal polynomial m(x) times x + 1 is equal to x^16 + 1.
+
+m<x> := MinimalPolynomial(linear_diffusion_layer);
+c<x> := CharacteristicPolynomial(linear_diffusion_layer);
+

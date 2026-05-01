@@ -1,0 +1,1244 @@
+<html>
+<head>
+<title>The NetHack 3.0 Spoilers, revision 7.00</title>
+</head>
+<body>
+<img align=right src="pictures/game.gif">
+<h1><a name = "The Game">The Game</a></h1>
+	<ul>
+	<li><a href = "index.html#Contents">Back to the Table of Contents</a>
+	<li><a href = "dungeon.html#The Dungeon">Previous Chapter (The Dungeon)</a>
+	<li><a href = "items.html#The Items">Next Chapter (The Items)</a>
+	<li><a href = "#Damage">Damage</a>
+	<li><a href = "#Fountain Effects">Fountain Effects</a>
+	<li><a href = "#Game Messages">Game Messages</a>
+	<li><a href = "#Hit Probability">Hit Probability</a>
+	<li><a href = "#Kicking">Kicking</a>
+	<li><a href = "#Luck">Luck</a>
+	<li><a href = "#Magic">Magic</a>
+	<li><a href = "#Pets">Pets</a>
+	<li><a href = "#Praying">Praying</a>
+	<li><a href = "#Removing Curses">Removing Curses</a>
+	<li><a href = "#Robbing Shops">Robbing Shops</a>
+	<li><a href = "#Sink Effects">Sink Effects</a>
+	<li><a href = "#Survival">Survival</a>
+	<li><a href = "#Throne Effects">Throne Effects</a>
+	<li><a href = "#Unicorn Horns">Unicorn Horns</a>
+	<li><a href = "#Wishes">Wishes</a>
+	</ul>
+<hr>
+<h2><a name = "Damage">Damage.</a></h2>
+If you would like to figure out how much damage you can do to a given monster
+upon a successful hit, this section will tell you how. Please note that all
+computations will involve ranges, so you will end up with a minimum and
+maximum amount of damage you can do to a monster.
+	<ul>
+	<li>Back to the <a href = "#The Game">The Game</a> Contents
+	<li><a href = "#Fountain Effects">Next Subchapter (Fountain Effects)</a>
+	</ul>
+The following formula can be used to compute damage when attacking a monster
+(see below for an explanation of the various entries):
+<pre>
+  weapon damage value
++ undead/demon bonus
++ weapon enchantment
++ relative damage bonus
++ special bonuses
++ ring bonus
++ strength bonus
+-----------------------
+  total damage done
+</pre>
+<i>Weapon damage value</i>: the weapon damage value will be listed in the
+<a href = "items.html#Weapons">Weapons</a>
+section as a minimum and maximum value. Just look up the weapon that you're
+using and take either the small or large monster value depending upon what
+type of monster you're fighting. If the "weapon" you're using isn't really a
+weapon, but is some other object, look at the
+<a href = "#Non-weapon damages">chart</a> at the end of this
+section for information on the damage values of other objects.
+<p>
+<i>Undead/demon bonus</i>: if the weapon you are fighting with is blessed,
+and the monster you
+are fighting is undead or a demon, you will do an extra one to four points of
+damage.
+<p>
+<i>Weapon enchantment</i>: this is whatever the "plus" on the weapon is. For
+instance, if it's a +3 crysknife, you can add another +3 here.
+<p>
+<i>Relative damage bonus</i>: the relative damage bonus is only figured in
+for artifacts (named weapons). See the section on
+<a href = "items.html#Artifacts">Artifacts</a> to look up the
+relative damage bonus on a named weapon. Also, please note that if "x2" is
+listed for the relative damage bonus, it means to total everything up to the
+relative damage bonus in the above equation and double it. Then you can
+continue adding the other bonuses.
+<p>
+<i>Special bonuses</i>:
+<font size=0>
+<pre>
+--------------------------------------------------------------------------
+|Special bonuses:                                                | Bonus |
+|------------------------------------------------------------------------|
+|weapon is boomerang, is thrown, and breaks                      | +1    |
+|weapon is silver arrow, and is used versus a lycanthrope,       |       |
+|   minor demon (except tengus) or major demon                   | +1-20 |
+|if the weapon drains life (also removes one level from monster) | +1-8  |
+|if the weapon is poisoned (or can kill monster outright)        | +1-6  |
+--------------------------------------------------------------------------
+</pre>
+</font>
+<i>Ring bonus</i>: the ring bonus is only figured in if you are wearing a
+ring of increase damage. If so, take the enchantment on the ring (for
+instance, 2 if you're wearing a +2 ring of increase damage) and add it in
+here.
+<p>
+<i>Strength bonus</i>:
+<pre>
+-----------------------
+| Strength    | Bonus |
+|---------------------|
+| 01-05       |  -1   |
+| 06-15       |   0   |
+| 16-17       |  +1   |
+| 18          |  +2   |
+| 18/01-18/75 |  +3   |
+| 18/76-18/90 |  +4   |
+| 18/91-18/99 |  +5   |
+| 18/**-25    |  +6   |
+-----------------------
+</pre>
+<p>
+<a name = "Non-weapon damages"></a>
+Non-weapon objects use the following for the weapon damage value:
+<pre>
+----------------------------------------------------------
+| Object                                          | Dam  |
+|--------------------------------------------------------|
+| bare hands                                      | 1-2  |
+| boulder                                         | 1-20 |
+| bow (any type when used to bash)                | 1-2  |
+| clove of garlic (undead will flee)              | 1    |
+| egg                                             | 1    |
+| corpse (depends on size)                        | 1-5  |
+| heavy iron ball                                 | 1-25 |
+| mirror (also -2 luck)                           | 1    |
+| potion                                          | 1    |
+----------------------------------------------------------
+</pre>
+<p>
+Finally, all other objects except cameras and cream pies use a weapon damage
+value based upon their weight (cameras and cream pies cannot do damage):
+damage value = weight/10 (minimum of 1, maximum of 6)
+<p>
+<hr>
+
+<h2><a name = "Fountain Effects">Fountain Effects.</a></h2>
+There are basically two things you can do at a fountain. You can either
+quaff of dip something.
+	<ul>
+	<li>Back to the <a href = "#The Game">The Game</a> Contents
+	<li><a href = "#Damage">Previous Subchapter (Damage)</a>
+	<li><a href = "#Game Messages">Next Subchapter (Game Messages)</a>
+	<li><a href = "#Quaffing at the fountain">Quaffing at the fountain</a>
+	<li><a href = "#Dipping an item at a fountain">Dipping an item at a fountain</a>
+	</ul>
+<p>
+<h4><a name = "Quaffing at the fountain">Quaffing at the fountain</a></h4>
+Various effects can occur when you quaff at a fountain, as follows:
+<font size=0>
+<pre>
+-----------------------------------------------------------------------------
+|Chance | Effect                                                            |
+|---------------------------------------------------------------------------|
+| 9/30  | "The cool draught refreshes you."                                 |
+|       | You gain 1-10 nutrition points (i.e. makes you less hungry).      |
+|       |                                                                   |
+| 9/30  | "This tepid water is tasteless."                                  |
+|       | Nothing happens.                                                  |
+|       |                                                                   |
+| 1/30  | "You feel self knowledgeable..."                                  |
+|       | Lists all of your intrinsics for you.                             |
+|       |                                                                   |
+| 1/30  | "The water is foul! You gag and vomit!"                           |
+|       | You lose 11-30 nutrition points (i.e. makes you hungrier).        |
+|       |                                                                   |
+| 1/30  | "The water is contaminated!"                                      |
+|       | If you are poison resistant, you will lose 1-4 hit points.        |
+|       |  Otherwise, you will lose 1-10 hit points and 3-6 points of       |
+|       |  strength.)                                                       |
+|       |                                                                   |
+| 1/30  | "An endless stream of snakes pour forth!"                         |
+|       | "You hear something hissing!" (if blind)                          |
+|       | "The fountain bubbles furiously for a moment, then calms." (if    |
+|       |  water moccasins have been genocided)                             |
+|       | Creates several water moccasins around you.                       |
+|       |                                                                   |
+| 1/30  | "You have unleased a water demon!"                                |
+|       | "You feel the presence of evil." (if blind)                       |
+|       | This creates a water demon.  The water demon will give you a wish |
+|       |  (20 - dungeon level)% of the time.                               |
+|       |                                                                   |
+| 1/30  | "This water's no good!"                                           |
+|       | Each item you have has a percentage chance of being cursed.       |
+|       |                                                                   |
+| 1/30  | "You see an image of someone stalking you.  But it disappears."   |
+|       | You gain the intrinsic of see invisible.                          |
+|       |                                                                   |
+| 1/30  | "You sense the presence of monsters."                             |
+|       | You detect monsters, as the spell or potion of detect monster.    |
+|       |                                                                   |
+| 1/30  | "You spot a gem in the sparkling waters."                         |
+|       | A gem appears where the fountain is.                              |
+|       |                                                                   |
+| 1/30  | "You have attracted a water nymph!"                               |
+|       | "You hear a seductive voice." (if blind)                          |
+|       | "A large bubble rises to the surface and pops." (if nymphs have   |
+|       |  been genocided)                                                  |
+|       | "You hear a loud pop." (if blind and nymphs are genocided)        |
+|       | Creates a water nymph next to you.                                |
+|       |                                                                   |
+| 1/30  | "This water gives you bad breath."                                |
+|       | Monsters around you will flee for one round.                      |
+|       |                                                                   |
+| 1/30  | "Water gushes forth from the overflowing fountain."               |
+|       | Just exactly like it sounds - creates several pools in the room.  |
+|       | Note: this cannot happen in a room with a staircase.)             |
+-----------------------------------------------------------------------------
+</pre>
+</font>
+<p>
+<h4><a name = "Dipping an item at a fountain">Dipping an item at a fountain</a></h4>
+<p>
+If the item is a longsword, your experience level is five or greater, the
+longsword dipped is not an artifact, and Excalibur does not yet exist in your
+dungeon, then you have a one out of six chance of gaining Excalibur. "A
+murky hand from the depths reaches up to bless the sword. As the hand
+retreats, the fountain disappears."
+<p>
+Otherwise the following effects can occur:
+<p>
+<font size=0>
+<pre>
+-----------------------------------------------------------------------------
+|Chance | Effect                                                            |
+|---------------------------------------------------------------------------|
+|16/30  | "The [object name] gets wet."                                     |
+|       | Nothing happens.                                                  |
+|       |                                                                   |
+| 4/30  | "The water glows for a moment."                                   |
+|       | "A feeling of loss comes over you." (if dipped item is not        |
+|       |  cursed)                                                          |
+|       | The dipped item will become uncursed if it is currently cursed.   |
+|       |                                                                   |
+| 1/30  | No message.                                                       |
+|       | The item becomes cursed.                                          |
+|       |                                                                   |
+| 1/30  | A water demon is summoned (same messages and effects as in        |
+|       |  quaffing).                                                       |
+|       |                                                                   |
+| 1/30  | A water nymph is summoned (same messages and effects as in        |
+|       |  quaffing).                                                       |
+|       |                                                                   |
+| 1/30  | Water moccasins are created (same messages and effects as in      |
+|       |  quaffing).                                                       |
+|       |                                                                   |
+| 1/30  | You find a gem (same message and effect as in quaffing)           |
+|       |                                                                   |
+| 1/30  | The fountain overflows (same message and effect as in quaffing).  |
+|       |                                                                   |
+| 1/30  | "A strange tingling runs up your arm."                            |
+|       | Nothing happens.                                                  |
+|       |                                                                   |
+| 1/30  | "You feel a sudden chill."                                        |
+|       | Nothing happens.                                                  |
+|       |                                                                   |
+| 1/30  | "An urge to take a bath overwhelms you." (only if gold > 10...)   |
+|       | You will lose some of your gold in the fountain.                  |
+|       |                                                                   |
+| 1/30  | "Far below, you see coins glistening in the water."               |
+|       | You will find some gold (the lower the dungeon level number, the  |
+|       |  greater the treasure).                                           |
+-----------------------------------------------------------------------------
+</pre>
+</font>
+<p>
+<hr>
+
+<h2><a name = "Game Messages">Game Messages.</a></h2>
+The game might present you with various messages, when you are playing with
+the "sound" option enabled.
+	<ul>
+	<li>Back to the <a href = "#The Game">The Game</a> Contents
+	<li><a href = "#Fountain Effects">Previous Subchapter (Fountain Effects)</a>
+	<li><a href = "#Hit Probability">Next Subchapter (Hit Probability)</a>
+	</ul>
+The following is a list of messages and what they mean:
+<p>
+"The hair on the back of your neck stands up" - graveyard on level<br>
+"You feel a momentary chill." - fire resistance gained<br>
+"You feel a strange mental acuity." - telepathy gained<br>
+"You feel controlled." - teleport control gained<br>
+"You feel feverish." - lycanthropy gained *<br>
+"You feel foolish." - wisdom decreased<br>
+"You feel full of hot air." - cold resistance gained<br>
+"You feel healthy." - poison resistance gained<br>
+"You feel hardy." - poison resistance gained<br>
+"Your health currently feels amplified." shock resistance gained<br>
+"You feel hidden." - invisibility gained<br>
+"You feel in control of yourself." - teleport control gained<br>
+"You feel sensitive." - warning gained<br>
+"You feel strong." - strength increased<br>
+"You feel tough." - constitution increased<br>
+"You feel very firm." - disintegration resistance gained<br>
+"You feel very jumpy." - teleportation gained<br>
+"You feel vulnerable." - constitution decreased<br>
+"You feel wide awake." - sleep resistance gained<br>
+"You hear a low buzzing." - beehive on level<br>
+"You hear an angry drone." - beehive on level<br>
+"You hear the sound of crashing rock." - dwarf, rock mole, or umber hulk on
+level<br>
+"You hear a jackal howling at the moon." werejackal on level<br>
+"You hear a slurping sound." - gelatinous cube on level<br>
+"You hear a gulping sound." - ochre jelly nearby<br>
+"You hear a gurgling noise." - sink on level<br>
+"You seem to hear Donald Duck." - fountain on level<br>
+"You hear a dishwasher." - sink on level<br>
+"You hear a mumbled curse." - monster trying to curse you<br>
+"You hear a slow drip." - sink on level<br>
+"You hear bubbling water." - sink on level<br>
+"You hear someone counting money." - vault on level<br>
+"You hear someone cursing shoplifters." - shop on level<br>
+"You hear the chime of a cash register." - shop on level<br>
+"You hear someone searching." - vault on level<br>
+"You hear the sound of a door opening." - monster has opened a door<br>
+"You hear the splashing of a naiad." - fountain on level<br>
+"You hear water falling on coins." - fountain on level<br>
+"Your health currently feels amplified!" - shock resistance gained<br>
+"You hear the howling of CwnAnnwn." - character in bad shape<br>
+"You hear the wailing of the Banshee." - you have 1 HP left<br>
+"You hear a rushing sound." - an invisible swallower just missed you
+<p>
+* Lycanthropy means that you will periodically change into a were-thing.
+<p>
+<hr>
+
+<h2><a name = "Hit Probability">Hit Probability.</a></h2>
+Computing your probability to hit a monster involves many variables, and is
+quite a complicated procedure (which is why the computer does it so much
+better). However, here is an outline of how you can figure out your
+probability of hitting a given monster with a given weapon...
+	<ul>
+	<li>Back to the <a href = "#The Game">The Game</a> Contents
+	<li><a href = "#Game Messages">Previous Subchapter (Game Messages)</a>
+	<li><a href = "#Kicking">Next Subchapter (Kicking)</a>
+	</ul>
+First of all, compute your chance to hit by using the following formula
+(the various entries are detailed below; for monster AC see the
+<a href = "beasts.html#Monster Information">Monster Information</a>
+section:
+<pre>
+  character luck
++ character level
++ monster AC
++ dexterity bonus
++ strength bonus
++ level bonus
++ special bonuses
++ to-hit modifier
++ weapon enchantment
++ relative hit bonus
+- weight modifier
+--------------------
+  chance to hit
+</pre>
+The chance to hit is out of twenty. Thus, to determine your percentage
+chance of hitting, use the following formula:
+<p>
+percent chance to hit = 5 x (chance to hit)
+<p>
+<i>Character Luck</i>: this is detailed in the section on
+<a href = "#Luck">Luck</a>.
+<p>
+<i>Character Level</i>: this is shown on the
+<a href = "character.html#Status Line">Status Line</a>.
+<p>
+<font size=0>
+<pre>
+-----------------   -----------------------   -----------------
+| Dex   | Bonus |   | Str         | Bonus |   | Level | Bonus |
+|---------------|   |---------------------|   |---------------|
+| 01-03 |   -3  |   | 01-05       |   -2  |   | 01-03 |  +2   |
+| 04-05 |   -2  |   | 06-07       |   -1  |   | 04-05 |  +1   |
+| 06-07 |   -1  |   | 08-16       |    0  |   | 05-30 |   0   |
+| 08-13 |    0  |   | 17-18/50    |   +1  |   -----------------
+| 15    |   +1  |   | 18/51-18/99 |   +2  |
+| 16    |   +2  |   | 18/**-25    |   +3  |
+| 17    |   +3  |   -----------------------
+| *     |    *  |
+| 25    |  +11  |
+-----------------
+</pre>
+</font>
+* Both Dex and bonus just keep increasing by one until they hit their
+maximum at 25 and +11, respectively.
+<pre>
+--------------------------------------------------------
+| Special bonuses:                             | Bonus |
+|------------------------------------------------------|
+| character is an elf and monster is an orc    |   +1  |
+| character is trapped                         |   -3  |
+| monster cannot move                          |   +4  |
+| monster is fleeing                           |   +2  |
+| monster is sleeping                          |   +2  |
+| monster is stunned                           |   +2  |
+--------------------------------------------------------
+<p>
+--------------------------------------------------------
+| To-hit modifier:                             | Bonus |
+|------------------------------------------------------|
+| athame                                       |   +2  |
+| crysknife                                    |   +3  |
+| dagger (elven/orcish)                        |   +2  |
+| dwarvish mattock                             |   -1  |
+| katana                                       |   +1  |
+| scalpel                                      |   +2  |
+| two handed sword                             |   -1  |
+| blessed weapon vs. undead or demon           |   +2  |
+| spear (elven/orcish/dwarvish) or javelin vs. |       |
+|   xorn, dragon, naga, or giant               |   +2  |
+-------------------------------------------------------
+</pre>
+<i>Weapon enchantment</i>: this is whatever the "plus" on the weapon is. For
+instance, if it's a +3 crysknife, add +3 for the weapon enchantment.
+<p>
+<i>Relative hit bonus</i>: the relative hit bonus is only figured in for
+artifacts
+(named weapons). See the section on
+<a href = "items.html#Artifacts">Artifacts</a>
+to look up the relative hit bonus on a named weapon.
+<p>
+<i>Weight modifier</i>: the weight modifier is computed as follows (to
+determine carrying capacity, see the section on
+<a href = "character.html#Carrying Capacity">Carrying Capacity</a>, and to determine the
+weight you are carrying, total the weights of all items in your inventory):
+(weight you are carrying - carrying capacity + 40) / 20.
+<p>
+<hr>
+
+<h2><a name = "Kicking">Kicking.</a></h2>
+Kicking is one of the more useful functions in NetHack. Basically, you can
+kick any creature or object within the game. You cannot, however kick
+anything if you are polymorphed into a monster with no legs (a snake, for
+instance) or a monster that is too small, if your legs are wounded, if your
+load is too heavy, or if you are stuck in a pit or bear trap. The effects of
+kicking certain things are listed below (although be careful - kicking things
+can make a lot of noise and wake up monsters on the level):
+	<ul>
+	<li>Back to the <a href = "#The Game">The Game</a> Contents
+	<li><a href = "#Hit Probability">Previous Subchapter (Hit Probability)</a>
+	<li><a href = "#Luck">Next Subchapter (Luck)</a>
+	<li><a href = "#Altars">Altars</a>
+	<li><a href = "#Doors">Doors</a>
+	<li><a href = "#Chests">Chests</a>
+	<li><a href = "#Empty space">Empty space</a>
+	<li><a href = "#Monsters">Monsters</a>
+	<li><a href = "#Objects">Objects</a>
+	<li><a href = "#Sinks">Sinks</a>
+	<li><a href = "#Thrones">Thrones</a>
+	</ul>
+<h4><a name = "Altars">Altars</a></h4>
+Kicking an altar is, in general, a bad idea. Deities can do all
+sorts of nasty things to you if you get them pissed off.
+<h4><a name = "Doors">Doors</a></h4>
+If a door is locked and you don't have a lock-pick, one way to get
+through the door is to kick it down. Watch out for lost hit points and
+wounded legs if you do this, though. Similarly, it is possible to kick down
+a secret door, even if you haven't found it. So... if you're pretty sure
+there's a secret door there, and you haven't found it after the last five
+searches, you might want to try kicking it a bit.
+<h4><a name = "Chests">Chests</a></h4>
+It is possible to break the lock on a locked chest by kicking it. Of
+course, it is also possible to lose hit points and damage your legs by doing
+so, so be careful to keep on eye out when at lower experience levels.
+<h4><a name = "Empty space">Empty space</a></h4>
+Kicking at empty space isn't terribly smart. Although you
+probably will get away with it, you do have a chance of straining a muscle,
+which wounds your right leg.
+<h4><a name = "Monsters">Monsters</a></h4>
+In general, when you kick a monster you will damage it. Kicking a
+monster is a good alternative if you have no weapon. It is also a good
+alternative if you are confused, as you will not then randomly wander around
+if you miss the monster aimed at. There are however a few exceptions to the
+rule with kicking monsters... Notably, kicking dragons and other thick-
+skinned creatures will do no damage.
+<h4><a name = "Objects">Objects</a></h4>
+In general, when you kick an object, it will move in the direction
+in which you kick it. The distance it moves will depend on your strength and
+the weight of the object. Fragile objects are not good to kick. For
+instance, kicking an egg will cause it to go splat, and kicking a potion will
+generally break it. Of course, this can be a way of identifying potions, as
+you will then get the vapor effect if the potion has any.
+<h4><a name = "Sinks">Sinks</a></h4>
+Kicking a sink will produce various effects. 75% of the time, you
+will merely get the message "Klunk! The pipes vibrate noisily." (or just
+"Klunk!" if you're blind). Otherwise, there is a 1/3 chance of having a
+black pudding ooze up from the drain and attack you (assuming they haven't
+been genocided yet). If this doesn't happen, you have a 1/3 chance of "the
+dish washer" returning. It just so happens that the dish washer is a
+succubus/incubus, however, so you might want to watch out for this. Assuming
+that doesn't happen, you've got a 1/3 chance that a ring (only one per sink)
+will pop up from the drain in a bunch of muddy waste.
+<h4><a name = "Thrones">Thrones</a></h4>
+Kicking a throne can have several effects. If your luck is
+negative, you will always end up destroying the throne and finding several
+gold pieces in the rubble (probably after a few sore toes, however). If your
+luck is positive, you have a chance of kicking loose some ornamental coins
+and gems instead.
+<p>
+<hr>
+
+<h2><a name = "Luck">Luck.</a></h2>
+Your luck is one of the things in the game that is hidden for you.
+This does not, however, mean that it is of little importance!
+<p>
+Your luck begins at 0, (+/-1 depending on the moon), and can range from -10
+to +10. When modified, it will decrease or increase (time-out) by 1 toward
+its starting value every 600 moves (300 for angry gods) unless you're
+carrying a luckstone (see
+<a href = "items.html#Tools">Tools</a>
+for more information about luckstones).
+While carrying a luckstone it is still possible to change your luck.
+	<ul>
+	<li>Back to the <a href = "#The Game">The Game</a> Contents
+	<li><a href = "#Kicking">Previous Subchapter (Kicking)</a>
+	<li><a href = "#Magic">Next Subchapter (Magic)</a>
+	<li><a href = "#Increasing luck">Increasing luck</a>
+	<li><a href = "#Decreasing luck">Decreasing luck</a>
+	</ul>
+<h4><a name = "Increasing luck">Increasing luck</a></h4>
+<ul>
+<li>Throw a gem at a unicorn.
+<br>+5 luck if the jewel is identified and the unicorn is co-aligned.
+<br>+1 luck if the jewel is unidentified.
+<br>-3 to +3 luck if the jewel is identified and the unicorn is
+non-co-aligned.
+<li>Sacrifice on a co-aligned altar.
+<br>+0 to +5 luck if the sacrifice is accepted, depending on monster
+difficulty factor. Seeing a four-leaf clover is a sign that your luck
+has improved.
+<br>=0 if your luck is negative luck your god is not angry.
+<br>+1 luck if your luck is negative and your god is angry.
+<li>Sacrifice on a non-co-aligned altar.
+<br>+1 if your luck is negative, the sacrifice is accepted and your god is
+not angry. Chance of success is (3 + exp. level) / (8 + exp. level)
+<li>Sacrificing a human corpse at a chaotic altar.
+<br>+2 luck if you are chaotic too.
+<li>Sitting on a throne.
+<br>+1 luck if your luck is negative (sometimes).
+<li>Prayer.
+<br>=0 if your luck is negative and your god is not angry (small chance)
+</ul>
+<h4><a name = "Decreasing luck">Decreasing luck</a></h4>
+<ul>
+<li>Killing a co-aligned unicorn.
+<br>-5 luck no matter what.
+<li>Sacrificing a human.
+<br>-5 luck if you are non-chaotic.
+<li>After converting to a new god, trying to sacrifice at the altar of
+your original god (conversion is accomplished by sacrificing at a
+non-co-aligned altar while your god is angry with you).
+<br>-5 luck no matter what.
+<li>Converting to a new god.
+<br>-3 luck always.
+<li>Praying before your between prayer time-out expires.
+<br>-3 luck. Moral: don't pray too often.
+<li>Breaking a mirror.
+<br>-2 luck. (It figures, doesn't it?)
+<li>Killing a friendly human.
+<br>-2 luck always.
+<li>Killing a pet (or other tame monster).
+<br>-1 luck each time.
+<li>Desecrating (kicking or digging) a co-aligned altar.
+<br>-1 luck (Ouch!)
+<li>Killing a peaceful monster.
+<br>-1 luck (50% chance).
+<li>Sacrifice at a non-co-aligned altar.
+<br>-1 luck if you fail and your god is not angry. Chance of success is (3
++ exp. level) / (8 + exp. level).
+<li>Hitting a blind monster.
+<br>-1 luck (0.2% chance).
+</ul>
+Robbing shops does not lower your luck.
+<p>
+<hr>
+
+<h2><a name = "Magic">Magic.</a></h2>
+Many people have asked for a section which details information about how the
+reading of spellbooks and casting of spells works. Well, here it is!
+	<ul>
+	<li>Back to the <a href = "#The Game">The Game</a> Contents
+	<li><a href = "#Luck">Previous Subchapter (Luck)</a>
+	<li><a href = "#Pets">Next Subchapter (Pets)</a>
+	<li><a href = "#Memorizing spellbooks">Memorizing spellbooks</a>
+	<li><a href = "#Casting memorized spells">Casting memorized spells</a>
+	</ul>
+<h4><a name = "Memorizing spellbooks">Memorizing spellbooks</a></h4>
+If the spellbook is cursed, it will be impossible to
+memorize under any conditions. Otherwise, the following test must be passed
+in order to successfully memorize a spellbook:
+<pre>
+  (your intelligence + 4)
++ (your experience level / 2)
+- (2 x the level of the spellbook)
+----------------------------------
+  total
+</pre>
+The total must be greater than a randomly generated number from 0 to 20.
+<p>
+The possible effects from failing to memorize a spellbook are as follows
+(chances of each effect are equal):
+<ul>
+<li>Your character is teleported.
+<br>"You feel a wrenching sensation."
+<li>Your character gains the aggravate monster intrinsic.
+<br>"You feel threatened."
+<li>You are blinded for 250 to 349 turns.
+<li>You lose all of your gold.
+<br>"You realize that you have no gold."
+<li>You become confused for 16 to 22 turns.
+<br>"These runes were just to much to comprehend."
+<li>Poison! Gloves, if being worn, are corroded (assuming they're not
+rustproof) by 1 (i.e. +2 gloves become +1, +0 gloves become -1. -2 is
+the worst your gloves will corrode to). If you are poison resistant,
+you will lose 2 points of strength and 1 to 6 hit points. Otherwise,
+you will lose 3 to 6 points of strength and 1 to 10 hit points.
+<br>"The book was coated with contact poison!"
+<li>The book explodes, doing 7 to 25 points of damage. If you are magic
+resistant, no damage ensues.
+<br>"As you read the book, it explodes in your face."
+</ul>
+When a spellbook is successfully memorized, it is placed in the list of
+spells that you know. You will then be able to use that spell (i.e. cast or
+attempt to cast it) from 2 to (10 - the spell level) times before you will
+need to "re-memorize" the spell by reading another spellbook of that type.
+<h4><a name = "Casting memorized spells">Casting memorized spells</a></h4>
+Attempts to cast a spell while you are confused
+will always fail. Otherwise, in order to successfully cast a spell, the
+following test must be passed:
+<pre>
+  your intelligence
++ your luck
+- (3 x the level of the spell)
+------------------------------
+  total
+</pre>
+The total must be greater than or equal to 0.
+If a spell is successfully cast, the appropriate effects take place and a
+number of energy points equal to the level of the spell is removed from your
+current EP.
+<p>
+If the spell is failed, a number of energy points equal to the level of the
+spell is still removed from your current EP, and the following message is
+given: "The air around you crackles as you goof up.", or
+"Far out... a light show!" (if you are hallucinating).
+<p>
+<hr>
+
+<h2><a name = "Pets">Pets.</a></h2>
+Pets are one of the most useful things in the dungeons and so should be
+treated as such.
+	<ul>
+	<li>Back to the <a href = "#The Game">The Game</a> Contents
+	<li><a href = "#Magic">Previous Subchapter (Magic)</a>
+	<li><a href = "#Praying">Next Subchapter (Praying)</a>
+	</ul>
+Here are a few useful hints regarding pets:
+<ul>
+<li>They will eat only what they need in order to survive and will leave food
+rations alone unless they are very hungry or you throw them one.
+<li>Pets will become violent if they are too hungry, or if you leave them
+on a level, go down the stairs and them come back later.
+<li>You can actually chat with your pets to gain knowledge about how hungry
+they are.
+<li>"You feel worried about your [pet]" means that your pet is starving. "You
+have a sad feeling for a moment" means that your pet has snuffed it. "You
+hear noises in the distance" means that your pet is in battle.
+<li>Kittens change into housecats and then large cats, whereas little dogs
+become dogs, and then large dogs.
+<li>Watch out when you are confused, blind, etc. You do not want to
+accidentally kill your pet.
+<li>The minute you eat a dog or cat, every non-tame, non-peaceful monster
+that is on the level will head for you with blood in its eye(s). That is, you
+gain an intrinsic: aggravate monster.
+<li>What monsters your pets will attack is directly dependent on the level of
+the pet and the level of the monster. Pets will not attack monsters more
+powerful than them. The one exception is if you have on a ring of conflict.
+If so, your pets will attack anything. (Ever seen a minotaur make doggie
+pancake? Moral: keep your ring of conflict off if you're near a big nasty.)
+<li>If you think your pet is a bit wimpy, use a wand of polymorph on him. If
+this makes him wimpier, don't blame us - try again!
+<li>A scroll of taming can create more pets for you, but having devils as
+pets can be a minor problem (although not as much of a problem in current
+versions).
+<li>If you meet a wild pet, the best bet is to throw food at it - anything
+you could eat. Tripe is wonderful, but don't bother throwing rotted corpses.
+<li>You can even tame pets with names given by other people, i.e. bones
+levels.
+<li>A leash will allow you to keep the animal with you at all times (even if
+you get teleported or go through a trap door), but also tends to make him get
+in your way more often.
+<li>A whistle will attract your pet to you when applied. Even better, a magic
+whistle will teleport your pet to your side when applied. Very useful when
+going up or down levels with your pet.
+<li>Pets will not pick up cursed objects or even cross over them, which will
+help you to avoid these items. However, keep in mind that you may have to
+clear cursed items from halls if you want your pet to follow you, and that if
+you throw a food item (especially tripe) on a cursed item, your pet will be
+trained to step on cursed items in the future. A warning: dead-end corridors
+can be very bad if there is a cursed item in the exit and the pet is between
+you and the cursed item (this can happen if your pet kills a creature that
+was carrying a cursed item).
+</ul>
+<hr>
+
+<h2><a name = "Praying">Praying.</a></h2>
+Praying can get you out of a lot of jams in the game of NetHack, if your god
+is pleased with you. On the other hand, if the gods are angry at you, you
+can get into an awful lot of trouble.
+	<ul>
+	<li>Back to the <a href = "#The Game">The Game</a> Contents
+	<li><a href = "#Pets">Previous Subchapter (Pets)</a>
+	<li><a href = "#Removing Curses">Next Subchapter (Removing Curses)</a>
+	</ul>
+If your deity is pleased with you, chances are that your worst problem will
+be fixed, although all of your problems could be fixed, or none of them might
+be fixed (this is dependent on your luck). The following are problems that
+your deity might fix, from worst (in the deity's eyes, not necessarily
+yours!) to least:
+<ol>
+<li>You are turning to stone.
+<li>You are being strangled (by an amulet of strangulation).
+<li>You are sick.
+<li>You are starving.
+<li>Your hp are below 5, or your hp are below 1/7 of max.
+<li>You have lycanthropy.
+<li>You are stuck in a wall.
+<li>You are wearing a cursed item which levitates you.
+<li>You are wearing a cursed blindfold.
+<li>You are being punished.
+<li>You have a cursed loadstone or cursed luckstone.
+<li>You are wielding/wearing a cursed weapon/armor.
+<li>You are blind.
+<li>You are hungry.
+<li>You are poisoned.
+<li>You have wounded legs.
+<li>You are stunned.
+<li>You are confused.
+<li>You are hallucinating.
+</ol>
+<hr>
+
+<h2><a name = "Removing Curses">Removing Curses.</a></h2>
+One of the most common problems in NetHack is the occurrence of
+cursed items. This subchapter presents some ways to get rid of them.
+	<ul>
+	<li>Back to the <a href = "#The Game">The Game</a> Contents
+	<li><a href = "#Praying">Previous Subchapter (Praying)</a>
+	<li><a href = "#Robbing Shops">Next Subchapter (Robbing Shops)</a>
+	</ul>
+There are several ways to uncurse cursed items - and several other ways to
+get rid of cursed items:
+<ul>
+<li>Dipping in fountains will eventually remove the curse from stuff - "The
+water glows for a moment" indicates that your item has been uncursed.
+You can dip items even if you are wearing them.
+<li>Reading a scroll of remove curse will remove the curse from stuff you are
+wearing. If the scroll of remove curse is blessed, everything in your
+pack will be uncursed.
+<li>If you have good relations with your god, your god will uncurse things
+you are wearing, and occasionally will remove the curse from items in your
+pack. This will happen when you pray.
+<li>Reading an uncursed scroll of enchant armor/weapon will remove the curse
+from the armor/weapon that gets enchanted. Similarly, reading a blessed
+scroll of enchant armor/weapon will bless the armor/weapon that gets
+enchanted.
+<li>Dipping cursed items in holy water will uncurse them.
+<li>A wand of cancellation will remove the curse from all items in your pack
+if you zap yourself with it. Note, however, that it will also remove
+all enchantments and names (i.e. Stormbringer) on all items in your
+pack.
+<li>Try having a monster steal your cursed items. Nymphs will steal cursed
+armor and weapons. Be sure that you have dropped everything else,
+however, before trying this. Succubi/incubi will also remove cursed
+armor sometimes.
+<li>An uncursed or blessed scroll of destroy armor can be used to destroy
+cursed armor. Be sure to take off all your other armor before reading
+the scroll.
+<li>Polymorphing yourself into a monster that can't wear armor or use a
+weapon will cause you to fall out of your armor (or it may destroy your armor
+altogether) and/or drop your weapon.
+<li>For those that enjoy risks, rarely, very rarely, a magic trap will inform
+you that 'You feel that someone is helping you'.
+</ul>
+<hr>
+
+<h2><a name = "Robbing Shops">Robbing Shops.</a></h2>
+Here we have outlined a few of the standard ways of robbing a shop. Some of
+them let you get away with it scott-free. Others will send the keystone kops
+after you. Some will even allow you to keep robbing the shop and selling the
+stuff back to the shopkeeper until you have all his money! Experiment with
+these and have fun!
+	<ul>
+	<li>Back to the <a href = "#The Game">The Game</a> Contents
+	<li><a href = "#Removing Curses">Previous Subchapter (Removing Curses)</a>
+	<li><a href = "#Sink Effects">Next Subchapter (Sink Effects)</a>
+	</ul>
+For reference, in all the diagrams:
+<dl>
+<dd><tt>@</tt> = shopkeeper
+<dd><tt>X</tt> = you (for clarity)
+<dd><tt>f</tt> = cat (or whatever pet you may have)
+<dd><tt>P</tt> = pile of goodies (also for clarity)
+<dd><tt>K</tt> = Keystone Kops (after you robbed the shop)
+</dl>
+<i>Method One</i>: pile everything in the shop up and teleport it out with a
+wand of teleport. This scatters the items on the level for you to find.
+<pre>
+Enter the shop...   Make a pile...      Poof!
+-------------       -------------       -------------
+|!!$%%[))...|#      |...........|#      |.........@.|#
+|$+$$(![[.@.X#      |P....f....@-#      |...........-#
+|+$%]**!$...|f###   |.X.........|####   |.X...f.....|####
+-------------       -------------       -------------
+</pre>
+<i>Method Two</i>: dig a hole in the wall with a wand of digging or any other
+handy method of digging, and then kick the stuff out. Two notes, here:
+<ul>
+<li>Kicking potions, eggs, or other fragile items will destroy them.
+<li>You cannot just kick an item out of the shop - if you do so, the
+shopkeeper will charge you for it. You have to be outside the shop
+(i.e., in the wall) while you're kicking it out of the shop.
+</ul>
+<pre>
+Get positioned...   Dig...   #          Make a pile...
+-------------       ----------.--       ----------X--
+|!!$%%[))...|#      |!!$%%[))...|#      |!!.f......P|#
+|$+$$(![[.@.-#      |$+$$(![[.@..f      |.....!....@.#
+|+$%]**!$...|Xf##   |+$%]**!$...|X###   |......!....|####
+-------------       -------------       -------------
+<p>
+Kick...  #          You're rich!
+----------X--       ----------.--
+|!!.........|#      |!!........f|#
+|.....!....@P#      |.....!.....X#
+|......!f...|####   |......!..@.|####
+-------------       -------------
+</pre>
+<i>Method Three</i>: dig a hole in the wall of the shop. Then dig a hole just
+outside of the shop (by specifying '>' for the digging direction), falling
+through to the next level. Trek back up to the shop, grab everything you can
+carry, walk out of the shop, onto the hole, and hey presto! You're on the
+next level with all the loot, and the Keystone Kops and shopkeeper are still
+back on the previous level. If you don't fall through the trapdoor, don't
+worry - just hit '>' to go down through the hole you made.
+<pre>
+ X Dig out...        ^ Make a pit...     ^ Grab stuff...
+-.-----------       -.-----------       -.-----------
+|!!$%%f))...|#      |!!$%%[))...|#      |Xf.........|#
+|$+$$(![[.@.-#      |$+$$(![[.@.-#      |..........@-#
+|+$%]**!$...|####   |+$%]**!$...|####   |...........|####
+-------------       -------------       -------------
+<p>
+ X Walk onto pit...  ^ You're rich! (and gone!)
+-f-----------       -.-----------
+|...........|#      |......@.K..|#
+|..........@-#      |.K...KK..K.-#
+|...........|####   |..KK...K...|####
+-------------       -------------
+</pre>
+<i>Method Four</i>: polymorph the shopkeeper into something easier to handle
+(with a wand of polymorph) and then kill him/her. Of course, once the
+shopkeeper's gone, you can take what you like, including his or her gold!
+<pre>
+Enter the shop...   Polymorph...        Kill shopkeeper!
+-------------       -------------       -------------
+|!!$%%[))...|#      |!!$%%[))f..|#      |!!$%%[)f...|#
+|$+$$(![[.@.X#      |$+$$(![[..s-#      |$+$$(![[...-#
+|+$%]**!$...|f###   |+$%]**!$.X.|####   |+$%]**!$.X.|####
+-------------       -------------       -------------
+</pre>
+<i>Method Five</i>: if you do not happen to have any props (wands, etc), and
+have a ration (especially tripe) or two, then this method is for you. It is
+also the most common: train your pet. Basically, if your pet drops an item
+right in front of the door to the shop, you can pick it up for free. Throw
+him food, and he'll keep on doing it!
+<pre>
+                                        Throw pet food and
+Let pet in shop...  It brings item...   take item - it is free!
+-------------       -------------       -------------
+|!!$%%[))*..|#      |!!$%%[))...|#      |!!$%%[))...|#
+|$+$$(![[]f.X#      |$+$$(![[]f*X#      |$+$$(![[].X-#
+|+$%]**!$(.@|###    |+$%]**!$(.@|###    |+$%]**!$(f@|###
+-------------       -------------       -------------
+</pre>
+<i>Method Six</i>: teleport out. Grab everything in the shop and then
+teleport the heck out of there. This is especially effective if you have
+teleport control and know where the stairway is. It's even better if you have
+your pet on a leash, or a magic whistle, so you don't have to worry about
+leaving your pet behind. But note - the Kops and the shopkeeper will be after
+you.
+<pre>
+Enter the shop...   Grab everything...  Poof!
+-------------       -------------       -------------
+|!!$%%[))...|#      |...........|#      |..K....K.@.|#
+|$+$$(![[.@.X#      |.....f....@-#      |...K.KK....-#
+|+$%]**!$...|f###   |.X.........|####   |.....f..KK.|####
+-------------       -------------       -------------
+</pre>
+<i>Method Seven</i>: push a boulder into the shop, then use the boulder to
+block the door. Once the door is blocked, rip off everything in the shop and
+then teleport out. Although the Kops will be after you, you won't have to
+deal with a pissed off shopkeeper.
+<pre>
+Push in a rock...   Keep on going...    Push it back...
+-------------       -------------       -------------
+|!!$%%[))..@|       |!!$%%[))..@|       |!!$%%[)).@.|
+|$+$$(![[...-'Xf#   |$+$$(![[.'X-f###   |$+$$(![[..X'f###
+|+$%]**!$...|       |+$%]**!$...|       |+$%]**!$...|
+-------------       -------------       -------------
+<p>
+Grab everything...  Poof!
+-------------       -------------
+|...........|       |.KK.....KK.|
+|..........@'f###   |.....K....@'####
+|.X.........|       |...K..K....|
+-------------       -------------
+</pre>
+<hr>
+
+<h2><a name = "Sink Effects">Sink Effects.</a></h2>
+There are basically three things that you can do with a sink. You can kick
+it (which is detailed under
+<a href = "#Kicking">Kicking</a>), you can quaff from it, or you can drop
+a ring down it.
+	<ul>
+	<li>Back to the <a href = "#The Game">The Game</a> Contents
+	<li><a href = "#Robbing Shops">Previous Subchapter (Robbing Shops)</a>
+	<li><a href = "#Survival">Next Subchapter (Survival)</a>
+	<li><a href = "#Quaffing from a sink">Quaffing from a sink</a>
+	<li><a href = "#Dropping a ring down a sink">Dropping a ring down a sink</a>
+	</ul>
+<h4><a name = "Quaffing from a sink">Quaffing from a sink</a></h4>
+<font size=0>
+<pre>
+-----------------------------------------------------------------------------
+|Chance | Effect                                                            |
+|---------------------------------------------------------------------------|
+| 6/20  | "You take a sip of [cold/warm/hot] water."                        |
+|       |  No effect.                                                       |
+|       |                                                                   |
+| 1/20  | "You take a sip of very cold water."                              |
+|       |  No effect.                                                       |
+|       |                                                                   |
+| 1/20  | "You take a sip of very warm water."                              |
+|       |  No effect.                                                       |
+|       |                                                                   |
+| 1/20  | "You take a sip of scalding hot water."                           |
+|       |  "It seems quite tasty." (if fire resistant)                      |
+|       |  You will lose 1-6 hp unless you are fire resistant.              |
+|       |                                                                   |
+| 1/20  | "Eek! There's a sewer rat in the sink!"                           |
+|       |  "Eek! There's something squirmy in the sink!" (if blind)         |
+|       |  "The sink seems quite dirty." (if sewer rats have been           |
+|       |  genocided)                                                       |
+|       |  A sewer rat will be created adjacent to the sink.                |
+|       |                                                                   |
+| 1/20  | "The sink emits a stream of [color] water."                       |
+|       |  Will have the effect of a potion of the same color, sometimes    |
+|       |  allowing you to identify a potion type.                          |
+|       |                                                                   |
+| 1/20  | "You find a ring in the sink!"                                    |
+|       |  "Some dirty water backs up in the drain." (if ring already found |
+|       |  in sink)                                                         |
+|       |  You can find up to one random ring in each sink.                 |
+|       |                                                                   |
+| 1/20  | "The pipes break! Water spurts out!"                              |
+|       |  The sink will turn into a fountain.                              |
+|       |                                                                   |
+| 1/20  | "The water moves as though of its own will!"                      |
+|       |  "But it quiets down." (if water elementals are genocided)        |
+|       |  Creates a water elemental adjacent to the sink.                  |
+|       |                                                                   |
+| 1/20  | "Yuk, this water tastes awful."                                   |
+|       |  You will gain a few experience points.                           |
+|       |                                                                   |
+| 1/20  | "Gaggg... this tastes like sewage! You vomit."                    |
+|       |  You vomit, making you slightly more hungry.                      |
+|       |                                                                   |
+| 1/20  | "This water contains toxic wastes! You undergo a freakish         |
+|       |  metamorphosis!"                                                  |
+|       |  You will be polymorphed into a random creature.                  |
+|       |                                                                   |
+| 1/20  | "You hear clanking from the pipes...."                            |
+|       |  No effect.                                                       |
+|       |                                                                   |
+| 1/20  | "You hear snatches of song from among the sewers..."              |
+|       |  No effect.                                                       |
+|       |                                                                   |
+| 1/20  | "A murky hand reaches up out of the drain." (only if              |
+|       |  hallucinating)                                                   |
+|       |  No effect.                                                       |
+-----------------------------------------------------------------------------
+</pre>
+</font>
+<h4><a name = "Dropping a ring down a sink">Dropping a ring down a
+sink</a></h4>
+<i>Note</i>: there is approximately a 95% chance of losing the ring.
+<font size=0>
+<pre>
+-----------------------------------------------------------------------------
+|Drop this ring in sink. | Get this effect...                               |
+|---------------------------------------------------------------------------|
+|Adornment               | The faucets will flash brightly for a moment.    |
+|Aggravate Monster *     | Several flies buzz angrily from the sink         |
+|Cold Resistance         | The cold faucet flashes brightly for a moment.   |
+|Conflict *              | You here loud noises coming from the drain       |
+|Heat Resistance         | The hot faucet flashes brightly for a moment.    |
+|Hunger                  | All items on the same square as the sink will be |
+|                        |  "eaten" (i.e. will disappear).                  |
+|Increase Damage *       | The water's force seems [greater/smaller],       |
+|                        |  depending whether the ring is plus or minus.    |
+|Invisibility            | You don't see anything happening.                |
+|Levitation *            | The sink quivers upward for a moment.            |
+|Poison Resistance *     | You smell rotten [fruit].                        |
+|Polymorph               | The sink momentarily looks like a fountain.      |
+|Polymorph Control       | The sink momentarily looks like a regularly      |
+|                        |  erupting geyser.                                |
+|Protection              | Ring glows [silver/black], depending on blessed  |
+|                        | cursed state.                                    |
+|Prot frm Shape Changers | The sink looks nothing like a fountain.          |
+|Regeneration            | The sink looks as good as new.                   |
+|Searching *             | You thought you lost your ring down the sink,    |
+|                        |  but there it is! (You won't lose the ring.)     |
+|See Invisible           | You see some air in the sink.                    |
+|Shock Resistance *      | Static electricity surrounds the sink.           |
+|Stealth                 | The sink seems to blend into the floor for a     |
+|                        |  moment.                                         |
+|Strength *              | Waters flow seems [stronger/weaker], depending   |
+|                        |  whether the ring is plus or minus.              |
+|Teleport                | The sink disappears momentarily.                 |
+|Teleport Control        | The sink looks like it is being beamed up.       |
+|Warning                 | The sink glows [color].                          |
+-----------------------------------------------------------------------------
+</pre>
+</font>
+* These rings can be identified without the benefit of eyesight.
+<p>
+<hr>
+
+<h2><a name = "Survival">Survival.</a></h2>
+If you are low on hit points, or are worried about the zoo that you just
+stumbled across while blind and confused, there are two primary methods to
+survive beyond running away: engraving Elbereth and a scroll of scare
+monster. As an interesting note, if you happen to get the message "This
+water gives you bad breath," you will scare monsters near you away (due to
+your awful halitosis).
+	<ul>
+	<li>Back to the <a href = "#The Game">The Game</a> Contents
+	<li><a href = "#Sink Effects">Previous Subchapter (Sink Effects)</a>
+	<li><a href = "#Throne Effects">Next Subchapter (Throne Effects)</a>
+	<li><a href = "#Engraving Elbereth">Engraving Elbereth</a>
+	<li><a href = "#Scare monster">Scare monster</a>
+	</ul>
+<h4><a name = "Engraving Elbereth">Engraving Elbereth</a></h4>
+If you engrave "Elbereth" in the dust and keep standing on it, most monsters
+will not attack you. Note that humans, elves, soldiers, shopkeeper, etc. (in
+short, all @'s) will not regard Elbereth, and other monsters may throw things
+at you. Dragons can also still use their breath weapons against you. If you
+swing at them or throw things at them you will scuff out the engraving,
+allowing them to attack. Also, in most cases the writing will eventually
+fade out. How long it takes to fade or scuff is dependent on what you used
+to engrave. Your fingers will do, but not for long. A weapon is really
+good, but you tend to dull blades that way ( athames will not dull from
+engraving). Some wands, magic markers, and other objects can also be used to
+engrave, although it will take a charge to do so (wands of fire or digging
+are excellent for engraving, for instance). The trick here is to levitate,
+which will prevent you from scuffing the writing.
+<h4><a name = "Scare monster">Scare monster</a></h4>
+Monsters (this does not include humans) will not cross a scroll of scare
+monster. Thus, you can stand on it, and they will not attack you (similar to
+Elbereth), or you could drop it in a doorway, and the monsters would not come
+through (good way to cork the bottleneck of a zoo).
+<p>
+Every time you drop/pick up a scroll of scare monster it moves toward a
+cursed state. Drop a blessed scroll, pick it up it is uncursed. Drop that
+uncursed scroll, pick it up it is cursed. Drop that cursed scroll, pick it
+up it turns to dust. (Incidentally, placing a scroll of scare monster in a
+chest and then picking it up later will not change its status.) Thus, if you
+pick up a scroll that turns to dust, it is a worn out scare monster scroll.
+One neat trick is to keep blessing the scroll after you use it, so that you
+can use it over and over again.
+<p>
+<i>Note</i>: minotaurs are the exception to the rule. Standing on a scroll of
+scare monster or an engraved Elbereth does nothing to stop them from
+attacking you.
+<p>
+<hr>
+
+<h2><a name = "Throne Effects">Throne Effects.</a></h2>
+During your travels, there are occasions where you might stumble upon a
+throne, be it in an ordinary throne room or in the
+<a href = "dungeon.html#Castle Level">
+Castle</a>. Here's what you might do with one of these...
+	<ul>
+	<li>Back to the <a href = "#The Game">The Game</a> Contents
+	<li><a href = "#Survival">Previous Subchapter (Survival)</a>
+	<li><a href = "#Unicorn Horns">Next Subchapter (Unicorn Horns)</a>
+	</ul>
+When you sit upon a throne, you have a one in six chance of having some
+effect take place ("You feel out of place..." means there is no effect).
+The effects which can take place are as follows (equal chances):
+<ul>
+<li>You lose 3-6 points from a random attribute, and lose 1-10 hp.
+<li>One point is added to random attribute.
+<li>You lose 1-6 hp if shock resistant. Otherwise you lose 1-30 hp.
+<br>"A [massive] charge of electricity shoots through your body!"
+<li>If your hit points are within 5 of max, add 4 to your max. Your hit
+points are raised to max, and blindness, sickness, and bad legs will all
+be healed.
+<br>"You feel much, much better!"
+<li>You will lose all of your gold.
+<br>"You notice you have no gold."
+<br>"You feel a strange sensation." (if you have no gold)
+<li>If your luck + random of [0-4] is less than 0, your luck will increase by
+one. Otherise, you can wish for an item.
+<br>"You feel your luck is changing."
+<li>This one's rather obvious: lots of nasties will get summoned.
+<br>"You hear a voice echo: 'Thy audience has been summoned, Sire!'"
+<li>You will be given the boon of genociding one creature.
+<br>"You hear a voice echo: 'By thy imperious order, Sire!'"
+<li>If your luck is greater than zero, you will be blinded for 250-349 turns.
+Otherwise a random item you possess will be cursed.
+<br>"You hear a voice echo: 'A curse upon thee for sitting upon this most
+holy throne.'"
+<li>If your luck is less than zero or you have the intrinsic see invisible,
+the level will be magically mapped for you. Otherwise, you will gain
+the intrinsic of see invisible.
+<br>"An image forms in your mind."
+<br>"Your vision clarifies."
+<li>If your luck is less than zero, you will gain the intrinsic of aggravate
+monsters. Otherwise, you will be randomly teleported on the level.
+<br>"You feel threatened."
+<br>"You feel a wrenching sensation."
+<li>One or more items in your pack will be identified.
+<br>"You are granted a gift of insight."
+<li>You will become confused for 16 to 22 turns.
+<br>"Your mind turns into a pretzel."
+</ul>
+<hr>
+
+<h2><a name = "Unicorn Horns">Unicorn Horns.</a></h2>
+You should try to obtain one of these as soon as possible. It is one of
+the few occasions that really warrants attacking a peaceful creature...
+	<ul>
+	<li>Back to the <a href = "#The Game">The Game</a> Contents
+	<li><a href = "#Throne Effects">Previous Subchapter (Throne Effects)</a>
+	<li><a href = "#Wishes">Next Subchapter (Wishes)</a>
+	</ul>
+When a)pplied, an uncursed or blessed unicorn horn can do any or all of the
+following:
+<ul>
+<li>cure blindness
+<li>stop confusion
+<li>stop hallucination
+<li>cure sickness
+<li>stop stunning
+<li>restore ability
+</ul>
+Note that if the unicorn horn is cursed, these effects will be reversed.
+<p>
+You can #d)ip a unicorn horn in a potion, and if the potion is a potion of
+confusion, hallucination, or sickness, the potion will become a potion of
+water. If it says, "Interesting..." the potion is of another type.
+<p>
+Unicorn horns will not rust, and they enchant well, so they make ideal
+weapons, especially against rust monsters, acid blobs, etc.
+<p>
+<hr>
+
+<h2><a name = "Wishes">Wishes.</a></h2>
+Sooner or later (usually later), you will get a wish. Now before you
+wish for something you don't really need, read the following
+carefully...
+	<ul>
+	<li>Back to the <a href = "#The Game">The Game</a> Contents
+	<li><a href = "#Unicorn Horns">Previous Subchapter (Unicorn Horns)</a>
+	</ul>
+There are five ways to get wishes. These are:
+<ul>
+<li>A wand of wishing (note for poly-pilers here: it is no longer possible
+to polymorph another wand into a wand of wishing).
+<li>A magic lamp - djinni appears and is grateful for his release (Also no
+longer possible to create via a polymorph.)
+<li>A fountain - water demon appears and is sometimes grateful for his
+release (see
+<a href = "#Fountain Effects">Fountain Effects</a> for more information).
+<li>Occasionally, a glowing potion will have a djinni in it who is grateful
+for his release.
+<li>Sitting on a throne can occasionally give you a wish (see
+<a href = "#Throne Effects">Throne Effects</a>).
+</ul>
+To wish effectively, you should wish for an item (or items) that can
+(literally) be placed in your inventory. You could wish for a "wide sword"
+and get one. Better yet, you could wish for a "+3 wide sword" and you would
+at least get a wide sword. Whether you get the asked for enchantments
+depends on a random factor. You may wish for an enchantment as high as you
+want, but your chances of getting it go exponentially downwards after +3, and
+to zero after +5. Thus, you're better off wishing for "+2 gray dragon scale
+mail" than let's say "blessed +4 gray dragon scale mail." In either case you
+would get at least +0 gray dragon scale mail (although it might be cursed).
+If the item is one that often comes in multiples (scrolls or potions, for
+example) instead of having an enchantment, you can wish for several (i.e. 3
+scrolls) and have a good chance of getting them. The exceptions to this rule
+are gold, which you can wish for a lot of, and rocks, which you can wish for
+as many as you like.
+<p>
+The general modifiers to use when wishing are, of course, "blessed,"
+"uncursed," and "cursed." A specific modifier for small missile weapons is
+"poisoned" (as it appears in your inventory). Also there are named weapons
+(artifacts), as in a "blessed +3 wide sword named Stormbringer."
+<p>
+Here's a few useful items and the exact wording you need to use to get them:
+<ul>
+<li>blessed +3 war hammer named Mjollnir
+<li>blessed +3 broadsword named Stormbringer
+<li>blessed +3 katana named Snickersnee
+<li>blessed +3 long sword named Excalibur
+<li>blessed +3 gray dragon scale mail
+<li>blessed +3 helm of telepathy
+<li>blessed +3 pair of speed boots
+<li>blessed +3 gauntlets of power
+<li>blessed +3 shield of reflection
+<li>blessed +3 cloak of displacement
+<li>blessed +3 Hawaiian shirt
+<li>blessed amulet of life saving
+<li>3 blessed potions of gain ability
+<li>3 blessed scrolls of genocide
+<li>3 cursed scrolls of genocide (caution is advised)
+<li>blessed spellbook of identify (you never get more than one spellbook)
+<li>blessed ring of levitation
+<li>wand of polymorph
+<li>blessed tinning kit (makes blessed tins)
+<li>figurine of a gray dragon (for that pet gray dragon you always wanted)
+</ul>
+
+<hr>
+Last changed: Tuesday, March 7th, 1995.
+<address>
+The WWW NetHack 3.0 Spoilers, revision 7.00 
+/ <a href="../../homepage.html">Boudewijn Wayers</a>
+/ dedos4@win.tue.nl
+</address>
+</body>
+</html>

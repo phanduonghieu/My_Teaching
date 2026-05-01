@@ -1,0 +1,356 @@
+% $Header: /cvsroot/latex-beamer/latex-beamer/examples/beamerexample1.tex,v 1.46 2004/10/07 20:53:07 tantau Exp $
+
+\documentclass{beamer}
+%\documentclass{article}
+%\usepackage[envcountsect]{beamerarticle}
+
+% Do NOT take this file as a template for your own talks. Use a file
+% in the directory solutions instead. They are much better suited.
+
+% Try the class options [notes], [notes=only], [trans], [handout],
+% [red], [compress], [draft] and see what happens!
+
+% Copyright 2003 by Till Tantau <tantau@users.sourceforge.net>.
+%
+% This program can be redistributed and/or modified under the terms
+% of the LaTeX Project Public License Distributed from CTAN
+% archives in directory macros/latex/base/lppl.txt.
+
+% For a green structure color use:
+%\colorlet{structure}{green!50!black}
+
+\mode<article> % only for the article version
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+
+\mode<presentation>
+{
+%  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+
+  \usetheme{Darmstadt}
+%  \usefonttheme[onlysmall]{structurebold}
+}
+
+%\setbeamercolor{math text}{fg=green!50!black}
+%\setbeamercolor{normal text in math text}{parent=math text}
+
+%\usepackage{pgf,pgfarrows,pgfnodes,pgfautomata,pgfheaps,pgfshade}
+\usepackage{amsmath,amsfonts,amssymb}
+%\usepackage{amsmath,amssymb}
+\usepackage[latin1]{inputenc}
+\usepackage{colortbl}
+\usepackage[english]{babel}
+
+%\usepackage{lmodern}
+%\usepackage[T1]{fontenc} 
+
+\usepackage{times}
+
+\setbeamercovered{dynamic}
+
+%
+% The following defintions are peculiar to this particular
+% presetation. They have nothing to do with the beamer class
+%
+
+\newcommand{\Lang}[1]{\operatorname{\text{\textsc{#1}}}}
+
+\newcommand{\Class}[1]{\operatorname{\mathchoice
+  {\text{\normalfont\small #1}}
+  {\text{\normalfont\small #1}}
+  {\text{\normalfont#1}}
+  {\text{\normalfont#1}}}}
+
+\newcommand{\DOF}{\Class{DOF}}
+\newcommand{\NOF}{\Class{NOF}}
+\newcommand{\DOFpoly}{\Class{DOF}_{\operatorname{poly}}}
+\newcommand{\NOFpoly}{\Class{NOF}_{\operatorname{poly}}}
+
+
+
+
+\newcommand{\tape}[9]{%
+  \pgfputat{#1}{%
+  \pgfsetlinewidth{0.8pt}%
+  \pgfrect[stroke]{\pgfxy(0,0)}{\pgfxy(4,0.5)}%
+  \pgfsetlinewidth{0.4pt}%
+  \pgfline{\pgfxy(0.5,0)}{\pgfxy(0.5,0.5)}%
+  \pgfline{\pgfxy(1.0,0)}{\pgfxy(1.0,0.5)}%
+  \pgfline{\pgfxy(1.5,0)}{\pgfxy(1.5,0.5)}%
+  \pgfline{\pgfxy(2.0,0)}{\pgfxy(2.0,0.5)}%
+  \pgfline{\pgfxy(2.5,0)}{\pgfxy(2.5,0.5)}%
+  \pgfline{\pgfxy(3.0,0)}{\pgfxy(3.0,0.5)}%
+  \pgfline{\pgfxy(3.5,0)}{\pgfxy(3.5,0.5)}%
+  %
+  \pgfputat{\pgfxy(0.25,0.25)}{\pgfbox[center,center]{#2}}%
+  \pgfputat{\pgfxy(0.75,0.25)}{\pgfbox[center,center]{#3}}%
+  \pgfputat{\pgfxy(1.25,0.25)}{\pgfbox[center,center]{#4}}%
+  \pgfputat{\pgfxy(1.75,0.25)}{\pgfbox[center,center]{#5}}%
+  \pgfputat{\pgfxy(2.25,0.25)}{\pgfbox[center,center]{#6}}%
+  \pgfputat{\pgfxy(2.75,0.25)}{\pgfbox[center,center]{#7}}%
+  \pgfputat{\pgfxy(3.25,0.25)}{\pgfbox[center,center]{#8}}%
+  \pgfputat{\pgfxy(3.75,0.25)}{\pgfbox[center,center]{#9}}%
+  %
+  \pgfputat{\pgfxy(0,0.7)}{\pgfbox[left,base]{\structure{tape}}}%
+  }%
+  %
+  \pgfnodecircle{n1}[virtual]{\pgfrelative{#1}{\pgfxy(0.25,0)}}{2pt}%
+  \pgfnodecircle{n2}[virtual]{\pgfrelative{#1}{\pgfxy(0.75,0)}}{2pt}%
+  \pgfnodecircle{n3}[virtual]{\pgfrelative{#1}{\pgfxy(1.25,0)}}{2pt}%
+  \pgfnodecircle{n4}[virtual]{\pgfrelative{#1}{\pgfxy(1.75,0)}}{2pt}%
+  \pgfnodecircle{n5}[virtual]{\pgfrelative{#1}{\pgfxy(2.25,0)}}{2pt}%
+  \pgfnodecircle{n6}[virtual]{\pgfrelative{#1}{\pgfxy(2.75,0)}}{2pt}%
+  \pgfnodecircle{n7}[virtual]{\pgfrelative{#1}{\pgfxy(3.25,0)}}{2pt}%
+  \pgfnodecircle{n8}[virtual]{\pgfrelative{#1}{\pgfxy(3.75,0)}}{2pt}%
+}
+
+\newcommand{\putmachine}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{computerimage}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+\newcommand{\putmachineworking}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{computerworkingimage}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+
+\newcommand{\putmachinea}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{apple}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+\newcommand{\putmachineworkinga}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{appleworking}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+
+\newcommand{\selectpos}[1]{%
+   \pgfsetlinewidth{0.6pt}%
+   \color{structure}%
+   \pgfsetendarrow{\pgfarrowto}%
+   \pgfnodeconncurve{machine}{n#1}{90}{-90}{.5cm}{.5cm}%
+}
+
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\Set}[1]{\{#1\}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\is}{\ensuremath{\leftarrow}}
+\newcommand{\rand}[1][R]{\ensuremath{\stackrel{#1}{\is}}}
+\newcommand{\A}{\mathcal{A}}
+
+\newcommand{\qee}{\mathbb{Q}}
+
+\newcommand{\cee}{\mathbb{C}}
+%\newcommand{\proof}{{\sc D\'emonstration.} }
+\newcommand{\ov}{\operatornamewithlimits}
+\newcommand{\noi}{\noindent}
+\newcommand{\ree}{\mathbb{R}}
+\newcommand{\nee}{\mathbb{N}}
+\newcommand{\ds}{\displaystyle}
+
+\newtheorem{fdefi}{D\'efinition}
+\newtheorem{flem}{Lemme}
+\newtheorem{fteo}{Th\'eor\`eme}
+\newtheorem{fcor}{Corollaire}
+\newtheorem{fres}{R\'esultat}
+\newtheorem{frem}{Remarque}
+\newtheorem{exemple}{Exemple}
+\newtheorem{exo}{Exercice}
+\newtheorem{prop}{Proposition}
+\newtheorem{preuve}{Preuve}
+
+
+\title[Séries] % (optional, use only with long paper titles)
+{Séries numériques (Partie 3)}
+
+\subtitle
+{} % (optional)
+\author[Duong Hieu Phan]{Duong Hieu Phan}%{Dß½ng Hi®u Phan}
+
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+\institute[Université Paris 8] % (optional, but mostly needed)
+{Université Paris 8\\
+Hieu.Phan@univ-paris8.fr\\
+{{\color{blue} \url{http://ufr6.univ-paris8.fr/maths/phan/}}}
+}
+% - Use the \inst command only if there are several affiliations.
+% - Keep it simple, no one is interested in your street address.
+
+\date[Short Occasion] % (optional)
+{18 Novembre 2007}
+
+
+
+%
+% The following info should normally be given in you main file:
+%
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+%\section<presentation>*{Outline}
+
+
+%\AtBeginSubsection[]
+%{
+%  \begin{frame}<beamer>
+%    \frametitle{Outline}
+%    \tableofcontents[current,currentsubsection]
+%  \end{frame}
+%}
+
+\part<presentation>{Main Talk}
+
+%\section*{Introduction}
+
+\begin{frame}
+  \frametitle{}
+\begin{alertblock}{}
+\center{\Large{S\'eries semi-convergentes.}}
+\end{alertblock}
+
+\end{frame}
+
+
+
+
+\begin{frame}
+  \frametitle{{S\'eries semi-convergentes.}}
+\begin{exampleblock}{Définition}
+Une s\'erie est dite semi-convergente si elle est convergente mais pas absolument convergente.
+\end{exampleblock}
+
+\begin{block}{Remarque}
+Une s\'erie semi-convergentes ne peut pas avoir un terme g\'en\'eral de signe constant
+\end{block}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{S\'eries altern\'ees}
+\begin{exampleblock}{Définition}
+Une s\'erie $\sum u_n$ \`a valeur dans $\ree$ est dite altern\'ee si son terme g\'en\'eral est de la forme $u_n=(-1)^n \alpha_n$ avec $\alpha_n \geq 0$.
+\end{exampleblock}
+
+\begin{block}{Exemple :}
+$$\sum (-1)^n \frac{1}{n}$$ 
+\end{block}
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Théorème sur la convergence d'une s\'erie altern\'ee :}
+
+\begin{alertblock}{Théorème}
+Soit $\sum (-1)^n \alpha_n$ une s\'erie altern\'ee. \\
+Si la suite $(\alpha_n)_{n \in \nee}$ \underline{d\'ecro\^{\i}t} vers 0, alors 
+$$\sum (-1)^n \alpha_n$$ est convergente et \\
+$$\forall n \in \nee \quad |R_n| \leq \alpha_{n+1}.$$\\
+\end{alertblock}
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Exercices}
+
+\begin{exampleblock}{Déterminer la nature des séries suivantes :}
+\begin{enumerate}
+\item La s\'erie $$\ds \sum \frac{(-1)^n}{n^\alpha},\mbox{ où } 0< \alpha < 1$$ % est convergente (mais pas absolument convergente)
+\item La série de terme général $$u_n = (-1)^n\exp(-\sum_{k=1}^n\frac{1}{k}) $$
+\item La série $$\ds \sum \frac{(-1)^n \ln(n)}{n}$$
+\end{enumerate}
+\end{exampleblock}
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{S\'eries commutativement convergentes}
+\begin{exampleblock}{Définition}
+une s\'erie $\sum u_n$ est commutativement convergente si elle vérifie ces conditions suivantes :
+\begin{itemize}
+	\item elle est convergente 
+	\item pour toute bijection $\sigma$ de $\nee$ dans $\nee$, la s\'erie $\sum u_{\sigma(n)}$ est convergente et a m\^{e}me somme que $\sum u_n$.
+\end{itemize}
+\end{exampleblock}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{S\'eries commutativement convergentes (suite)}
+\begin{alertblock}{Théorème : }
+Soit $\sum u_n$ une s\'erie \`a valeurs dans $\ree$. On a :
+\begin{enumerate}
+	\item Si $\sum u_n$ est AC alors elle est commutativement convergente;
+	\item Si $\sum u_n$ est semi-convergente, alors:
+	\begin{itemize}
+		\item il existe des bijections $\sigma$ telles que la s\'erie $\sum u_{\sigma(n)}$ diverge
+		\item pour tout $s\in \ree$, il existe $\sigma$ telle que la s\'erie $\sum u_{\sigma(n)}$ converge et admette $s$ pour somme.
+	\end{itemize}
+\end{enumerate}
+\end{alertblock}
+\end{frame}
+
+
+
+\begin{frame}
+  \frametitle{Crit\`ere d'Abel}
+\begin{alertblock}{Théorème : }
+Soit $\sum w_n$ une s\'erie dans laquelle $$w_n=u_n v_n$$ 
+avec $(u_n)_{n \in \nee}$ et $(v_n)_{n \in \nee}$ deux suites \`a
+ valeurs dans $\ree$. Pour que $\sum w_n$ converge, il suffit que les trois conditions suivantes soient satisfaites:
+\begin{description}
+\item[i.~~] la suite $(\ds \sum_{k=0}^n v_k)_{n \in \nee}$ est born\'ee, \\
+
+\item[ii.~] la suite  $(u_n)_{n \in \nee}$ admet 0 pour limite, \\
+
+\item[iii.] la s\'erie $\sum |u_n -u_{n+1}|$ est convergente. 
+\end{description}
+
+\end{alertblock}
+
+\end{frame}
+
+\begin{frame}
+  \frametitle{Crit\`ere d'Abel (suite)}
+\begin{alertblock}{Corollaire : }
+Soit $\sum w_n$ une s\'erie dans laquelle $$w_n=u_n v_n$$ 
+avec $(v_n)_{n \in \nee}$ \`a valeurs dans $\ree$ et $(u_n)_{n \in \nee}$ \`a valeurs dans dans $\ree_+$. Pour que $\sum w_n$ converge, il suffit que les deux conditions suivantes soient satisfaites:
+\begin{description}
+\item[i.~~] la suite $(\ds \sum_{k=0}^n v_k)_{n \in \nee}$ est born\'ee, \\
+
+\item[ii.~] la suite  $(u_n)_{n \in \nee}$ décroit vers 0, \\
+
+\end{description}
+
+\end{alertblock}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Exercice :}
+\begin{exampleblock}{Déterminer la nature des séries de terme général}
+\begin{enumerate}
+\item
+$$\ds \frac{e^{i n \theta}}{n^\alpha},\mbox{ où }\alpha >0, \theta\in \ree \backslash 2\pi \mathbb{Z}$$
+\item $$ \frac{(-1)^n\cos(n)}{n}$$
+\end{enumerate}
+\end{exampleblock}
+
+\end{frame}
+
+
+\end{document}
+
+#######################################

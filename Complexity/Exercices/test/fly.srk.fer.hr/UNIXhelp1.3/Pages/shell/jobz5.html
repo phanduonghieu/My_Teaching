@@ -1,0 +1,70 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN//2.0">
+<HTML>
+<!-- Copyright University of Edinburgh -->
+<!-- Version 1.3 -->
+<!-- shell/jobz5.html -->
+
+<HEAD>
+<TITLE>Killing processes</TITLE>
+</HEAD>
+
+<BODY>
+<H1>Killing processes</H1>
+
+<P>Each process you start is usually completed within a few
+seconds.  Sometimes a background process or a process
+without a controlling terminal hangs up and you will need
+to destroy this process by killing it.</P>
+
+<P>To kill a process use the <STRONG>kill</STRONG> command.</P>
+
+<PRE WIDTH=80>   <STRONG>kill [-signal] <EM>process_identifier </EM>(PID)</STRONG>
+</PRE>
+
+<P>Use the <STRONG>ps</STRONG> command if you need to 
+<A HREF="jobz4.html">find the PID</A> of a process.</P>
+
+<P>Always try to kill a process with a simple kill command.</P>
+
+<PRE WIDTH=80>   <STRONG>kill <EM>process_identifier</EM></STRONG>
+</PRE>
+
+<P>This is the cleanest way to kill a process and has the
+same effect as <A HREF="jobz1.1.html">cancelling a process</A>.</P>
+
+<P>If this does not work use the <SAMP>-1</SAMP> (one) signal.</P>
+
+<PRE WIDTH=80>   <STRONG>kill -1 <EM>process_identifier</EM></STRONG>
+</PRE>
+
+<P>This tells the process to hangup just as though you were
+logging out. The system will attempt to kill any child
+processes.</P>
+
+<P>As a last resort use the <SAMP>-9</SAMP> signal:</P>
+
+<PRE WIDTH=80>   <STRONG>kill -9 <EM>process_identifier</EM></STRONG>
+</PRE>
+
+<P>This will stop the process dead in its tracks but it
+may leave any child processes still running.</P>
+
+<UL>
+<LI><A HREF="jobz5.2.html">Examples</A></LI>
+<LI><A HREF="../didyou/kill.html">Did You Know?</A></LI>
+<LI><A HREF="jobz5.1.1.html">Using the shell built-in kill command</A></LI>
+</UL>
+
+<!--Footer-->
+<HR>
+<ADDRESS>
+<A HREF="../index.html"><IMG SRC="../Images/weetop.gif" ALT="[Home]"></A>
+<A HREF="http://fly.cc.etf.hr/cgi-bin/unixhelp_search"><IMG SRC="../Images/weesearch.gif" ALT="[Search]"></A>
+<A HREF="../index/index.html"><IMG SRC="../Images/weeindex.gif" ALT="[Index]"></A>
+ This site maintained by
+<A HREF="mailto:ivac@fly.cc.etf.hr">ivac@fly.cc.etf.hr</A>
+
+</ADDRESS>
+
+</BODY>
+</HTML>

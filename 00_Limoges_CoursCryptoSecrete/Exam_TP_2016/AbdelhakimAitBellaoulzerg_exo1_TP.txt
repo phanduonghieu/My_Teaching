@@ -1,0 +1,53 @@
+p1:=2^512;
+q1:=2^512;
+p:=NextPrime(p1);
+q:=NextPrime(q1);
+N:=p*q;
+e:=3;
+f:=(p-1)*(q-1);
+while Gcd(e, f) ne 1  do
+    e:=e+1;
+end while;
+d:=InverseMod(e, f);
+X:={1..N-1};
+M:=Random(X);
+
+
+A:=AssociativeArray(); // première générateur pseudo-aléatoire (avec la clé privé de rsa :m^e mod 2) )
+B:=AssociativeArray(); // deuxième générateur pseudo-aléatoire (avec la clé public de rsa :m^e mod 2) )
+for i:=1 to 50 do
+    M:=Random(X);
+    A[i]:=Modexp(M, d, 2);
+end for;
+
+for i:=1 to 50 do
+    M:=Random(X);
+    B[i]:=Modexp(M, e, 2);
+end for;
+// pour garantir la sécurité d'un générateur pseudo-aléatoire, il faut utiliser fonction de hachage de sens unique
+
+
+
+e*d mod f; // vérification des clés
+
+Hash := function(x,N)
+	h:=Modexp(x+1, 2, N); 
+	return h;
+end function;
+Attack := function(m,pri,pub)
+        c:=Modexp(Hash(m), pri, pub);
+	return c;
+end function;
+
+x:=Random(X);
+while Gcd(x, f) ne 1  do
+    x:=x+1;
+end while;
+m:=Random(X);
+
+z:=( Modexp(x,e, N)*m ) mod N; //signature aveugle
+// resulta est S=x*M^d
+
+x1:=InverseMod(x, N);
+
+messagesigner:=z*(x1) mod N;

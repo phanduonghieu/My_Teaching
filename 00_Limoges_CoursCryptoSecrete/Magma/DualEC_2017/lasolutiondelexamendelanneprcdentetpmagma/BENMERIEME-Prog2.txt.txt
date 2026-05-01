@@ -1,0 +1,18 @@
+
+s:=Random(1,n);
+ss:=AssociativeArray();
+r:=AssociativeArray();
+t:=AssociativeArray();
+ss[0]:=s;
+
+for i in [1..100] do
+seq1:=ElementToSequence(ss[i-1]*P);
+r[i]:=seq1[1];
+r[i]:=IntegerRing()!r[i];
+seq2:=ElementToSequence(r[i]*P);
+ss[i]:=seq2[1];
+ss[i]:=IntegerRing()!ss[i];
+seq3:=ElementToSequence(r[i]*Q);
+t[i]:=seq3[1];
+end for;
+

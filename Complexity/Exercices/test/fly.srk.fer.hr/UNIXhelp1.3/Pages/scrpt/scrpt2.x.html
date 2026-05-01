@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN//2.0">
+<HTML>
+<!-- Copyright University of Edinburgh -->
+<!-- Version 1.3 -->
+<!-- scrpt/scrpt2.x.html -->
+
+<HEAD>
+<TITLE>Examples of Bourne shell scripts</TITLE>
+</HEAD>
+
+<BODY>
+<H1>Examples of Bourne shell scripts</H1>
+
+<P>To read input to a command and process it in
+some way:</P>
+
+<PRE WIDTH=80>   #!/bin/sh
+   # usage: fsplit file1 file2
+   total=0; lost=0
+   while read next
+   do
+   total=`expr $total + 1`
+   case "$next" in
+   *[A-Za-z]*)  echo "$next" &gt&gt $1 ;;
+   *[0-9]*)     echo "$next" &gt&gt $2 ;;
+   *)           lost=`expr $lost + 1`
+   esac
+   done
+   echo "$total lines read, $lost thrown away"
+</PRE>
+
+<P>The user types the command:</P>
+
+<PRE WIDTH=80>   <STRONG>fsplit <EM>file1 file2</EM></STRONG>
+</PRE>
+
+<P>They then enter lines of text and issue an EOF
+instruction.  The script then processes the lines as
+follows:</P>
+
+<P>A line with at least one letter is appended to <EM>file1</EM>; any
+line with at least one digit and no letters is appended to 
+<EM>file2</EM>. All other lines are thrown away.</P>
+
+<HR>
+
+<P>To read commands from the terminal and process them:</P>
+
+<PRE WIDTH=80>   #!/bin/sh
+   # usage: process sub-directory
+   dir=`pwd`
+   for i in *
+   do
+   if test -d $dir/$i
+   then
+     cd $dir/$i
+     while echo "$i:" 
+     read x
+     do
+       eval $x
+     done
+     cd ..
+   fi
+   done
+</PRE>
+
+<P>The user types the command:</P>
+
+<PRE WIDTH=80>   <STRONG>process <EM>sub-directory</EM></STRONG>
+</PRE>
+
+<P>This script will read and process commands in the named
+<SAMP>sub-directory</SAMP>. The user is prompted to supply the name
+of the command to be <A HREF="scrpt2.3.html">read</A>
+in. This command is executed using the the builtin 
+<A HREF="scrpt2.7.3.html">eval</A> function.</P>
+
+<HR>
+
+<P>To create a command:</P>
+
+<PRE WIDTH=80>   #!/bin/sh
+   flag=
+   for i
+   do
+   case $i in
+   -c)   flag=N ;;
+    *)   if test -f $i
+         then
+           ln $i junk$$
+           rm junk$$
+         elif test $flag                 # true if not null
+         then
+           echo \'$i\' does not exist
+         else
+           &gt$i
+         fi ;;
+   esac
+   done
+</PRE>
+
+<P>This command takes filenames as its parameters.  If a
+file exists it changes the modification date.  If no
+file exists it creates a new one. This script is similar
+in action to the 
+<A HREF="http://fly.cc.etf.hr/cgi-bin/man-cgi?touch">touch</A>
+command.</P>
+
+<P>The <SAMP>-c</SAMP> argument lets you specify that you only want to
+update a file that already exists and not to create one
+if it doesn't.</P>
+
+<!--Footer-->
+<HR>
+<ADDRESS>
+<A HREF="../index.html"><IMG SRC="../Images/weetop.gif" ALT="[Home]"></A>
+<A HREF="http://fly.cc.etf.hr/cgi-bin/unixhelp_search"><IMG SRC="../Images/weesearch.gif" ALT="[Search]"></A>
+<A HREF="../index/index.html"><IMG SRC="../Images/weeindex.gif" ALT="[Index]"></A>
+ This site maintained by
+<A HREF="mailto:ivac@fly.cc.etf.hr">ivac@fly.cc.etf.hr</A>
+
+</ADDRESS>
+
+</BODY>
+</HTML>

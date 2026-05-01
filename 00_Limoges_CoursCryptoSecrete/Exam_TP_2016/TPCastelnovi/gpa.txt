@@ -1,0 +1,78 @@
+
+/* Générateurs pseudo-aléatoires */
+
+
+//On propose deux générateurs pseudo-aléatoires: l'un basé sur RSA, l'autre sur le
+//logarithme discret. Pour être sécurisés, leur clef doit être de la taille qui
+//garantit la sécurité de la fonction à sens unique, dans les deux cas 1024 bits.
+//
+//On choisit comme graine une valeur fixe pour tester le pro-
+//gramme, sinon il faut prendre une graine variable comme l'heure et la date.
+
+
+//Définition de la graine
+
+graine := 45873210085;							//valeur à titre d'exemple
+	
+
+
+/* Générateur basé sur le logarithme discret */
+
+DLGen := function(graine, len)					//prend en paramètre la graine et la longueur de la séquence voulue
+
+	N := 172237146097914075102298852280903867655206341314173482031683516181745164101737002702512649505727735140074198779583067635661957180132326735783836704680716404401484131838642528656671519397532626140653445355529899159206650742312600638615498147487967093492310608733482362076243756737803829344641550469936842873037;								
+	//c'est une sortie de RandomPrime(1024) en réalité, doit rester secrète
+
+	sortie := [0 : i in [1..len]];				//tableau de sortie
+	message := graine;							
+
+	for i in [1..len] do 						
+		message := Modexp(message, graine, N);	//la sortie de ce tour servira d'entrée au tour suivant; on a mis graine arbitrairement comme exposant
+		sortie[i] := message mod 2;				//le bit de pods faible est utilisé comme bit de sortie
+	end for;
+
+	return sortie;
+
+end function;
+
+
+//Évaluation des taux de 0 et de 1
+
+sortieDL := DLGen(graine, 1000);
+somme := 0; 								//recevra la somme des bits de sortieDL
+for i in sortieDL do
+	somme +:= i;
+end for;
+print "somme =", somme;						//on obtient des valeurs proches de 500 avec différentes graines,
+											//ce qui montre que le générateur est convenable de ce point de vue
+
+
+/* Générateur basé sur RSA */
+
+RSAGen := function(graine, len)				//prend en paramètre la graine et la longueur de la séquence voulue
+
+	N := 51270897731172258336475981254111758211970807483836832709066622599988939628570502422592430529454133283714986980069840685334354915572681498081859361025954018123202361578016204772155617327501754355250829411488169743657133659323955041672121092519828798131340931183231446018734758932239713232025839429056433048321;
+	d := 17;								//N et d doivent rester secrets; valeurs arbitraires
+
+	message := graine;
+	sortie := [0 : i in [1..len]];			//tableau de sortie
+
+	for i in [1..len] do 						
+		message := Modexp(message, d, N);	//la sortie de ce tour servira d'entrée au tour suivant
+		sortie[i] := message mod 2;			//le bit de pods faible est utilisé comme bit de sortie
+	end for;
+
+	return sortie;
+
+end function;
+
+
+//Évaluation des taux de 0 et de 1
+
+sortieRSA := RSAGen(graine, 1000);
+somme := 0; 								//recevra la somme des bits de sortieRSA
+for i in sortieRSA do
+	somme +:= i;
+end for;
+print "somme =", somme;						//on obtient des valeurs proches de 500 avec différentes graines,
+											//ce qui montre que le générateur est convenable de ce point de vue

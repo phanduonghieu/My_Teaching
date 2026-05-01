@@ -1,0 +1,31 @@
+E := function(ListeMessage, taille)
+
+	Chiffrement := function(m,N)
+		r := Random(3,N-1);
+		N_carre := N*N;
+		tmp := 1+N;
+		tmp := Modexp(tmp,m,N_carre);
+		r_tmp := Modexp(r,N,N_carre);
+		resultat := tmp*r_tmp;
+		return resultat;
+	
+	end function;
+ 
+
+	p := RandomPrime(256);
+	q := NextPrime(p);
+
+	N := p*q;
+ 	R:= AssociativeArray();
+ 	M:= AssociativeArray();
+	M := ListeMessage;
+	for i := 1 to taille do
+		tmp := M[i];
+		tmp_c := Chiffrement(tmp,N);
+		R[i] := tmp_c;
+	end for;
+	print R;
+	return R;
+
+end function;
+		

@@ -1,0 +1,161 @@
+
+<meta name="Microsoft Theme" content="network 011, default">
+<BODY BGCOLOR=#FFFFFF TEXT=#000000 background="../../../../_themes/network/netbkgnd.gif" link="#0066CC" vlink="#999999" alink="#669999"><!--mstheme--><font face="trebuchet ms, Arial, Helvetica">
+<CENTER> <H1>TD 6 - Expressions arithm&eacute;tiques</H1> </CENTER>
+<H2><BR></H2>
+
+
+Dans ce TD, il s'agit de manipuler des expressions
+arithm&eacute;tiques repr&eacute;sent&eacute;es sous forme d'arbres.
+Une expression pourra contenir des <tt>valeurs</tt> num&eacute;riques
+enti&egrave;res, des <tt>op&eacute;rateurs</tt> et des <tt>variables</tt>.
+Les variables seront identifi&eacute;es par un seul caract&egrave;re,
+de <TT>'a'</TT> &agrave; <TT>'z'</TT>.  Pour limiter les
+probl&egrave;mes d'arithm&eacute;tique, on n'utilisera que les 3
+op&eacute;rateurs <TT>+</TT>, <TT>-</TT> et <TT>*</TT>.
+
+<H3>Codage</H3>
+
+On va d&eacute;finir une classe <TT>Expr</TT> dont chaque objet
+correspond &agrave; un noeud d'une expression. Un objet de la classe
+<TT>Expr</TT> contiendra un champ caract&egrave;re, un entier, et deux
+expressions, ses fils gauche et droit.  Pour une &quot;valeur&quot; le
+caract&egrave;re est <TT>' '</TT> (un espace).
+
+<P>
+
+
+La classe <tt>Expr</tt> aura 3 constructeurs : 
+<!--mstheme--></font><!--msthemelist--><table border="0" cellpadding="0" cellspacing="0" width="100%">
+<!--msthemelist--><tr><td valign="baseline" width="42"><img src="../../../../_themes/network/anetbul1.gif" width="12" height="12" hspace="15" alt="bullet"></td><td valign="top" width="100%"><!--mstheme--><font face="trebuchet ms, Arial, Helvetica"><TT>Expr(int i)</TT> qui permet de construire un noeud &quot;valeur 
+num&eacute;rique&quot;, 
+
+<!--msthemelist--><tr><td valign="baseline" width="42"><img src="../../../../_themes/network/anetbul1.gif" width="12" height="12" hspace="15" alt="bullet"></td><td valign="top" width="100%"><!--mstheme--><font face="trebuchet ms, Arial, Helvetica"><TT>Expr(char c)</TT> qui permet de  construire un noeud &quot;variable&quot;, 
+
+<!--msthemelist--><tr><td valign="baseline" width="42"><img src="../../../../_themes/network/anetbul1.gif" width="12" height="12" hspace="15" alt="bullet"></td><td valign="top" width="100%"><!--mstheme--><font face="trebuchet ms, Arial, Helvetica"><TT>Expr(char op, Expr gauche, Expr droite)</TT> qui permet de
+construire un noeud &quot;op&eacute;ration&quot;, l'op&eacute;rateur &eacute;tant cod&eacute; par
+l'un des 3 caract&egrave;res <TT>'+'</TT>, <TT>'-'</TT> et <TT>'*'</TT>.
+<!--msthemelist--></table><!--mstheme--><font face="trebuchet ms, Arial, Helvetica">
+
+Dans cette classe, on pourra placer les deux m&eacute;thodes statiques : 
+<!--mstheme--></font><PRE>
+  static boolean estVariable(char c) {
+    return Character.isLowerCase(c);
+  }
+  static boolean estOperateur(char c) {
+    return c == '+' || c == '-' || c == '*';
+  }
+</PRE><!--mstheme--><font face="trebuchet ms, Arial, Helvetica">
+
+<H3>Travail demand&eacute;</H3>
+
+<OL>
+
+<LI>&Eacute;crire la d&eacute;finition de la classe <TT>Expr</TT> avec les 
+trois constructeurs requis. 
+Voici deux exemples d'utilisation : 
+<!--mstheme--></font><PRE>
+    Expr e1 = new Expr( '*', new Expr('a'), new Expr(10));
+    Expr e2 = new Expr( '*',
+                        new Expr( '*', 
+                                  new Expr( '*', 
+                                            new Expr(6), 
+                                            new Expr( '+', 
+                                                      new Expr( '-',
+                                                                new Expr(3),
+                                                                new Expr(2)),
+                                                      new Expr(1))),
+                                  new Expr( '-',
+                                            new Expr(9),
+                                            new Expr(6))),
+                        new Expr(2));
+</PRE><!--mstheme--><font face="trebuchet ms, Arial, Helvetica">
+
+<P>
+
+<LI>&Eacute;crire les trois pr&eacute;dicats non statiques : 
+<!--mstheme--></font><PRE>
+  boolean estValeur();
+  boolean estVariable();
+  boolean estOperateur();
+</PRE><!--mstheme--><font face="trebuchet ms, Arial, Helvetica">
+que l'on utilisera par la suite. 
+
+<P>
+<LI>&Eacute;crire la m&eacute;thode 
+<TT>static void ecrirePostfixe(Expr e)</TT> permettant d'&eacute;crire une 
+expression. 
+Par exemple, 
+<BR>
+<TT>ecrirePostfixe(e1); System.out.println();</TT>
+<BR>
+<TT>ecrirePostfixe(e2); System.out.println();</TT>
+<BR>
+donnera quelque chose comme : 
+<BR>
+<TT>a 10 *</TT>
+<BR>
+<TT>6 3 2 - 1 + * 9 6 - * 2 *</TT>
+
+<P>
+<LI>&Eacute;crire de m&ecirc;me la m&eacute;thode 
+<TT>static void ecrireInfixe(Expr e)</TT> qui produira une &eacute;criture 
+compl&egrave;tement parenth&eacute;s&eacute;e, ex : 
+<BR>
+<TT>(a * 10)</TT>
+<BR>
+<TT>(((6 * ((3 - 2) + 1)) * (9 - 6)) * 2)</TT>
+<BR>
+Le probl&egrave;me de r&eacute;duire le nombre de parenth&egrave;ses 
+n'est pas trivial et il sera trait&eacute; plus loin. 
+
+<P>
+<LI>&Eacute;crire la m&eacute;thode 
+<TT>static int valeur(Expr e)</TT> 
+qui retourne la valeur de l'expression, en supposant qu'elle ne contient 
+que des valeurs. 
+<BR><br>
+Par exemple, <TT>System.out.println( valeur(e2) );</TT> donne <TT>72</TT>. 
+
+<P>
+<LI>&Eacute;crire la m&eacute;thode 
+<TT>static Expr deriver(Expr e, char v)</TT> 
+qui retourne la d&eacute;riv&eacute;e partielle de <TT>e</TT> selon 
+la variable <TT>v</TT>. 
+On appliquera les formules g&eacute;n&eacute;rales de d&eacute;rivation 
+comme, <TT>(f.g)' = (f)'.g + f.(g)'</TT>, sans chercher &agrave; simplifier. 
+<BR><br>
+Par exemple, <TT>ecrireInfixe(deriver(e1, 'a'));</TT> donnera 
+<TT>((1 * 10) + (a * 0))</TT>. 
+La simplification d'une telle expression sera trait&eacute;e plus loin. 
+
+<P>
+<LI>&Eacute;crire la m&eacute;thode 
+<TT>static Expr traduirePostfixe(String s)</TT> 
+qui retourne l'expression construite &agrave; partir de sa forme postfixe 
+donn&eacute;e dans <TT>s</TT>, par exemple 
+<TT>s = "6 3 2 - 1 + * 9 6 - * 2 *"</TT>. 
+On adaptera pour cela l'algorithme vu en cours pour l'&eacute;valuation 
+d'une expression postfixe. Ceci n&eacute;cessite d'&eacute;crire une classe codant
+des piles d'expressions.
+
+<P>
+Indications:
+<!--mstheme--></font><!--msthemelist--><table border="0" cellpadding="0" cellspacing="0" width="100%">
+<!--msthemelist--><tr><td valign="baseline" width="42"><img src="../../../../_themes/network/anetbul2.gif" width="12" height="12" hspace="15" alt="bullet"></td><td valign="top" width="100%"><!--mstheme--><font face="trebuchet ms, Arial, Helvetica">La longueur d'une cha&icirc;ne <TT>s</TT> s'obtient par
+<TT>s.length()</TT>, et son <TT>i</TT><SUP>&egrave;me</SUP> caract&egrave;re par
+<TT>s.charAt(i)</TT>.  
+<!--msthemelist--><tr><td valign="baseline" width="42"><img src="../../../../_themes/network/anetbul2.gif" width="12" height="12" hspace="15" alt="bullet"></td><td valign="top" width="100%"><!--mstheme--><font face="trebuchet ms, Arial, Helvetica">Pour simplifier, on se limitera &agrave; des valeurs num&eacute;riques comprises
+entre <TT>0</TT> et <TT>9</TT>.  Pour savoir si le caract&egrave;re
+<TT>c</TT> est un chiffre, on peut utiliser le pr&eacute;dicat
+<TT>Character.isDigit(c)</TT>.  La conversion dans la valeur
+num&eacute;rique correspondante se fait alors par l'expression
+<TT>Character.getNumericValue(c)</TT>.  
+<!--msthemelist--><tr><td valign="baseline" width="42"><img src="../../../../_themes/network/anetbul2.gif" width="12" height="12" hspace="15" alt="bullet"></td><td valign="top" width="100%"><!--mstheme--><font face="trebuchet ms, Arial, Helvetica"> Pour savoir si le caract&egrave;re <TT>c</TT> est un espace, on peut
+utiliser le pr&eacute;dicat <TT>Character.isWhitespace(c)</TT>.
+<!--msthemelist--></table><!--mstheme--><font face="trebuchet ms, Arial, Helvetica">
+</OL>
+
+
+Pour ceux qui ont termin&eacute;, on propose des questions
+suppl&eacute;mentaires <a href="supplement.html">ici</a>.

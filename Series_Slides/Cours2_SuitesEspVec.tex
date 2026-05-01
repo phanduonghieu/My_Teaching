@@ -1,0 +1,393 @@
+% $Header: /cvsroot/latex-beamer/latex-beamer/examples/beamerexample1.tex,v 1.46 2004/10/07 20:53:07 tantau Exp $
+
+\documentclass{beamer}
+%\documentclass{article}
+%\usepackage[envcountsect]{beamerarticle}
+
+% Do NOT take this file as a template for your own talks. Use a file
+% in the directory solutions instead. They are much better suited.
+
+% Try the class options [notes], [notes=only], [trans], [handout],
+% [red], [compress], [draft] and see what happens!
+
+% Copyright 2003 by Till Tantau <tantau@users.sourceforge.net>.
+%
+% This program can be redistributed and/or modified under the terms
+% of the LaTeX Project Public License Distributed from CTAN
+% archives in directory macros/latex/base/lppl.txt.
+
+% For a green structure color use:
+%\colorlet{structure}{green!50!black}
+
+\mode<article> % only for the article version
+{
+  \usepackage{fullpage}
+  \usepackage{hyperref}
+}
+
+
+\mode<presentation>
+{
+%  \setbeamertemplate{background canvas}[vertical shading][bottom=red!10,top=blue!10]
+
+  \usetheme{Darmstadt}
+%  \usefonttheme[onlysmall]{structurebold}
+}
+
+%\setbeamercolor{math text}{fg=green!50!black}
+%\setbeamercolor{normal text in math text}{parent=math text}
+
+%\usepackage{pgf,pgfarrows,pgfnodes,pgfautomata,pgfheaps,pgfshade}
+\usepackage{amsmath,amsfonts,amssymb}
+%\usepackage{amsmath,amssymb}
+\usepackage[latin1]{inputenc}
+\usepackage{colortbl}
+\usepackage[english]{babel}
+
+%\usepackage{lmodern}
+%\usepackage[T1]{fontenc} 
+
+\usepackage{times}
+
+\setbeamercovered{dynamic}
+
+%
+% The following defintions are peculiar to this particular
+% presetation. They have nothing to do with the beamer class
+%
+
+\newcommand{\Lang}[1]{\operatorname{\text{\textsc{#1}}}}
+
+\newcommand{\Class}[1]{\operatorname{\mathchoice
+  {\text{\normalfont\small #1}}
+  {\text{\normalfont\small #1}}
+  {\text{\normalfont#1}}
+  {\text{\normalfont#1}}}}
+
+\newcommand{\DOF}{\Class{DOF}}
+\newcommand{\NOF}{\Class{NOF}}
+\newcommand{\DOFpoly}{\Class{DOF}_{\operatorname{poly}}}
+\newcommand{\NOFpoly}{\Class{NOF}_{\operatorname{poly}}}
+
+
+
+
+\newcommand{\tape}[9]{%
+  \pgfputat{#1}{%
+  \pgfsetlinewidth{0.8pt}%
+  \pgfrect[stroke]{\pgfxy(0,0)}{\pgfxy(4,0.5)}%
+  \pgfsetlinewidth{0.4pt}%
+  \pgfline{\pgfxy(0.5,0)}{\pgfxy(0.5,0.5)}%
+  \pgfline{\pgfxy(1.0,0)}{\pgfxy(1.0,0.5)}%
+  \pgfline{\pgfxy(1.5,0)}{\pgfxy(1.5,0.5)}%
+  \pgfline{\pgfxy(2.0,0)}{\pgfxy(2.0,0.5)}%
+  \pgfline{\pgfxy(2.5,0)}{\pgfxy(2.5,0.5)}%
+  \pgfline{\pgfxy(3.0,0)}{\pgfxy(3.0,0.5)}%
+  \pgfline{\pgfxy(3.5,0)}{\pgfxy(3.5,0.5)}%
+  %
+  \pgfputat{\pgfxy(0.25,0.25)}{\pgfbox[center,center]{#2}}%
+  \pgfputat{\pgfxy(0.75,0.25)}{\pgfbox[center,center]{#3}}%
+  \pgfputat{\pgfxy(1.25,0.25)}{\pgfbox[center,center]{#4}}%
+  \pgfputat{\pgfxy(1.75,0.25)}{\pgfbox[center,center]{#5}}%
+  \pgfputat{\pgfxy(2.25,0.25)}{\pgfbox[center,center]{#6}}%
+  \pgfputat{\pgfxy(2.75,0.25)}{\pgfbox[center,center]{#7}}%
+  \pgfputat{\pgfxy(3.25,0.25)}{\pgfbox[center,center]{#8}}%
+  \pgfputat{\pgfxy(3.75,0.25)}{\pgfbox[center,center]{#9}}%
+  %
+  \pgfputat{\pgfxy(0,0.7)}{\pgfbox[left,base]{\structure{tape}}}%
+  }%
+  %
+  \pgfnodecircle{n1}[virtual]{\pgfrelative{#1}{\pgfxy(0.25,0)}}{2pt}%
+  \pgfnodecircle{n2}[virtual]{\pgfrelative{#1}{\pgfxy(0.75,0)}}{2pt}%
+  \pgfnodecircle{n3}[virtual]{\pgfrelative{#1}{\pgfxy(1.25,0)}}{2pt}%
+  \pgfnodecircle{n4}[virtual]{\pgfrelative{#1}{\pgfxy(1.75,0)}}{2pt}%
+  \pgfnodecircle{n5}[virtual]{\pgfrelative{#1}{\pgfxy(2.25,0)}}{2pt}%
+  \pgfnodecircle{n6}[virtual]{\pgfrelative{#1}{\pgfxy(2.75,0)}}{2pt}%
+  \pgfnodecircle{n7}[virtual]{\pgfrelative{#1}{\pgfxy(3.25,0)}}{2pt}%
+  \pgfnodecircle{n8}[virtual]{\pgfrelative{#1}{\pgfxy(3.75,0)}}{2pt}%
+}
+
+\newcommand{\putmachine}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{computerimage}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+\newcommand{\putmachineworking}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{computerworkingimage}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+
+\newcommand{\putmachinea}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{apple}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+\newcommand{\putmachineworkinga}[2]{%
+  \pgfputat{#1}{\pgfbox[center,center]{\pgfuseimage{appleworking}}}%
+  \pgfputat{\pgfrelative{#1}{\pgfxy(0,-1.4)}}{\pgfbox[center,base]{\structure{#2}}}%
+  \pgfnodecircle{machine}[virtual]{\pgfrelative{#1}{\pgfxy(0,1)}}{2pt}%
+}
+
+\newcommand{\selectpos}[1]{%
+   \pgfsetlinewidth{0.6pt}%
+   \color{structure}%
+   \pgfsetendarrow{\pgfarrowto}%
+   \pgfnodeconncurve{machine}{n#1}{90}{-90}{.5cm}{.5cm}%
+}
+
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\Set}[1]{\{#1\}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\is}{\ensuremath{\leftarrow}}
+\newcommand{\rand}[1][R]{\ensuremath{\stackrel{#1}{\is}}}
+\newcommand{\A}{\mathcal{A}}
+
+\newcommand{\qee}{\mathbb{Q}}
+
+\newcommand{\cee}{\mathbb{C}}
+%\newcommand{\proof}{{\sc D\'emonstration.} }
+\newcommand{\ov}{\operatornamewithlimits}
+\newcommand{\noi}{\noindent}
+\newcommand{\ree}{\mathbb{R}}
+\newcommand{\kee}{\mathbb{K}}
+\newcommand{\nee}{\mathbb{N}}
+\newcommand{\ds}{\displaystyle}
+
+\newtheorem{fdefi}{D\'efinition}
+\newtheorem{flem}{Lemme}
+\newtheorem{fteo}{Th\'eor\`eme}
+\newtheorem{fcor}{Corollaire}
+\newtheorem{fres}{R\'esultat}
+\newtheorem{frem}{Remarque}
+\newtheorem{exemple}{Exemple}
+\newtheorem{exo}{Exercice}
+\newtheorem{prop}{Proposition}
+\newtheorem{preuve}{Preuve}
+
+
+\title[Séries ] % (optional, use only with long paper titles)
+{Suites à valeurs dans un espace vectoriel}
+
+\subtitle
+{} % (optional)
+\author[Duong Hieu Phan]{Duong Hieu Phan}%{Dß½ng Hi®u Phan}
+
+% - Use the \inst{?} command only if the authors have different
+%   affiliation.
+
+\institute[Université Paris 8] % (optional, but mostly needed)
+{%Université Paris 8\\
+hieu.phan@univ-paris8.fr\\
+{{\color{blue} \url{http://ufr6.univ-paris8.fr/maths/phan/}}}
+}
+% - Use the \inst command only if there are several affiliations.
+% - Keep it simple, no one is interested in your street address.
+
+\date[Short Occasion] % (optional)
+{21 Octobre 2008}
+
+\subject{Talks}
+
+
+%
+% The following info should normally be given in you main file:
+%
+
+
+
+\begin{document}
+
+\frame{\titlepage}
+
+%\section<presentation>*{Outline}
+
+
+%\AtBeginSubsection[]
+%{
+%  \begin{frame}<beamer>
+%    \frametitle{Outline}
+%    \tableofcontents[current,currentsubsection]
+%  \end{frame}
+%}
+
+\part<presentation>{Main Talk}
+
+%\section*{Introduction}
+
+\begin{frame}
+  \frametitle{Rappel : Espace vectoriel}
+
+\begin{block}{Espace vectoriel $E$ sur le corp $\kee$}
+\begin{itemize}
+\item $E$ est un group abélien avec la loi interne ``+''
+\item la loi externe ``$\cdot$'' se vérifie :
+\begin{description}
+\item[associative :] $\forall \alpha, \beta \in \kee, \forall u \in E: \alpha\beta u = \alpha(\beta u)$
+\item[distributive: ]$\forall \alpha, \beta \in \kee, \forall u,v \in E :$ $$(\alpha+\beta)u = \alpha u + \beta u\mbox{ and } \alpha(u+v) = \alpha u+\alpha v$$ 
+\item[élément neutre: ] $\forall u\in E: 1_\kee u = u$
+
+\end{description}
+\end{itemize}
+Un espace vectoriel est une structure algébrique permettant en pratique d'effectuer des combinaisons linéaires.
+\end{block}
+\end{frame}
+
+
+
+\begin{frame}
+  \frametitle{Norme, espace vectoriel normé}
+
+\begin{exampleblock}{Définition}
+Une application ${\cal N}: E  \rightarrow \ree_+$ est une \underline{norme} sur $E$ si elle v\'erifie les 3 propri\'et\'es suivantes:
+
+\begin{description}
+\item[i.~~] $\forall x \in E \quad {\cal N}(x)=0 \Leftrightarrow x=0,$ \\
+\item[ii.~]$ \forall (x,y) \in E \times E \quad {\cal N}(x+y) \leq {\cal N}(x)+{\cal N}(y), $\\ 
+\item[iii.] $ \forall (\lambda,x) \in K \times E \quad {\cal N}(\lambda x) =|\lambda| {\cal N}(x).$
+\end{description}
+On appelle \underline{espace vectoriel norm\'e}, en abr\'eg\'e \underline{e.v.n.}, tout couple $(E, {\cal N})$ o\`u $E$ est un espace vectoriel et ${\cal N}$ une norme sur $E$.
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Exemple -Exercice : les normes de $\ree^p$}
+
+\begin{block}{}
+Vérifier que les applications suivantes sont des normes de $\ree^p$ sur $\ree$:\\
+$\forall x=(x_1,x_2,...,x_p) \in \ree^p :$
+\begin{itemize}
+\item ${\cal N}_1 = \sum_{i=1}^p |x_i|$
+\item ${\cal N}_2 = \sup_{i=1\dots p} |x_i|$
+
+\item ${\cal N}_2 = \sqrt{\sum_{i=1}^p x_i^2}$
+
+\end{itemize}
+
+\end{block}
+\end{frame}
+
+
+
+\begin{frame}
+  \frametitle{Distance}
+
+\begin{exampleblock}{Définition}
+Une application $d: E \times E \rightarrow \ree_+$ est une \underline{distance} sur $E$ si elle v\'erifie les 3 propri\'et\'es suivantes:
+
+\begin{description}
+\item[i.~~] $\forall (x,y) \in E \times E \quad d(x,y)=0 \Leftrightarrow x=y,$ \\ 
+\item[ii.~]$ \forall (x,y,z) \in E \times E \times E \quad d(x,z) \leq d(x,y)+d(y,z), $\\ 
+\item[iii.] $ \forall (x,y) \in K \times E \quad d(x,y) =d(y,x)$ et $d(x,x)=0$.
+\end{description}
+\end{exampleblock}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Espace métrique}
+
+\begin{block}{Définition}
+On appelle \underline{espace m\'etrique}, tout couple $(E, d)$ o\`u $E$ est un ensemble et $d$ une distance sur $E$.
+\end{block}
+\begin{alertblock}{Proposition}<2->
+Si ${\cal N}$ est une norme sur $E$ , la fonction $d$ d\'efinie de $E \times E$ dans $\ree_+$ par : 
+$$(x,y) \mapsto {\cal N}(x-y)$$ 
+est une distance sur $E$.
+\end{alertblock}
+\begin{block}{Attention}<2->
+Nous consid\`ererons uniquement  ce type de distance dans ce cours.
+\end{block}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Limites des suites à valeurs dans $E$}
+\begin{block}{Définition}
+Soit $(E,{\cal N})$ un e.v.n. et $(u_n)_{n \in \nee}$ une suite \`a valeurs dans $E$. On dit que  $(u_n)_{n \in \nee}$ converge vers $\ell \in E$ si,
+$$\forall \varepsilon >0, \; \; \exists N \in \nee,  \quad \forall n \geq N  \; \; {\cal N}(u_n - \ell) \leq \varepsilon \quad (d(u_n,\ell)\leq \varepsilon).$$
+
+\noi En d'autres termes, $(u_n)_{n \in \nee}$ converge vers $\ell$ pour la norme ${\cal N}$ si et seulement si
+$$\ds {\cal N}(u_n - \ell) \ov{ \rightarrow}_{n \rightarrow +\infty} 0.$$
+
+\end{block}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Exercice : suite à valeurs dans $\cee$}
+\begin{block}{}
+Pour $z=x+i \,y \in \cee$, on définit :
+$$ {\cal N}(z) = |z|_{mod}= \ds \sqrt{z \bar{z}}=\ds \sqrt{x^2+y^2}$$
+Démontrer que :
+\begin{itemize}
+\item ${\cal N}$ est une norme de $\cee$
+\item La suite $(u_n=a_n+i b_n)_{n \in \nee}$ de $\cee$ converge vers $\ell=a+i \, b \in \cee$ \alert{si et seulement si} $(a_n)_{n \in \nee}$ converge vers $a$ et $(b_n)_{n \in \nee}$ converge vers $b$.
+\end{itemize}
+\end{block}
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Normes équivalentes}
+
+\begin{block}{Question}
+$(u_n)$ est convergente pour une norme $\cal N$.\\
+Est elle aussi convergente pour une différent norme $\nu $
+\end{block}
+
+\begin{exampleblock}{Définition}<2->
+Soient ${\cal N}$ et $\nu$ deux normes sur $E$. Elles sont dites \underline{\'equivalentes} si il existe $c>0$ et $C>0$ tels que
+$$\forall x \in E \quad c \nu(x) \leq {\cal N}(x) \leq C \nu(x).$$
+\end{exampleblock}
+
+\begin{alertblock}{Proposition}<3->
+Soit l'e.v.n $(E, {\cal N})$ et $\nu$ une autre norme sur $E$, \'equivalente \`a ${\cal N}$. \\
+Une suite $(u_n)_{n \in \nee}$ de $E$ converge vers $\ell$ pour la norme ${\cal N}$ si et seulement si elle converge vers $\ell$ pour la norme $\nu$.\\
+\end{alertblock}
+
+
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Exercice}
+
+\begin{block}{}
+On note $E$ le $\ree-$espace vectoriel $\ree[X]$.\\
+Pour tout $P = \sum_{n=0}^Na_nX^n \in E$, on définit :
+$$ N_0(P) = \sum_{n=0}^N\frac{|a_n|}{2^n}, \quad \quad \quad
+N_1(P) = \big| \sum_{n=0}^N a_n \big|+ \sum_{n=0}^N\frac{|a_n|}{2^n}
+  $$
+Montrer que : 
+$$X^n  \ov{ \rightarrow}_{n \rightarrow +\infty} 0 \mbox{ dans } (E, N_0) \mbox{ et }
+X^n  \ov{ \rightarrow}_{n \rightarrow +\infty} 1 \mbox{ dans } (E, N_1) 
+$$
+
+Les normes $N_0$ et $N_1$ sont-elles équivalentes?
+\end{block}
+\end{frame}
+
+
+
+\begin{frame}
+  \frametitle{Espace de vectoriel de dimension finie}
+
+\begin{alertblock}{Théorème}
+Soit $E$ un espace vectoriel de \underline{{\bf dimension finie}}.Toutes les normes sur $E$ sont \'equivalentes. \label{normequiv}
+\end{alertblock}
+\begin{block}{Application}
+Une suite $(u_n)_{n \in \nee}$ de $\ree^p$ converge vers $\ell=(\ell_1, \hdots, \ell_n)$ si et seulement si pour $i=1, \hdots, p$ chaque suite $(x^i_n)_{n \in \nee}$ converge vers $\ell_i$.
+\end{block}
+
+
+
+\end{frame}
+
+
+\end{document}
+
+#######################################

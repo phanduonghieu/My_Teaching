@@ -1,0 +1,1605 @@
+% vim: set  =utf-8 ft=latex
+% !Mode:: "TeX:UTF-8"
+% !TEX encoding = UTF-8 Unicode 
+% -*- mode: latex -*-
+% -*- coding: UTF-8 -*-
+% kate: encoding utf-8;
+
+\documentclass[usenames,dvipsnames]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[francais]{babel}
+\usepackage{graphicx, verbatim, array, xspace, booktabs, tikz, url, etoolbox,multirow,tabularx,minibox,tikz-qtree, paralist}
+
+\usetikzlibrary{calc,backgrounds}
+\usetikzlibrary{shapes}
+\usetikzlibrary{arrows,shapes,snakes,automata,positioning}
+
+\usepackage{cancel}
+\usepackage{stmaryrd} 
+
+\usepackage{minted}
+
+%\usepackage[sfdefault,light,semibold]{FiraSans}
+\usetheme{metropolis}
+\definecolor{beamer@blendedblue}{rgb}{1,0,0}
+\colorlet{darkgreen}{green!50!black}
+\newcommand{\imgp}[2]{
+  \begin{figure}
+  \begin{center}
+  \includegraphics[scale=#2]{#1.pdf}
+  \end{center}
+  \end{figure}
+}
+\setbeamersize{text margin left=12pt,text margin right=12pt}
+\definecolor{mygreen}{HTML}{4F7C00}
+\makeatletter
+\renewcommand{\metropolis@colors@light}{
+  \setbeamercolor{normal text}{%
+    fg=mDarkTeal,
+    bg=red
+  }
+}
+\setbeamercolor{background canvas}{bg=white}
+\makeatother
+\setbeamercolor{alerted text}{%
+  fg=mygreen,
+}
+\setbeamerfont{alerted text}{series=\fontseries{m}}
+\newcommand{\redalert}[1]{\textcolor{red}{\fontseries{m}\selectfont #1}}
+\setbeamertemplate{navigation symbols}{}
+\makeatletter
+\newcommand{\myitemarrow}{$\rightarrow$}
+\setbeamertemplate{footline}
+{%
+  \hfill \insertframenumber/\inserttotalframenumber \hspace{0.2cm}
+  \vspace{0.2cm}
+}%
+\makeatother
+\newenvironment{changemargin}[2]{%
+  \begin{list}{}{%
+    \setlength{\topsep}{apt}%
+    \setlength{\leftmargin}{#1}%
+    \setlength{\rightmargin}{#2}%
+    \setlength{\listparindent}{\parindent}%
+    \setlength{\itemindent}{\parindent}%
+    \setlength{\parsep}{\parskip}%
+  }%
+  \item[]}{\end{list}} 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHRM %%
+%%%%%%%%%%%%%%%%%
+\def\ra{{\mathrm{a}}} \def\rB{{\mathrm{B}}} \def\rC{{\mathrm{C}}}
+\def\rD{{\mathrm{D}}} \def\rE{{\mathrm{E}}} \def\rF{{\mathrm{F}}}
+\def\rG{{\mathrm{G}}} \def\rH{{\mathrm{H}}} \def\rI{{\mathrm{I}}}
+\def\rJ{{\mathrm{J}}} \def\rK{{\mathrm{K}}} \def\rL{{\mathrm{L}}}
+\def\rM{{\mathrm{M}}} \def\rN{{\mathrm{N}}} \def\rO{{\mathrm{O}}}
+\def\rP{{\mathrm{P}}} \def\rQ{{\mathrm{Q}}} \def\rR{{\mathrm{R}}}
+\def\rS{{\mathrm{S}}} \def\rT{{\mathrm{T}}} \def\rU{{\mathrm{U}}}
+\def\rV{{\mathrm{V}}} \def\rW{{\mathrm{W}}} \def\rX{{\mathrm{X}}}
+\def\rY{{\mathrm{Y}}} \def\rZ{{\mathrm{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHBB %%
+%%%%%%%%%%%%%%%%%
+\def\aa{{\mathbb{a}}} \def\BB{{\mathbb{B}}} \def\CC{{\mathbb{C}}}
+\def\DD{{\mathbb{D}}} \def\EE{{\mathbb{E}}} \def\FF{{\mathbb{F}}}
+\def\GG{{\mathbb{G}}} \def\HH{{\mathbb{H}}} \def\II{{\mathbb{I}}}
+\def\JJ{{\mathbb{J}}} \def\KK{{\mathbb{K}}} \def\LL{{\mathbb{L}}}
+\def\MM{{\mathbb{M}}} \def\NN{{\mathbb{N}}} \def\OO{{\mathbb{O}}}
+\def\PP{{\mathbb{P}}} \def\QQ{{\mathbb{Q}}} \def\RR{{\mathbb{R}}}
+\def\SS{{\mathbb{S}}} \def\TT{{\mathbb{T}}} \def\UU{{\mathbb{U}}}
+\def\VV{{\mathbb{V}}} \def\WW{{\mathbb{W}}} \def\XX{{\mathbb{X}}}
+\def\YY{{\mathbb{Y}}} \def\ZZ{{\mathbb{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHBF %%
+%%%%%%%%%%%%%%%%%
+\def\ba{{\mathbf{a}}} \def\bB{{\mathbf{B}}} \def\bC{{\mathbf{C}}}
+\def\bD{{\mathbf{D}}} \def\bE{{\mathbf{E}}} \def\bF{{\mathbf{F}}}
+\def\bG{{\mathbf{G}}} \def\bH{{\mathbf{H}}} \def\bI{{\mathbf{I}}}
+\def\bJ{{\mathbf{J}}} \def\bK{{\mathbf{K}}} \def\bL{{\mathbf{L}}}
+\def\bM{{\mathbf{M}}} \def\bN{{\mathbf{N}}} \def\bO{{\mathbf{O}}}
+\def\bP{{\mathbf{P}}} \def\bQ{{\mathbf{Q}}} \def\bR{{\mathbf{R}}}
+\def\bS{{\mathbf{S}}} \def\bT{{\mathbf{T}}} \def\bU{{\mathbf{U}}}
+\def\bV{{\mathbf{V}}} \def\bW{{\mathbf{W}}} \def\bX{{\mathbf{X}}}
+\def\bY{{\mathbf{Y}}} \def\bZ{{\mathbf{Z}}}
+
+\def\ba{{\mathbf{a}}} \def\bb{{\mathbf{b}}} \def\bc{{\mathbf{c}}}
+\def\bd{{\mathbf{d}}} \def\be{{\mathbf{e}}} \def\bf{{\mathbf{f}}}
+\def\bg{{\mathbf{g}}} \def\bh{{\mathbf{h}}} \def\bi{{\mathbf{i}}}
+\def\bj{{\mathbf{j}}} \def\bk{{\mathbf{k}}} \def\bl{{\mathbf{l}}}
+\def\bm{{\mathbf{m}}} \def\bn{{\mathbf{n}}} \def\bo{{\mathbf{o}}}
+\def\bp{{\mathbf{p}}} \def\bq{{\mathbf{q}}} \def\br{{\mathbf{r}}}
+\def\bs{{\mathbf{s}}} \def\bt{{\mathbf{t}}} \def\bu{{\mathbf{u}}}
+\def\bv{{\mathbf{v}}} \def\bw{{\mathbf{w}}} \def\bx{{\mathbf{x}}}
+\def\by{{\mathbf{y}}} \def\bz{{\mathbf{z}}}
+
+\def\bDelta{{\mathbf{\Delta}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHCaL %%
+%%%%%%%%%%%%%%%%%%
+\def\cA{{\mathcal{A}}} \def\cB{{\mathcal{B}}} \def\cC{{\mathcal{C}}}
+\def\cD{{\mathcal{D}}} \def\cE{{\mathcal{E}}} \def\cF{{\mathcal{F}}}
+\def\cG{{\mathcal{G}}} \def\cH{{\mathcal{H}}} \def\cI{{\mathcal{I}}}
+\def\cJ{{\mathcal{J}}} \def\cK{{\mathcal{K}}} \def\cL{{\mathcal{L}}}
+\def\cM{{\mathcal{M}}} \def\cN{{\mathcal{N}}} \def\cO{{\mathcal{O}}}
+\def\cP{{\mathcal{P}}} \def\cQ{{\mathcal{Q}}} \def\cR{{\mathcal{R}}}
+\def\cS{{\mathcal{S}}} \def\cT{{\mathcal{T}}} \def\cU{{\mathcal{U}}}
+\def\cV{{\mathcal{V}}} \def\cW{{\mathcal{W}}} \def\cX{{\mathcal{X}}}
+\def\cY{{\mathcal{Y}}} \def\cZ{{\mathcal{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% FONT MaTHGOTH %%
+%%%%%%%%%%%%%%%%%%%
+\def\ga{{\mathfrak{a}}} \def\gB{{\mathfrak{B}}} \def\gC{{\mathfrak{C}}}
+\def\gD{{\mathfrak{D}}} \def\gE{{\mathfrak{E}}} \def\gF{{\mathfrak{F}}}
+\def\gG{{\mathfrak{G}}} \def\gH{{\mathfrak{H}}} \def\gI{{\mathfrak{I}}}
+\def\gJ{{\mathfrak{J}}} \def\gK{{\mathfrak{K}}} \def\gL{{\mathfrak{L}}}
+\def\gM{{\mathfrak{M}}} \def\gN{{\mathfrak{N}}} \def\gO{{\mathfrak{O}}}
+\def\gP{{\mathfrak{P}}} \def\gQ{{\mathfrak{Q}}} \def\gR{{\mathfrak{R}}}
+\def\gS{{\mathfrak{S}}} \def\gT{{\mathfrak{T}}} \def\gU{{\mathfrak{U}}}
+\def\gV{{\mathfrak{V}}} \def\gW{{\mathfrak{W}}} \def\gX{{\mathfrak{X}}}
+\def\gY{{\mathfrak{Y}}} \def\gZ{{\mathfrak{Z}}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\def\ga{{\mathfrak{a}}}
+\def\gb{{\mathfrak{b}}}
+\def\gm{{\mathfrak{m}}}
+\def\gn{{\mathfrak{n}}}
+\def\gp{{\mathfrak{p}}}
+\def\gq{{\mathfrak{q}}}
+
+
+
+
+\DeclareMathOperator{\ppcm}{ppcm}       %identity
+\DeclareMathOperator{\pgcd}{pgcd}       %identity
+\DeclareMathOperator{\id}{id}       %identity
+\DeclareMathOperator{\aut}{aut}     %automorphisms
+\DeclareMathOperator{\supp}{supp}   %support
+\DeclareMathOperator{\im}{im}       %image
+\DeclareMathOperator{\vol}{vol}     %Volume
+\DeclareMathOperator{\diam}{diam}   %diameter
+\DeclareMathOperator{\Div}{div}     %divergence
+\DeclareMathOperator{\grad}{grad}   %gradient
+\DeclareMathOperator{\rot}{rot}     %rotationel
+\DeclareMathOperator{\curl}{curl}   %
+\DeclareMathOperator{\dist}{dist}   %distance
+\DeclareMathOperator{\ord}{ord}     %order
+\DeclareMathOperator{\End}{End}     %endomorphisms
+\DeclareMathOperator{\Hom}{Hom}     %homomorphisms
+\DeclareMathOperator{\Span}{span}   %spanned matrix space
+\DeclareMathOperator{\diag}{diag}   %diagonal
+\DeclareMathOperator{\spec}{Spec}   %spectra
+\DeclareMathOperator{\trace}{trace} %trace
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\res}{res}     %restriction or residue
+\DeclareMathOperator{\coker}{coker} %cokernel
+\DeclareMathOperator{\Char}{Char}   %characteristic
+\DeclareMathOperator{\ind}{ind}     %indices
+\DeclareMathOperator{\sgn}{sgn}     %sign
+\DeclareMathOperator{\Ric}{Ric}     %Ricci curvature
+\DeclareMathOperator{\scal}{scal}   %scalar curvature
+\DeclareMathOperator{\meas}{meas}   %measure, in English
+\DeclareMathOperator{\mes}{mes}     %mesure, in French
+\DeclareMathOperator{\dirlim}{dirlim}
+\DeclareMathOperator{\invlim}{invlim}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\disc}{disc}
+
+\DeclareMathOperator{\td}{td}
+\DeclareMathOperator{\rem}{rem}
+\DeclareMathOperator{\mdeg}{mdeg}
+
+
+\newcommand{\leg}[2]{\left( \frac{#1}{#2} \right)} %symbole legendre
+\newcommand{\ps}[2]{ \left\langle #1, #2 \right\rangle } % produit scalaire
+
+\newcommand{\SVP}{\textsf {SVP} }
+\newcommand{\CVP}{\textsf {CVP} }
+\newcommand{\LLL}{\textsf {LLL} }
+\newcommand{\RSa}{\textsf {RSa} }
+\newcommand{\TFD}{\textsf {TFD} }
+\newcommand{\LWE}{\textsf {LWE} }
+
+\newcommand{\TInv}{\textsc{TInv}{} }
+\newcommand{\LUP}{\textsc{LUP}{} }
+\newcommand{\Inv}{\textsc{Inv}{} }
+
+
+\newenvironment{tikzpic}{\shorthandoff{!} \shorthandoff{:}  \begin{tikzpicture}}{\end{tikzpicture}  \shorthandon{!} \shorthandon{:} }
+
+\newenvironment{ctikzpic}{ \begin{center} \shorthandoff{!} \shorthandoff{:} \begin{tikzpicture}}{\end{tikzpicture}   \end{center} \shorthandon{!} \shorthandon{:} }
+
+\newenvironment{proposition}{\begin{block}{Proposition}}{\end{block}}
+\newenvironment{remarque}{\begin{block}{Remarque}}{\end{block}}
+\newenvironment{lemme}{\begin{block}{Lemme}}{\end{block}}
+\newenvironment{corollaire}{\begin{block}{Corollaire}}{\end{block}}
+
+
+\newcommand{\faded}{normal text.fg!40}
+
+\uselanguage{French}
+\languagepath{French}
+
+\title{INF 105 : Théorie des langages}
+\subtitle{Grammaires}
+\author{Hieu Phan}
+
+\date{Printemps 2023}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Que veut-on faire ? }
+
+\begin{minipage}{.7\textwidth}
+\begin{block}{Objectif}
+On souhaite définir des langages via des règles de formation des mots.
+\end{block}
+
+\uncover<2->{
+\begin{alertblock}{Histoire ancienne}
+En linguistique
+\end{alertblock}
+}
+
+\uncover<3>{
+\begin{alertblock}{Apparition en informatique}
+Avec le langage Algol 60. 
+\begin{center}
+\begin{tikzpicture}
+\node (D) at (0,0) {};
+\node at ($(D) + (0,-1.3cm)$) {\includegraphics[height=2cm]{pictures/backus}};
+\node at ($(D) + (0,-2.5cm)$)  {\tiny \emph{John Backus}};
+\node at ($(D) + (0,-2.8cm)$) {\tiny  (1924\textdagger2007)};
+\end{tikzpicture}
+\hspace{.8cm}
+\begin{tikzpicture}
+\node (D) at (0,0) {};
+\node at ($(D) + (0,-1.3cm)$) {\includegraphics[height=2cm]{pictures/naur}};
+\node at ($(D) + (0,-2.5cm)$)  {\tiny \emph{Peter Naur}};
+\node at ($(D) + (0,-2.8cm)$) {\tiny  (1928\textdagger2016)};
+\end{tikzpicture}
+\end{center}
+\end{alertblock}
+}
+\end{minipage}
+
+\uncover<2->{
+\begin{tikzpicture}[remember picture, overlay]
+\node[xshift=-1.5cm,yshift=-1.5cm] (D) at (current page.north east) {};
+\node at ($(D) + (0,-1.3cm)$) {\includegraphics[height=2cm]{pictures/panini}};
+\node at ($(D) + (0,-2.5cm)$)  {\tiny \emph{Panini}};
+\node at ($(D) + (0,-2.8cm)$) {\tiny  (IV\ieme s. av. J.-C.)};
+
+\node[xshift=-1.5cm,yshift=-4.5cm] (D) at (current page.north east) {};
+\node at ($(D) + (0,-1.3cm)$) {\includegraphics[height=2cm]{pictures/chomsky}};
+\node at ($(D) + (0,-2.5cm)$)  {\tiny \emph{Noam Chomsky}};
+\node at ($(D) + (0,-2.8cm)$) {\tiny  (1928)};
+\end{tikzpicture}
+}
+\end{frame}
+
+\section{Grammaires hors-contexte}
+
+\begin{frame}{Définition formelle}
+
+\begin{definition}
+Une \alert{grammaire hors contexte} sur un alphabet $\Sigma$ est la donnée \pause
+\begin{itemize}
+\item  d'un second alphabet $N$, disjoint de $\Sigma$, formé de symboles dits \alert{symboles non-terminaux} \pause
+\item d'un symbole $S \in N$, appelé \alert{axiome} ou \alert{symbole initial} \pause
+\item d'un ensemble fini $R \subseteq N \times (\Sigma \cup N)^*$ de couples $(T, \alpha)$ appelés \alert{règles de production} et souvent notées $T \to \alpha$.
+\end{itemize}
+\end{definition}
+\pause
+Les éléments de $(\Sigma \cup N)^*$ sont dits \alert{pseudo-mots}, pour les distinguer des mots de $\Sigma^*$.
+
+\end{frame}
+
+\begin{frame}{Exemple de grammaire hors contexte}
+
+
+\begin{eqnarray*}
+\Sigma &=& \left\{ \texttt{begin}, \, \texttt{else},\,\texttt{end}, \, \texttt{fi},\, \texttt{if}, \,\texttt{then} \right\} \\ \pause
+N &=& \left\{ \textsl{Block}, \textsl{Expression}, \textsl{Statement} \right\} \\ \pause
+S &=& \textsl{Statement}  \\ \pause
+R &=& \{ \\
+&& \textsl{Statement} \to \texttt{begin} \, \textsl{Block}\,  \texttt{end},\\
+&& \textsl{Statement} \to \texttt{if} \, \textsl{Expression}\,  \texttt{then} \, \textsl{Block}\,  \texttt{fi} ,\\
+&& \textsl{Statement} \to \texttt{if} \, \textsl{Expression}\,   \texttt{then} \, \textsl{Block}\, \texttt{else} \, \textsl{Block}\,  \texttt{fi} ,\\
+&& \textsl{Block} \to  \varepsilon ,\\
+&& \textsl{Block} \to \textsl{Statement} \, \textsl{Block} \\
+&& \}
+\end{eqnarray*}
+
+\end{frame}
+
+
+\begin{frame}{Dérivations immédiates}
+
+\begin{definition}
+On définit la relation binaire  \alert{$\Rightarrow $}, appelée \alert{dérivation immédiate}, entre deux pseudo-mots par 
+$$\gamma T \gamma' \Rightarrow \gamma \alpha \gamma'  \text{ si } T \to \alpha \text{ est une règle de production.}$$
+où $\gamma, \gamma' \in (\Sigma \cup N)^*$.
+\end{definition}
+\pause 
+
+\begin{example}
+$$  \texttt{begin} \,  \textcolor{RubineRed}{\textsl{Statement}} \, \textsl{Block}\,  \texttt{end} $$
+$$ \Rightarrow$$
+$$  \texttt{begin} \,  \textcolor{RubineRed}{ \texttt{if} \, \textsl{Expression}\,  \texttt{then} \, \textsl{Block}\,  \texttt{fi} }\, \textsl{Block}\,  \texttt{end} $$
+\end{example}
+
+\end{frame}
+
+\begin{frame}{Dérivations immédiates}
+
+\begin{definition}
+Une suite de pseudo-mots $(\lambda_0, \lambda_1, \dots, \lambda_n) $ telle que 
+$$ \lambda_0 \Rightarrow \lambda_1, \lambda_1 \Rightarrow \lambda_2, \dots, \lambda_{n-1} \Rightarrow \lambda_n. $$
+est appelée \alert{dérivation}.
+\pause
+
+On note $\lambda_0 \alert{ \Rightarrow^* } \lambda_n$.
+\end{definition}
+\end{frame}
+
+\begin{frame}{Langage engendré}
+
+\begin{definition} On appelle \alert{langage engendré} par une grammaire $\cG$ le langage
+$$ L(\cG) = \{ w \in \Sigma^* ; \; S \Rightarrow^* w \}.$$
+\end{definition}
+\pause
+Un langage engendré par une grammaire hors contexte est dit \alert{algébrique} ou \alert{hors contexte}.
+\pause
+
+Deux grammaires qui engendrent le même langage sont dites \alert{faiblement équivalentes}.
+\end{frame}
+
+\begin{frame}{Exemple de langage algébrique}
+
+On considère la grammaire $\cG$ définie par
+\begin{eqnarray*}
+\Sigma &=& \left\{\texttt{a}, \texttt{b} \right\} \\ \pause
+N &=& \left\{S \right\} \\ \pause
+R &=& \{ 
+S \to \texttt{a}S\texttt{b}, 
+S \to \varepsilon 
+\}
+\end{eqnarray*}
+\pause
+Alors
+$$ L(\cG) = \{ \texttt{a}^n \texttt{b}^n, n \in \NN \}.$$
+
+
+\end{frame}
+
+
+\section{Exemples}
+
+\begin{frame}{Exemple 1}
+
+On considère la grammaire $\cG= (\Sigma, N, S, R)$ définie par
+\begin{eqnarray*}
+\Sigma &=& \left\{\texttt{a}, \texttt{b} \right\} \\
+N &=& \left\{A, S, T \right\} \\ 
+R &=& \{ \\
+&&S \to AT, \\
+&&A \to \texttt{a}A \; |\; \varepsilon, \\
+&&T \to \texttt{a} T \texttt{b} \; | \; \varepsilon \\
+&&\}
+\end{eqnarray*}
+\pause
+Alors
+$$ L(\cG) = \{ \texttt{a}^m \texttt{b}^n ;  \; m,n \in \NN, \; m\ge n \}.$$
+
+\end{frame}
+
+\begin{frame}{Exemple 2}
+
+On considère la grammaire $\cG= (\Sigma, N, S, R)$ définie par
+\begin{eqnarray*}
+\Sigma &=& \left\{\texttt{a}, \texttt{b} \right\} \\
+N &=& \left\{S, U, V \right\} \\ 
+R &=& \{ \\
+&&S \to U \; | \; V \; | \; \varepsilon, \\
+&&U \to \texttt{a}U\texttt{b}  \; |\; \texttt{a}\texttt{b}, \\
+&&V \to \texttt{a}V\texttt{b}\texttt{b}  \; |\; \texttt{a}\texttt{b}\texttt{b} \\
+&&\}
+\end{eqnarray*}
+\pause
+Alors
+$$ L(\cG) = \{ \texttt{a}^m \texttt{b}^n ;  \; m,n \in \NN, \; m= n \texttt{ ou } n=2m \}.$$
+
+\end{frame}
+
+\begin{frame}{Exemple 3}
+
+On considère la grammaire $\cG= (\Sigma, N, S, R)$ définie par
+\begin{eqnarray*}
+\Sigma &=& \left\{\texttt{a}, \texttt{b}, \texttt{c} \right\} \\
+N &=& \left\{A,C,S,U,V \right\} \\ 
+R &=& \{ \\
+&&S \to UC \; | \; AV , \\
+&&A \to \texttt{a}A \; | \;  \varepsilon, \\
+&&C \to \texttt{c}C \; | \;  \varepsilon, \\
+&&U \to \texttt{a}U\texttt{b}  \; |\; \varepsilon, \\
+&&V \to \texttt{b}V\texttt{c}  \; |\; \varepsilon \\
+&&\}
+\end{eqnarray*}
+\pause
+Alors
+$$ L(\cG) = \{ \texttt{a}^m \texttt{b}^n \texttt{c}^p ;  \; m,n, p \in \NN, \; m= n \texttt{ ou } n=p \}.$$
+
+\end{frame}
+
+\begin{frame}{Exemple 4}
+
+On considère la grammaire $\cG= (\Sigma, N, S, R)$ définie par
+\begin{eqnarray*}
+\Sigma &=& \left\{\texttt{a}, \texttt{b} \right\} \\
+N &=& \left\{S,T \right\} \\ 
+R &=& \{ \\
+&&S \to TS\; | \; \varepsilon , \\
+&&T \to \texttt{a}S\texttt{b}   \\
+&&\}
+\end{eqnarray*}
+\pause
+Alors
+$ L(\cG) $ est l'ensemble des expressions bien parenthésées. 
+
+\end{frame}
+
+\begin{frame}{Exemple 5}
+
+On considère la grammaire $\cG = (\Sigma, N, S, R)$ définie par
+\begin{eqnarray*}
+\Sigma &=& \left\{\texttt{a}, \texttt{b} \right\} \\
+N &=& \left\{S \right\} \\ 
+R &=& \{ \\
+&&S \to \texttt{a}S\texttt{b}  S \; | \; \texttt{b}S\texttt{a}  S \; | \; \varepsilon  \\
+&&\}
+\end{eqnarray*}
+\pause
+Alors
+$$ L(\cG) = \{ w \in \Sigma^* : |w|_a = |w|_b \} .$$  
+
+\end{frame}
+
+
+\section{Hiérarchie de Chomsky}
+
+\begin{frame}{Remarque culturelle}
+
+Il existe des \alert{grammaires contextuelles} avec des règles de réécriture
+$$\gamma T \gamma' \to \gamma \alpha \gamma' , \qquad T \in N; \; \gamma, \gamma',\alpha \in (\Sigma \cup N)^*  $$
+qui dépendent du contexte (grammaire de type 1) \pause
+ou des \alert{grammaires syntagmatiques générales} avec des règles
+$$ \lambda \to \mu , \qquad \lambda, \mu \in (\Sigma \cup N)^* $$  
+générales (grammaires de type 0). \pause
+
+Les grammaires algébriques sont dites de type 2. Le langages rationnels correspondent au type 3. 
+\end{frame}
+
+\begin{frame}{Algébricité des langages rationnels}
+
+\begin{proposition} Tout langage rationnel est algébrique.
+\end{proposition}
+\pause
+
+\begin{proof} Soit $\cA  =(Q,q_0 , \delta, F)$ un automate reconnaissant un langage $L$ (sous forme standard). \pause Nous construisons une grammaire $\cG$ telle que $L = L (\cG)$ \pause avec $N = Q$, $S = q_0$ \pause et les règles de production
+$$ q \to  x q' \quad \text{ si } \quad (q,x,q') \in \delta $$
+ou
+$$ q \to  \varepsilon  \quad \text{ si } \quad q \in F. $$
+\end{proof}
+\end{frame}
+
+\section{Propriétés}
+
+\begin{frame}{Opérations rationnelles}
+
+\begin{proposition}
+Si $L_1$ et $L_2$ sont algébriques, alors \pause l'\alert{union}
+$L_1 \cup L_2$, \pause la \alert{concaténation} $L_1 L_2$, \pause et l'\alert{étoile de Kleene} $L_1^*$ sont \alert{algébriques}.
+\end{proposition}
+\pause
+
+\begin{proof} 
+Soient $\cG_1  = (N_1, S_1, R_1) $ et $\cG_2  = (N_2, S_2, R_2) $ deux grammaires (avec $N_1 \cap N_2 = \emptyset$) engendrant $L_1$ et $L_2$. \\ \pause
+Union : \pause nouvel axiome $S$ avec les règles $S\to S_1$ et $S \to S_2$.\\ \pause
+Concaténation : \pause nouvel axiome $S$ avec la règle $S\to S_1  S_2$.\\ \pause
+Etoile de Kleene : \pause nouvel axiome $S$ avec les règles $S  \to SS_1  \; | \; \varepsilon $
+\end{proof}
+
+\end{frame}
+
+\begin{frame}{Autres opérations}
+
+\begin{remarque}
+En général, le complémentaire et l'intersection de langages algébriques ne sont \alert{pas algébriques}.
+\end{remarque}
+
+Cf. exemple ci-après.
+
+\begin{proposition}
+Si $L_1$  est algébrique et $L_2$ est rationnel, alors l'intersection $L_1 \cap L_2$ est algébrique.
+\end{proposition}
+
+\end{frame}
+
+
+
+\section{Arbres d'analyse}
+
+\begin{frame}{Arbre d'analyse}
+
+\begin{definition} Un \alert{arbre d'analyse} (ou de dérivation) \alert{ incomplet} est un arbre dont les n\oe uds sont étiquetés par des éléments de $\Sigma \cup N \cup \{ \varepsilon \}$ vérifiant : 
+\begin{enumerate}
+\item la racine porte l'étiquette $S$
+\item pour tout n\oe ud interne d'étiquette $T$, 
+\begin{itemize}
+\item soit il n'y a qu'un fils d'étiquette $\varepsilon$ et il existe une règle $T \to \varepsilon$ 
+\item soit il y a des fils d'étiquette $x_1$, $x_2$, \dots, $x_n$ et il existe une règle $T \to x_1 \dots x_n$ 
+\end{itemize} 
+\end{enumerate} 
+\end{definition}
+\pause
+
+L'arbre est \alert{complet} quand l'étiquette de toute feuille est soit un symbole terminal soit $\varepsilon$.
+\end{frame}
+
+\begin{frame}{Exemple d'arbre de dérivation}
+
+Avec la grammaire de règles : 
+\begin{eqnarray*}
+S &\to& TS\; | \; \varepsilon , \\
+T &\to& \texttt{a}S\texttt{b}   
+\end{eqnarray*}
+\alert{un arbre d'analyse} du mot $\texttt{aabbab}$ est 
+\begin{center}
+\tikzstyle{automaton}=[scale=0.3]
+%%% begin parsetree1 %%%
+
+\begin{tikzpicture}[>=latex,line join=bevel,automaton]
+%%
+\node (e3) at (99bp,18bp) [draw,draw=none] {\alert{$\varepsilon$}};
+  \node (S3) at (549bp,234bp) [draw,draw=none] {$S$};
+  \node (S2) at (225bp,234bp) [draw,draw=none] {$S$};
+  \node (S1) at (441bp,306bp) [draw,draw=none] {$S$};
+  \node (S0) at (369bp,378bp) [draw,draw=none] {$S$};
+  \node (T2) at (117bp,162bp) [draw,draw=none] {$T$};
+  \node (S6) at (99bp,90bp) [draw,draw=none] {$S$};
+  \node (T0) at (261bp,306bp) [draw,draw=none] {$T$};
+  \node (T1) at (441bp,234bp) [draw,draw=none] {$T$};
+  \node (a1) at (369bp,162bp) [draw,draw=none] {\alert{\texttt{a}}};
+  \node (a0) at (153bp,234bp) [draw,draw=none] {\alert{\texttt{a}}};
+  \coordinate (spacer) at (297bp,162bp);
+  \node (a2) at (27bp,90bp) [draw,draw=none] {\alert{\texttt{a}}};
+  \node (b0) at (297bp,234bp) [draw,draw=none] {\alert{\texttt{b}}};
+  \node (S5) at (441bp,162bp) [draw,draw=none] {$S$};
+  \node (b2) at (171bp,90bp) [draw,draw=none] {\alert{\texttt{b}}};
+  \node (S4) at (225bp,162bp) [draw,draw=none] {$S$};
+  \node (e1) at (243bp,90bp) [draw,draw=none] {\alert{$\varepsilon$}};
+  \node (e0) at (585bp,162bp) [draw,draw=none] {\alert{$\varepsilon$}};
+  \node (e2) at (441bp,90bp) [draw,draw=none] {\alert{$\varepsilon$}};
+  \node (b1) at (513bp,162bp) [draw,draw=none] {\alert{\texttt{b}}};
+  \draw [] (S1) ..controls (484.16bp,277.03bp) and (505.72bp,263.05bp)  .. (S3);
+  \draw [] (S0) ..controls (397.96bp,348.85bp) and (412.29bp,334.92bp)  .. (S1);
+  \draw [] (S5) ..controls (441bp,132.85bp) and (441bp,118.92bp)  .. (e2);
+  \draw [] (S2) ..controls (225bp,204.85bp) and (225bp,190.92bp)  .. (S4);
+  \draw [] (T2) ..controls (109.76bp,132.85bp) and (106.18bp,118.92bp)  .. (S6);
+  \draw [] (T1) ..controls (469.96bp,204.85bp) and (484.29bp,190.92bp)  .. (b1);
+  \draw [] (T0) ..controls (217.84bp,277.03bp) and (196.28bp,263.05bp)  .. (a0);
+  \draw [] (T2) ..controls (80.802bp,132.85bp) and (62.893bp,118.92bp)  .. (a2);
+  \draw [] (T2) ..controls (138.72bp,132.85bp) and (149.46bp,118.92bp)  .. (b2);
+  \draw [] (S1) ..controls (441bp,276.85bp) and (441bp,262.92bp)  .. (T1);
+  \draw [] (S4) ..controls (232.24bp,132.85bp) and (235.82bp,118.92bp)  .. (e1);
+  \draw [] (S3) ..controls (563.48bp,204.85bp) and (570.64bp,190.92bp)  .. (e0);
+  \draw [] (S0) ..controls (325.84bp,349.03bp) and (304.28bp,335.05bp)  .. (T0);
+  \draw [] (S6) ..controls (99bp,60.846bp) and (99bp,46.917bp)  .. (e3);
+  \draw [] (T0) ..controls (275.48bp,276.85bp) and (282.64bp,262.92bp)  .. (b0);
+  \draw [] (T0) ..controls (246.52bp,276.85bp) and (239.36bp,262.92bp)  .. (S2);
+  \draw [] (T1) ..controls (412.04bp,204.85bp) and (397.71bp,190.92bp)  .. (a1);
+  \draw [] (T1) ..controls (441bp,204.85bp) and (441bp,190.92bp)  .. (S5);
+  \draw [] (S2) ..controls (181.84bp,205.03bp) and (160.28bp,191.05bp)  .. (T2);
+%
+\end{tikzpicture}
+
+%%% end parsetree1 %%%
+\end{center}
+\end{frame}
+
+%\begin{frame}{Arbre de dérivation et mot analysé}
+%Toute dérivation 
+%$$ S = \lambda_0 \Rightarrow \lambda_1  \Rightarrow \lambda_2  \Rightarrow \cdots  \Rightarrow \lambda_n $$
+%donne lieu à un arbre.
+%
+%Deux dérivations auxquelles sont associées le même arbre sont dites \alert{équivalentes}.
+% 
+%\end{frame}
+%
+%\begin{frame}{Exemple d'arbre de dérivation}
+%
+%L'arbre de la dérivation
+%\begin{eqnarray*}
+%\alert<2,3>{ \underline{S} }
+%&
+%\alert<3>{ \Rightarrow} & \alert<3,4>{ \underline{T}S} \alert<4>{ \Rightarrow} \alert<4,5>{ \texttt{a}\underline{S}\texttt{b}S}
+%\alert<5>{  \Rightarrow}
+%\alert<5,6>{  \texttt{a}\underline{T}S\texttt{b}S}
+%\alert<6>{  \Rightarrow}
+%\alert<6,7>{ \texttt{a}\texttt{a}\underline{S}\texttt{b}S\texttt{b}S}
+%\alert<7>{  \Rightarrow }
+%\alert<7,8>{ \texttt{a}\texttt{a}\texttt{b}\underline{S}\texttt{b}S } 
+%\alert<8>{ \Rightarrow}
+%\alert<8,9>{  \texttt{a}\texttt{a}\texttt{b}\texttt{b}\underline{S} }
+%\\
+%&\alert<9>{ \Rightarrow }& \alert<9,10>{ \texttt{a}\texttt{a}\texttt{b}\texttt{b}\underline{T}S }
+%\alert<10>{ \Rightarrow }
+%\alert<10,11>{ \texttt{a}\texttt{a}\texttt{b}\texttt{b}\texttt{a}\underline{S}\texttt{b}S }
+%\alert<11>{ \Rightarrow}
+%\alert<11,12>{  \texttt{a}\texttt{a}\texttt{b}\texttt{b}\texttt{a}\texttt{b}\underline{S} }
+%\alert<12>{ \Rightarrow }
+%\alert<12>{ \texttt{a}\texttt{a}\texttt{b}\texttt{b}\texttt{a}\texttt{b}}
+%\end{eqnarray*}
+%est 
+%\begin{center}
+%\tikzstyle{automaton}=[scale=0.3]
+%%%% begin parsetree1 %%%
+%
+%\begin{tikzpicture}[>=latex,line join=bevel,automaton]
+%%%
+%\uncover<2->{  \node (S0) at (369bp,378bp) [draw,draw=none] {$S$};}
+%  \node<3-> (S1) at (441bp,306bp) [draw,draw=none] {$S$};
+%  \node<3-> (T0) at (261bp,306bp) [draw,draw=none] {$T$};
+%  \node<4-> (a0) at (153bp,234bp) [draw,draw=none] {{\texttt{a}}};
+%  \node<4-> (S2) at (225bp,234bp) [draw,draw=none] {$S$};
+%  \node<4-> (b0) at (297bp,234bp) [draw,draw=none] {{\texttt{b}}};
+%  \node<5-> (T2) at (117bp,162bp) [draw,draw=none] {$T$};
+%  \node<5-> (S4) at (225bp,162bp) [draw,draw=none] {$S$};
+%\uncover<6->{  \node (a2) at (27bp,90bp) [draw,draw=none] {{\texttt{a}}};}
+%  \node<6-> (S6) at (99bp,90bp) [draw,draw=none] {$S$};
+%  \node<6-> (b2) at (171bp,90bp) [draw,draw=none] {{\texttt{b}}};
+%\uncover<7->{\node (e3) at (99bp,18bp) [draw,draw=none] {{$\varepsilon$}};}
+%  \node<8-> (e1) at (243bp,90bp) [draw,draw=none] {{$\varepsilon$}};
+%  \node<9-> (T1) at (441bp,234bp) [draw,draw=none] {$T$};
+%  \node<9-> (S3) at (549bp,234bp) [draw,draw=none] {$S$};
+%  \node<10-> (a1) at (369bp,162bp) [draw,draw=none] {{\texttt{a}}};
+%  \node<10-> (S5) at (441bp,162bp) [draw,draw=none] {$S$};
+%  \node<10-> (b1) at (513bp,162bp) [draw,draw=none] {{\texttt{b}}};
+%  \node<11-> (e2) at (441bp,90bp) [draw,draw=none] {{$\varepsilon$}};
+%  \coordinate (spacer) at (297bp,162bp);
+%\uncover<12>{  \node (e0) at (585bp,162bp) [draw,draw=none] {{$\varepsilon$}};}
+%
+%  \draw<3-> [] (S0) ..controls (397.96bp,348.85bp) and (412.29bp,334.92bp)  .. (S1);
+%  \draw<3-> [] (S0) ..controls (325.84bp,349.03bp) and (304.28bp,335.05bp)  .. (T0);
+%  \draw<4-> [] (T0) ..controls (275.48bp,276.85bp) and (282.64bp,262.92bp)  .. (b0);
+%  \draw<4-> [] (T0) ..controls (246.52bp,276.85bp) and (239.36bp,262.92bp)  .. (S2);
+%  \draw<4-> [] (T0) ..controls (217.84bp,277.03bp) and (196.28bp,263.05bp)  .. (a0);
+%  \draw<5-> [] (S2) ..controls (181.84bp,205.03bp) and (160.28bp,191.05bp)  .. (T2);
+%  \draw<5-> [] (S2) ..controls (225bp,204.85bp) and (225bp,190.92bp)  .. (S4);
+%  \draw<6-> [] (T2) ..controls (80.802bp,132.85bp) and (62.893bp,118.92bp)  .. (a2);
+%  \draw<6-> [] (T2) ..controls (138.72bp,132.85bp) and (149.46bp,118.92bp)  .. (b2);
+%  \draw<6-> [] (T2) ..controls (109.76bp,132.85bp) and (106.18bp,118.92bp)  .. (S6);
+%  \draw<7-> [] (S6) ..controls (99bp,60.846bp) and (99bp,46.917bp)  .. (e3);
+%  \draw<8-> [] (S4) ..controls (232.24bp,132.85bp) and (235.82bp,118.92bp)  .. (e1);
+%  \draw<9-> [] (S1) ..controls (441bp,276.85bp) and (441bp,262.92bp)  .. (T1);
+%  \draw<9-> [] (S1) ..controls (484.16bp,277.03bp) and (505.72bp,263.05bp)  .. (S3);
+%  \draw<10-> [] (T1) ..controls (469.96bp,204.85bp) and (484.29bp,190.92bp)  .. (b1);
+%  \draw<11-> [] (S5) ..controls (441bp,132.85bp) and (441bp,118.92bp)  .. (e2);
+%  \draw<12-> [] (S3) ..controls (563.48bp,204.85bp) and (570.64bp,190.92bp)  .. (e0);
+%  \draw<10-> [] (T1) ..controls (412.04bp,204.85bp) and (397.71bp,190.92bp)  .. (a1);
+%  \draw<10-> [] (T1) ..controls (441bp,204.85bp) and (441bp,190.92bp)  .. (S5);
+%%
+%\end{tikzpicture}
+%
+%%%% end parsetree1 %%%
+%\end{center}
+%\end{frame}
+%
+%\begin{frame}{Exemple d'arbre de dérivation (bis) }
+%
+%L'arbre de la dérivation
+%\[
+%\begin{aligned}
+%\underline{S} &\Rightarrow T\underline{S} \Rightarrow TT\underline{S} \Rightarrow T\underline{T} \Rightarrow T\texttt{a}\underline{S}\texttt{b} \Rightarrow \underline{T}\texttt{a}\texttt{b}\\
+%&\Rightarrow \texttt{a}\underline{S}\texttt{b}\texttt{a}\texttt{b} \Rightarrow \texttt{a}T\underline{S}\texttt{b}\texttt{a}\texttt{b} \Rightarrow \texttt{a}\underline{T}\texttt{b}\texttt{a}\texttt{b} \Rightarrow \texttt{a}\texttt{a}\underline{S}\texttt{b}\texttt{b}\texttt{a}\texttt{b} \Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{b}\texttt{a}\texttt{b}\\
+%\end{aligned}
+%\]
+%
+%est aussi 
+%
+%\begin{center}
+%\tikzstyle{automaton}=[scale=0.3]
+%%%% begin parsetree1 %%%
+%
+%\begin{tikzpicture}[>=latex,line join=bevel,automaton]
+%%%
+%\node (e3) at (99bp,18bp) [draw,draw=none] {{$\varepsilon$}};
+%  \node (S3) at (549bp,234bp) [draw,draw=none] {$S$};
+%  \node (S2) at (225bp,234bp) [draw,draw=none] {$S$};
+%  \node (S1) at (441bp,306bp) [draw,draw=none] {$S$};
+%  \node (S0) at (369bp,378bp) [draw,draw=none] {$S$};
+%  \node (T2) at (117bp,162bp) [draw,draw=none] {$T$};
+%  \node (S6) at (99bp,90bp) [draw,draw=none] {$S$};
+%  \node (T0) at (261bp,306bp) [draw,draw=none] {$T$};
+%  \node (T1) at (441bp,234bp) [draw,draw=none] {$T$};
+%  \node (a1) at (369bp,162bp) [draw,draw=none] {{\texttt{a}}};
+%  \node (a0) at (153bp,234bp) [draw,draw=none] {{\texttt{a}}};
+%  \coordinate (spacer) at (297bp,162bp);
+%  \node (a2) at (27bp,90bp) [draw,draw=none] {{\texttt{a}}};
+%  \node (b0) at (297bp,234bp) [draw,draw=none] {{\texttt{b}}};
+%  \node (S5) at (441bp,162bp) [draw,draw=none] {$S$};
+%  \node (b2) at (171bp,90bp) [draw,draw=none] {{\texttt{b}}};
+%  \node (S4) at (225bp,162bp) [draw,draw=none] {$S$};
+%  \node (e1) at (243bp,90bp) [draw,draw=none] {{$\varepsilon$}};
+%  \node (e0) at (585bp,162bp) [draw,draw=none] {{$\varepsilon$}};
+%  \node (e2) at (441bp,90bp) [draw,draw=none] {{$\varepsilon$}};
+%  \node (b1) at (513bp,162bp) [draw,draw=none] {{\texttt{b}}};
+%  \draw [] (S1) ..controls (484.16bp,277.03bp) and (505.72bp,263.05bp)  .. (S3);
+%  \draw [] (S0) ..controls (397.96bp,348.85bp) and (412.29bp,334.92bp)  .. (S1);
+%  \draw [] (S5) ..controls (441bp,132.85bp) and (441bp,118.92bp)  .. (e2);
+%  \draw [] (S2) ..controls (225bp,204.85bp) and (225bp,190.92bp)  .. (S4);
+%  \draw [] (T2) ..controls (109.76bp,132.85bp) and (106.18bp,118.92bp)  .. (S6);
+%  \draw [] (T1) ..controls (469.96bp,204.85bp) and (484.29bp,190.92bp)  .. (b1);
+%  \draw [] (T0) ..controls (217.84bp,277.03bp) and (196.28bp,263.05bp)  .. (a0);
+%  \draw [] (T2) ..controls (80.802bp,132.85bp) and (62.893bp,118.92bp)  .. (a2);
+%  \draw [] (T2) ..controls (138.72bp,132.85bp) and (149.46bp,118.92bp)  .. (b2);
+%  \draw [] (S1) ..controls (441bp,276.85bp) and (441bp,262.92bp)  .. (T1);
+%  \draw [] (S4) ..controls (232.24bp,132.85bp) and (235.82bp,118.92bp)  .. (e1);
+%  \draw [] (S3) ..controls (563.48bp,204.85bp) and (570.64bp,190.92bp)  .. (e0);
+%  \draw [] (S0) ..controls (325.84bp,349.03bp) and (304.28bp,335.05bp)  .. (T0);
+%  \draw [] (S6) ..controls (99bp,60.846bp) and (99bp,46.917bp)  .. (e3);
+%  \draw [] (T0) ..controls (275.48bp,276.85bp) and (282.64bp,262.92bp)  .. (b0);
+%  \draw [] (T0) ..controls (246.52bp,276.85bp) and (239.36bp,262.92bp)  .. (S2);
+%  \draw [] (T1) ..controls (412.04bp,204.85bp) and (397.71bp,190.92bp)  .. (a1);
+%  \draw [] (T1) ..controls (441bp,204.85bp) and (441bp,190.92bp)  .. (S5);
+%  \draw [] (S2) ..controls (181.84bp,205.03bp) and (160.28bp,191.05bp)  .. (T2);
+%%
+%\end{tikzpicture}
+%
+%%%% end parsetree1 %%%
+%\end{center}
+%\pause
+%Les deux dérivations sont équivalentes.
+%\end{frame}
+%
+%\begin{frame}{Dérivation à gauche, dérivation à droite}
+%
+%\begin{definition}
+%On appelle \alert{dérivation à gauche} une dérivation qui réécrit toujours le non-terminal le plus à gauche.
+%\end{definition}
+%
+%\begin{definition}
+%On appelle \alert{dérivation à droite} une dérivation qui réécrit toujours le non-terminal le plus à droite.
+%\end{definition}
+%
+%
+%
+%\end{frame}
+
+\section{Ambiguïté}
+
+\begin{frame}{Ambiguïté}
+
+\begin{definition}
+ On dit qu'une grammaire est \alert{ambiguë} lorsqu'il existe un mot qui admet deux arbres d'analyse différents.\\
+ \smallskip
+ 
+ On dit qu'elle est \alert{inambiguë} dans le cas contraire.
+ \end{definition}
+ 
+\end{frame}
+
+\begin{frame}{Exemple d'ambiguïté : cas pathologique !}
+
+Comment \alert{analyser} (ou \emph{parser}) la phrase 
+$$ \texttt{if} \; \textsl{Expression}_1 \; \texttt{then} \; \texttt{if} \; \textsl{Expression}_2  \; \texttt{then} \; \textsl{Block}_1 \; \texttt{else}  \;\textsl{Block}_2 $$
+\pause
+
+\begin{columns}
+\begin{column}{.48 \textwidth}
+{\tiny 
+\begin{center}
+\begin{tikzpicture}[xscale = 1]
+\node (S) at (0,0) { \textsl{Statement} };
+\node (I1) at (-1.2,-1) { \texttt{if} };
+\node (I2) at (-.4,-1) { $\textsl{Expression}_1$ };
+\node (I3) at (.5,-1) { \texttt{then} };
+\node (I4) at (1.2,-1) { \textsl{Block} };
+\node (T1) at (0,-2) { \textsl{Statement} };
+\node (T2) at (2,-2) { \textsl{Block} };
+\node (J1) at (-2,-3) { \texttt{if} };
+\node (J2) at (-1.3,-3) { $\textsl{Expression}_2$ };
+\node (J3) at (-.4,-3) { \texttt{then} };
+\node (J4) at (.4,-3) { $\textsl{Block}_1$ };
+\node (J5) at (1.1,-3) { \texttt{else} };
+\node (J6) at (1.8,-3) { $\textsl{Block}_2$ };
+\node (E1) at (2.5,-3) { $\varepsilon$ };
+
+\foreach \u/\v in {S/I1,S/I2,S/I3,S/I4,I4/T1,I4/T2,
+T1/J1,T1/J2,T1/J3,T1/J4,T1/J5,T1/J6,T2/E1}{
+\draw (\u) -- (\v);
+}
+\end{tikzpicture}
+\end{center}
+}
+\end{column} \pause
+\begin{column}{.48 \textwidth}
+{\tiny 
+\begin{center}
+\begin{tikzpicture}[xscale = 1]
+\node (S) at (0,0) { \textsl{Statement} };
+\node (I1) at (-2,-1) { \texttt{if} };
+\node (I2) at (-1.3,-1) { $\textsl{Expression}_1$ };
+\node (I3) at (-.4,-1) { \texttt{then} };
+\node (I4) at (.4,-1) { \textsl{Block} };
+\node (I5) at (1.1,-1) { \texttt{else} };
+\node (I6) at (1.8,-1) { $\textsl{Block}_2$ };
+\node (T1) at (0,-2) { \textsl{Statement} };
+\node (T2) at (1.5,-2) { \textsl{Block} };
+\node (J1) at (-1.2,-3) { \texttt{if} };
+\node (J2) at (-.4,-3) { $\textsl{Expression}_2$ };
+\node (J3) at (.5,-3) { \texttt{then} };
+\node (J4) at (1.2,-3) { $\textsl{Block}_1$ };
+\node (E1) at (2,-3) { $\varepsilon$ };
+
+\foreach \u/\v in {S/I1,S/I2,S/I3,S/I4,S/I5,S/I6,
+I4/T1,I4/T2,
+T1/J1,T1/J2,T1/J3,T1/J4,T2/E1}{
+\draw (\u) -- (\v);
+}
+\end{tikzpicture}
+\end{center}
+}
+\end{column}
+\end{columns}
+
+
+Deux \alert{arbres d'analyse} sont possibles !
+
+\end{frame}
+
+\begin{frame}{Exemple d'ambiguïté}
+
+Avec la grammaire $\cG$ de règles : 
+$$S \to SS\; | \; \texttt{a}$$
+\alert{les arbres d'analyse} du mot $\texttt{aaa}$ sont \pause
+
+\begin{columns}
+\begin{column}{.48\textwidth}
+\begin{center}
+\tikzstyle{automaton}=[scale=0.3]
+%%% begin parsetree2 %%%
+
+\begin{tikzpicture}[>=latex,line join=bevel,automaton]
+%%
+\node (S3) at (99bp,90bp) [draw,draw=none] {$S$};
+  \node (S2) at (99bp,162bp) [draw,draw=none] {$S$};
+  \node (S1) at (27bp,162bp) [draw,draw=none] {$S$};
+  \node (S0) at (63bp,234bp) [draw,draw=none] {$S$};
+  \node (S4) at (171bp,90bp) [draw,draw=none] {$S$};
+  \node (a1) at (99bp,18bp) [draw,draw=none] {\texttt{a}};
+  \node (a0) at (27bp,90bp) [draw,draw=none] {\texttt{a}};
+  \node (a2) at (171bp,18bp) [draw,draw=none] {\texttt{a}};
+  \draw [] (S0) ..controls (48.521bp,204.85bp) and (41.357bp,190.92bp)  .. (S1);
+  \draw [] (S1) ..controls (27bp,132.85bp) and (27bp,118.92bp)  .. (a0);
+  \draw [] (S2) ..controls (127.96bp,132.85bp) and (142.29bp,118.92bp)  .. (S4);
+  \draw [] (S2) ..controls (99bp,132.85bp) and (99bp,118.92bp)  .. (S3);
+  \draw [] (S0) ..controls (77.479bp,204.85bp) and (84.643bp,190.92bp)  .. (S2);
+  \draw [] (S4) ..controls (171bp,60.846bp) and (171bp,46.917bp)  .. (a2);
+  \draw [] (S3) ..controls (99bp,60.846bp) and (99bp,46.917bp)  .. (a1);
+%
+\end{tikzpicture}
+
+%%% end parsetree2 %%%
+\end{center}
+\end{column} 
+\begin{column}{.48\textwidth}
+\begin{center}
+\tikzstyle{automaton}=[scale=0.3]
+%%% begin parsetree2b %%%
+
+\begin{tikzpicture}[>=latex,line join=bevel,automaton]
+%%
+\node (S3) at (27bp,90bp) [draw,draw=none] {$S$};
+  \node (S2) at (171bp,162bp) [draw,draw=none] {$S$};
+  \node (S1) at (99bp,162bp) [draw,draw=none] {$S$};
+  \node (S0) at (135bp,234bp) [draw,draw=none] {$S$};
+  \node (S4) at (99bp,90bp) [draw,draw=none] {$S$};
+  \node (a1) at (99bp,18bp) [draw,draw=none] {\texttt{a}};
+  \node (a0) at (27bp,18bp) [draw,draw=none] {\texttt{a}};
+  \node (a2) at (171bp,90bp) [draw,draw=none] {\texttt{a}};
+  \draw [] (S1) ..controls (70.042bp,132.85bp) and (55.714bp,118.92bp)  .. (S3);
+  \draw [] (S0) ..controls (120.52bp,204.85bp) and (113.36bp,190.92bp)  .. (S1);
+  \draw [] (S0) ..controls (149.48bp,204.85bp) and (156.64bp,190.92bp)  .. (S2);
+  \draw [] (S1) ..controls (99bp,132.85bp) and (99bp,118.92bp)  .. (S4);
+  \draw [] (S3) ..controls (27bp,60.846bp) and (27bp,46.917bp)  .. (a0);
+  \draw [] (S2) ..controls (171bp,132.85bp) and (171bp,118.92bp)  .. (a2);
+  \draw [] (S4) ..controls (99bp,60.846bp) and (99bp,46.917bp)  .. (a1);
+%
+\end{tikzpicture}
+
+%%% end parsetree2b %%%
+\end{center}
+\end{column} 
+\end{columns} 
+\pause
+
+Le langage engendré $L(\cG)$ vaut \pause
+$$ L(\cG ) = \{ \texttt{a} \}^+ = \{ \texttt{a}^n ; \; n \in \NN^\star \} .$$
+\end{frame}
+
+
+
+\begin{frame}{Ambiguïté et langage : un exemple}
+
+Le langage
+$$ L =  \{ \texttt{a} \}^+ = \{ \texttt{a}^n ; \; n \in \NN^\star \} $$
+est engendré par les grammaires
+\begin{columns}
+\begin{column}{.48\textwidth}
+\uncover<2->{$$S \to SS\; | \; \texttt{a}$$}
+\end{column} \pause
+\begin{column}{.48\textwidth}
+\uncover<4->{$$S' \to aS'\; | \; \texttt{a}$$}
+\end{column} 
+\end{columns} 
+\begin{columns}
+\begin{column}{.48\textwidth}
+\uncover<3->{qui est une grammaire ambiguë,}
+\end{column} \pause
+\begin{column}{.48\textwidth}
+\uncover<5->{qui est une grammaire inambiguë.}
+\end{column} 
+\end{columns} 
+\uncover<6->{
+\begin{remarque} Le caractère \alert{ambigu} est seulement relatif à la \alert{grammaire} et non pas au langage.
+%Certains langages algébriques sont \alert{intrinsèquement ambigu} : aucune de leur grammaire n'est inambiguë. 
+\end{remarque}
+}
+\end{frame}
+
+\begin{frame}{Ambiguïté et langage : un second exemple}
+La grammaire de règles
+\begin{eqnarray*}
+S &\to& TS\; | \; \varepsilon ,\\
+T& \to& \texttt{a}S\texttt{b}  . 
+\end{eqnarray*}
+est inambiguë
+\end{frame}
+
+%\begin{frame}{Ambiguïté et langage : faits généraux}
+%
+%\begin{remarque} 
+%Certains langages algébriques sont \alert{intrinsèquement ambigu} : aucune de leurs grammaires n'est inambiguë. 
+%\end{remarque}
+%
+%\begin{example} 
+%Le langage
+%$$ L(\cG) = \{ \texttt{a}^m \texttt{b}^n \texttt{c}^p ;  \; m,n, p \in \NN, \; m= n \texttt{ ou } n=p \}.$$
+%est intrinsèquement ambigu.
+%\end{example}
+%
+%\end{frame}
+
+\section{Lemme de pompage}
+
+\begin{frame}{Lemme de pompage}
+
+\begin{proposition} Soit $L$ un langage algébrique. Il existe un entier $k$ tel que tout mot $t \in L$ de longueur $|t| \ge k$ admette une factorisation $t = uvwxy$ avec 
+\pause
+\begin{enumerate}
+\item $|vx| \ge 1$ \pause
+\item $|vwx | \le k$ \pause
+\item pour tout $i \in \NN$, $uv^i w x^i y \in L$.
+\end{enumerate}
+
+\end{proposition}
+
+\end{frame}
+
+\begin{frame}{Esquisse de preuve}
+
+\begin{columns}
+\begin{column}{.48\textwidth}
+{ \scriptsize  \`A partir d'une certaine taille de mot, l'un des symbole non-terminal apparaissant dans l'arbre d'analyse doit se répéter.}
+\begin{center}
+\begin{tikzpicture}
+
+
+\node[circle, minimum size = 16pt, inner sep=0]  (X) at (1.2,0) {$x$};
+
+\coordinate (X1) at ($(X)+(240:2)$);
+\coordinate (X2) at ($(X)+(-60:2)$);
+\node[circle, minimum size = 16pt, inner sep=0]  (Y) at ($(X1)!.5!(X2)$) {$y$};
+\coordinate (Y1) at ($(Y)+(240:1.5)$);
+\coordinate (Y2) at ($(Y)+(-60:1.5)$);
+
+
+\draw[thick, fill = ForestGreen!50] (0,0) -- ($(X)+(-.4,0)$) arc (180:0:.4) -- (2,0) -- (60:2) -- cycle ;
+
+\draw[thick, fill = Rhodamine!50] ($(X)+(-60:.3)$) arc (-60:240:.3) -- (X1) -- ($(Y)+(-.4,0)$) arc (180:0:.4) --  (X2)  -- cycle ;
+
+\draw[thick, fill = Yellow!50] ($(Y)+(-60:.3)$) arc (-60:240:.3) -- (Y1) -- (Y2)  -- cycle ;
+
+\node at (X) {$V$};
+\node at (Y) {$V$};
+
+\path (0,0) -- node[below] {$u$} (X);
+\path (X1) -- node[below] {$v$} (Y);
+\path (Y1) -- node[below] {$w$} (Y2);
+\path (Y) -- node[below] {$x$} (X2);
+\path (X) -- node[below] {$y$} (2,0);
+
+\end{tikzpicture}
+\end{center}
+{ \scriptsize On en déduit un arbre pour $uv^i w x^i y$.}
+\end{column}
+\begin{column}{.48\textwidth}
+\begin{center}
+\begin{tikzpicture}
+
+
+\node[circle, minimum size = 16pt, inner sep=0]  (X) at (1.2,0) {$x$};
+\coordinate (X1) at ($(X)+(240:1.8)$);
+\coordinate (X2) at ($(X)+(-60:1.8)$);
+
+\node[circle, minimum size = 16pt, inner sep=0]  (Y) at ($(X1)!.45!(X2)$) {$y$};
+\coordinate (Y1) at ($(Y)+(240:1.8)$);
+\coordinate (Y2) at ($(Y)+(-60:1.8)$);
+
+\node[circle, minimum size = 16pt, inner sep=0]  (Z) at ($(Y1)!.45!(Y2)$) {};
+\coordinate (Z1) at ($(Z)+(240:1.8)$);
+\coordinate (Z2) at ($(Z)+(-60:1.8)$);
+
+\node[circle, minimum size = 16pt, inner sep=0]  (A) at ($(Z1)!.45!(Z2)$) {};
+\coordinate (A1) at ($(A)+(240:1.5)$);
+\coordinate (A2) at ($(A)+(-60:1.5)$);
+
+\draw[thick, fill = ForestGreen!50] (0,0) -- ($(X)+(-.4,0)$) arc (180:0:.4) -- (2,0) -- (60:2) -- cycle ;
+
+\draw[thick, fill = Rhodamine!50] ($(X)+(-60:.3)$) arc (-60:240:.3) -- (X1) -- ($(Y)+(-.4,0)$) arc (180:0:.4) --  (X2)  -- cycle ;
+
+\draw[thick, fill = Rhodamine!50] ($(Y)+(-60:.3)$) arc (-60:240:.3) -- (Y1) -- ($(Z)+(-.4,0)$) arc (180:0:.4) --  (Y2)  -- cycle ;
+
+\draw[thick, fill = Rhodamine!50] ($(Z)+(-60:.3)$) arc (-60:240:.3) -- (Z1) -- ($(A)+(-.4,0)$) arc (180:0:.4) --  (Z2)  -- cycle ;
+
+\draw[thick, fill = Yellow!50] ($(A)+(-60:.3)$) arc (-60:240:.3) -- (A1) -- (A2)  -- cycle ;
+
+\node at (X) {$V$};
+\node at (Y) {$V$};
+\node at (Z) {$V$};
+\node at (A) {$V$};
+
+
+\path (0,0) -- node[below] {$u$} (X);
+\path (X1) -- node[below] {$v$} (Y);
+\path (Y1) -- node[below] {$v$} (Z);
+\path (Z1) -- node[below] {$v$} (A);
+\path (A1) -- node[below] {$w$} (A2);
+\path (Y) -- node[below] {$x$} (X2);
+\path (Z) -- node[below] {$x$} (Y2);
+\path (A) -- node[below] {$x$} (Z2);
+\path (X) -- node[below] {$y$} (2,0);
+
+\end{tikzpicture}
+\end{center}
+\end{column}
+\end{columns}
+
+
+\end{frame}
+
+\begin{frame}{Exemple d'application}
+
+\begin{proposition} Le langage 
+$$ L =  \{ \texttt{a}^n \texttt{b}^n \texttt{c}^n ; \; n \in \NN \}  $$
+n'est pas algébrique.
+\end{proposition}
+\pause 
+\begin{proof} On applique le lemme de pompage au mot $\texttt{a}^{k} \texttt{b}^{k} \texttt{c}^{k}$ :  \pause
+les mots suivants appartiennent à $L$
+$$ u v^i w x^i  z \in L $$ \pause
+Mais $|vx| \le k$, donc les trois lettres ne peuvent pas à appartenir à $vx$  \pause et $ u v^i w x^i  z$ ne peut pas avoir le même nombre de \texttt{a},  \texttt{b} et  \texttt{c}.
+\end{proof}
+
+\end{frame}
+
+\begin{frame}{Prolongement de l'exemple}
+
+\begin{proposition} Le langage 
+$$ L' =  \{ 
+w \in \Sigma^* ;
+ |w|_{\texttt{a}} = |w|_{\texttt{b}} = |w|_{\texttt{c}}  \}  $$
+n'est pas algébrique.
+\end{proposition}
+\pause 
+\begin{proof} 
+S'il était algébrique, alors
+$$ L = L'  \cap L(\texttt{a*b*c*} )$$
+le serait aussi, ce qui n'est pas.
+\end{proof}
+\end{frame}
+
+
+\end{document}
+
+\section{Analyse algorithmique}
+
+\begin{frame}{Enjeux}
+
+\begin{block}{Problème}
+\'Etant donné une grammaire $\cG$ et un mot $w$, \pause
+\begin{itemize}
+\item décider si $w \in L(\cG)$, \pause
+\item construire un arbre d'analyse.
+\end{itemize}
+\end{block}
+\pause
+\begin{block}{Modèle de calcul traditionnel}
+On introduit la notion d'\alert{automate à pile}, qui étend la notion d'automate fini en rajoutant une pile au fonctionnement. \\ \pause
+Le modèle est \alert{non-déterministe}, ce qui est essentiel.
+\end{block}
+
+\end{frame}
+
+\begin{frame}{Décidabilité des langages algébriques}
+
+\begin{theorem} Il existe un algorithme qui, donnés une grammaire hors contexte $\cG$ et un mot $w \in \Sigma^*$, décide si $w \in L(\cG)$.
+\end{theorem}
+
+\begin{proof} {}
+[En théorie] Quitte à rendre la grammaire monotone, on peut énumérer ses productions et vérifier si $w$ en fait partie.
+\\ {}
+[Un peu moins inefficace] 
+On met la grammaire sous forme dite forme normale de Chomsky et on applique un algorithme de programmation dynamique (Cocke, Younger et Kasami), $O(|w|^3)$.
+\end{proof}
+
+\end{frame}
+
+\begin{frame}{Dans la vraie vie}
+
+\begin{tikzpicture}[remember picture, overlay]
+\node<3->[xshift=-1.5cm,yshift=-4.5cm] (D) at (current page.north east) {LR : 1965};
+\node<3-> at ($(D) + (0,-1.3cm)$) {\includegraphics[height=2cm]{pictures/knuth}};
+\node<3-> at ($(D) + (0,-2.5cm)$)  {\tiny \emph{Donald Knuth}};
+\node<3-> at ($(D) + (0,-2.8cm)$) {\tiny  (1938)};
+
+\node<2->[xshift=-1.5cm,yshift=-1.5cm] (D) at (current page.north east) {LL : $\sim$1968};
+%\node at ($(D) + (0,-1.3cm)$) {\includegraphics[height=2cm]{pictures/chomsky}};
+%\node at ($(D) + (0,-2.5cm)$)  {\tiny \emph{Noam Chomsky}};
+%\node at ($(D) + (0,-2.8cm)$) {\tiny  (1928)};
+\end{tikzpicture}
+
+
+\vspace{-1em}
+
+\begin{minipage}{.8 \textwidth}
+{\footnotesize
+Pour la compilation et l'interprétation de programmes, on cherche à construire l'arbre d'analyse efficacement, quitte à restreindre la classe de grammaires possibles.
+\begin{itemize}
+\uncover<2->{\item Analyseurs \textbf{LL} : méthode
+  \alert{descendante}, parcours du mot
+  depuis la gauche (« L ») et génération de la dérivation gauche (« L ») de
+  l'arbre d'analyse fabriqué, en partant de la racine et en descendant
+  jusqu'aux feuilles. \\  La pile de
+  l'analyseur LL sert, intuitivement, à mémoriser les règles qu'on a
+  commencé à reconnaître, en partant de l'axiome de la grammaire, et
+  qui restent encore à compléter. }
+\uncover<3->{\item Analyseurs \textbf{LR} méthode
+  \alert{ascendante}, parcours du mot
+  depuis la gauche (« L ») et génération de la dérivation droite (« R ») de
+  l'arbre d'analyse fabriqué, en partant des feuilles et en remontant
+  jusqu'aux racines.\\  La pile de l'analyseur LR sert, intuitivement, à
+  mémoriser les fragments d'arbre déjà construits, en partant des
+  feuilles, et qui restent encore à regrouper.}
+\end{itemize}
+}
+\end{minipage}
+\end{frame}
+
+\begin{frame}{Illustration}
+
+On cherche à analyse la grammaire de règles
+\begin{eqnarray*}
+S &\to& TS\; | \; \texttt{c} , \\
+T &\to& \texttt{a}S\texttt{b}   \\
+\end{eqnarray*}
+
+
+\end{frame}
+
+\begin{frame}{Illustration : méthode descendante}
+
+On cherche à analyse la grammaire de règles
+\begin{eqnarray*}
+S &\to& TS\; | \; \texttt{c} , \\
+T &\to& \texttt{a}S\texttt{b}   \\
+\end{eqnarray*}
+
+On écrit deux fonctions
+\begin{itemize}
+\item \textsl{prefS(w)} trouver un préfixe qui dérive de $S$ : \\
+\begin{itemize}
+\item si $w = \texttt{c}w'$ : renvoyer l'arbre $S \to \texttt{c}$ et $w'$
+\item sinon, $A_1 , w' \gets \textsl{prefT(w)}$, $A_2 , w'' \gets \textsl{prefS(w)}$\\
+renvoyer l'arbre $S  \to [A_1,A_2]$ et $w''$. 
+\end{itemize}
+\item \textsl{prefT(w)} trouver un préfixe qui dérive de $T$ : \\
+\begin{itemize}
+\item si $w = \texttt{a}w'$, 
+si $a_1 , w'' \gets \textsl{prefS(w)}$ et $w" = \texttt{b}w'''$, \\
+renvoyer l'arbre $T \to [\texttt{a}, a_1, \texttt{b}]$ et $w'''$.
+\end{itemize}
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}[fragile]{Code en Python}
+
+{\footnotesize
+\begin{minted}{python}
+def prefixeS(w):
+  if w[0]=='c':
+    return(['S', ['c']],w[1:])
+  else:
+    arb1, w1 = prefixeT(w)
+    arb2, w2 = prefixeS(w1)
+    return(['S',[arb1, arb2]], w2)
+
+def prefixeT(w):
+  if w[0]=='a':
+    arb,w1 = prefixeS(w[1:])
+    if w1[0]=='b':
+      return ['T',['a',arb,'b']],w1[1:]
+
+prefixeS("acbc")
+\end{minted}
+}
+\end{frame}
+
+\begin{frame}{Une analyse descendante de \texttt{aacbcbacbc}}
+
+\vspace{-1.5em}
+\begin{eqnarray*}
+S &\to& TS\; | \; \texttt{c} , \\
+T &\to& \texttt{a}S\texttt{b}   \\
+\end{eqnarray*}
+\vspace{-3.5em}
+
+\begin{center}
+\begin{tikzpicture}[yscale = .7]
+\tikzstyle{funccall}=[inner sep = 1pt, font ={ \footnotesize \sffamily}]
+
+\draw (-1,1) rectangle (10,-8);
+
+\node (X0) at (0,0) {\texttt{a}};
+\node (X1) at (1,0) {\texttt{a}};
+\node (X2) at (2,0) {\texttt{c}};
+\node (X3) at (3,0) {\texttt{b}};
+\node (X4) at (4,0) {\texttt{c}};
+\node (X5) at (5,0) {\texttt{b}};
+\node (X6) at (6,0) {\texttt{a}};
+\node (X7) at (7,0) {\texttt{c}};
+\node (X8) at (8,0) {\texttt{b}};
+\node (X9) at (9,0) {\texttt{c}};
+
+\node<2->[funccall] (S0) at (0,-1) { {préfS}};
+\draw<2->[thick, ->] (S0) -- (X0);
+\node<3-20>[funccall] (T0) at (0,-2) {préfT};
+\draw<3-20>[thick, ->] (T0) -- (S0);
+\node<4-11>[funccall] (S1) at (1,-3) {préfS};
+\draw<4-11>[thick, ->] (S1) -- (T0);
+\node<5-10>[funccall] (T1) at (1,-4) {préfT};
+\draw<5-10>[thick, ->] (T1) -- (S1);
+\node<6,7>[funccall] (S2) at (2,-5) {préfS};
+\draw<6,7>[thick, ->] (S2) -- (T1);
+\draw<7>[thick] (1.6,-5.5) -- +(.8,0);
+\node<7-> (R21) at (2,-6) {$S$};
+\node<7-> (R22) at (2,-7) {\texttt{c}};
+\draw<7-> (R21)--(R22);
+\draw<8-10>[thick] (.6,-4.5) -- +(2.8,0);
+\node<8-> (R23) at (2,-5) {$T$};
+\node<8-> (R11) at (1,-6) {\texttt{a}};
+\node<8-> (R31) at (3,-6) {\texttt{b}};
+\draw<8-> (R23)--(R11);
+\draw<8-> (R23)--(R31);
+\draw<8-> (R23)--(R21);
+\node<9,10>[funccall] (S4) at (4,-4) {préfS};
+\draw<9,10>[thick, ->] (S4) -- (S1);
+\draw<10>[thick] (3.6,-4.5) -- +(.8,0);
+\node<10-> (R41) at (4,-5) {$S$};
+\node<10-> (R42) at (4,-6) {\texttt{c}};
+\draw<10-> (R41)--(R42);
+\draw<11>[thick] (.6,-3.5) -- +(3.8,0);
+\node<11-> (R32) at (3,-4) {$S$};
+\draw<11-> (R32)--(R23);
+\draw<11-> (R32)--(R41);
+\draw<12-20>[thick] (-.4,-2.5) -- +(5.8,0);
+\node<12-> (R24) at (2,-3) {$T$};
+\node<12-> (R01) at (0,-4) {\texttt{a}};
+\node<12-> (R51) at (5,-4) {\texttt{b}};
+\draw<12-> (R24)--(R01);
+\draw<12-> (R24)--(R51);
+\draw<12-> (R24)--(R32);
+\node<13-20>[funccall] (S6) at (6,-2) {préfS};
+\draw<13-20>[thick, ->] (S6) -- (S0);
+\node<14-19>[funccall] (T6) at (6,-3) {préfT};
+\draw<14-19>[thick, ->] (T6) -- (S6);
+\node<15,16>[funccall] (S7) at (7,-4) {préfS};
+\draw<15,16>[thick, ->] (S7) -- (T6);
+\draw<16>[thick] (6.6,-4.5) -- +(.8,0);
+\node<16-> (R71) at (7,-5) {$S$};
+\node<16-> (R72) at (7,-6) {\texttt{c}};
+\draw<16-> (R71)--(R72);
+\draw<17-19>[thick] (5.6,-3.5) -- +(2.8,0);
+\node<17-> (R73) at (7,-4) {$T$};
+\node<17-> (R61) at (6,-5) {\texttt{a}};
+\node<17-> (R81) at (8,-5) {\texttt{b}};
+\draw<17-> (R73)--(R61);
+\draw<17-> (R73)--(R81);
+\draw<17-> (R73)--(R71);
+\node<18,19>[funccall] (S9) at (9,-3) {préfS};
+\draw<18,19>[thick, ->] (S9) -- (S6);
+\draw<19>[thick] (8.6,-3.5) -- +(.8,0);
+\node<19-> (R91) at (9,-4) {$S$};
+\node<19-> (R92) at (9,-5) {\texttt{c}};
+\draw<19-> (R91)--(R92);
+\draw<20>[thick] (5.6,-2.5) -- +(3.8,0);
+\node<20-> (R82) at (8,-3) {$S$};
+\draw<20-> (R82)--(R73);
+\draw<20-> (R82)--(R91);
+\draw<21>[thick] (-.4,-1.5) -- +(9.8,0);
+\node<21-> (R52) at (5,-2) {$S$};
+\draw<21-> (R52)--(R24);
+\draw<21-> (R52)--(R82);
+
+
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+
+\begin{frame}{Illustration : méthode ascendante}
+
+On lit le mot de gauche à droite :
+\begin{itemize}
+\item Lorsqu'on rencontre un \texttt{a}, on l'empile
+\item Lorsqu'on rencontre un \texttt{c}, on l'empile avec $C \to \texttt{c}$, puis, tant que c'est possible, si la pile finit, par $T$ et $S$, on les combine avec $S$
+\item Lorsqu'on rencontre un \texttt{b}, on vérifie que le haut contient un \texttt{a} et un $S$, on les combine avec $T$.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}[fragile]{Code en Python}
+
+{\footnotesize
+\begin{minted}{python}
+def analyse_ascendante(w):
+  pile=[]
+  for x in w:
+    if x=='a':
+      pile.append('a')
+    elif x=='c':
+      pile.append(['S',['c']])
+      while len(pile)>=2 and 
+      pile[-2][0]=='T' and pile[-1][0]=='S':
+        arb2 = pile.pop()
+        arb1 = pile.pop()
+        pile.append(['S',[arb1,arb2]])
+    if x=='b':
+      if pile[-2][0]=='a' and pile[-1][0]=='S':
+        arb = pile.pop()
+        _ = pile.pop()
+        pile.append(['T',['a',arb,'b']])
+  return pile[0]
+
+analyse_ascendante("acbc")\end{minted}
+}
+
+
+\end{frame}
+
+
+\begin{frame}{Une analyse ascendante de \texttt{aacbcbacbc}}
+
+\vspace{-1.5em}
+\begin{eqnarray*}
+S &\to& TS\; | \; \texttt{c} , \\
+T &\to& \texttt{a}S\texttt{b}   \\
+\end{eqnarray*}
+\vspace{-3.5em}
+
+\begin{center}
+\begin{tikzpicture}[yscale = .7]
+\tikzstyle{funccall}=[inner sep = 1pt, font ={ \footnotesize \sffamily}]
+
+\draw (-1,1.5) rectangle (10,-7.5);
+
+\node (X0) at (0,0) {\texttt{a}};
+\node (X1) at (1,0) {\texttt{a}};
+\node (X2) at (2,0) {\texttt{c}};
+\node (X3) at (3,0) {\texttt{b}};
+\node (X4) at (4,0) {\texttt{c}};
+\node (X5) at (5,0) {\texttt{b}};
+\node (X6) at (6,0) {\texttt{a}};
+\node (X7) at (7,0) {\texttt{c}};
+\node (X8) at (8,0) {\texttt{b}};
+\node (X9) at (9,0) {\texttt{c}};
+
+\node<2> (F) at (0,1) {};
+\draw<2>[ultra thick,->] (F)--(X0);
+\node<3> (F) at (1,1) {};
+\draw<3>[ultra thick,->] (F)--(X1);
+\node<4> (F) at (2,1) {};
+\draw<4>[ultra thick,->] (F)--(X2);
+\node<5> (F) at (3,1) {};
+\draw<5>[ultra thick,->] (F)--(X3);
+\node<6,7> (F) at (4,1) {};
+\draw<6,7>[ultra thick,->] (F)--(X4);
+\node<8> (F) at (5,1) {};
+\draw<8>[ultra thick,->] (F)--(X5);
+\node<9> (F) at (6,1) {};
+\draw<9>[ultra thick,->] (F)--(X6);
+\node<10> (F) at (7,1) {};
+\draw<10>[ultra thick,->] (F)--(X7);
+\node<11> (F) at (8,1) {};
+\draw<11>[ultra thick,->] (F)--(X8);
+\node<12-> (F) at (9,1) {};
+\draw<12->[ultra thick,->] (F)--(X9);
+
+\node at (0,-1) {Pile : };
+\node<2-7> (P01) at (0,-2) {\texttt{a}};
+\node<3,4> (P11) at (1,-2) {\texttt{a}};
+\node<4> (P21) at (2,-2) {$S$};
+\node<4> (P22) at (2,-3) {\texttt{c}};
+
+\node<5,6> (P11) at (1,-3) {\texttt{a}};
+\node<5,6> (P21) at (2,-3) {$S$};
+\node<5,6> (P22) at (2,-4) {\texttt{c}};
+\node<5,6> (P31) at (3,-3) {\texttt{b}};
+\node<5,6> (P23) at (2,-2) {$T$};
+\node<6> (P41) at (4,-2) {$S$};
+\node<6> (P42) at (4,-3) {\texttt{c}};
+
+\node<7> (P11) at (1,-4) {\texttt{a}};
+\node<7> (P21) at (2,-4) {$S$};
+\node<7> (P22) at (2,-5) {\texttt{c}};
+\node<7> (P31) at (3,-4) {\texttt{b}};
+\node<7> (P23) at (2,-3) {$T$};
+\node<7> (P41) at (4,-3) {$S$};
+\node<7> (P42) at (4,-4) {\texttt{c}};
+\node<7> (P32) at (3,-2) {$S$};
+
+\node<8-13> (P01) at (0,-3) {\texttt{a}};
+\node<8-13> (P11) at (1,-5) {\texttt{a}};
+\node<8-13> (P21) at (2,-5) {$S$};
+\node<8-13> (P22) at (2,-6) {\texttt{c}};
+\node<8-13> (P31) at (3,-5) {\texttt{b}};
+\node<8-13> (P23) at (2,-4) {$T$};
+\node<8-13> (P41) at (4,-4) {$S$};
+\node<8-13> (P42) at (4,-5) {\texttt{c}};
+\node<8-13> (P32) at (3,-3) {$S$};
+\node<8-13> (P51) at (5,-3) {\texttt{b}};
+\node<8-13> (P33) at (3,-2) {$T$};
+
+\node<9,10> (P61) at (6,-2) {\texttt{a}};
+\node<10> (P71) at (7,-2) {$S$};
+\node<10> (P72) at (7,-3) {\texttt{c}};
+
+\node<11,12> (P61) at (6,-3) {\texttt{a}};
+\node<11,12> (P71) at (7,-3) {$S$};
+\node<11,12> (P72) at (7,-4) {\texttt{c}};
+\node<11,12> (P81) at (8,-3) {\texttt{b}};
+\node<11,12> (P73) at (7,-2) {$T$};
+\node<12> (P91) at (9,-2) {$S$};
+\node<12> (P92) at (9,-3) {\texttt{c}};
+
+\node<13> (P61) at (6,-4) {\texttt{a}};
+\node<13> (P71) at (7,-4) {$S$};
+\node<13> (P72) at (7,-5) {\texttt{c}};
+\node<13> (P81) at (8,-4) {\texttt{b}};
+\node<13> (P73) at (7,-3) {$T$};
+\node<13> (P91) at (9,-3) {$S$};
+\node<13> (P92) at (9,-4) {\texttt{c}};
+\node<13> (P82) at (8,-2) {$S$};
+
+\node<14> (P01) at (0,-4) {\texttt{a}};
+\node<14> (P11) at (1,-6) {\texttt{a}};
+\node<14> (P21) at (2,-6) {$S$};
+\node<14> (P22) at (2,-7) {\texttt{c}};
+\node<14> (P31) at (3,-6) {\texttt{b}};
+\node<14> (P23) at (2,-5) {$T$};
+\node<14> (P41) at (4,-5) {$S$};
+\node<14> (P42) at (4,-6) {\texttt{c}};
+\node<14> (P32) at (3,-4) {$S$};
+\node<14> (P51) at (5,-4) {\texttt{b}};
+\node<14> (P33) at (3,-3) {$T$};
+\node<14> (P61) at (6,-5) {\texttt{a}};
+\node<14> (P71) at (7,-5) {$S$};
+\node<14> (P72) at (7,-6) {\texttt{c}};
+\node<14> (P81) at (8,-5) {\texttt{b}};
+\node<14> (P73) at (7,-4) {$T$};
+\node<14> (P91) at (9,-4) {$S$};
+\node<14> (P92) at (9,-5) {\texttt{c}};
+\node<14> (P82) at (8,-3) {$S$};
+
+\node<14> (P62) at (5.5,-2) {$S$};
+
+
+\draw<4-> (P21) -- (P22);
+\draw<5-> (P23) -- (P11);
+\draw<5-> (P23) -- (P21);
+\draw<5-> (P23) -- (P31);
+\draw<6-> (P41) -- (P42);
+\draw<7-> (P32) -- (P23);
+\draw<7-> (P32) -- (P41);
+\draw<8-> (P33) -- (P01);
+\draw<8-> (P33) -- (P32);
+\draw<8-> (P33) -- (P51);
+\draw<10-> (P71) -- (P72);
+\draw<11-> (P73) -- (P61);
+\draw<11-> (P73) -- (P71);
+\draw<11-> (P73) -- (P81);
+\draw<12-> (P91) -- (P92);
+\draw<13-> (P82) -- (P73);
+\draw<13-> (P82) -- (P91);
+\draw<14-> (P62) -- (P33);
+\draw<14-> (P62) -- (P82);
+
+\end{tikzpicture}
+\end{center}
+
+\end{frame}
+
+
+\section{Bilan}
+
+\begin{frame}{Bilan}
+
+\begin{minipage}{.8 \textwidth}
+Dans ce cours, nous avons vu les premières étapes de la \alert{compilation} (i.e. traduction d'un code source haut niveau en un code machine). 
+
+\begin{itemize}
+\item<2-> Analyse lexicale (\emph{lexing})
+\item<3-> \alert{Analyse syntaxique (\emph{parsing})}
+\item<4-> Analyse sémantique
+\item<4-> Génération d'une représentation intermédiaire
+\item<4-> Optimisation de la R.I.
+\item<4-> Génération de code
+\item<4-> Optimisation du code
+\end{itemize}
+
+\end{minipage}
+
+\begin{tikzpicture}[remember picture, overlay]
+\node<4->[xshift=-1.5cm,yshift=-7cm] (D) at (current page.north east) {};
+\node<4-> at ($(D) + (0,-1.3cm)$) {\includegraphics[height=1.8cm]{pictures/dragon}};
+%\node<4-> at ($(D) + (0,-2.5cm)$)  {\tiny \emph{Donald Knuth}};
+%\node<4-> at ($(D) + (0,-2.8cm)$) {\tiny  (1938)};
+
+\node[xshift=-1.5cm,yshift=-1.5cm] (D) at (current page.north east) {1951};
+\node at ($(D) + (0,-1.1cm)$) {\includegraphics[height=1.6cm]{pictures/hopper2}};
+\node at ($(D) + (0,-2.2cm)$)  {\tiny \emph{Grace Hopper}};
+\node at ($(D) + (0,-2.4cm)$) {\tiny  (1906\dag 1992)};
+
+\node[xshift=-1.5cm,yshift=-4.5cm] (D) at (current page.north east) {60',70's};
+\node at ($(D) + (0,-1.1cm)$) {\includegraphics[height=1.8cm]{pictures/allen}};
+\node at ($(D) + (0,-2.2cm)$)  {\tiny \emph{Frances Allen}};
+\node at ($(D) + (0,-2.4cm)$) {\tiny  (1932\dag 2020)};
+
+
+\end{tikzpicture}
+
+\end{frame}
+
+
+
+\end{document}

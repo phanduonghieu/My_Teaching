@@ -1,0 +1,159 @@
+
+
+/****************AES******************************************/
+
+
+/*************Définitions*************************************/
+
+
+Z := IntegerRing();
+K<x> := PolynomialRing(FiniteField(2));
+F256<a> := quo<K | x^8 + x^4 + x^3 + x + 1>;
+
+
+//Les constantes utilisés dans la spécification:
+
+sub_poly_a := K!(x^4 + x^3 + x^2 + x + 1);
+sub_poly_b := K!(x^6 + x^5 + x + 1); 
+sub_mod := K!(x^8 - 1);
+mix_columns_mat := Matrix(F256, [[x, x+1, 1, 1], [1, x, x+1, 1], [1, 1, x, x+1], [x+1, 1, 1, x]]);
+Rcon := [1, 2, 4, 8, 16, 32, 64, 128, 27, 54];
+
+
+//Valeurs de test
+
+message := [0x32, 0x43, 0xf6, 0xa8, 0x88, 0x5a, 0x30, 0x8d, 0x31, 0x31, 0x98, 0xa2, 0xe0, 0x37, 0x07, 0x34];
+clef := [0x2b, 0x7e, 0x15, 0x16, 0x28, 0xae, 0xd2, 0xa6, 0xab, 0xf7, 0x15, 0x88, 0x09, 0xcf, 0x4f, 0x3c];
+chiffre := [0x39, 0x25, 0x84, 0x1d, 0x02, 0xdc, 0x09, 0xfb, 0xdc, 0x11, 0x85, 0x97, 0x19, 0x6a, 0x0b, 0x32];
+
+
+//Cette fonction prend en entrée un entier entre 0 et 255 et renvoie le polynôme associé
+
+int_to_poly := function(int)
+	f := K!0;
+	for i in [0..7] do
+		if BitwiseAnd(int, 2^i) ne 0 then
+			f := f + K!(x^i);
+		end if;
+	end for;
+	return f;
+end function;
+
+//Celle-ci fait l'inverse:
+
+poly_to_int := function(polynome)
+	n := 0;
+	for i in [0..7] do
+		if Coefficient(polynome, i) eq 1 then
+			n := BitwiseXor(n, 2^i);
+		end if;
+	end for;
+	return n;
+end function;
+
+//Celle-ci réalise la substitution:
+
+s_box := function(int)
+	f := int_to_poly(int);
+	if f ne 0 then										//inversion du polyôme
+		g := K!(1/F256!f);
+	else
+		g := 0;
+	end if;
+	return (sub_poly_a * g + sub_poly_b) mod sub_mod;	//application de la transformation affine
+end function;
+
+
+
+/***************Chiffrement************************************/
+
+
+//Initialisation des variables utilisées
+
+post_ark := [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+post_sbox := [K!0, K!0, K!0, K!0, K!0, K!0, K!0, K!0, K!0, K!0, K!0, K!0, K!0, K!0, K!0, K!0];
+ante_ark := [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+mat_clef := Matrix(Z, 4, 4, clef);
+ark := [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+
+//AddRoundKey initial
+
+for i in [1..16] do
+	post_ark[i] := BitwiseXor(message[i], clef[i]);
+end for;
+
+for tour in [1..10] do
+
+	//Boîtes S
+
+	for i in [1..16] do
+		post_sbox[i] := s_box(post_ark[i]);
+	end for;
+
+
+	//ShiftRows
+
+	post_sr := Transpose(Matrix(F256, 4, 4, post_sbox));
+	Rotate(~post_sr[2], -1);
+	Rotate(~post_sr[3], -2);
+	Rotate(~post_sr[4], 1);
+
+
+	//MixColums
+
+	if tour ne 10 then
+		post_mc := mix_columns_mat * post_sr;
+	else
+		post_mc := post_sr;
+	end if;
+
+
+	//AddRoundKey
+
+	//Conversion de la matrice de polynômes en liste d'entiers
+
+	for j in [1..4] do
+		for i in [1..4] do
+			ante_ark[4*(j-1) + i] := poly_to_int(K!post_mc[i][j]);
+		end for;
+	end for;
+
+	//Calcul de la clef du tour
+
+	//RotWord
+
+	temp := Rotate(mat_clef[4], -1);
+
+	//SubWord
+
+	for i in [1..4] do
+		temp[i] := poly_to_int(s_box(temp[i]));
+	end for;
+
+	//Xor Rcon
+
+	temp[1] := BitwiseXor(temp[1], Rcon[tour]);
+
+	//XorWord
+
+	for i in [1..4] do
+		for j in [1..4] do
+			temp[j] := BitwiseXor(temp[j], mat_clef[i][j]);
+			mat_clef[i][j] := temp[j];
+			ark[4*(i-1) + j] := temp[j];
+		end for;
+	end for;
+
+	//AddRoundKey proprement dit
+
+	for i in [1..16] do
+		post_ark[i] := BitwiseXor(ante_ark[i], ark[i]);
+	end for;
+
+end for;
+
+
+//À la fin de l'exécution le chiffré se trouve dans post_ark.
+
+post_ark eq chiffre;

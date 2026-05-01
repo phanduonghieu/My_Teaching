@@ -1,0 +1,85 @@
+\documentclass{book}
+
+\usepackage[T1]{fontenc}
+\usepackage{dsfont}    %% pour les lettres à double barre 
+\usepackage{geometry}
+\usepackage{amsmath,makeidx}
+\usepackage{verbatim}
+\usepackage[french]{babel}
+\usepackage{fourier}
+\usepackage{amssymb} %% pour la négation AMSQ
+\usepackage{xcolor}
+\usepackage{color}
+\usepackage{graphicx}
+
+%%%%%% PGF %%%%%%%
+\usepackage{tikz} % LATEX 
+%\input tikz.tex % plain TEX ---> fait des bugs sur les tableaux ???
+%\usemodule[tikz] % ConTEXt
+\usetikzlibrary{shapes} % ellipses...
+%\usepackage[babel=true,kerning=true]{microtype}
+%\tikzset { domaine/.style 2 args={domain=#1:#2} }
+
+
+%%%%%% PGF %%%%%%%
+\title{ \huge{\textsc{Cryptographie à Clé Secrète}}}
+\date{Limoges 2011}
+
+
+
+%***Regqlage des marges*****
+\geometry{left=2cm, right=2cm, top=2cm, bottom=2cm}
+
+%***Commandes perso*****
+\newcommand{\Z}{\mathds{Z}}
+\newcommand{\F}{\mathds{F}}
+\newcommand{\N}{\mathds{N}}
+\newcommand{\C}{\mathds{C}}
+\newcommand{\R}{\mathds{R}}
+\newcommand{\s}{\hspace{0.1cm}}
+\newcommand{\tq}{\s/\s}
+\newcommand{\vg}{\s,\s}
+\newcommand{\tx}{\mathrm}
+\newcommand{\divi}{\,|\,}
+\newcommand{\ssi}{\s\Leftrightarrow\s}
+\newcommand{\Fdm}{\F_{2^{m}}}
+\newcommand{\supp}{\mathrm{Supp}}
+\newcommand{\card}{\mathrm{card}}
+\newcommand{\rang}{\mathrm{rang}}
+\newcommand{\w}{\omega}
+ \usepackage{hyperref} % Créer des liens et des signets 
+\hypersetup{	
+colorlinks=true, %colorise les liens 
+breaklinks=true, %permet le retour à la ligne dans les liens trop longs 
+urlcolor= blue, %couleur des hyperliens 
+linkcolor= black,	%couleur des liens internes 
+citecolor=black,	%couleur des références 
+pdftitle={Rapport de stage}, %informations apparaissant dans 
+pdfauthor={Anonyme}, %les informations du document 
+pdfsubject={Simulation}	%sous Acrobat. 
+} 
+
+\begin{document}
+\large{}
+\maketitle
+\tableofcontents
+
+\chapter{Introduction}
+\input{./Cle_Privee_part1chap1.tex}
+
+\chapter{Fonctions de Hachage}
+\input{./Cle_Privee_part1chap2.tex}
+
+\chapter{Chiffrement par bloc}
+\input{./Cle_Privee_part1chap3.tex}
+
+\chapter{Chiffrement à flot }
+\input{./Cle_Privee_part1chap4.tex}
+
+\chapter{LFSR pour le chiffrement à flot }
+\input{./Cle_Privee_part1chap5.tex}
+
+\chapter{Fonctions Booléennes}
+\input{./Cle_Privee_part2chap1.tex} 
+
+\end{document}

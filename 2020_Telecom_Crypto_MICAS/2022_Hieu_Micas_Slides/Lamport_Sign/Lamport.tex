@@ -1,0 +1,71 @@
+\documentclass[crop,tikz]{standalone}
+\title{Goldreich}
+\usepackage{tikz}
+\usetikzlibrary{calc,shapes}
+\usetikzlibrary{fit,positioning,decorations.pathreplacing,calligraphy}
+
+\tikzstyle{key}=[circle, thin, minimum width=\ln, minimum height=\hn, draw=black, fill=white, inner sep=0cm, anchor=north]
+\tikzstyle{fts}=[key,fill=gray!50,minimum width=0.8*\ln]
+\tikzstyle{hash}=[key,rectangle, anchor=north]
+
+\renewcommand{\ln}{6mm} % largeur de noeud
+\newcommand{\hn}{6mm}    % hauteur de noeud
+\renewcommand{\le}{5mm} % largeur de l'espace
+\newcommand{\he}{4mm}   % hauteur de l'espace
+
+\newcommand{\hasharrow}[2]{ \draw (H#2.north) -- ($(H#2.north)+(0,.5*\he)$) -- ($(H#1.south)+(0,-.5*\he)$) -> (H#1.south); }
+\newcommand{\keyhasharrow}[2]{ \draw (K#2.north) -- ($(K#2.north)+(0,.5*\he)$) -- ($(H#1.south)+(0,-.5*\he)$) -> (H#1.south); }
+\newcommand{\signarrow}[2]{ \draw (K#1.south) edge[dashed,->] (H#2.north); }
+
+\begin{document}
+
+\begin{tikzpicture}[>=stealth]
+
+ \node[key] (K) at (0,0) {$pk,sk$};
+ \node[hash] (H) at ($(K.south)+(0,-.8*\he)$) {$Sign(sk,pk_0,pk_1)$};
+ \signarrow{}{};
+
+ \foreach \i in {0,1}%
+ {%
+     \node[key] (K\i) at ($(H.south)+(8*\i*\le-4*\le,-\he)$) {$pk_\i,sk_\i$};%
+     \node[hash] (H\i) at ($(K\i.south)+(0,-.8*\he)$) {$Sign(sk_{\i},pk_{\i0},pk_{\i1} )$};%
+     \keyhasharrow{}{\i};
+     \signarrow{\i}{\i};
+     \foreach \k in {0,1}{
+         \node[key] (K\i\k) at ($(H\i.south)+(4*\k*\le-2*\le,-\he)$) {$pk_{\i\k},sk_{\i\k}$};
+         \node[hash] (H\i\k) at ($(K\i\k.south)+(0,-.8*\he)$) {$Sign(sk_{\i\k},.)$};
+         \keyhasharrow{\i}{\i\k};
+         \signarrow{\i\k}{\i\k};
+          \foreach \l in {0,1}{
+               \node[key] (K\i\k\l) at ($(H\i\k.south)+(2*\l*\le-1*\le,-\he)$) {$pk_{\i\k\l},sk_{\i\k\l}$};
+               \keyhasharrow{\i\k}{\i\k\l};
+         }
+     }
+ }
+
+\end{tikzpicture}
+\end{document}
+
+\begin{tikzpicture}[>=stealth]
+
+ \node[key] (K) at (0,0) {$pk,sk$};
+ \node[hash] (H) at ($(K.south)+(0,-.8*\he)$) {$G(1^\lambda)$};
+ \signarrow{}{};
+
+ \foreach \i in {0,1}%
+ {%
+     \node[key] (K\i) at ($(H.south)+(8*\i*\le-4*\le,-\he)$) {$pk_\i,sk_\i$};%
+     \node[hash] (H\i) at ($(K\i.south)+(0,-.8*\he)$) {$Gen(1^\lambda)$};%
+     \keyhasharrow{}{\i};
+     \signarrow{\i}{\i};
+     \foreach \k in {0,1}{
+         \node[key] (K\i\k) at ($(H\i.south)+(4*\k*\le-2*\le,-\he)$) {$pk_{\i\k},sk_{\i\k}$};
+         \node[hash] (H\i\k) at ($(K\i\k.south)+(0,-.8*\he)$) {$Gen(1^\lambda)$};
+         \keyhasharrow{\i}{\i\k};
+         \signarrow{\i\k}{\i\k};
+          \foreach \l in {0,1}{
+               \node[key] (K\i\k\l) at ($(H\i\k.south)+(2*\l*\le-1*\le,-\he)$) {$pk_{\i\k\l},sk_{\i\k\l}$};
+               \keyhasharrow{\i\k}{\i\k\l};
+         }
+     }
+ }

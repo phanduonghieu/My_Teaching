@@ -1,0 +1,167 @@
+
+%%******************************************************************
+%%
+%% Revision pour le cours Crypto Prouvable
+%%
+%%******************************************************************
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsfonts,newcent,epsfig}
+\usepackage[french]{babel}
+
+\def\eps{\varepsilon}
+\def\mF{{\mathbb F}}
+\def\mZ{{\mathbb Z}}
+\def\mN{{\mathbb N}}
+\def\mR{{\mathbb R}}
+
+\newcommand{\bits}{\{0,1\}}
+\def\GF{{\mathrm GF}}
+\def\Tr{{\mathrm Tr}}
+\newcommand{\qmod}[1]{\ (\mbox{mod}\,#1)}
+\def\ga{{\mathfrak a}}
+\def\gp{{\mathfrak p}}
+\def\gq{{\mathfrak q}}
+\def\gI{{\mathfrak I}}
+\def\gN{{\mathfrak N}}
+\def\gR{{\mathfrak R}}
+\def\Pr{{\mbox Pr}}
+\newcommand{\bbbZ}{\mathbb{Z}}
+\newcommand{\Z}[1]{\bbbZ_{#1}}
+\newcommand{\Zs}[1]{\Z{#1}^\star}
+
+\def\cA{{\mathcal A}}
+\def\cB{{\mathcal B}}
+\def\cC{{\mathcal C}}
+\def\cD{{\mathcal D}}
+\def\cE{{\mathcal E}}
+\def\cF{{\mathcal F}}
+\def\cH{{\mathcal H}}
+\def\cI{{\mathcal I}}
+\def\cK{{\mathcal K}}
+\def\cN{{\mathcal N}}
+\def\cO{{\mathcal O}}
+\def\cP{{\mathcal P}}
+\def\cR{{\mathcal R}}
+\def\cH{{\mathcal H}}
+\def\cV{{\mathcal V}}
+\def\Sig{{\mathsf{Sign}}}
+\def\rsa{{\mathsf{rsa}}}
+
+\def\OW{\textsf{OW}}
+\def\IND{\textsf{IND}}
+\def\NM{\textsf{NM}}
+\def\CPA{\textsf{CPA}}
+\def\PCA{\textsf{PCA}}
+\def\PCCA{\textsf{CCA1}}
+\def\ACCA{\textsf{CCA2}}
+\def\CCA{\textsf{CCA}}
+\def\pk{\mathsf{pk}}
+\def\sk{\mathsf{sk}}
+\def\is{\leftarrow}
+
+%%******************************************************************
+%%   Definitions de macros
+%%******************************************************************
+\makeatletter
+\topmargin 6pt
+\advance \topmargin by -\headheight
+\advance \topmargin by -\headsep
+\textheight 23cm
+\textwidth 15.5cm
+\oddsidemargin .21cm
+\evensidemargin .21cm
+\marginparwidth 83pt
+\marginparsep 10pt
+\footskip 30pt
+\marginparwidth 0.5in
+
+\def\squareforqed{\hbox{\rlap{$\sqcap$}$\sqcup$}}
+\def\qed{\ifmmode\squareforqed\else{\unskip\nobreak\hfil
+\penalty50\hskip1em\null\nobreak\hfil\squareforqed
+\parfillskip=0pt\finalhyphendemerits=0\endgraf}\fi}
+
+\reversemarginpar
+
+\newcommand{\article}[4][0]%
+{\bigskip
+  {\samepage
+  {\noindent\marginpar{\hfill%
+      {\Large$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}}
+    {\large\hspace*{-.7ex}\bf\emph{#2}}\par\smallskip\nopagebreak 
+    \noindent {\em #3}}}\par\bigskip\nopagebreak
+    \addcontentsline{loa}{subsection}{
+    \hspace*{-5em}\hbox to 5em{\hfill
+      {$\ifcase#1
+        \or\star
+        \or{\star\star}
+        \or{\star\!\star\!\star}
+        \or{\star\!\star\!\star\star}\fi$}\hspace*{1em}}{#2}}
+    \textsf{\textbf{Résumé~:} #4}\par\medskip\nopagebreak}
+\def\endarticle{\par\nopagebreak\centerline{\rule{5cm}{.1pt}}\par}
+
+\def\theme#1{
+    \newpage
+    \subsection{#1}
+    \addcontentsline{loa}{section}{#1}}
+
+\newcommand\listofarticles{
+  \@starttoc{loa}}
+%% Utilisation :
+%% -----------
+%% \begin{article}[note]{Titre}{Auteurs}{Résumé}
+%%   Barratin
+%% \end{article}
+\makeatother
+
+
+%%******************************************************************
+%%   Debut du Document
+%%******************************************************************
+
+\begin{document}
+\pagestyle{empty}
+\begin{center}
+{\huge \sc Examen : Cryptographie prouvable } \\ [1.5em]
+{\Large Enseignant : Hieu Phan } \\[1em]
+{\large Email : hieu.phan@univ-paris8.fr}
+\end{center}
+
+%\bigskip
+
+\section*{Problème 1 }
+Soient $f_1,f_2$ deux fonctions à sens-unique. Déterminer si les fonctions $F$ définies comme suit sont à sens-unique :
+\begin{enumerate} 
+\item $$F(x) = (f_1(x),f_2(x))$$
+\item $$F(x,y) = (f_1(x),f_2(y)),$$
+(pour la simplicité, considérons nous le cas $|x|=|y|$)
+\end{enumerate}
+
+\section*{Problème 2 }
+Soit $G$ un générateur pseudo-aléatoire avec une facteur d'expansion $l(n) = 2n$. Reécrire $G(s) = G_0(s)||G_1(s)$ où $|G_0(s)| = |G_1(s)|$.
+Démontrer que la fonction $G'$ définie par :
+$$G'(s) = G_0(G_0(s)) ||G_0(G_1(s)) ||G_1(G_0(s))||G_1(G_1(s))$$
+est aussi un générateur pseudo-aléatoire.
+
+\section*{Problème 3 }
+Soit $\cK_\rsa$ l'algorithme de génération des clés RSA associé avec une paramètre de sécurité $\lambda$ ($\lambda$ est la longeur du module RSA $N$) et $H:\bits^* \to \bits^{\lambda-1}$ est une fonction de hachage. Considérons l'algorithme de signature suivant :
+\begin{description}
+\item[Algorithme $\cK$ : ] $$\cK_\rsa(1^\lambda) \to (N,p,q,e,d).$$ Retourner $(N,e)$ comme la clé publique et $(N,d)$ comme la clé secrète.
+\item[Algorithme $\Sig((N,d),M)$ :]
+\ \\
+\begin{itemize}
+\item Reécrire $M$ ($M$ est supposé à longeur pair) en deux parties de la même longeur : $$M=M_0||M_1$$
+\item Calculer $$y = H(0||M_0)\times H(1||M_1) \bmod N$$
+\item Retourner la signature $s=y^d \bmod N$. 
+\end{itemize}
+\end{description}
+\begin{enumerate}
+\item Décrire l'algorithme de vérification.
+\item Démontrer que ce schéma de signature est falsifiable face aux ataques à messages choisis. 
+\end{enumerate}
+\end{document}

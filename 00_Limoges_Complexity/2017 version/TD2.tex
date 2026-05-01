@@ -1,0 +1,256 @@
+%\documentclass{article}
+
+\documentclass[11pt]{Sciences}
+\UnivYear{2019-2020}
+\title{ Master 1 Informatique et Math\'ematiques\\[2mm]
+Complexité et calculabilité - Feuille d'exercices \no 2} % 
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,enumerate,bbm}
+\usepackage[english]{babel}
+
+%%%%%%%%%% Start TeXmacs macros
+\newcommand{\tmmathbf}[1]{\ensuremath{\boldsymbol{#1}}}
+\newenvironment{enumeratenumeric}{\begin{enumerate}[1.] }{\end{enumerate}}
+%%%%%%%%%% End TeXmacs macros
+
+\pagestyle{empty}
+\newcommand{\cdummy}{\cdot}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+%\subsection*{Machines de Turing multibandes parallèles}
+%\begin{exo}\hfill
+%\begin{enumerate}
+%\item 
+% Donner une machine de Turing 2 bandes parall{\`e}le opérant sur l'alphabet $\{0,1\}$ et permettant de calculer
+%  la somme de deux entiers naturels $x$ et $y$ comportant respectivement $m$ et $n$ bits\footnote{ On rappelle que si $x$ est un entier naturel non nul, il est représenté par $
+% \lfloor \log_2 ( x) \rfloor+1$ bits. L'entier 0 est représenté par un seul bit.}. Pour simplifier, on suppose que~:
+%   \begin{itemize}
+%     \item $m\geq n $,
+%    \item au d{\'e}but, la bande 1 contient $x$ et la bande 2 contient $y$,
+%    \item à la fin, la bande 1 contient le r{\'e}sultat de l'addition (on s'autorise à écraser la valeur de $x$).
+%  \end{itemize}
+%  \item On s'intéresse à la multiplication de $x$ par $y$. Montrer comment construire une machine de Turing à 3 bandes telle que si $x$ et $y$ sont écrits sur les bandes 1 et 2 au début, alors la bande 3 contient le produit $xy$ en fin de calcul. On ne cherchera pas à donner la table de transitions (c'est assez pénible), mais juste à expliquer comment se ramener à des traitements déjà connus pour construire cette machine.
+%  \end{enumerate}
+%\end{exo}
+
+\subsection*{Fonctions, machines, simulation}
+
+\begin{df}
+  Soient $E$ et $F$ deux ensembles et $f$ une fonction de $E$ dans $F$. On dit que $f$ est une fonction partielle si $f$ n'est pas définie pour certains éléments de $E$.
+  Soit $x$ un élément de $E$. Si $f$ est définie en $x$, on note
+  $f(x)\!\!\downarrow$ et on lit <<$f$ converge en $x$>>. Si $f$ n'est pas définie en $x$, on note $f (x)\!\!\uparrow$ et on lit <<$f$ diverge en $x$>>. 
+\end{df}
+
+\begin{df} \label{def2} Soit $f$ et $g$ deux fonctions partielles de $E$ dans $F$. On dit que ces fonctions sont égales si, pour chaque $x$ de $E$, 
+soit elle convergent toutes les deux en $x$ vers la même valeur, soit elles divergent toutes les deux. On note $f=g$.
+\end{df}
+
+\begin{df}
+  Soit $M$ une machine d'un mod{\`e}le $\mathcal{M}$ sur un alphabet $A$. \`A
+  cette machine on associe une fonction $f_M : (A^{\ast})^{m}
+  \longrightarrow (A^{\ast})^{n}$, où $m$ est le nombre de mots d'entrée, et $n$ est le nombre de mots formant le résultat.
+    % o{\`u} $m$ est le nombre de donn{\'e}es de
+  %$f_M$ et $n$ le nombre de mots formant le r{\'e}sultat.
+\end{df}
+
+Pour certaines entrées, il se peut que cette machine $M$ ne s'arrête pas ou s'arrête dans un état rejettant, auquel cas $f_{M}$ n'est pas définie sur ces entrées (en d'autres termes, $f_{M}$ diverge sur ces entrées). La fonction $f_{M}$ est donc en général une fonction partielle sur $( A^{\ast})^m$.
+
+% Remarque~: dans le cas des machines de Turing, si l'entrée ou le résultat comprend plusieurs mots (par exemple, deux entiers dont on souhaite faire le produit), il est toujours possible de se 
+% ramener à la situation ci-dessus en ajoutant un symbole <<séparateur>> à l'alphabet.
+
+%\begin{exo}
+%  On consid{\`e}re la fonction partielle $f : \mathbbm{N} \longrightarrow
+%  \mathbbm{N}$ d{\'e}finie par $f ( n) = n - 1$ si $n \geqslant 1$ et $f ( 0)
+%  \uparrow$. Existe-t-il une machine de Turing binaire $M$ telle que $f_M =
+%  f$~?
+%\end{exo}
+
+\begin{df} \label{def4} Soit $\cal M$ un modèle opérant sur l'alphabet $A$.
+  Une fonction partielle $f : (A^{*})^{m}\longrightarrow (A^{*})^{n}$ est dite calculable dans le
+  mod{\`e}le $\mathcal{M}$ s'il existe une machine $M \in {\cal M}$ telle que $f=f_{M}$.
+%\begin{enumerate}
+%\item une machine $M\in {\cal M}$,
+%\item une fonction d'encodage $\phi \neq\neq  E \longrightarrow  (A^{*})^{m}$,
+%\item une fonction de décodage $\psi :  (A^{*})^{n}  \longrightarrow  F$,
+%\end{enumerate}
+%telles que $f = \psi \circ f_{M} \circ \phi$.
+\end{df}
+
+%Pour simplifier les notations, on ne tiendra en général pas compte de l'encodage et on notera $f=f_{M}$ au lieu de $f = \psi \circ f_{M} \circ \phi$.
+\begin{exo}
+  La fonction partielle $f : \mathbbm{N} \longrightarrow
+  \mathbbm{N}$ d{\'e}finie par $f ( n) = n - 1$ si $n \geqslant 1$ et $f ( 0)\!\!\uparrow$ est-elle calculable dans le modèle des machines de Turing binaires~?
+  \end{exo}
+  
+
+\begin{df}
+Soit $M$ et $M'$ deux machines opérant sur le même alphabet $A$. On dira que $M'$ simule $M$ si $f_{M}=f_{M'}$.
+\end{df}
+
+\begin{df} 
+Soient $\mathcal{M}$ et $\mathcal{M}'$ deux mod{\`e}les de calcul sur l'alphabet $A$. On dira que ${\cal M}'$ simule ${\cal M}$ si~:
+
+\centerline{ $ \forall M \in {\cal M},\,\exists M'\in{\cal M}'$ tel que $M'$ simule $M$.}
+\end{df}
+
+%  \begin{exo}
+%  Soit $f$ une fonction partielle et $\mathcal{M}$ et $\mathcal{M}'$ deux
+%  mod{\`e}les de calcul. On suppose que $\mathcal{M}'$ simule $\mathcal{M}$ et
+%  qu'il existe $M' \in \mathcal{M}'$ tel que $f = f_{M'}$ (en d'autres termes, $f$ est calculable dans le modèle ${\cal M}'$. La fonction $f$
+%  est-elle forc{\'e}ment calculable dans le mod{\`e}le $\mathcal{M}$ ?
+% \end{exo}
+
+
+\begin{exo}
+  Soient $\mathcal{M}$ et $\mathcal{M}'$ deux mod{\`e}les de calcul sur l'alphabet $A$ tels que
+  $\mathcal{M}'$ simule $\mathcal{M}$. % $( \mathcal{M}' \rightrightarrows \mathcal{M})$.
+  \begin{enumerate}
+    \item Soit $M \in \mathcal{M}$. La fonction $f_M$ est-elle calculable dans
+    le mod{\`e}le $\mathcal{M}'$ ?
+    
+    \item Soit $M' \in \mathcal{M}'$. La fonction $f_{M'}$ est-elle calculable
+    dans le mod{\`e}le $\mathcal{M}$ ?
+  \end{enumerate}
+\end{exo}
+
+\subsection*{Langages et machines de Turing}
+
+\begin{exo} \hfill
+\begin{enumerate}
+\item Soit $A$ un alphabet à $k>0$ symboles. %Montrer qu'il existe un nombre fini de machines de Turing sur $A$ possédant $n$ états.
+Montrer que le nombre de machines de Turing opérant sur $A$ est dénombrable.
+%\item En déduire que le nombre de machines de Turing sur $A$ est dénombrable.
+\item En déduire qu'il existe des langages sur $A$ qui ne sont acceptés par aucune machine de Turing, c'est-à-dire des langages qui ne sont dans pas $RE$ (ensemble des langages acceptables).
+\item Donner un exemple d'un tel langage.
+\end{enumerate}
+
+\end{exo}
+
+%\begin{df}
+%  Un langage $\mathcal{L}$ est de classe $R$ s'il existe une machine de Turing
+%  $M$ telle que $\chi_{\mathcal{L}} = f_M$.
+% \end{df}
+
+\begin{exo}
+  Soit $\mathcal{L}$ un langage sur un alphabet $A$. On note
+  $\bar{\mathcal{L}} = A^{^{\ast}} \setminus \mathcal{L}$. Montrer que si
+  $\mathcal{L}$ est dans $R$ (ensemble des langages décidables par une machine de Turing) alors $\bar{\mathcal{L}}$ est aussi dans $R$.
+\end{exo}
+
+\begin{exo} Soit $\mathcal{L}$ un langage de $RE$ tel que $\bar{\mathcal{L}}$  (complémentaire de $\cal L$) soit aussi dans $R E$.
+%  Le but de cet exercice est de montrer $\mathcal{L}$ et $\bar{\mathcal{L}}$ sont tous deux dans $R$.
+  Notons $M$ et $\bar{M}$ des machines de Turing acceptant  respectivement $\mathcal{L}$ et
+   $\bar{\mathcal{L}}$.
+  \begin{enumerate}
+%    \item Montrer qu'il suffit que $\mathcal{L} \in R$.
+    
+    \item  Montrer que l'on peut construire une machine de Turing $M'$ qui décide $\cal L$. Attention~: ne pas chercher à donner la table de transition, mais donner seulement les principes de
+    fonctionnement de la machine.
+    \item En déduire que $\mathcal{L}$ et $\bar{\mathcal{L}}$ sont tous deux dans $R$.
+%    \begin{enumerate}
+%     \item elle ex{\'e}cute en parall{\`e}le $M$ et $M'$
+      
+%      \item si $M$ accepte, elle s'arr{\^e}te et accepte elle-m{\^e}me
+      
+ %     \item si $M'$ accepte, elle s'arr{\^e}te et rejette.
+ %      \end{enumerate}
+  %    \item Si une telle machine existe, montrer que $\chi_{\mathcal{L}}$ peut
+ %     se calculer {\`a} partir de $f_{M''}$.
+      \end{enumerate}
+\end{exo}
+
+\subsection*{Calculabilité et décidabilité}
+
+\begin{exo} On suppose que les entiers sont réprésentés par des mots de $A=\{0,1\}^{*}$, de sorte qu'un sous-ensemble de $\N$ s'identifie à  un langage sur $A$.
+\begin{enumerate}
+\item Soit $f$ une fonction totale (une application) de $\N$ dans $\N$. 
+\begin{enumerate}
+\item On suppose que $f$ est calculable dans le modèle Turing (voir définitions \ref{def2} et \ref{def4}). On note le graphe de $f$ par~:
+$${\cal L}=\{(n,f(n)) \mid n \in \N\}.$$
+Montrer que ${\cal L}$ est décidable.
+\item On suppose que l'ensemble $\cal L$ ci-dessus est décidable. Montrer que $f$ est calculable dans le modèle Turing.
+\end{enumerate}
+\item Soit $f$ une fonction partielle de $\N$ dans $\N$.
+\begin{enumerate}
+\item On suppose que $f$ est calculable dans le modèle Turing (Attention~: il se peut que la machine $M$ qui calcule $f$ ne s'arrête pas pour certaines entrées). 
+On note cette fois
+$${\cal L}=\{(n,f(n)) \mid n \in \N \;\mbox{et}\; f(n)\!\!\downarrow \}.$$
+Montrer qu'il existe une machine de Turing qui reconnaît  ${\cal L}$.
+\item On suppose qu'il existe une machine de Turing qui reconnaît l'ensemble $\cal L$ ci-dessus. Montrer que $f$ est calculable dans le modèle Turing.
+%\uparrow
+\end{enumerate}
+\end{enumerate}
+\end{exo}
+
+
+%\subsection*{Du parallèle au séquentiel}
+%\begin{exo} On considère la machine de Turing parallèle à deux bandes dont la table de transitions suit:     
+%     \[  \begin{array}{|c|c|c|c|c|c|c|c|c|c|}
+%       \hline
+%       & 00 & 0 1 & 0 \Box & 1 0 & 1 1 & 1 \Box & \Box 0 & \Box 1 & \Box  \Box\\
+%       \hline
+%       q_0 & 
+%         \begin{array}{c} 0 0\\ R R \\ q_{0} \end{array} &
+%         \begin{array}{c} 1 1\\ R R \\ q_{0} \end{array} &
+%         \begin{array}{c} 0 \Box\\ L L \\ q_{1} \end{array} &
+%         \begin{array}{c} 1 0\\ R R \\ q_{0} \end{array} &
+%         \begin{array}{c} 1 1\\ R R \\ q_{0} \end{array} &
+%         \begin{array}{c} 1\Box \\ LL \\ q_{1} \end{array} &
+%          &
+%          &
+%          \begin{array}{c} \Box\Box\\ LL \\ q_{1} \end{array} \\
+%        \hline
+%        q_{1} &
+%        \begin{array}{c} 0 0\\ LL \\ q_{1} \end{array} &
+%        &
+%         &
+%         \begin{array}{c} 1 0\\ LL \\ q_{1} \end{array} &
+%         \begin{array}{c} 1 1\\ L L \\ q_{1} \end{array} &
+%         &
+%         &
+%         &
+%          \begin{array}{c} \Box\Box\\ R R \\ q_{\mbox{acc}} \end{array} \\
+%       \hline
+%     \end{array} \]
+%\begin{enumerate}
+%\item Donner le graphe d'états de cette machine.
+%\item Que calcule-t-elle~?
+%\item Donner une matrice de Turing multibande séquentielle simulant cette machine parallèle. On pourra se contenter de décrire la méthode de construction et de donner le début de la table de transitions.
+%\end{enumerate}
+%\end{exo}
+
+%\begin{exo}
+%  La fonction $x \longmapsto 2 \ast x + 1$ de $\mathbbm{N} \longrightarrow
+%  \mathbbm{N}$ est-elle calculable par une machine de Turing binaire. 
+%\end{exo}
+
+%\subsection{Machines {\`a} registres suite}
+%
+%\begin{exo}
+%  {\tmdummy}
+%  
+%  \begin{enumeratenumeric}
+%    \item Montrer que la fonction $g : \mathbbm{N} \longrightarrow \{0, 1\}$,
+%    d{\'e}finie par $f (x) = 1$ si le d{\'e}veloppement en base 2 de $x$ a un
+%    nombre pair de bits {\`a} 1 et 0 sinon, est calculable par une machine de
+%    Turing.
+%    
+%    \item D{\'e}crivez sommairement une machine {\`a} registres calculant la
+%    fonction $g$.
+%  \end{enumeratenumeric}
+%\end{exo}
+%
+%\begin{exo}
+%  Soit $x \in \mathbbm{N}$, {\'e}crire une machine {\`a} registre calculant $2
+%  \ast x$.
+%\end{exo}
+%
+%\begin{exo}
+%  (Attention, exercice technique) Soient $x_1$ et $x_2$ deux entiers naturels.
+%  Donner une machine {\`a} registre calculant $x_1 \ast x_2$.
+%\end{exo}
+
+\end{document}
